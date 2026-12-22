@@ -1,0 +1,194 @@
+package game.engine;
+
+import java.io.InputStream;
+import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.IntConsumer;
+
+/**
+ * Headless check of the story (no JavaFX, no database):
+ *   1) every dialogue / menu / scene / item / note / image that the story mentions really exists;
+ *   2) a scripted walkthrough plays the whole case from the entrance to the ending.
+ * Run:  java -cp target/classes:target/test-classes:<gson.jar> game.engine.SelfTest
+ */
+public final class SelfTest {
+    static int errors = 0;
+    static void check(boolean ok, String msg) { if (!ok) { errors++; System.out.println("  FAIL: " + msg); } }
+
+    // ------------------------------------------------------------------ reference check
+    static void validate(Story s) {
+        Set<String> seenImgs = new TreeSet<>();
+        for (Story.Scene sc : s.scenes.values()) {
+            seenImgs.add(sc.bg);
+            acts(s, sc.onEnter, sc.id); acts(s, sc.onFirstEnter, sc.id);
+            for (Story.Obj o : sc.objects) {
+                if (o.img != null) seenImgs.add(o.img);
+                acts(s, o.click, sc.id + "/" + o.id);
+                if (o.drops != null) for (var e : o.drops.entrySet()) { check(s.items.containsKey(e.getKey()), "drop item " + e.getKey()); acts(s, e.getValue(), sc.id + "/" + o.id); }
+                if (o.charId != null) check(s.chars.containsKey(o.charId), "char " + o.charId + " in " + sc.id);
+                boolean box = o.x != null && o.y != null && o.w != null && o.h != null;
+                boolean spr = o.cx != null && o.by != null && o.size != null && o.img != null;
+                check(box || spr, "object has neither box nor sprite: " + sc.id + "/" + o.id);
+            }
+        }
+        for (var m : s.menus.entrySet()) {
+            for (Story.Option o : m.getValue().options) acts(s, o.acts, "menu " + m.getKey());
+            acts(s, m.getValue().bye, "menu " + m.getKey());
+        }
+        acts(s, s.reviewActs, "reviewActs");
+        for (var d : s.dialogues.entrySet()) for (List<String> l : d.getValue()) {
+            check(l.size() == 4 || l.size() == 5, "dialogue line must have 4 parts: " + d.getKey());
+            check("@".equals(l.get(0)) || s.chars.containsKey(l.get(0)), "unknown speaker " + l.get(0) + " in " + d.getKey());
+        }
+        for (Story.Item it : s.items.values()) { seenImgs.add(it.img); if (it.big != null) seenImgs.addAll(it.big); }
+        for (Story.Chr c : s.chars.values()) if (c.sprite != null) seenImgs.add(c.sprite);
+        for (String p : seenImgs) check(SelfTest.class.getResource("/" + p) != null, "missing resource " + p);
+        System.out.println("validated: " + s.scenes.size() + " scenes, " + s.dialogues.size() + " dialogues, " + seenImgs.size() + " images");
+    }
+
+    static void acts(Story s, List<Story.Act> list, String where) {
+        if (list == null) return;
+        for (Story.Act a : list) {
+            switch (a.op) {
+                case "dialogue" -> check(s.dialogues.containsKey(a.id), where + ": dialogue " + a.id);
+                case "menu" -> check(s.menus.containsKey(a.id), where + ": menu " + a.id);
+                case "goto" -> check(s.scenes.containsKey(a.scene), where + ": scene " + a.scene);
+                case "give", "remove", "use" -> check(s.items.containsKey(a.item), where + ": item " + a.item);
+                case "note" -> check(s.notes.containsKey(a.id), where + ": note " + a.id);
+                case "choice" -> { for (Story.Choice c : a.choices) acts(s, c.acts, where); }
+                case "if" -> { acts(s, a.then, where); acts(s, a.otherwise, where); }
+                case "puzzle" -> acts(s, a.then, where);
+                case "elevator" -> check(s.scenes.containsKey(a.scene), where + ": scene " + a.scene);
+                case "flag", "toast", "show", "sfx", "ending", "scare" -> { }
+                default -> check(false, where + ": unknown action " + a.op);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ headless Ui
+    static final class TestUi implements Ui {
+        final Deque<Integer> menuPicks = new ArrayDeque<>(), choicePicks = new ArrayDeque<>();
+        final List<String> log = new ArrayList<>();
+        boolean ended; String scene;
+        public void dialogue(List<Line> lines, Runnable done) { for (Line l : lines) log.add(l.speaker + ": " + l.text.get("en")); done.run(); }
+        public void menu(Story.Menu m, List<Story.Option> vis, IntConsumer picked) {
+            int p = menuPicks.isEmpty() ? -1 : menuPicks.poll();
+            check(p < vis.size(), "menu pick " + p + " out of " + vis.size() + " in " + m.title.en());
+            picked.accept(p);
+        }
+        public void choice(List<Story.Choice> vis, IntConsumer picked) { picked.accept(choicePicks.isEmpty() ? 0 : choicePicks.poll()); }
+        public void toast(String m) { log.add("[toast] " + m); }
+        public void sceneChanged(Story.Scene s) { scene = s.id; }
+        public void show(List<String> imgs, Runnable done) { log.add("[show] " + imgs); done.run(); }
+        public void puzzle(String id, Consumer<Boolean> r) { log.add("[puzzle] " + id); r.accept(true); }
+        public void ending() { ended = true; }
+        public void refresh() { }
+        public void sfx(String n) { }
+        public void elevator(int from, int to, String title, Runnable mid, Runnable done) { mid.run(); done.run(); }
+        public void scare(String kind, Runnable done) { done.run(); }
+    }
+
+    static Story.Obj obj(Story s, String scene, String id) {
+        for (Story.Obj o : s.scenes.get(scene).objects) if (o.id.equals(id)) return o;
+        throw new IllegalStateException("no object " + scene + "/" + id);
+    }
+
+    static TestUi ui; static Runner r; static GameState st; static Story story;
+    static void click(String scene, String id) {
+        check(scene.equals(st.scene), "expected to be in " + scene + " but in " + st.scene);
+        Story.Obj o = obj(story, scene, id);
+        check(r.visible(o), scene + "/" + id + " should be visible");
+        r.click(o); check(!r.busy() || ui.ended, "runner stuck after click " + scene + "/" + id);
+    }
+    static void drop(String scene, String id, String item) {
+        check(scene.equals(st.scene), "expected to be in " + scene + " but in " + st.scene);
+        check(st.has(item), "should own " + item);
+        check(r.drop(obj(story, scene, id), item), "drop " + item + " on " + scene + "/" + id + " should work");
+    }
+    static void picks(Integer... p) { ui.menuPicks.addAll(Arrays.asList(p)); }
+    static void hidden(String scene, String id) { check(!r.unlocked(obj(story, scene, id)), scene + "/" + id + " should still be locked"); }
+
+    public static void main(String[] args) throws Exception {
+        try (InputStream in = SelfTest.class.getResourceAsStream("/story/case1.json")) { story = Story.load(in); }
+        validate(story);
+
+        ui = new TestUi(); st = new GameState(); r = new Runner(story, st, ui);
+        r.startNewGame(); check("entrance".equals(st.scene), "start scene");
+        check(st.history.isEmpty(), "no back on first scene");
+        // toilet
+        ui.choicePicks.add(0); click("entrance", "go_inside"); check("toilet_in".equals(st.scene), "toilet after entrance");
+        click("toilet_in", "stalls"); click("toilet_stalls", "stall1"); check("toilet_empty".equals(st.scene), "wrong stall");
+        st.back(); click("toilet_stalls", "stall3"); check("toilet_body".equals(st.scene), "right stall");
+        click("toilet_body", "body"); check(st.has("medical_report"), "report");
+        click("toilet_body", "trash_can"); check(st.has("knife"), "knife");
+        st.back(); st.back(); drop("toilet_in", "police", "medical_report"); check(st.hasNote("head_injury") && st.hasNote("abdominal"), "medical notes");
+        click("toilet_in", "bag"); click("bag_view", "phone"); click("bag_view", "key");
+        check(st.has("phone") && st.has("locker_key"), "bag items"); st.back();
+        st.back();  // toilet_in -> entrance
+        check("entrance".equals(st.scene), "back to entrance, was " + st.scene);
+        // hall 1
+        ui.choicePicks.add(1); click("entrance", "go_inside"); check("hall1".equals(st.scene), "hall1");
+        click("hall1", "toilet"); click("toilet_hall", "female"); click("toilet_in", "stalls"); click("toilet_stalls", "stall3");
+        drop("toilet_body", "body", "phone"); check(st.hasNote("call_log") && st.has("call_log") && st.flags.contains("received_call_log"), "call log");
+        st.back(); st.back(); st.back(); st.back(); check("hall1".equals(st.scene), "back to hall1, was " + st.scene);
+        click("hall1", "toilet"); click("toilet_hall", "window"); click("window", "rod"); check(st.has("iron_stick"), "rod"); st.back(); st.back(); check("hall1".equals(st.scene), "hall1 after window");
+        click("hall1", "storage"); click("storeroom", "chair"); click("storeroom_zoom", "wallet"); check(st.has("wallet"), "wallet");
+        drop("storeroom_zoom", "chair", "iron_stick"); st.back(); st.back();
+        click("hall1", "elevator"); check("hall2".equals(st.scene), "hall2");
+        // locker
+        click("hall2", "lockers"); click("locker_room", "left"); drop("locker_row", "p_locker", "locker_key");
+        check("locker_open".equals(st.scene) && st.flags.contains("unlocked_locker"), "locker opened");
+        click("locker_open", "photo"); check(st.has("photo"), "photo");
+        st.back(); st.back(); st.back(); check("hall2".equals(st.scene), "back in hall2, was " + st.scene);
+        // office
+        click("hall2", "office"); picks(); click("office", "headmaster");
+        check(!st.flags.contains("knife_shown"), "headmaster needs the knife first");
+        picks(0, 1, -1); drop("office", "headmaster", "knife");
+        check(st.hasNote("n_knife") && st.flags.contains("unlocked_n"), "knife shown"); st.back();
+        // classroom
+        click("hall2", "classroom"); hidden("classroom", "thet"); hidden("classroom", "kaung"); hidden("classroom", "hein"); check(r.unlocked(obj(story, "classroom", "nang")), "nang unlocked");
+        picks(0, 1, -1); click("classroom", "aye");
+        check(st.hasNote("h_threatened") && st.hasNote("j_called_a"), "aye notes");
+        drop("classroom", "aye", "photo"); check(st.flags.contains("asked_a_about_k"), "T unlocked");
+        drop("classroom", "thet", "wallet"); check(st.hasNote("h_wallet") && st.flags.contains("wallet_shown"), "wallet note");
+        check(r.unlocked(obj(story, "classroom", "hein")), "hein unlocked after wallet + aye");
+        picks(0, 1, -1); click("classroom", "thet"); check(st.flags.contains("unlocked_kj") && st.hasNote("t_k_unsure"), "K and J unlocked");
+        picks(0, 1, -1); click("classroom", "kaung"); check(st.hasNote("k_not_home"), "k note");
+        picks(0, 1, -1); click("classroom", "jue"); check(st.hasNote("j_threat") && st.has("unknown_phone"), "j note + phone");
+        check(r.dropItem("call_log", "unknown_phone"), "unknown_phone combines with call_log");
+        check(st.hasNote("unknown_phone"), "unknown_phone note");
+        picks(0, 1, -1); click("classroom", "hein"); check(st.hasNote("h_k_encounter"), "h note");
+        picks(0, 1, -1); click("classroom", "nang"); check(st.hasNote("n_other"), "n note");
+        check(r.reviewReady(), "review should be ready; notes=" + st.notes.keySet());
+        r.startReview(); check("after_puzzle".equals(st.scene), "after puzzle, was " + st.scene);
+        check(st.has("deutsch_letter"), "letter obtained");
+        drop("after_puzzle", "kaung", "deutsch_letter"); check(st.hasNote("translator") && st.hasNote("nickname"), "translator + nickname");
+        click("after_puzzle", "detective"); check(st.flags.contains("detective_board_done"), "board done");
+        click("after_puzzle", "kaung"); check(ui.ended, "ending reached");
+        game.content.CaseDefinition case1 = game.content.CaseRegistry.get().byId("case1");
+        check(case1 != null, "case1 registered in story/cases.json");
+
+        // rank-based case unlocks: three cases per rank, all open together
+        game.content.CaseDefinition c2def = game.content.CaseRegistry.get().byId("case2");
+        game.content.CaseDefinition c3def = game.content.CaseRegistry.get().byId("case3");
+        game.content.CaseDefinition c4def = game.content.CaseRegistry.get().byId("case4");
+        check(game.engine.progression.CaseUnlockSystem.isUnlocked(case1, Set.of()), "case1 open on a fresh save");
+        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c2def, Set.of()), "case2 open on a fresh save");
+        game.engine.progression.CaseUnlockSystem.UnlockState c2Open = game.engine.progression.CaseUnlockSystem.state(c2def, Set.of());
+        check(c2Open.open() && !c2Open.locked() && !c2Open.comingSoon(), "case2 is open without needing case1");
+        game.engine.progression.CaseUnlockSystem.UnlockState c3Fresh = game.engine.progression.CaseUnlockSystem.state(c3def, Set.of());
+        check(!c3Fresh.locked() && c3Fresh.comingSoon() && !c3Fresh.open(), "case3 is coming soon on a fresh save (same Rookie rank)");
+        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked below Detective rank");
+        check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")), "case4 waits for Detective rank");
+        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2", "case3")).comingSoon(),
+                "case4 is coming soon once Detective rank is reached");
+
+        // save / load round trip
+        GameState copy = GameState.fromJson(st.toJson());
+        check(copy.flags.equals(st.flags) && copy.inventory.equals(st.inventory) && copy.notes.equals(st.notes) && copy.history.equals(st.history), "save/load round trip");
+        // review must not be ready too early
+        GameState fresh = new GameState(); check(!new Runner(story, fresh, new TestUi()).reviewReady(), "review not ready on a new game");
+        System.out.println(errors == 0 ? "ALL CHECKS PASSED (" + ui.log.size() + " log lines)" : errors + " CHECK(S) FAILED");
+        if (errors > 0) System.exit(1);
+    }
+}
