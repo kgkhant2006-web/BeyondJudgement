@@ -72,9 +72,13 @@ public final class IntroScreen extends Screen {
                     Cursors.arrow(this);
                 }
                 if (requireSkipButton) addSkipButton();   // only the case video needs it (a click does not skip that one); the BJ intro skips on click
-                player.setOnEndOfMedia(this::finish);
-                player.setOnError(this::finish);
-                player.play();
+                MediaPlayer p = player;
+                p.setOnEndOfMedia(this::finish);
+                p.setOnError(() -> {
+                    System.err.println("[Intro] video error: " + p.getError());
+                    finish();
+                });
+                p.play();
                 return;
             } catch (Throwable t) {
                 System.err.println("[Intro] video failed: " + t);
@@ -95,7 +99,7 @@ public final class IntroScreen extends Screen {
         Cursors.handButton(skip);
         // finish() is idempotent, so the screen-wide click handler firing too is harmless.
         skip.setOnAction(e -> { App.sfx("click"); finish(); e.consume(); });
-        // Top-right corner, above the video and subtitles.
+        // Top-right corner, above the video.
         skip.setLayoutX(App.W - 150);
         skip.setLayoutY(28);
         getChildren().add(skip);

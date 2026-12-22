@@ -303,7 +303,7 @@
   "h_k_encounter": {
    "text": {
     "my": "ဟိန်းတောဇာ သိမ်းဆည်းခန်းမှ ထွက်စဉ် ကောင်းခန့်ကြာဇော့ကို အနီးတွင် မြင်တွေ့ခဲ့သည်။",
-    "en": "When Hein Tay Zar left the storage room, he saw Kaung Khant Zaw near the storage room.",
+    "en": "When Hein Tay Zar left the storage room, he saw Kaung Khant Kyaw near the storage room.",
     "ja": "ハイン・テイ・ザーが物置を出る時、近くにカウン・カント・キョウ（ザワ）がいたのを見た。"
    },
    "src": "Hein Tay Zar"
@@ -2417,7 +2417,7 @@
      },
      "x": 26,
      "y": 72,
-     "w": 20,
+     "w": 30,
      "h": 23,
      "click": [
       {
@@ -2914,9 +2914,9 @@
     {
      "id": "headmaster",
      "label": {
-      "my": "Zin Paing (Headmaster)",
-      "en": "Zin Paing (Headmaster)",
-      "ja": "Zin Paing (Headmaster)"
+      "my": "U Zin Paing (Headmaster)",
+      "en": "U Zin Paing (Headmaster)",
+      "ja": "U Zin Paing (Headmaster)"
      },
      "x": 39,
      "y": 33,

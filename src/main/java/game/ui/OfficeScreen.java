@@ -75,10 +75,22 @@ public final class OfficeScreen extends Screen {
                 wide(Fx.menuItem("START", () -> App.show(new CaseScreen()))),
                 wide(Fx.menuItem("ACHIEVEMENT", () -> App.show(new AchievementDashboardScreen()))),
                 wide(Fx.menuItem("SETTINGS", () -> showModal(SettingsPanel.create(this::closeModal), true, App::saveSettings))),
-                wide(Fx.menuItem("HELP", () -> showModal(HelpPanel.create(this::closeModal), true, null))),
                 wide(Fx.menuItem("EXIT", App::exit)));
         menu.setLayoutX(70);
         menu.setLayoutY(282);
+
+        // Round "?" help button in the bottom-right corner of the office.
+        Button help = Fx.button("?", () -> showModal(HelpPanel.create(this::closeModal), true, null));
+        help.setId("office-help");
+        help.setTooltip(new javafx.scene.control.Tooltip("Help"));
+        help.setPrefSize(56, 56);
+        help.setMinSize(56, 56);
+        help.setMaxSize(56, 56);
+        help.setStyle("-fx-font-size: 30px; -fx-padding: 0; -fx-alignment: center; "
+                + "-fx-background-radius: 28; -fx-border-radius: 28; -fx-background-insets: 0; -fx-border-width: 2; "
+                + "-fx-border-color: #c9a24a #8a7a58 #8a7a58 #c9a24a;");
+        help.setLayoutX(App.W - 56 - 28);
+        help.setLayoutY(App.H - 56 - 28);
 
         VBox credits = new VBox(4);
         credits.setAlignment(Pos.CENTER_LEFT);
@@ -180,8 +192,9 @@ public final class OfficeScreen extends Screen {
         Motion.slideFadeIn(head, -18, 0, 360, 40);
         Motion.staggerIn(menu.getChildren(), -26, 0, 300, 65, 120);
         Motion.slideFadeIn(credits, 0, 10, 340, 320);
+        Motion.slideFadeIn(help, 0, 18, 300, 360);
 
-        getChildren().addAll(bg, dust, lamp, ceiling, vignette, leftShade, head, menu, credits, idCard);
+        getChildren().addAll(bg, dust, lamp, ceiling, vignette, leftShade, head, menu, credits, idCard, help);
 
         if (!Db.isReady() && !Db.lastError().isEmpty()) {
             Label warn = Fx.label("Save file problem: " + Db.lastError(), 14, Color.web("#ff8a80"));

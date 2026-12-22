@@ -81,7 +81,7 @@ On the very first start the game asks for your detective name once (saved in the
 
 ## Windows jar
 1. Use a Windows computer with the same JDK you build with (the JavaFX files inside the jar match the computer that builds it).
-2. Put `case1_intro.mp4` into `src/main/resources/video/` first, or the intro will not play.
+2. Keep `src/main/resources/video/Case 1 final intro [3DA95E2].mp4` in place, or the Case 1 intro falls back to the animated text.
 3. In IntelliJ: Maven panel > `clean`, then `package`. Or in a terminal in this folder: `mvn clean package`.
 4. The jar is `target/BeyondJudgement.jar`. Run it with `java -jar BeyondJudgement.jar` (the other computer needs the same Java version installed).
    The save file is created at `%APPDATA%\BeyondJudgement\beyond_judgement.db`.
@@ -96,7 +96,7 @@ On the very first start the game asks for your detective name once (saved in the
 - There is no intro video: the case opens with the animated text intro. Add `video/case2_intro.mp4` later and it plays automatically.
 
 ## Intro video
-- Put your file at `src/main/resources/video/case1_intro.mp4` (it plays after Start > disclaimer, with the subtitles from `Case1Subtitles`).
+- Case 1 uses `src/main/resources/video/Case 1 final intro [3DA95E2].mp4` (52.8 s, with its own audio). It plays after Start > disclaimer at 0.5x speed with a Skip button, and has no subtitle overlay (the on-screen text is part of the video itself).
   It plays only when a case 1 run starts fresh (Start / New game / Play again); **Continue** goes straight into the game.
 - Without the file the animated intro is used. The BJ opening skips with a click; the Case 1 video has a Skip button.
 - After adding or replacing a file: Maven > Reload project, then Run (IntelliJ must rebuild `target/classes`).
