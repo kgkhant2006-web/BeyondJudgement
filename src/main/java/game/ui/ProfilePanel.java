@@ -1,0 +1,588 @@
+package game.ui;
+
+import game.db.SaveStore;
+import game.engine.career.CareerService;
+import game.engine.career.CareerSnapshot;
+import game.engine.career.Rank;
+import javafx.application.Platform;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The player's profile card, opened from the ID slip in the top-right corner of the office.
+ * Shows career level / rank progress and lets the player change the local profile name and portrait
+ * (default rank portraits, a custom image cropped to a square, or follow the rank portrait).
+ */
+public final class ProfilePanel {
+    private static final Color INK = Color.web("#1d1a14");
+    private static final Color INK_SOFT = Color.web("#4a3a27");
+    private static final Color INK_MUTED = Color.web("#776447");
+    private static final Color STAMP = Color.web("#7a1f24");
+    private static final Color RED = Color.web("#8e1b1b");
+    private static final Color ERR = Color.web("#a02020");
+    private static final double PANEL_W = 1060, PANEL_H = 580;
+    private static final double SHEET_W = 1000, SHEET_H = 446;
+    private static final double TRACK_W = 492;
+
+    private final Pane root = new Pane();
+    private final Runnable onClose;
+    private final Runnable onChanged;
+    private final TextField nameField = new TextField();
+    private final Label nameCount = new Label("0 / " + NameScreen.MAX_LENGTH);
+    private final Label nameStatus = new Label("");
+    private final Label avatarStatus = new Label("");
+    private final ImageView portrait = new ImageView();
+    private final ImageView emblem = new ImageView();
+    private final Label levelLabel = new Label("LEVEL 1 / " + Rank.values().length);
+    private final Label rankName = new Label(Rank.ROOKIE.displayName);
+    private final Label progressText = new Label("0 / 12 CASES CLOSED");
+    private final Label nextRankText = new Label("");
+    private final Rectangle progressFill = new Rectangle(0, 14);
+    private final Pane[] thumbs = new Pane[PlayerAvatar.DEFAULTS.length];
+    private final ImageView[] thumbArt = new ImageView[PlayerAvatar.DEFAULTS.length];
+    private final Tooltip[] thumbTips = new Tooltip[PlayerAvatar.DEFAULTS.length];
+    private final Pane uploadSlot = new Pane();
+    private final ImageView uploadArt = new ImageView();
+    private final Label uploadPlus = new Label("+");
+    private final Label uploadHint = new Label("PHOTO");
+    private final String[] chosenAvatar;
+    private final List<String> pendingCustom = new ArrayList<>();
+    private Pane cropOverlay;
+    private boolean committed;
+    private boolean closed;
+    private Rank currentRank = Rank.ROOKIE;
+
+    public ProfilePanel(Runnable onClose, Runnable onChanged) {
+        this.onClose = onClose;
+        this.onChanged = onChanged == null ? () -> { } : onChanged;
+        this.chosenAvatar = new String[]{Session.avatar == null ? "" : Session.avatar};
+        build();
+        refreshAvatarUi();
+        loadRank();
+    }
+
+    /** The panel node to hand to Screen.showModal. */
+    public Pane view() { return root; }
+
+    /** Applies the staged name and portrait only when the player clicks DONE. */
+    private void confirmAndClose() {
+        String n = nameField.getText() == null ? "" : nameField.getText().trim();
+        if (n.isEmpty()) {
+            App.sfx("error");
+            setNameStatus("Please type a name first.", true);
+            return;
+        }
+        if (n.length() > NameScreen.MAX_LENGTH) n = n.substring(0, NameScreen.MAX_LENGTH);
+        if (!n.equals(nameField.getText())) nameField.setText(n);
+        setNameStatus("", false);
+
+        String originalName = Session.name;
+        if (!n.equals(originalName)) {
+            Session.name = n;
+            final int pid = Session.pid;
+            final String value = n;
+            App.BG.execute(() -> SaveStore.setName(pid, value));
+        }
+
+        String oldAvatar = Session.avatar == null ? "" : Session.avatar;
+        String staged = chosenAvatar[0] == null ? "" : chosenAvatar[0];
+        if (!staged.equals(oldAvatar)) {
+            Session.avatar = staged;
+            final int pid = Session.pid;
+            App.BG.execute(() -> SaveStore.setAvatar(pid, staged));
+            if (PlayerAvatar.isCustom(oldAvatar)) PlayerAvatar.deleteCustom(oldAvatar);
+        }
+
+        // Remove temporary crops from this session that were never chosen.
+        for (String v : pendingCustom) {
+            if (!v.equals(staged)) PlayerAvatar.deleteCustom(v);
+        }
+        pendingCustom.clear();
+        committed = true;
+        onChanged.run();
+        onClose.run();
+    }
+
+    /** Called when the modal finishes closing (DONE, X or Escape). Discards unconfirmed edits. */
+    public void closed() {
+        closed = true;
+        if (committed) return;
+        for (String v : pendingCustom) PlayerAvatar.deleteCustom(v);
+        pendingCustom.clear();
+    }
+
+    /** Closes the crop dialog on Escape if it is open. Returns true when it was open. */
+    public boolean cancelCropIfOpen() {
+        if (cropOverlay == null) return false;
+        removeCropOverlay();
+        App.sfx("click");
+        return true;
+    }
+
+    // ---------------------------------------------------------------- layout
+    private void build() {
+        root.setId("profile-panel");
+        root.getStyleClass().add("panel");
+        root.setPrefSize(PANEL_W, PANEL_H);
+        root.setMinSize(PANEL_W, PANEL_H);
+        root.setMaxSize(PANEL_W, PANEL_H);
+
+        Label title = new Label("DETECTIVE PROFILE");
+        title.setFont(Fx.serif(34));
+        title.setTextFill(Color.web("#f1e8cc"));
+        title.setLayoutX(40);
+        title.setLayoutY(18);
+
+        Button done = headerButton("DONE", this::confirmAndClose);
+        done.setId("profile-done");
+        done.setLayoutX(894);
+        done.setLayoutY(26);
+        done.setPrefSize(106, 40);
+
+        Button x = new Button("✕");
+        x.setStyle("-fx-background-color: transparent; -fx-text-fill: #f1e8cc; -fx-font-size: 26px;");
+        x.setFocusTraversable(false);
+        Cursors.handButton(x);
+        x.setLayoutX(1016);
+        x.setLayoutY(14);
+        x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
+
+        Pane sheet = new Pane();
+        sheet.setId("profile-sheet");
+        sheet.setLayoutX((PANEL_W - SHEET_W) / 2.0);
+        sheet.setLayoutY(82);
+        sheet.setPrefSize(SHEET_W, SHEET_H);
+        sheet.setMinSize(SHEET_W, SHEET_H);
+        sheet.setMaxSize(SHEET_W, SHEET_H);
+        sheet.setStyle("-fx-background-color: linear-gradient(to bottom, #f8f1dd, #f1e8cc 55%, #e7d9b4); " +
+                "-fx-border-color: #3b2f1f; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; " +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 14, 0.2, 4, 6);");
+
+        // Double ruled inner frame, matching the dialogue box and the first-run card.
+        Rectangle inner1 = new Rectangle(SHEET_W - 20, SHEET_H - 20);
+        inner1.setX(10); inner1.setY(10);
+        inner1.setArcWidth(22); inner1.setArcHeight(22);
+        inner1.setFill(null); inner1.setStroke(Color.web("#b7a679")); inner1.setStrokeWidth(1); inner1.setMouseTransparent(true);
+        Rectangle inner2 = new Rectangle(SHEET_W - 26, SHEET_H - 26);
+        inner2.setX(13); inner2.setY(13);
+        inner2.setArcWidth(17); inner2.setArcHeight(17);
+        inner2.setFill(null); inner2.setStroke(Color.web("#d6c8a2")); inner2.setStrokeWidth(1); inner2.setMouseTransparent(true);
+
+        // ---- left column: portrait + avatar picker
+        Pane frame = new Pane();
+        frame.setLayoutX(40); frame.setLayoutY(36);
+        frame.setPrefSize(220, 220); frame.setMinSize(220, 220); frame.setMaxSize(220, 220);
+        frame.setStyle("-fx-background-color: #19120c; -fx-border-color: #c8a24a; -fx-border-width: 2; " +
+                "-fx-background-radius: 6; -fx-border-radius: 6; " +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 8, 0.2, 3, 4);");
+        portrait.setId("profile-avatar");
+        portrait.setFitWidth(196); portrait.setFitHeight(196);
+        portrait.setPreserveRatio(true); portrait.setSmooth(false);
+        portrait.setLayoutX(12); portrait.setLayoutY(12);
+        frame.getChildren().add(portrait);
+
+        for (int i = 0; i < thumbs.length; i++) {
+            final int idx = i;
+            String asset = PlayerAvatar.DEFAULTS[i][0];
+            Pane t = new Pane();
+            t.setId("avatar-option-" + i);
+            t.setLayoutX(40 + i * 82);
+            t.setLayoutY(270);
+            t.setPrefSize(78, 78); t.setMinSize(78, 78); t.setMaxSize(78, 78);
+            ImageView iv = new ImageView(Fx.exists(asset) ? Fx.img(asset) : null);
+            iv.setFitWidth(64); iv.setFitHeight(64);
+            iv.setPreserveRatio(true); iv.setSmooth(false);
+            iv.setLayoutX(7); iv.setLayoutY(7);
+            iv.setMouseTransparent(true);
+            thumbArt[i] = iv;
+            t.getChildren().add(iv);
+            Cursors.hand(t);
+            Tooltip tip = new Tooltip("Default portrait — " + PlayerAvatar.DEFAULTS[i][1]);
+            thumbTips[i] = tip;
+            Tooltip.install(t, tip);
+            t.setOnMouseClicked(e -> { App.sfx("click"); selectAvatar(PlayerAvatar.DEFAULTS[idx][0]); });
+            thumbs[i] = t;
+            sheet.getChildren().add(t);
+        }
+
+        // One slot for the latest uploaded photo, next to the default rank portraits.
+        uploadSlot.setId("profile-upload-slot");
+        uploadSlot.setLayoutX(40 + thumbs.length * 82);
+        uploadSlot.setLayoutY(270);
+        uploadSlot.setPrefSize(78, 78); uploadSlot.setMinSize(78, 78); uploadSlot.setMaxSize(78, 78);
+        uploadArt.setFitWidth(64); uploadArt.setFitHeight(64);
+        uploadArt.setPreserveRatio(true); uploadArt.setSmooth(true);
+        uploadArt.setLayoutX(7); uploadArt.setLayoutY(7);
+        uploadArt.setMouseTransparent(true);
+        uploadPlus.setFont(Fx.ui(FontWeight.BOLD, 30));
+        uploadPlus.setTextFill(Color.web("#8a6a2f"));
+        uploadPlus.setPrefWidth(78); uploadPlus.setAlignment(Pos.CENTER);
+        uploadPlus.setLayoutX(0); uploadPlus.setLayoutY(13);
+        uploadPlus.setMouseTransparent(true);
+        uploadHint.setFont(Fx.ui(FontWeight.BOLD, 9));
+        uploadHint.setTextFill(Color.web("#8a6a2f"));
+        uploadHint.setPrefWidth(78); uploadHint.setAlignment(Pos.CENTER);
+        uploadHint.setLayoutX(0); uploadHint.setLayoutY(50);
+        uploadHint.setMouseTransparent(true);
+        uploadSlot.getChildren().addAll(uploadArt, uploadPlus, uploadHint);
+        Cursors.hand(uploadSlot);
+        Tooltip.install(uploadSlot, new Tooltip("Upload a photo or use your latest upload"));
+        uploadSlot.setOnMouseClicked(e -> {
+            String latest = PlayerAvatar.latestUpload();
+            if (latest == null) { uploadImage(); return; }
+            App.sfx("click");
+            selectAvatar(latest);
+        });
+        sheet.getChildren().add(uploadSlot);
+
+        Button upload = Fx.compactButton("UPLOAD PHOTO", 14, this::uploadImage);
+        upload.setId("profile-upload");
+        upload.setLayoutX(40); upload.setLayoutY(362);
+        upload.setPrefSize(160, 40);
+
+        Button follow = Fx.compactButton("RANK PORTRAIT", 14, () -> selectAvatar(""));
+        follow.setId("profile-rank-portrait");
+        follow.setLayoutX(212); follow.setLayoutY(362);
+        follow.setPrefSize(178, 40);
+        Tooltip.install(follow, new Tooltip("Follow your current rank portrait"));
+
+        avatarStatus.setId("profile-avatar-status");
+        avatarStatus.setFont(Fx.ui(FontWeight.BOLD, 13));
+        avatarStatus.setTextFill(INK_SOFT);
+        avatarStatus.setLayoutX(40); avatarStatus.setLayoutY(412);
+        avatarStatus.setPrefWidth(360); avatarStatus.setMaxWidth(360);
+        avatarStatus.setWrapText(true);
+
+        // ---- right column: name + career level
+        Label nameTag = mono("NAME", 12, INK_MUTED, true);
+        nameTag.setLayoutX(464); nameTag.setLayoutY(38);
+
+        nameCount.setId("profile-name-count");
+        nameCount.setFont(Fx.ui(FontWeight.BOLD, 13));
+        nameCount.setTextFill(INK_MUTED);
+        nameCount.setAlignment(Pos.CENTER_RIGHT);
+        nameCount.setLayoutX(640); nameCount.setLayoutY(38);
+        nameCount.setPrefWidth(156);
+
+        nameField.setId("profile-name-field");
+        nameField.setLayoutX(464); nameField.setLayoutY(62);
+        nameField.setPrefSize(334, 46);
+        nameField.setStyle("-fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; -fx-font-size: 22px; " +
+                "-fx-background-color: #fff6d8; -fx-border-color: #3b2f1f; -fx-border-width: 2; " +
+                "-fx-background-radius: 6; -fx-border-radius: 6; " +
+                "-fx-text-fill: #1d1a14; -fx-prompt-text-fill: #9a8f72; -fx-padding: 6 10 6 10;");
+        nameField.setPromptText("Type a name");
+        String startName = Session.name == null ? "" : Session.name;
+        if (startName.isBlank()) startName = "Detective";
+        nameField.setText(startName);
+        nameField.textProperty().addListener((o, a, b) -> {
+            if (b != null && b.length() > NameScreen.MAX_LENGTH) {
+                nameField.setText(b.substring(0, NameScreen.MAX_LENGTH));
+                return;
+            }
+            updateNameCount();
+            setNameStatus("", false);
+        });
+        nameField.setOnAction(e -> {
+            if (cropOverlay != null) return;
+            App.sfx("click");
+            saveName();
+        });
+
+        Button saveNameBtn = Fx.compactButton("SAVE", 16, this::saveName);
+        saveNameBtn.getStyleClass().add("btn-red");
+        saveNameBtn.setId("profile-save-name");
+        saveNameBtn.setLayoutX(810); saveNameBtn.setLayoutY(62);
+        saveNameBtn.setPrefSize(146, 46);
+
+        nameStatus.setId("profile-name-status");
+        nameStatus.setFont(Fx.ui(FontWeight.BOLD, 13));
+        nameStatus.setTextFill(INK_SOFT);
+        nameStatus.setLayoutX(464); nameStatus.setLayoutY(114);
+        nameStatus.setPrefWidth(320);
+
+        Rectangle rule = new Rectangle(492, 1, Color.rgb(74, 58, 39, 0.42));
+        rule.setX(464); rule.setY(144);
+
+        Label levelTag = mono("CAREER LEVEL", 12, INK_MUTED, true);
+        levelTag.setLayoutX(464); levelTag.setLayoutY(158);
+
+        levelLabel.setId("profile-level");
+        levelLabel.setFont(Fx.ui(FontWeight.BOLD, 30));
+        levelLabel.setTextFill(INK);
+        levelLabel.setLayoutX(464); levelLabel.setLayoutY(178);
+
+        emblem.setId("profile-rank-emblem");
+        emblem.setFitWidth(58); emblem.setFitHeight(58);
+        emblem.setPreserveRatio(true); emblem.setSmooth(false);
+        emblem.setLayoutX(898); emblem.setLayoutY(168);
+        Tooltip.install(emblem, new Tooltip("Rank emblem"));
+
+        rankName.setId("profile-rank-name");
+        rankName.setFont(Fx.ui(FontWeight.BOLD, 21));
+        rankName.setTextFill(STAMP);
+        rankName.setLayoutX(464); rankName.setLayoutY(228);
+
+        Rectangle track = new Rectangle(TRACK_W, 16);
+        track.setX(464); track.setY(272);
+        track.setArcWidth(12); track.setArcHeight(12);
+        track.setFill(Color.web("#d8c89f"));
+        track.setStroke(Color.web("#6b5636"));
+        track.setStrokeWidth(1);
+
+        progressFill.setId("profile-progress-fill");
+        progressFill.setX(465); progressFill.setY(273);
+        progressFill.setArcWidth(10); progressFill.setArcHeight(10);
+        progressFill.setWidth(0);
+        progressFill.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.web("#b5372f")), new Stop(1, RED)));
+
+        progressText.setId("profile-progress-text");
+        progressText.setFont(Fx.ui(FontWeight.BOLD, 14));
+        progressText.setTextFill(INK);
+        progressText.setLayoutX(464); progressText.setLayoutY(300);
+
+        nextRankText.setId("profile-next-rank");
+        nextRankText.setFont(Fx.ui(FontWeight.BOLD, 14));
+        nextRankText.setTextFill(INK_SOFT);
+        nextRankText.setLayoutX(464); nextRankText.setLayoutY(330);
+
+        sheet.getChildren().addAll(inner1, inner2, frame, upload, follow, avatarStatus,
+                nameTag, nameCount, nameField, saveNameBtn, nameStatus, rule,
+                levelTag, levelLabel, emblem, rankName, track, progressFill, progressText, nextRankText);
+        root.getChildren().addAll(title, done, x, sheet);
+        updateNameCount();
+    }
+
+    // ---------------------------------------------------------------- data
+    private void loadRank() {
+        final int pid = Session.pid;
+        App.BG.execute(() -> {
+            CareerSnapshot loaded;
+            try { loaded = CareerService.buildDashboard(pid); }
+            catch (Exception e) { loaded = null; }
+            final CareerSnapshot result = loaded;
+            Platform.runLater(() -> {
+                if (result != null) applySnapshot(result);
+                else showLoadError();
+            });
+        });
+    }
+
+    private void applySnapshot(CareerSnapshot s) {
+        Rank r = s.rank == null ? Rank.ROOKIE : s.rank;
+        currentRank = r;
+        // A portrait from a rank that was never reached falls back to the rank portrait.
+        Rank chosenRank = rankOfDefault(chosenAvatar[0]);
+        if (chosenRank != null && chosenRank.ordinal() > r.ordinal()) chosenAvatar[0] = "";
+        levelLabel.setText("LEVEL " + (r.ordinal() + 1) + " / " + Rank.values().length);
+        rankName.setText(r.displayName);
+        if (Fx.exists(r.iconAsset)) emblem.setImage(Fx.img(r.iconAsset));
+        progressText.setText(s.completedCases + " / " + s.totalCases + " CASES CLOSED");
+        if (s.nextRank == null) {
+            nextRankText.setText("HIGHEST CAREER RANK REACHED");
+        } else {
+            nextRankText.setText(s.casesToNextRank + (s.casesToNextRank == 1 ? " MORE CASE TO REACH " : " MORE CASES TO REACH ")
+                    + s.nextRank.displayName);
+        }
+        double p = Math.max(0, Math.min(1, s.careerProgress));
+        progressFill.setWidth((TRACK_W - 2) * p);
+        refreshAvatarUi();
+    }
+
+    private void showLoadError() {
+        levelLabel.setText("LEVEL — / " + Rank.values().length);
+        rankName.setText("RECORD UNAVAILABLE");
+        progressText.setText("CAREER RECORD COULD NOT BE READ RIGHT NOW");
+        nextRankText.setText("Your saved progress is safe.");
+        progressFill.setWidth(0);
+    }
+
+    // ---------------------------------------------------------------- name
+    private void updateNameCount() {
+        int len = nameField.getText() == null ? 0 : nameField.getText().length();
+        nameCount.setText(len + " / " + NameScreen.MAX_LENGTH);
+    }
+
+    private void setNameStatus(String msg, boolean error) {
+        nameStatus.setText(msg == null ? "" : msg);
+        nameStatus.setTextFill(error ? ERR : Color.web("#2f5a1f"));
+    }
+
+    private void saveName() {
+        String n = nameField.getText() == null ? "" : nameField.getText().trim();
+        if (n.isEmpty()) {
+            App.sfx("error");
+            setNameStatus("Please type a name first.", true);
+            return;
+        }
+        if (n.length() > NameScreen.MAX_LENGTH) n = n.substring(0, NameScreen.MAX_LENGTH);
+        if (!n.equals(nameField.getText())) nameField.setText(n);
+        if (n.equals(Session.name)) {
+            setNameStatus("Name is unchanged.", false);
+            return;
+        }
+        setNameStatus("Name ready — click DONE to save.", false);
+    }
+
+    // ---------------------------------------------------------------- avatar
+    /** Rank a default portrait belongs to, or null when the value is not a rank portrait. */
+    private static Rank rankOfDefault(String asset) {
+        return PlayerAvatar.rankOfDefault(asset);
+    }
+
+    /** A rank portrait can only be picked after that rank has been reached. */
+    private boolean portraitUnlocked(int index) {
+        Rank r = rankOfDefault(PlayerAvatar.DEFAULTS[index][0]);
+        return r == null || r.ordinal() <= currentRank.ordinal();
+    }
+
+    private void selectAvatar(String value) {
+        String v = value == null ? "" : value;
+        Rank wanted = rankOfDefault(v);
+        if (wanted != null && wanted.ordinal() > currentRank.ordinal()) {
+            App.sfx("error");
+            setAvatarStatus("Reach " + wanted.displayName + " to use this portrait.", true);
+            return;
+        }
+        String old = chosenAvatar[0];
+        setAvatarStatus("", false);
+        if (v.equals(old)) {
+            refreshAvatarUi();
+            return;
+        }
+        chosenAvatar[0] = v;
+        String saved = Session.avatar == null ? "" : Session.avatar;
+        if (!v.equals(saved)) setAvatarStatus("Portrait selected — click DONE to save.", false);
+        refreshAvatarUi();
+    }
+
+    private void refreshAvatarUi() {
+        String chosen = chosenAvatar[0];
+        String effective = PlayerAvatar.effective(chosen, currentRank);
+        Image img = PlayerAvatar.resolve(chosen, currentRank);
+        portrait.setSmooth(PlayerAvatar.isCustom(effective));
+        portrait.setImage(img);
+        for (int i = 0; i < thumbs.length; i++) {
+            boolean locked = !portraitUnlocked(i);
+            boolean on = !locked && PlayerAvatar.DEFAULTS[i][0].equals(effective);
+            thumbs[i].setStyle(on
+                    ? "-fx-background-color: #fff6d8; -fx-border-color: #8e1b1b; -fx-border-width: 3; " +
+                      "-fx-background-radius: 6; -fx-border-radius: 6; " +
+                      "-fx-effect: dropshadow(gaussian, rgba(142,27,27,0.55), 8, 0.3, 0, 0);"
+                    : "-fx-background-color: #19120c; -fx-border-color: #8a6a2f; -fx-border-width: 2; " +
+                      "-fx-background-radius: 6; -fx-border-radius: 6;");
+            thumbs[i].setOpacity(locked ? 0.5 : 1);
+            if (locked) Cursors.arrow(thumbs[i]); else Cursors.hand(thumbs[i]);
+            if (thumbTips[i] != null) {
+                Rank r = rankOfDefault(PlayerAvatar.DEFAULTS[i][0]);
+                thumbTips[i].setText(locked
+                        ? "Locked — reach " + (r == null ? "a higher rank" : r.displayName)
+                        : "Default portrait — " + PlayerAvatar.DEFAULTS[i][1]);
+            }
+            ImageView art = thumbArt[i];
+            if (art != null) {
+                if (locked) {
+                    javafx.scene.effect.ColorAdjust grey = new javafx.scene.effect.ColorAdjust();
+                    grey.setSaturation(-1);
+                    grey.setBrightness(-0.18);
+                    art.setEffect(grey);
+                } else {
+                    art.setEffect(null);
+                }
+            }
+        }
+        String latest = PlayerAvatar.latestUpload();
+        Image uploadImg = latest == null ? null : PlayerAvatar.resolve(latest, currentRank);
+        boolean hasUpload = uploadImg != null;
+        uploadArt.setImage(uploadImg);
+        uploadPlus.setVisible(!hasUpload);
+        uploadHint.setVisible(!hasUpload);
+        boolean uploadOn = hasUpload && latest.equals(effective);
+        uploadSlot.setStyle(uploadOn
+                ? "-fx-background-color: #fff6d8; -fx-border-color: #8e1b1b; -fx-border-width: 3; " +
+                  "-fx-background-radius: 6; -fx-border-radius: 6; " +
+                  "-fx-effect: dropshadow(gaussian, rgba(142,27,27,0.55), 8, 0.3, 0, 0);"
+                : "-fx-background-color: #19120c; -fx-border-color: #8a6a2f; -fx-border-width: 2; " +
+                  "-fx-background-radius: 6; -fx-border-radius: 6;");
+        uploadSlot.setOpacity(1);
+    }
+
+    private void setAvatarStatus(String msg, boolean error) {
+        avatarStatus.setText(msg == null ? "" : msg);
+        avatarStatus.setTextFill(error ? ERR : INK_SOFT);
+    }
+
+    private void uploadImage() {
+        if (cropOverlay != null) return;
+        AvatarCropper.choose(this::openCropper, msg -> {
+            App.sfx("error");
+            setAvatarStatus(msg, true);
+        });
+    }
+
+    /** Shows the square crop dialog for a freshly read local image. */
+    void openCropper(PlayerAvatar.Upload upload) {
+        if (upload == null) return;
+        removeCropOverlay();
+        cropOverlay = AvatarCropper.create(upload, PANEL_W, PANEL_H, this::removeCropOverlay, stored -> {
+            if (closed || cropOverlay == null) {
+                PlayerAvatar.deleteCustom(stored);
+                return;
+            }
+            removeCropOverlay();
+            pendingCustom.add(stored);
+            selectAvatar(stored);
+            setAvatarStatus("Photo ready — click DONE to save.", false);
+        });
+        root.getChildren().add(cropOverlay);
+    }
+
+    private void removeCropOverlay() {
+        if (cropOverlay == null) return;
+        root.getChildren().remove(cropOverlay);
+        cropOverlay = null;
+    }
+
+    // ---------------------------------------------------------------- widgets
+    /** Dark archive-style button used in the panel header. */
+    private static Button headerButton(String text, Runnable action) {
+        Button b = new Button(text);
+        b.setFocusTraversable(false);
+        Cursors.handButton(b);
+        String base = "-fx-background-color: #241810; -fx-text-fill: #f1e8cc; -fx-font-family: 'Palatino Linotype'; " +
+                "-fx-font-weight: bold; -fx-font-size: 16px; -fx-border-width: 2; " +
+                "-fx-border-color: #c9a24a #3a2618 #3a2618 #8a6a2f; -fx-background-radius: 6; -fx-border-radius: 6;";
+        String hover = "-fx-background-color: #33231a; -fx-text-fill: #fff6d8; -fx-font-family: 'Palatino Linotype'; " +
+                "-fx-font-weight: bold; -fx-font-size: 16px; -fx-border-width: 2; " +
+                "-fx-border-color: #e8cf8a #3a2618 #3a2618 #e8cf8a; -fx-background-radius: 6; -fx-border-radius: 6;";
+        b.setStyle(base);
+        b.setOnMouseEntered(e -> b.setStyle(hover));
+        b.setOnMouseExited(e -> b.setStyle(base));
+        b.setOnAction(e -> { App.sfx("click"); action.run(); });
+        return b;
+    }
+
+    private static Label mono(String text, double size, Color color, boolean bold) {
+        Label l = new Label(text);
+        l.setFont(Fx.ui(bold ? FontWeight.BOLD : FontWeight.NORMAL, size));
+        l.setTextFill(color);
+        return l;
+    }
+}

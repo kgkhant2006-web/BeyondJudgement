@@ -1,0 +1,101 @@
+// Beyond Judgement – local SQLite save file (paste into dbdiagram.io to draw the ER diagram)
+// Every table has its own integer primary key (<table>_id). The old text names live in the "code" columns.
+
+Table profile {
+  profile_id integer [pk]
+  name text [not null, default: '', note: 'detective name, asked on the first start']
+  settings_json text [note: 'volume, text size, language ...']
+}
+
+Table cases {
+  case_id integer [pk]
+  code text [not null, unique, note: 'e.g. case1 (used by the story files)']
+  title text [not null]
+  description text
+}
+
+Table clues {
+  clue_id integer [pk]
+  case_id integer [not null]
+  clue_type text [not null, note: 'item or note']
+  code text [not null, note: 'item or note id in the story file']
+  name text [not null]
+  description text
+  indexes { (case_id, clue_type, code) [unique] }
+}
+
+Table player_progress {
+  progress_id integer [pk]
+  profile_id integer [not null]
+  case_id integer [not null]
+  completed integer [not null, default: 0, note: '1 = case solved']
+  save_json text [note: 'the saved game (scene, inventory, flags, play time)']
+  indexes { (profile_id, case_id) [unique] }
+}
+
+Table player_clues {
+  player_clue_id integer [pk]
+  profile_id integer [not null]
+  clue_id integer [not null]
+  collected_at text [not null]
+  indexes { (profile_id, clue_id) [unique] }
+}
+
+Table player_notes {
+  note_id integer [pk]
+  profile_id integer [not null]
+  case_id integer [not null]
+  content text
+  indexes { (profile_id, case_id) [unique] }
+}
+
+Table career_case_records {
+  record_id integer [pk]
+  profile_id integer [not null]
+  case_id integer [not null]
+  best_score integer [note: 'NULL for legacy unscored completions']
+  grade text [note: 'S, A, B, C, D or NULL for legacy']
+  hint_score real
+  deduction_score real
+  hints_used integer [not null, default: 0]
+  total_hints integer [not null, default: 0]
+  correct_first_attempts integer [not null, default: 0]
+  total_required_placements integer [not null, default: 0]
+  deduction_accuracy real [not null, default: 0]
+  completions integer [not null, default: 1]
+  completed_at text
+  updated_at text
+  legacy_unscored integer [not null, default: 0, note: '1 = completed before scoring; counts for rank only']
+  indexes { (profile_id, case_id) [unique] }
+}
+
+Table career_stats {
+  profile_id integer [pk]
+  flawless_boards integer [not null, default: 0]
+  boards_completed integer [not null, default: 0]
+  no_hint_clears integer [not null, default: 0]
+  current_s_streak integer [not null, default: 0]
+  best_s_streak integer [not null, default: 0]
+  total_completions integer [not null, default: 0]
+  updated_at text
+}
+
+Table career_achievements {
+  unlock_id integer [pk]
+  profile_id integer [not null]
+  achievement_code text [not null, note: 'one of the seven fixed achievement codes']
+  unlocked_at text [not null]
+  indexes { (profile_id, achievement_code) [unique] }
+}
+
+Ref: player_progress.profile_id > profile.profile_id [delete: cascade]
+Ref: player_progress.case_id > cases.case_id [delete: cascade]
+Ref: clues.case_id > cases.case_id [delete: cascade]
+Ref: player_clues.profile_id > profile.profile_id [delete: cascade]
+Ref: player_clues.clue_id > clues.clue_id [delete: cascade]
+Ref: player_notes.profile_id > profile.profile_id [delete: cascade]
+Ref: player_notes.case_id > cases.case_id [delete: cascade]
+Ref: career_case_records.profile_id > profile.profile_id [delete: cascade]
+Ref: career_case_records.case_id > cases.case_id [delete: cascade]
+Ref: career_stats.profile_id > profile.profile_id [delete: cascade]
+Ref: career_achievements.profile_id > profile.profile_id [delete: cascade]
