@@ -1,0 +1,12 @@
+game\engine\Case2Test.class
+game\engine\SelfTest$TestUi.class
+game\engine\CareerSystemTest$BoardOutcomeHolder.class
+game\engine\HintSystemTest$MapSnapshot.class
+game\engine\CareerSystemTest.class
+game\engine\ProgressionSystemTest.class
+game\engine\CareerSystemTest$CareerDefinitionHolder.class
+game\ui\CareerUiTest$1.class
+game\ui\CareerUiTest.class
+game\engine\SelfTest.class
+game\engine\CareerSystemTest$CareerStatsHolder.class
+game\engine\HintSystemTest.class

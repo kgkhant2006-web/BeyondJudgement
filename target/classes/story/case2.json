@@ -1,0 +1,3245 @@
+{
+ "start": "room",
+ "chars": {
+  "detective": {
+   "name": "Detective",
+   "sprite": "chars/detective.png",
+   "face": "chars/face_detective.png"
+  },
+  "hla": {
+   "name": "Daw Khin Hla",
+   "sprite": "chars/c2_hla.png",
+   "face": "chars/c2_face_hla.png"
+  },
+  "thiri": {
+   "name": "Ma Thiri Win",
+   "sprite": "chars/c2_thiri.png",
+   "face": "chars/c2_face_thiri.png"
+  },
+  "nilar": {
+   "name": "Daw Nilar Aye",
+   "sprite": "chars/c2_nilar.png",
+   "face": "chars/c2_face_nilar.png"
+  },
+  "minthant": {
+   "name": "Ko Min Thant",
+   "sprite": "chars/c2_minthant.png",
+   "face": "chars/c2_face_minthant.png"
+  },
+  "soenaing": {
+   "name": "Dr. Soe Naing",
+   "sprite": "chars/c2_soenaing.png",
+   "face": "chars/c2_face_soenaing.png"
+  },
+  "aungmyo": {
+   "name": "U Aung Myo",
+   "sprite": "chars/c2_aungmyo.png",
+   "face": "chars/c2_face_aungmyo.png"
+  }
+ },
+ "items": {
+  "pocket_watch": {
+   "name": {
+    "my": "အိတ်ဆောင်နာရီ",
+    "en": "Pocket Watch",
+    "ja": "懐中時計"
+   },
+   "img": "items/c2_clock.png",
+   "desc": {
+    "my": "၁ နာရီ ၁၅ မိနစ်မှာ ရပ်နေတယ်။ ဖန်သားကွဲနေတယ်။ အလောင်းကို ဖတ်တတ်သူကို ပြပါ။",
+    "en": "Stopped at 1:15. The glass is cracked. Show it to someone who can read a body.",
+    "ja": "一時十五分で止まっている。ガラスにひびが入っている。遺体を診られる人に見せよう。"
+   }
+  },
+  "handkerchief": {
+   "name": {
+    "my": "H စာလုံးပါတဲ့ လက်ကိုင်ပဝါ",
+    "en": "Handkerchief with an H",
+    "ja": "Hの刺繍のハンカチ"
+   },
+   "img": "items/c2_towel.png",
+   "desc": {
+    "my": "H စာလုံး ပန်းထိုးထားတယ်။ သေသူ့ဟာမဟုတ်ဘူး။ ရထားပေါ်က တစ်ယောက်ယောက်ပိုင်တာ။",
+    "en": "Embroidered with an H. Not the victim's. Someone aboard owns it.",
+    "ja": "Hの刺繍入り。被害者のものではない。車内の誰かのものだ。"
+   }
+  },
+  "burned_letter": {
+   "name": {
+    "my": "မီးကျွမ်းစာ",
+    "en": "Burned Letter",
+    "ja": "焼けた手紙"
+   },
+   "img": "items/c2_paper.png",
+   "desc": {
+    "my": "ကလေးမလေးနဲ့ တရားမျှတမှုအကြောင်း ပါတယ်။",
+    "en": "Mentions a little girl and justice.",
+    "ja": "少女と正義について書かれている。"
+   }
+  },
+  "red_kimono": {
+   "name": {
+    "my": "အနီရောင်ကီမိုနို",
+    "en": "Red Kimono",
+    "ja": "赤い着物"
+   },
+   "img": "items/c2_kimono.png",
+   "desc": {
+    "my": "ချယ်ရီပန်းပုံ။ အနားစွန်း စိုနေတုန်း။",
+    "en": "Cherry blossoms. The hem is still damp.",
+    "ja": "桜柄。裾はまだ湿っている。"
+   }
+  },
+  "clipping": {
+   "name": {
+    "my": "သတင်းစာ ဖြတ်ပိုင်း",
+    "en": "Newspaper Clipping",
+    "ja": "新聞の切り抜き"
+   },
+   "img": "items/c2_clipping.png",
+   "big": [
+    "items/c2_clipping.png"
+   ],
+   "desc": {
+    "my": "သတင်းစာဟောင်းတစ်စောင်။ နှိပ်ကြည့်ပြီး အချက်အလက်တွေကို ရွေးထုတ်ပါ။",
+    "en": "An old newspaper. Inspect it to read it closely and pick out the facts.",
+    "ja": "古い新聞。調べて、事実を拾い出そう。"
+   },
+   "inspectWhen": "!has_note:clipping_note",
+   "onInspect": [
+    {
+     "do": "puzzle",
+     "id": "newspaper",
+     "then": [
+      {
+       "do": "note",
+       "id": "clipping_note"
+      },
+      {
+       "do": "dialogue",
+       "id": "clipping_solved"
+      }
+     ]
+    }
+   ]
+  },
+  "child_photo": {
+   "name": {
+    "my": "ကလေးမလေးရဲ့ ဓာတ်ပုံ",
+    "en": "Photo of a Little Girl",
+    "ja": "少女の写真"
+   },
+   "img": "items/c2_photo.png",
+   "big": [
+    "items/c2_photo.png"
+   ],
+   "desc": {
+    "my": "ဖဲကြိုးနီပါတဲ့ ကောင်မလေး။ ကျောဘက်မှာ 'မြမြ၊ ၆ နှစ်' လို့ရေးထားတယ်။ ရထားပေါ်မှာ သူ့ကို သိတဲ့သူရှိတယ်။",
+    "en": "A girl with a red ribbon. 'Mya Mya, 6' is written on the back. Someone aboard knows her.",
+    "ja": "赤いリボンの少女。裏には『ミャミャ、6歳』とある。車内の誰かが彼女を知っている。"
+   }
+  }
+ },
+ "notes": {
+  "knife_wound": {
+   "text": {
+    "my": "ဓားထိုးဒဏ်ရာ ၁၂ ခု။ ဓားနဲ့သတ်ထားတာ၊ ဒါပေမဲ့ အခန်းထဲမှာ ဓားမတွေ့ဘူး။",
+    "en": "Twelve stab wounds. The killer used a knife, but there is no knife anywhere in the room.",
+    "ja": "刺し傷が十二か所。ナイフで殺されたが、部屋にナイフはない。"
+   },
+   "src": "Body"
+  },
+  "watch_time": {
+   "text": {
+    "my": "အိတ်ဆောင်နာရီက မနက် ၁ နာရီ ၁၅ မိနစ်မှာ ရပ်နေတယ်။ ဖန်သားကွဲနေတယ်။",
+    "en": "The pocket watch stopped at 1:15 a.m. The glass is cracked.",
+    "ja": "懐中時計は午前一時十五分で止まっている。ガラスにひびがある。"
+   },
+   "src": "Pocket Watch"
+  },
+  "handkerchief_h": {
+   "text": {
+    "my": "သေသူရဲ့ ခေါင်းအုံးဘေးမှာ H စာလုံးပါတဲ့ လက်ကိုင်ပဝါရှိတယ်။ သူ့ဟာမဟုတ်ဘူး။",
+    "en": "A handkerchief marked H lay by the victim's pillow. It is not his.",
+    "ja": "被害者の枕元にHのハンカチ。彼のものではない。"
+   },
+   "src": "Handkerchief"
+  },
+  "letter_threat": {
+   "text": {
+    "my": "တစ်ဝက်မီးလောင်နေတဲ့ စာထဲမှာ ကလေးမလေးနဲ့ မစောင့်တော့မယ့် တရားမျှတမှုအကြောင်း ပါတယ်။",
+    "en": "A half-burned letter speaks of a little girl and of justice that will not wait.",
+    "ja": "半分焼けた手紙に、少女のことと『待ってくれない正義』が書かれている。"
+   },
+   "src": "Burned Letter"
+  },
+  "footprints": {
+   "text": {
+    "my": "ရွှံ့ဖိနပ်ရာတွေက နောက်တံခါးကနေ စားသောက်ခန်းတွဲဆီ ဦးတည်နေတယ်။ ရာနှစ်မျိုးရှိတယ်။",
+    "en": "Muddy boot prints lead from the rear door toward the dining car. There are two kinds of prints.",
+    "ja": "泥のブーツの跡が後部ドアから食堂車へ続く。足跡は二種類ある。"
+   },
+   "src": "Corridor"
+  },
+  "outside_untouched": {
+   "text": {
+    "my": "နောက်တံခါးက ပွင့်နေပေမဲ့ ခြေနင်းခုံအောက်က ရွှံ့မှာ ဘာအရာမှမရှိဘူး။ ရထားပေါ်က ဘယ်သူမှမဆင်းဘူး၊ အပြင်ကလည်း ဘယ်သူမှမလာဘူး။",
+    "en": "The rear door stands open, but the mud below the step is untouched. Nobody left the train, and nobody came in from outside.",
+    "ja": "後部ドアは開いているが、ステップ下の泥は乱れていない。誰も降りていないし、外から入ってもいない。"
+   },
+   "src": "Rear Door"
+  },
+  "kimono_note": {
+   "text": {
+    "my": "ပျံလွင့်နေတဲ့ အနီရောင်ကီမိုနိုတစ်ထည်ကို သေသူ့ကုတင်အောက် သေတ္တာထဲ ဝှက်ထားတယ်။ အနားစွန်းစိုပေမဲ့ ရွှံ့စက်တစ်စက်မှမပါဘူး။",
+    "en": "A damp red kimono was hidden in a suitcase under the victim's bed. The hem is wet, but there is not a speck of mud on it.",
+    "ja": "被害者のベッド下のスーツケースに湿った赤い着物が隠されていた。裾は濡れているが、泥は一切ついていない。"
+   },
+   "src": "Luggage"
+  },
+  "clipping_note": {
+   "text": {
+    "my": "ဦးကျော်ဇင်ဟာ ကလေးမလေး မြမြသိန်းကို ပြန်ပေးဆွဲပြီး သေဆုံးစေမှုနဲ့ တရားစွဲခံခဲ့ဖူးတယ်။ သူ အပြစ်လွတ်ခဲ့တယ်။",
+    "en": "The victim, U Kyaw Zin, was once tried for kidnapping little Mya Mya Thein, who died. He was acquitted.",
+    "ja": "被害者ウー・チョーズィンは、少女ミャミャ・テインの誘拐・死亡で起訴されたが、無罪になった。"
+   },
+   "src": "Satchel"
+  },
+  "child_photo": {
+   "text": {
+    "my": "ဖဲကြိုးနီပါတဲ့ ကလေးမလေး မြမြ (၆ နှစ်) ရဲ့ ဓာတ်ပုံ။ ရထားပေါ်က တစ်ယောက်ယောက်က သိရမယ်။",
+    "en": "A photo of a little girl with a red ribbon: Mya Mya, aged six. Someone aboard must know her.",
+    "ja": "赤いリボンの少女ミャミャ（六歳）の写真。車内の誰かが知っているはずだ。"
+   },
+   "src": "Satchel"
+  },
+  "st_aungmyo": {
+   "text": {
+    "my": "ရထားမှူးက ညဆယ်နာရီမှာ တံခါးအားလုံးပိတ်ခဲ့တယ်။ တစ်နာရီလောက် ဒေါ်ခင်လှ ခေါင်းလောင်းတီးပြီးနောက် နောက်တံခါးပွင့်နေတာတွေ့တယ်။",
+    "en": "The conductor locked every door at ten. Around one, after Daw Khin Hla rang, he found the rear door standing open.",
+    "ja": "車掌は十時にすべての扉に鍵をかけた。一時ごろ、ダウ・キンフラの呼び鈴の後、後部ドアが開いているのを見つけた。"
+   },
+   "src": "U Aung Myo"
+  },
+  "aungmyo_link": {
+   "text": {
+    "my": "ရထားမှူး ဦးအောင်မျိုးက သတင်းစာဖြတ်ပိုင်းကိုမြင်ပြီး မျက်နှာဖြူသွားတယ်။ သူက သိန်းမိသားစုရဲ့ ကားမောင်းဖူးတယ်။",
+    "en": "U Aung Myo, the conductor, went pale at the clipping. He once drove for the Thein family.",
+    "ja": "車掌ウー・アウンミョーは切り抜きを見て青ざめた。彼はかつてテイン家の運転手だった。"
+   },
+   "src": "U Aung Myo"
+  },
+  "st_hla": {
+   "text": {
+    "my": "ဒေါ်ခင်လှက တစ်နာရီလောက်မှာ သူ့တံခါးဝမှာ အနီရောင်ကီမိုနိုဝတ်ထားတဲ့ မိန်းမတစ်ယောက်ကို မြင်ခဲ့တယ်။",
+    "en": "Daw Khin Hla saw a woman in a red kimono at her door around one o'clock.",
+    "ja": "ダウ・キンフラは一時ごろ、自室の前に赤い着物の女を見たという。"
+   },
+   "src": "Daw Khin Hla"
+  },
+  "hla_handkerchief": {
+   "text": {
+    "my": "H လက်ကိုင်ပဝါက ဒေါ်ခင်လှရဲ့။ သူက ညဆယ်နာရီမှာ သေသူ့အခန်းထဲ ဝင်ခဲ့ပေမဲ့ မပြောခဲ့ဘူး။",
+    "en": "The H handkerchief is Daw Khin Hla's. She went into the victim's compartment at ten and never told us.",
+    "ja": "Hのハンカチはダウ・キンフラのもの。彼女は十時に被害者の客室へ入ったが、黙っていた。"
+   },
+   "src": "Daw Khin Hla"
+  },
+  "hla_grandmother": {
+   "text": {
+    "my": "ဒေါ်ခင်လှဟာ ကလေးမလေး မြမြရဲ့ အဘွားဖြစ်တယ်။ သေသူက ကလေးမလေးရဲ့ ဓာတ်ပုံကို သိမ်းထားခဲ့တယ်။",
+    "en": "Daw Khin Hla is the grandmother of little Mya Mya. The victim kept the girl's photo.",
+    "ja": "ダウ・キンフラは少女ミャミャの祖母。被害者は少女の写真を持っていた。"
+   },
+   "src": "Daw Khin Hla"
+  },
+  "st_thiri": {
+   "text": {
+    "my": "မသီရိဝင်းက သန်းခေါင်အထိ စာဖတ်ပြီး နားထဲ ဂွမ်းထည့်အိပ်တယ်။ ဘာမှမကြားဘူးတဲ့။",
+    "en": "Ma Thiri Win says she read until midnight and slept, with cotton in her ears. She heard nothing.",
+    "ja": "ティリ・ウィンは真夜中まで本を読み、耳に綿を詰めて眠ったので何も聞いていないという。"
+   },
+   "src": "Ma Thiri Win"
+  },
+  "thiri_nanny": {
+   "text": {
+    "my": "မသီရိဝင်းဟာ ကလေးမလေး မြမြရဲ့ ထိန်းသူဖြစ်တယ်။ ကလေးမလေးကို ခေါ်သွားတဲ့နေ့က သူ့လက်ကို ကိုင်ထားခဲ့တယ်။",
+    "en": "Ma Thiri Win was little Mya Mya's nanny. She was holding the girl's hand the day she was taken.",
+    "ja": "ティリ・ウィンは少女ミャミャの子守だった。連れ去られた日、彼女の手を握っていた。"
+   },
+   "src": "Ma Thiri Win"
+  },
+  "st_nilar": {
+   "text": {
+    "my": "ဒေါ်နီလာအေးက စင်္ကြံလမ်းမှာ ဘွတ်ဖိနပ်လို လျှောက်သံတွေကို ကြားတယ်။ စားသောက်ခန်းတွဲဆီ သွားပြီး ပြန်လာတာ။",
+    "en": "Daw Nilar Aye heard heavy boot-like footsteps in the corridor, walking to the dining car and back.",
+    "ja": "ダウ・ニラ・エーは廊下でブーツのような重い足音を聞いた。食堂車へ行って戻ってきたという。"
+   },
+   "src": "Daw Nilar Aye"
+  },
+  "nilar_godmother": {
+   "text": {
+    "my": "ဒေါ်နီလာအေးဟာ မြမြရဲ့ ဆွေမျိုးအမေ (godmother) ဖြစ်တယ်။ အနီရောင်ကီမိုနိုကို ညစာမစားခင် သူ့သေတ္တာထဲက ခိုးယူသွားတာ။",
+    "en": "Daw Nilar Aye is Mya Mya's godmother, and the red kimono was stolen from her trunk before dinner.",
+    "ja": "ダウ・ニラ・エーはミャミャの名付け親。赤い着物は夕食前にトランクから盗まれた。"
+   },
+   "src": "Daw Nilar Aye"
+  },
+  "st_minthant": {
+   "text": {
+    "my": "ကိုမင်းသန့်က သေသူရဲ့ အတွင်းရေးမှူး။ သူ့သခင်မှာ ရန်သူအများကြီးရှိပြီး ခြိမ်းခြောက်စာတွေကို အမြဲမီးရှို့တယ်တဲ့။",
+    "en": "Ko Min Thant, the victim's secretary, says his boss had countless enemies and always burned his threatening letters.",
+    "ja": "秘書のコー・ミンタンによれば、被害者には敵が無数にいて、脅迫状はいつも燃やしていた。"
+   },
+   "src": "Ko Min Thant"
+  },
+  "minthant_father": {
+   "text": {
+    "my": "ကိုမင်းသန့်ရဲ့ အဖေက မြမြအမှုကို ရှုံးခဲ့တဲ့ ပြစ်မှုဆိုင်ရာ ရှေ့နေ။ ဆုံးဖြတ်ချက်ကနေ ဘယ်တော့မှ ပြန်မထူနိုင်ခဲ့ဘူး။",
+    "en": "Ko Min Thant's father was the prosecutor who lost the Mya Mya case. He never recovered from the verdict.",
+    "ja": "コー・ミンタンの父はミャミャ事件で敗訴した検事で、その判決から立ち直れなかった。"
+   },
+   "src": "Ko Min Thant"
+  },
+  "st_soenaing": {
+   "text": {
+    "my": "ဒေါက်တာစိုးနိုင်က သေသူ သန်းခေါင်နဲ့ နှစ်နာရီကြားမှာ သေတယ်လို့ အစပိုင်းမှာပြောတယ်။ နာရီရပ်တဲ့အချိန်နဲ့ ကိုက်တယ်။",
+    "en": "Dr. Soe Naing first said the victim died between midnight and two, which fits the stopped watch.",
+    "ja": "ドクター・ソーナインは当初、死亡は真夜中から二時の間と言った。止まった時計と一致する。"
+   },
+   "src": "Dr. Soe Naing"
+  },
+  "many_hands": {
+   "text": {
+    "my": "ဒဏ်ရာ ၁၂ ခု၊ တချို့နက်၊ တချို့ပျော့၊ ဘယ်ဘက်ကရော ညာဘက်ကပါ။ လက်တစ်ဖက်ထက်မက လုပ်ထားတဲ့ပုံ။",
+    "en": "Twelve wounds, some deep and some weak, from the left and from the right. It looks like the work of more than one hand.",
+    "ja": "傷は十二か所。深いものも浅いものもあり、左右の手で刺されている。複数人の犯行に見える。"
+   },
+   "src": "Dr. Soe Naing"
+  },
+  "doctor_time": {
+   "text": {
+    "my": "နာရီကိုပြတော့ ဆရာဝန်က သွေးခြောက်နေပြီဖြစ်ကြောင်း၊ သေသူ သန်းခေါင်မတိုင်ခင် သေတာဖြစ်ကြောင်း ဝန်ခံတယ်။ နာရီကို နောက်မှ ၁ နာရီ ၁၅ မှာ ပြင်ထားတာ။",
+    "en": "Shown the watch, the doctor admits the blood had already dried: the victim died before midnight. The watch was set to 1:15 afterwards.",
+    "ja": "時計を見せると医者は、血はすでに乾いており、被害者は真夜中前に死んだと認めた。時計は後から一時十五分に合わせられたのだ。"
+   },
+   "src": "Dr. Soe Naing"
+  },
+  "soenaing_link": {
+   "text": {
+    "my": "ဒေါက်တာစိုးနိုင်က သတင်းစာဖြတ်ပိုင်းကို မကြည့်နိုင်ဘူး။ ကလေးမလေးရဲ့ အမေ ဝမ်းနည်းလွန်းလို့ လဲကျတုန်းက သူကုသခဲ့တယ်။",
+    "en": "Dr. Soe Naing could not look at the clipping. He treated the child's mother when she collapsed with grief.",
+    "ja": "ドクター・ソーナインは切り抜きを直視できなかった。悲しみで倒れた少女の母を治療したのは彼だった。"
+   },
+   "src": "Dr. Soe Naing"
+  }
+ },
+ "reviewNeeds": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !completed_final_puzzle",
+ "ending": {
+  "my": "ခရီးသည်ခြောက်ယောက်၊ ဒဏ်ရာ ၁၂ ခု။ အချိန်ကို လိမ်ခဲ့တဲ့ နာရီ။ အမှန်တရားပေါ်လာပြီ၊ မိုးလင်းတော့မယ်။",
+  "en": "Six passengers. Twelve wounds. A watch that lied about the time. The truth is out, and the dawn is coming.",
+  "ja": "六人の乗客、十二の傷、時刻を偽った時計。真実は明らかになり、夜明けが近い。"
+ },
+ "dialogues": {
+  "intro": [
+   [
+    "detective",
+    "တောင်ပြိုကျမှုကြောင့် ညရထားက တောင်ကြားထဲမှာ ရပ်သွားတယ်။ အခု ဦးကျော်ဇင်က သူ့အခန်းထဲမှာ သေဆုံးနေပြီ။",
+    "A landslide has stopped the night train deep in the mountains. And now U Kyaw Zin lies dead in his own compartment.",
+    "土砂崩れで夜行列車は山の中で止まった。そして今、ウー・チョーズィンが自室で死んでいる。"
+   ],
+   [
+    "detective",
+    "ဒီရထားပေါ်က ဘယ်သူမှ ဆင်းလို့မရဘူး။ ဒါဆို လူသတ်သမားက ဒီရထားပေါ်မှာပဲ ရှိနေတုန်းပဲ။",
+    "No one can get on or off this train. So the killer is still aboard.",
+    "この列車から降りられる者はいない。つまり、犯人はまだ車内にいる。",
+    "think"
+   ],
+   [
+    "detective",
+    "အခန်းကို သေချာစစ်ကြည့်ရမယ်။",
+    "Let me search this room carefully.",
+    "この部屋を念入りに調べよう。"
+   ]
+  ],
+  "body_look": [
+   [
+    "detective",
+    "ဓားဒဏ်ရာ အများကြီးပဲ။ လူသတ်သမားက ဒေါသထွက်နေတာလား၊ ကြောက်နေတာလား။",
+    "So many stab wounds. Was the killer angry... or afraid?",
+    "刺し傷がいくつもある。犯人は怒っていたのか、それとも怯えていたのか。",
+    "think"
+   ]
+  ],
+  "body_exam": [
+   [
+    "detective",
+    "ဒဏ်ရာတွေက နက်ပြီး မညီမညာပဲ။ ဓားနဲ့ ထိုးသတ်ထားတာ သေချာတယ်။",
+    "The wounds are deep and uneven. He was killed with a knife, no doubt.",
+    "傷は深く、不揃いだ。ナイフで刺されたのは間違いない。"
+   ],
+   [
+    "detective",
+    "ဒါပေမဲ့ ဒီအခန်းထဲမှာ ဓားမတွေ့ဘူး။",
+    "But there is no knife anywhere in this room.",
+    "だが、この部屋のどこにもナイフはない。",
+    "think"
+   ]
+  ],
+  "watch_found": [
+   [
+    "detective",
+    "ရွှေအိတ်ဆောင်နာရီတစ်လုံး စားပွဲပေါ်မှာ ဖွင့်ထားတယ်။ လက်တံတွေက တစ်နာရီထိုးဆယ့်ငါးမိနစ်မှာ ရပ်နေတယ်။",
+    "A gold pocket watch lies open on the table. The hands have stopped at a quarter past one.",
+    "金色の懐中時計がテーブルの上で開いたままだ。針は一時十五分で止まっている。"
+   ],
+   [
+    "detective",
+    "ဖန်သားကွဲနေတယ်။ တမင်ရပ်ထားတာများလား။",
+    "The glass is cracked. Did someone stop it on purpose?",
+    "ガラスが割れている。わざと止めたのか？",
+    "think"
+   ]
+  ],
+  "towel_found": [
+   [
+    "detective",
+    "ခေါင်းအုံးဘေးမှာ လက်ကိုင်ပဝါတစ်ခုရှိတယ်။ 'H' စာလုံး ပန်းထိုးထားတယ်။",
+    "A handkerchief lies beside the pillow, embroidered with the letter H.",
+    "枕元にハンカチがある。『H』の文字が刺繍されている。"
+   ],
+   [
+    "detective",
+    "ဒါ သူ့ပစ္စည်းမဟုတ်ဘူး။ သူ့နာမည်က K နဲ့စတာ။",
+    "This isn't his. His name starts with K.",
+    "これは被害者のものではない。彼の名前はKで始まる。",
+    "think"
+   ]
+  ],
+  "paper_found": [
+   [
+    "detective",
+    "အစွန်းမီးကျွမ်းနေတဲ့ စာတစ်စောင်။ ဖတ်လို့ရတဲ့စာကြောင်း အနည်းငယ်ပဲ ကျန်တော့တယ်။",
+    "A letter, half burned at the edge. Only a few lines can still be read.",
+    "縁が焼けた手紙だ。読める行はほんのわずかしか残っていない。"
+   ],
+   [
+    "detective",
+    "'…ကလေးမလေးကို ကျွန်တော်တို့ မမေ့ဘူး… တရားမျှတမှုက စောင့်မနေဘူး…'",
+    "\"...we have not forgotten the little girl... justice will not wait...\"",
+    "『…あの少女を私たちは忘れない…正義は待ってくれない…』",
+    "think"
+   ]
+  ],
+  "locked_kimono": [
+   [
+    "detective",
+    "ကုတင်အောက်ကို စစ်ရမယ့် အကြောင်းရင်း မရှိသေးဘူး။ အချက်အလက် ပိုလိုတယ်။",
+    "I have no reason to search under the bed yet. I need more information first.",
+    "まだベッドの下を調べる理由がない。もっと情報が必要だ。"
+   ]
+  ],
+  "suitcase_open": [
+   [
+    "detective",
+    "ကုတင်အောက်က သားရေသေတ္တာ။ အနီရောင်တစ်ခု အပြင်ထွက်နေတယ်။",
+    "A leather suitcase under the bed. Something red is sticking out.",
+    "ベッドの下に革のスーツケース。赤いものがはみ出している。"
+   ]
+  ],
+  "kimono_found": [
+   [
+    "detective",
+    "ချယ်ရီပန်းပုံ အနီရောင်ကီမိုနို။ အနားစွန်းက စိုနေတုန်းပဲ။",
+    "A red kimono with cherry blossoms. The hem is still damp.",
+    "桜柄の赤い着物。裾はまだ湿っている。"
+   ],
+   [
+    "detective",
+    "ဒီည အပြင်ထွက်ခဲ့တဲ့သူ ဝတ်ထားတာ။",
+    "Someone wore this outside tonight.",
+    "今夜、外を歩いた誰かが着ていたものだ。",
+    "think"
+   ]
+  ],
+  "corridor_intro": [
+   [
+    "detective",
+    "စင်္ကြံလမ်းကြမ်းပြင်က စိုနေတယ်။ မိုးရေကို ကိုယ်နဲ့ယူလာတဲ့လူရှိတယ်။",
+    "The corridor floor is wet. Someone carried the rain inside.",
+    "廊下の床が濡れている。誰かが雨を持ち込んだようだ。",
+    "think"
+   ]
+  ],
+  "footprints_look": [
+   [
+    "detective",
+    "ရွှံ့စွတ်နေတဲ့ ဘွတ်ဖိနပ်ရာတွေ။ နောက်တံခါးကလာပြီး စားသောက်ခန်းတွဲဆီ ဦးတည်နေတယ်။",
+    "Muddy boot prints. They come from the rear door and head toward the dining car.",
+    "泥だらけのブーツの跡。後部ドアから食堂車の方へ続いている。"
+   ],
+   [
+    "detective",
+    "ရာနှစ်မျိုးရှိတယ်။ လူနှစ်ယောက်လား။",
+    "There are two kinds of prints. Two people?",
+    "足跡は二種類ある。二人いたのか？",
+    "think"
+   ]
+  ],
+  "no_more": [
+   [
+    "detective",
+    "ဒီမှာ ထပ်သိစရာ မရှိတော့ဘူး။",
+    "Nothing more to learn here.",
+    "ここでこれ以上分かることはない。"
+   ]
+  ],
+  "dining_intro": [
+   [
+    "detective",
+    "ခရီးသည်တွေ စားသောက်ခန်းတွဲမှာ စုနေကြပြီ။ အားလုံး ကြောက်နေကြတယ်။ ဒါပေမဲ့ တချို့ရဲ့ ကြောက်စိတ်က ဒီလောက်ထိ မဟုတ်သလိုပဲ။",
+    "The passengers have gathered in the dining car. Everyone looks frightened. But some of the fear looks rehearsed.",
+    "乗客たちが食堂車に集まっている。誰もが怯えた顔をしている。だが、そのいくつかは練習したような怯え方だ。",
+    "think"
+   ],
+   [
+    "detective",
+    "တစ်ယောက်ချင်း စကားပြောကြည့်မယ်။ သူတို့ပြောတာကို မှတ်ထားပြီး အထောက်အထားတွေ ပြကြည့်မယ်။",
+    "I'll speak to each of them. And I'll show them what I've found.",
+    "一人ずつ話を聞こう。そして、見つけた証拠を見せてみよう。"
+   ]
+  ],
+  "hla_after": [
+   [
+    "detective",
+    "အနီရောင်ကီမိုနို… ဦးကျော်ဇင်ရဲ့အခန်းကို ပြန်စစ်ကြည့်ရမယ်။",
+    "A red kimono... I should search the victim's compartment again.",
+    "赤い着物か…被害者の客室をもう一度調べなければ。",
+    "think"
+   ]
+  ],
+  "repeat": [
+   [
+    "@",
+    "သိသမျှ အားလုံး ပြောပြီးပါပြီ၊ စုံထောက်ကြီး။",
+    "I've told you everything I know, Detective.",
+    "知っていることはすべてお話ししました、刑事さん。"
+   ]
+  ],
+  "bag_found": [
+   [
+    "detective",
+    "ကြမ်းပြင်ပေါ်မှာ သားရေအိတ်တစ်လုံးရှိတယ်။ ဒီလိုလူတစ်ယောက် ဘာတွေသယ်လာလဲ ကြည့်ရအောင်။",
+    "A leather satchel on the floor. Let me see what a man like this carries.",
+    "床に革のかばんがある。この男が何を持ち歩いていたのか見てみよう。",
+    "think"
+   ]
+  ],
+  "clipping_found": [
+   [
+    "detective",
+    "သတင်းစာဖြတ်ပိုင်းတစ်ခု။ ထပ်ခါထပ်ခါဖတ်ထားလို့ ပျော့ပျောင်းနေပြီ။ စာလုံးတွေက သိပ်သည်းတယ်၊ သေချာဖတ်ရမယ်။",
+    "A newspaper clipping, folded small and worn soft from being read again and again. The print is dense. I need to read it closely.",
+    "小さく折りたたまれた新聞の切り抜き。何度も読み返されて柔らかい。字が細かい、じっくり読まなければ。",
+    "think"
+   ]
+  ],
+  "photo_found": [
+   [
+    "detective",
+    "ဖဲကြိုးနီပါတဲ့ ကလေးမလေးတစ်ယောက်ရဲ့ ဓာတ်ပုံ။ ကျောဘက်မှာ 'မြမြ၊ ၆ နှစ်' လို့ရေးထားတယ်။",
+    "A photo of a little girl with a red ribbon. On the back: 'Mya Mya, 6'.",
+    "赤いリボンの少女の写真。裏には『ミャミャ、6歳』とある。"
+   ],
+   [
+    "detective",
+    "သူက ဒီဓာတ်ပုံကို ဘာကြောင့် သိမ်းထားတာလဲ။ ရထားပေါ်က တစ်ယောက်ယောက်က ဒီမျက်နှာကို သိရမယ်။",
+    "Why did he keep her photo? Someone aboard must know this face.",
+    "なぜ彼は少女の写真を持っていたのか。車内の誰かがこの顔を知っているはずだ。",
+    "think"
+   ]
+  ],
+  "outside_intro": [
+   [
+    "detective",
+    "နောက်တံခါးက ပွင့်နေတယ်။ တောင်ပြိုကျတဲ့နေရာက မိုးရေထဲ မှောင်မှောင်မဲမဲ ကြီးထွားနေတယ်။",
+    "The rear door hangs open. Beyond it, the landslide looms black in the rain.",
+    "後部ドアが開いている。雨の向こうに、土砂崩れが黒くそびえている。",
+    "think"
+   ]
+  ],
+  "door_look": [
+   [
+    "detective",
+    "တံခါးမှာ အတွင်းဘက်ကလော့ခ်ရှိတယ်။ ဘယ်ဘက်ကိုဆွဲဖွင့်ထားတာ... အတွင်းကနေ ဖွင့်ထားတာပဲ။",
+    "The bolt is on the inside, and it was drawn back from the inside.",
+    "かんぬきは内側にあり、内側から引かれている。"
+   ],
+   [
+    "detective",
+    "အပြင်ကလူက ဒီတံခါးကို မဖွင့်နိုင်ဘူး။",
+    "Nobody outside could have opened this door.",
+    "外から、このドアは開けられない。",
+    "think"
+   ]
+  ],
+  "ground_look": [
+   [
+    "detective",
+    "ခြေနင်းခုံအောက်က မြေပြင်ကို ကြည့်ပါ။ ရွှံ့က ချော့မွတ်နေတယ်၊ ခြေရာတစ်ခုမှမရှိဘူး။",
+    "Look at the ground below the step. The mud is smooth. Not one footprint.",
+    "ステップ下の地面を見ろ。泥は滑らかで、足跡ひとつない。"
+   ],
+   [
+    "detective",
+    "ဒါဆို အပြင်ကလူ မဝင်ခဲ့ဘူး၊ အထဲကလူလည်း မထွက်ခဲ့ဘူး။ ဘွတ်ဖိနပ်ရာတွေကို ရထားထဲမှာတင် လုပ်ထားတာ။",
+    "So nobody came in, and nobody went out. Those boot prints were made inside the train.",
+    "つまり誰も入ってきていないし、出てもいない。あのブーツの跡は列車の中で付けられたものだ。",
+    "think"
+   ]
+  ],
+  "landslide_look": [
+   [
+    "detective",
+    "တောင်ပြိုမှုက ရထားလမ်းကို နှစ်ဘက်လုံး ပိတ်ထားတယ်။ မနက်မထိုင်ခင် ဘယ်သူမှ မလာနိုင်ဘူး၊ ဘယ်သူမှလည်း မထွက်နိုင်ဘူး။",
+    "The landslide blocks the tracks both ways. Nobody can arrive or leave before morning.",
+    "土砂崩れで線路は両側とも塞がれている。朝まで、誰も来られないし、誰も出られない。"
+   ],
+   [
+    "detective",
+    "လူသတ်သမားက ဒီရထားပေါ်မှာပဲ ရှိနေတုန်းပဲ။",
+    "The killer is still on this train.",
+    "犯人はまだこの列車の中にいる。",
+    "think"
+   ]
+  ],
+  "a_q1": [
+   [
+    "aungmyo",
+    "စုံထောက်ကြီး၊ ညဆယ်နာရီမှာ တံခါးအားလုံး ကျွန်တော် ပိတ်ခဲ့ပါတယ်။ တောင်ပြိုပြီးနောက် ဘယ်သူမှ ရထားပေါ်က မဆင်းဘူးဆိုတာ ကျွန်တော် အာမခံတယ်။",
+    "Detective, I locked every door at ten o'clock. I swear nobody left the train after the landslide.",
+    "刑事さん、十時にすべての扉に鍵をかけました。土砂崩れの後、誰も降りていないと誓います。"
+   ],
+   [
+    "detective",
+    "ညအတွင်း စင်္ကြံလမ်းမှာ ဘယ်သူ့ကိုမြင်လဲ။",
+    "Did you see anyone in the corridor tonight?",
+    "今夜、廊下で誰か見ましたか？"
+   ],
+   [
+    "aungmyo",
+    "တစ်နာရီလောက်မှာ ဒေါ်ခင်လှ ခေါင်းလောင်းတီးတာကိုပဲ ကြားတယ်။ အဲဒီနောက် နောက်တံခါးက ပွင့်နေတာ တွေ့တယ်၊ လေထဲမှာ ခေါက်ခနဲ ခေါက်ခနဲ။",
+    "Only Daw Khin Hla's bell, around one. After that I found the rear door standing open, banging in the wind.",
+    "一時ごろにダウ・キンフラの呼び鈴が鳴っただけです。その後、後部ドアが開いて風でバタバタ鳴っていました。"
+   ]
+  ],
+  "a_q2": [
+   [
+    "detective",
+    "စင်္ကြံလမ်းက ရွှံ့ဖိနပ်ရာတွေက ဘယ်ကိုသွားလဲ။",
+    "The muddy prints in the corridor. Where do they lead?",
+    "廊下の泥の足跡はどこへ続いていますか？"
+   ],
+   [
+    "aungmyo",
+    "နောက်တံခါးကနေ စားသောက်ခန်းတွဲအထိပဲ၊ ဒီမှာ ရပ်သွားတယ်။ လူသတ်သမားက မိုးထဲက ပြေးဝင်လာတယ်လို့ ကျွန်တော်ထင်တယ်။",
+    "From the rear door to the dining car, and there they stop. I assumed the killer ran in from the storm.",
+    "後部ドアから食堂車まで、そこで途切れています。犯人は嵐の中から駆け込んできたのだと思いました。"
+   ],
+   [
+    "detective",
+    "ဒါမှမဟုတ် မိုးကို တမင်ယူလာတာလား။",
+    "Or someone carried the storm in on purpose.",
+    "それとも、誰かがわざと嵐を持ち込んだのか。",
+    "think"
+   ]
+  ],
+  "a_q3": [
+   [
+    "detective",
+    "ခြေနင်းခုံအောက်မှာ ခြေရာမရှိဘူး။ ဒါဆို တံခါးကို ဘာကြောင့်ဖွင့်ထားတာလဲ။",
+    "There are no prints below the step. So why was that door standing open?",
+    "ステップの下に足跡はない。ではなぜ、あのドアは開いていた？"
+   ],
+   [
+    "aungmyo",
+    "ကျွန်တော်… ကျွန်တော်ပြောပြီးပြီ၊ လော့ခ်ချထားတာ။ လေကြောင့်ဖြစ်မယ်။",
+    "I... I told you, it was locked. The wind, perhaps.",
+    "わ、私は…鍵をかけたと言ったでしょう。風のせいでは。",
+    "confused"
+   ],
+   [
+    "detective",
+    "အတွင်းဘက်ကလော့ခ်ကို လေက မဖွင့်နိုင်ဘူး။ ကျွန်တော် နောက်မှ ပြန်မေးမယ်။",
+    "The wind doesn't draw a bolt from the inside. I'll ask you again.",
+    "風は内側のかんぬきを引けない。また後で聞かせてもらう。",
+    "think"
+   ]
+  ],
+  "a_clip": [
+   [
+    "detective",
+    "ဒီသတင်းစာဖြတ်ပိုင်းကို သိလား။",
+    "Do you know this clipping?",
+    "この切り抜きに見覚えは？"
+   ],
+   [
+    "aungmyo",
+    "…ကျွန်တော် ဒီမိသားစုရဲ့ ကားမောင်းခဲ့ဖူးတယ်။ အဲဒီနေ့မှာ ကျွန်တော်ပဲ ကျောင်းကားမောင်းနေတာ။",
+    "...I used to drive for that family. That day, I was the one driving the school car.",
+    "…私はその家の運転手でした。あの日、スクールカーを運転していたのは私です。",
+    "confused"
+   ],
+   [
+    "aungmyo",
+    "ကျွန်တော် ဘာမှမပြောတော့ဘူး၊ စုံထောက်ကြီး။ ဒါပဲ။",
+    "I'll say nothing more, Detective. That's all.",
+    "もう何も言いません、刑事さん。それだけです。"
+   ]
+  ],
+  "s_q1": [
+   [
+    "soenaing",
+    "ကျွန်တော်က ဆရာဝန်ပါ။ ရထားမှူးခေါ်လို့ အလောင်းကို ကြည့်ခဲ့တယ်။",
+    "I'm a doctor. The conductor called me to look at the body.",
+    "私は医者です。車掌に呼ばれて遺体を診ました。"
+   ],
+   [
+    "detective",
+    "သေဆုံးချိန်ကို ခန့်မှန်းလို့ရလား။",
+    "Can you tell when he died?",
+    "死亡時刻は分かりますか？"
+   ],
+   [
+    "soenaing",
+    "သန်းခေါင်နဲ့ နှစ်နာရီကြားပါ။ နာရီရပ်နေတဲ့အချိန်နဲ့ ကိုက်တယ်။",
+    "Between midnight and two. That fits the stopped watch.",
+    "真夜中から二時の間です。止まった時計の時刻とも合います。"
+   ]
+  ],
+  "s_q2": [
+   [
+    "detective",
+    "ဒဏ်ရာတွေအကြောင်း ပြောပြပါ။",
+    "Tell me about the wounds.",
+    "傷について教えてください。"
+   ],
+   [
+    "soenaing",
+    "တစ်ဆယ့်နှစ်ခုပါ။ တချို့က နက်ပြီး တချို့က အသားတောင် မထိုးဝင်ဘူး။ ဘယ်ဘက်က ထိုးတာလည်းရှိ၊ ညာဘက်ကလည်းရှိတယ်။",
+    "Twelve. Some deep, some barely through the skin. Some thrust from the left, some from the right.",
+    "十二か所です。深いものもあれば、皮膚をかすめただけのものも。左から刺したものも、右から刺したものもある。"
+   ],
+   [
+    "soenaing",
+    "ပြောရရင်… လူတစ်ယောက်ထက် ပိုလုပ်ထားတယ်လို့ ထင်ရတယ်။",
+    "Honestly... it looks like the work of more than one person.",
+    "正直に言えば…複数人の仕業に見えます。",
+    "confused"
+   ],
+   [
+    "detective",
+    "ဒဏ်ရာ ၁၂ ခု၊ လက်ပေါင်းများစွာ။ အမှုက ပိုနက်ရှိုင်းလာပြီ။",
+    "Twelve wounds, many hands. This case just got deeper.",
+    "傷は十二、手は複数。事件はさらに深みを増した。",
+    "think"
+   ]
+  ],
+  "s_q3": [
+   [
+    "detective",
+    "နာရီက ၁ နာရီ ၁၅ မိနစ်ပြတယ်။ သန်းခေါင်နဲ့ နှစ်နာရီကြားဆိုတာ သေချာလား။",
+    "The watch says 1:15. Are you sure about 'between midnight and two'?",
+    "時計は一時十五分を指している。『真夜中から二時の間』は確かですか？"
+   ],
+   [
+    "soenaing",
+    "ကျွန်တော်… နာရီက ကျွန်တော်တို့ ရှိတဲ့တစ်ခုတည်းသော အထောက်အထားပဲ။",
+    "I... the watch is all we have to go on.",
+    "わ、私は…頼れるのは時計だけでしょう。",
+    "confused"
+   ],
+   [
+    "detective",
+    "တစ်ခုတည်းသော အထောက်အထားဆိုတာ ပိုပြီး သံသယဝင်စရာပဲ။ ဒါကို ဆရာဝန်တစ်ယောက်က မယုံသင့်ဘူး။",
+    "A single piece of evidence is exactly what I distrust. And you, a doctor, should too.",
+    "証拠がひとつしかないほど、疑わしいものはない。医者のあなたなら分かるはずだ。",
+    "think"
+   ]
+  ],
+  "s_watch": [
+   [
+    "detective",
+    "ဒီနာရီကိုကြည့်ပါ။ ဖန်သားကွဲပြီး၊ လက်တံက ၁ နာရီ ၁၅ မှာ။ အမြှောက်တံက အဆုံးထိ လှည့်ထားတယ်၊ တစ်ယောက်ယောက်က ပြင်ထားတာ။",
+    "Look at this watch. Cracked glass, hands at 1:15, and the crown is wound to the end. Someone set it.",
+    "この時計を見てください。ひび割れたガラス、一時十五分の針、竜頭は巻ききられている。誰かが針を合わせたんです。"
+   ],
+   [
+    "soenaing",
+    "…ဟုတ်ပါတယ်။ ကျွန်တော် မှန်မှန်ပြောပါမယ်။ ကျွန်တော်ကြည့်တုန်းက သွေးက ခြောက်နေပြီ၊ ကိုယ်ခန္ဓာအေးနေပြီ။",
+    "...You're right. I'll be honest. When I examined him, the blood had dried and the body was cold.",
+    "…その通りです。正直に言います。診たとき、血は乾き、体は冷え切っていた。",
+    "confused"
+   ],
+   [
+    "soenaing",
+    "သန်းခေါင်မတိုင်ခင် သေတာပါ။ ဆယ့်တစ်နာရီခွဲလောက်။ ကျွန်တော် နှစ်နာရီလို့ပြောတာက… ရထားမှူးက လူတွေ မထိတ်လန့်စေချင်လို့ပါ။",
+    "He died before midnight. Around half past eleven. I said 'two' because... the conductor didn't want a panic.",
+    "死んだのは真夜中前、十一時半ごろです。『二時』と言ったのは…車掌がパニックを避けたがったからです。"
+   ],
+   [
+    "detective",
+    "ရထားမှူးက အပြစ်မဲ့ပါတယ်လို့ ပြောသလား။ ဒါဆို အချိန်ကို တမင်ဖုံးထားတဲ့သူ ရှိတယ်။",
+    "So the time was hidden on purpose. And the watch was set afterwards.",
+    "つまり、時刻はわざと隠された。時計は後から合わせられたんだ。",
+    "think"
+   ]
+  ],
+  "s_clip": [
+   [
+    "detective",
+    "ဒီဖြတ်ပိုင်းကို ဖတ်ဖူးလား။",
+    "Have you read this clipping?",
+    "この切り抜きを読んだことは？"
+   ],
+   [
+    "soenaing",
+    "(မကြည့်ချင်ဘဲ မျက်နှာလွှဲတယ်) ကလေးရဲ့အမေကို… အဲဒီနေ့ညက ကျွန်တော် ကုသခဲ့ရတယ်။ ဝမ်းနည်းလွန်းလို့ လဲကျသွားတာ။",
+    "(He turns his face away.) I treated the child's mother that night. She collapsed from grief.",
+    "（顔をそむける）その夜、少女の母を治療したのは私です。悲しみで倒れてしまった。",
+    "confused"
+   ],
+   [
+    "soenaing",
+    "ဒီထက်ပိုမေးရင် ကျွန်တော် ဘာမှမဖြေနိုင်ဘူး။",
+    "Don't ask me more. I cannot answer.",
+    "これ以上は聞かないでください。答えられない。"
+   ]
+  ],
+  "h_q1": [
+   [
+    "hla",
+    "ဟာ… ကျွန်မ တစ်ညလုံး အိပ်မရခဲ့ဘူး၊ စုံထောက်ကြီး။ တစ်နာရီလောက်မှာ ကျွန်မတံခါးဝမှာ အနီရောင်ကီမိုနိုဝတ်ထားတဲ့ မိန်းမတစ်ယောက် ရပ်နေတာ မြင်လိုက်ရတယ်။",
+    "Oh dear, I couldn't sleep all night, Detective! Around one o'clock a woman in a red kimono was standing at my door.",
+    "ああ、一晩中眠れませんでしたわ、刑事さん！一時ごろ、赤い着物の女が私の部屋の前に立っていたんです。"
+   ],
+   [
+    "detective",
+    "အဲ့ဒီမိန်းမရဲ့ မျက်နှာကို မြင်လိုက်လား။",
+    "Did you see her face?",
+    "その女の顔は見ましたか？"
+   ],
+   [
+    "hla",
+    "မှောင်နေတာကြောင့် မမြင်လိုက်ရဘူး။ အနီရောင်ပိုးထည်နဲ့ မိုးနံ့ပဲ သိလိုက်တယ်။ နောက်တော့ စင်္ကြံလမ်းအတိုင်း ပျောက်သွားတယ်။",
+    "It was too dark. I only saw red silk and smelled rain. Then she was gone down the corridor.",
+    "暗くて見えませんでした。赤い絹と雨の匂いだけ。そのまま廊下の奥へ消えたんです。"
+   ],
+   [
+    "hla",
+    "ဘေးခန်းက မသီရိဝင်းကိုလည်း မေးကြည့်ပါ။ အဲဒီမိန်းကလေးကလည်း မအိပ်နိုင်သလိုပဲ။",
+    "Ask Ma Thiri Win in the next compartment too. That girl looked awake as well.",
+    "隣の部屋のティリ・ウィンさんにも聞いてみてください。あの子も起きていたようですから。"
+   ]
+  ],
+  "h_q2": [
+   [
+    "detective",
+    "ကီမိုနိုက အိပ်ရာအောက်က သေတ္တာထဲ ဝှက်ထားတာ တွေ့တယ်။ ဘယ်သူ ဒါကို သယ်သွားတာ မြင်လိုက်လား။",
+    "The kimono was hidden in a suitcase under his bed. Did you see who carried it?",
+    "着物はベッド下のスーツケースに隠されていました。誰が運んだか見ましたか？"
+   ],
+   [
+    "hla",
+    "ကျွန်မ အနီရောင်ပိုးထည်ကိုပဲ မြင်တာပါ။ ဘာကြောင့် အဲ့ဒီမှာ ဝှက်ထားရတာလဲ။",
+    "I only saw red silk! Why would anyone hide it there?",
+    "私は赤い絹を見ただけです！なぜそんな所に隠すんでしょう。"
+   ],
+   [
+    "detective",
+    "အရောင်ကိုတော့ အသေးစိတ်မှတ်မိတယ်၊ မျက်နှာကိုတော့ တစ်ချက်မှမမြင်ဘူး… ထူးဆန်းတယ်။",
+    "She remembers the colour so well, and not one feature of the face. Strange.",
+    "色はあれほど鮮明なのに、顔はまったく覚えていない…妙だ。",
+    "think"
+   ]
+  ],
+  "h_q3": [
+   [
+    "detective",
+    "ဒေါ်ခင်လှ၊ ဘာကြောင့် သူ့အခန်းထဲ ဝင်ခဲ့တာလဲ။ ကျွန်တော့်ကို ဘာလို့ မပြောခဲ့တာလဲ။",
+    "Daw Khin Hla, why were you in his compartment? Why didn't you tell me?",
+    "ダウ・キンフラ、なぜ彼の客室に？ どうして話してくれなかったんです？"
+   ],
+   [
+    "hla",
+    "ဆယ်နာရီမှာ သူ့ကို သွားတောင်းပန်ခဲ့တယ်။ သူလုပ်ခဲ့တာကို ပြန်စဉ်းစားပါလို့။ သူက ရယ်လိုက်တယ်။ ကျွန်မ ထွက်လာခဲ့တယ်။ ဒါပဲ။",
+    "I went at ten to beg him to face what he had done. He laughed. I left. That is all.",
+    "十時に、自分のしたことを見つめ直してくれと頼みに行きました。彼は笑った。私は出てきた。それだけです。",
+    "confused"
+   ],
+   [
+    "detective",
+    "ဒီလိုလုပ်တာကို နားလည်ပါတယ်။ ဒါပေမဲ့ တစ်ညလုံး ညာထားတာကိုတော့ မကြိုက်ဘူး။",
+    "I understand. But I don't like being lied to all night.",
+    "気持ちは分かります。だが、一晩中嘘をつかれるのは好きじゃない。"
+   ]
+  ],
+  "h_hanky": [
+   [
+    "detective",
+    "ဒေါ်ခင်လှ၊ ဒီလက်ကိုင်ပဝါ ခင်ဗျားဟာလား။",
+    "Daw Khin Hla, is this handkerchief yours?",
+    "ダウ・キンフラ、このハンカチはあなたのものですか？"
+   ],
+   [
+    "hla",
+    "ဒါက… ဟုတ်တယ်။ ကျွန်မနာမည်ရဲ့ H စာလုံးပါ။ ကျွန်မ ပြုတ်ကျသွားတာ ဖြစ်ရမယ်။",
+    "That's... yes. It has my initial. I must have dropped it.",
+    "それは…ええ。私のイニシャルです。落としたのでしょう。",
+    "confused"
+   ],
+   [
+    "detective",
+    "ဘယ်မှာလဲ။",
+    "Where?",
+    "どこで？"
+   ],
+   [
+    "hla",
+    "…သူ့အခန်းထဲမှာ။ ညဆယ်နာရီမှာ ကျွန်မ သွားခဲ့တယ်။ သူ့ကို သနားခံတောင်းဖို့။ သူက ကျွန်မကို ရယ်လိုက်တယ်။",
+    "...In his compartment. I went at ten to ask for mercy. He laughed at me.",
+    "…彼の客室です。十時に、情けを乞いに行きました。彼は私を笑ったんです。",
+    "confused"
+   ],
+   [
+    "detective",
+    "ဒါကို ခင်ဗျား မပြောခဲ့ဘူး။",
+    "You never mentioned it.",
+    "それをあなたは言わなかった。"
+   ],
+   [
+    "hla",
+    "ပြောရင် ခင်ဗျား ယုံမလား။",
+    "Would you have believed me?",
+    "言ったら、信じてくれましたか？"
+   ]
+  ],
+  "h_photo": [
+   [
+    "hla",
+    "(ဓာတ်ပုံကို တုန်တုန်ယင်ယင် ယူတယ်) မြမြ… ကျွန်မရဲ့ မြေးမလေး မြမြ။",
+    "(She takes the photo with trembling hands.) Mya Mya... my granddaughter. My little Mya Mya.",
+    "（震える手で写真を受け取る）ミャミャ…私の孫。私の可愛いミャミャ。",
+    "confused"
+   ],
+   [
+    "detective",
+    "ဒါက သူ့အိတ်ထဲမှာ ရှိတာပါ။",
+    "It was in his satchel.",
+    "彼のかばんの中にありました。"
+   ],
+   [
+    "hla",
+    "သူ သိမ်းထားတယ်… သူက ကလေးရဲ့ ဓာတ်ပုံကို သိမ်းထားတယ်။ (ငိုတယ်)",
+    "He kept it... he kept the photo of the child he took. (She weeps.)",
+    "彼は取っておいた…自分が奪った子の写真を。（泣く）",
+    "confused"
+   ]
+  ],
+  "t_q1": [
+   [
+    "thiri",
+    "ကျွန်မက ဆရာမပါ။ သန်းခေါင်အထိ စာဖတ်ပြီး အိပ်လိုက်တာ၊ ဘာမှမကြားလိုက်ဘူး။",
+    "I'm a teacher. I read until midnight, then went to sleep. I didn't hear a thing.",
+    "私は教師です。真夜中まで本を読んで、そのまま眠りました。何も聞いていません。"
+   ],
+   [
+    "detective",
+    "မိုးခြိမ်းသံတောင် မကြားဘူးလား။",
+    "Not even the thunder?",
+    "雷の音も聞こえなかったと？"
+   ],
+   [
+    "thiri",
+    "ကျွန်မ နားထဲ ဂွမ်းထည့်ပြီးအိပ်တတ်တယ်။ ဟိုးအရင်ကတည်းက အကျင့်ပါ။",
+    "I sleep with cotton in my ears. I have, for a long time now.",
+    "耳に綿を詰めて寝る癖があるんです。ずっと前から。"
+   ]
+  ],
+  "t_q2": [
+   [
+    "detective",
+    "ဒေါ်ခင်လှက အနီရောင်ကီမိုနိုနဲ့ မိန်းမတစ်ယောက်ကို မြင်ခဲ့တယ်တဲ့။ ခင်ဗျားလား။",
+    "Daw Khin Hla saw a woman in a red kimono at her door. Was it you?",
+    "ダウ・キンフラは赤い着物の女を見たそうです。あなたでは？"
+   ],
+   [
+    "thiri",
+    "ကျွန်မမှာ အနီရောင်ကီမိုနို မရှိဘူး။ ကျွန်မသေတ္တာကို ကြည့်လို့ရတယ်။",
+    "I own no red kimono. Look in my trunk if you like.",
+    "赤い着物なんて持っていません。トランクを見ても構いませんわ。"
+   ]
+  ],
+  "t_q3": [
+   [
+    "detective",
+    "ဒီအနီရောင်ကီမိုနို ဘယ်သူ့ဟာလဲ သိလား။",
+    "Do you know whose red kimono this is?",
+    "この赤い着物が誰のものか知っていますか？"
+   ],
+   [
+    "thiri",
+    "အဲ့ဒါက ဒေါ်နီလာအေးရဲ့ပါ။ ညစာစားတုန်းက ဝတ်ထားတာ။",
+    "That belongs to Daw Nilar. She wore it at dinner.",
+    "それはダウ・ニラのものです。夕食のときに着ていました。"
+   ],
+   [
+    "detective",
+    "ဒါဆို ဒေါ်နီလာကိုပဲ မေးရတော့မယ်။",
+    "Then Daw Nilar is the next person I need to ask.",
+    "なら、次に聞くべきはダウ・ニラだな。",
+    "think"
+   ]
+  ],
+  "t_photo": [
+   [
+    "detective",
+    "ဒီကလေးမလေးကို သိလား။",
+    "Do you know this little girl?",
+    "この少女を知っていますか？"
+   ],
+   [
+    "thiri",
+    "(ပါးစပ်ကို လက်နဲ့ အုပ်လိုက်တယ်) မြမြ… ကျွန်မက သူ့ကို ထိန်းခဲ့တာ။ ခြောက်နှစ်လုံးလုံး။",
+    "(She covers her mouth.) Mya Mya... I was her nanny. For six years.",
+    "（口を押さえる）ミャミャ…私は彼女の子守でした。六年間。",
+    "confused"
+   ],
+   [
+    "thiri",
+    "သူ့ကို ခေါ်သွားတဲ့နေ့မှာ ကျွန်မက သူ့လက်ကို ကိုင်ထားတာ။ ကျွန်မ မလွှတ်ရဘူးပေါ့။ ကျွန်မ လွှတ်ခဲ့မိတယ်။",
+    "I was holding her hand the day he took her. I should never have let go. I let go.",
+    "彼女が連れ去られた日、私は手を握っていた。放してはいけなかったのに、放してしまった。",
+    "confused"
+   ]
+  ],
+  "n_q1": [
+   [
+    "nilar",
+    "ကျွန်မ အခန်းထဲမှာ ဆုတောင်းနေခဲ့တယ်။ မိုးသည်းတော့ စိတ်မအီမသာဖြစ်ပြီး အိပ်မရဘူး။",
+    "I stayed in my compartment praying. The storm made me uneasy.",
+    "私は客室で祈っていました。嵐のせいで落ち着かなくて。"
+   ],
+   [
+    "detective",
+    "ဘာကြားလိုက်သေးလဲ။",
+    "Did you hear anything?",
+    "何か聞こえましたか？"
+   ],
+   [
+    "nilar",
+    "စင်္ကြံလမ်းမှာ ဘွတ်ဖိနပ်လို လေးလံတဲ့ လျှောက်သံတွေ။ စားသောက်ခန်းတွဲဘက် သွားသွားပြီး ပြန်လာတယ်။ တစ်ခါထက်မက။",
+    "Heavy footsteps in the corridor, like boots. They went toward the dining car and came back. More than once.",
+    "廊下にブーツのような重い足音。食堂車の方へ行って、戻ってきました。一度ではなく。"
+   ]
+  ],
+  "n_q2": [
+   [
+    "detective",
+    "ဘွတ်ဖိနပ်က ရထားပေါ်ကနေ ဘယ်တော့မှ မထွက်ခဲ့ဘူး။ ဘယ်သူ ဝတ်ထားတာလဲ။",
+    "The boots never left the train. Who was wearing them?",
+    "ブーツは一度も列車を出ていない。誰が履いていた？"
+   ],
+   [
+    "nilar",
+    "လျှောက်သံတွေ သွားတာ၊ ပြန်လာတာတော့ ကြားတယ်။ ဒါပေမဲ့ နောက်တံခါးပွင့်တဲ့အသံကို တစ်ခါမှ မကြားဘူး။",
+    "I heard them go and I heard them come back. But I never heard the rear door.",
+    "行く足音も戻る足音も聞こえました。でも後部ドアの音は一度も聞こえなかった。"
+   ],
+   [
+    "detective",
+    "ဒါဆို ဘွတ်ဖိနပ်ကို ရထားထဲမှာပဲ ဝတ်ပြီး ခြေရာလုပ်ထားတာ။",
+    "Then someone walked those boots through the train itself, on purpose.",
+    "つまり誰かが列車の中でわざとブーツを履いて歩いたんだ。",
+    "think"
+   ]
+  ],
+  "n_q3": [
+   [
+    "detective",
+    "ဒီအနီရောင်ကီမိုနို ခင်ဗျားဟာလား။",
+    "Is this red kimono yours?",
+    "この赤い着物はあなたのものですか？"
+   ],
+   [
+    "nilar",
+    "ကျွန်မဟာပါ။ ညစာမစားခင် ကျွန်မ သေတ္တာထဲကနေ ပျောက်သွားတာ။ ဘယ်သူ ယူသွားလဲ ကျွန်မမသိဘူး။",
+    "It is mine. It vanished from my trunk before dinner. I don't know who took it.",
+    "私のです。夕食の前にトランクから消えました。誰が持ち出したのか、私には分かりません。"
+   ],
+   [
+    "detective",
+    "ဒါဆို ကီမိုနိုကို သက်သက်ဝှက်ထားတာပဲ။ လူသတ်သမားက မိန်းမတစ်ယောက်ရှိတယ်လို့ ထင်စေချင်တာ။",
+    "Then it was planted. Someone wanted us to believe a woman did this.",
+    "なら、あれは仕込まれたものだ。誰かが『女の犯行』だと思わせたかった。",
+    "think"
+   ]
+  ],
+  "n_photo": [
+   [
+    "detective",
+    "ဒီကလေးမလေးကို သိလား။",
+    "Do you know this child?",
+    "この子を知っていますか？"
+   ],
+   [
+    "nilar",
+    "မြမြ… ကျွန်မက သူ့ရဲ့ godmother ပါ။ ကလေးကို အမြဲကာကွယ်မယ်လို့ ကတိပေးထားတာ။",
+    "Mya Mya... I am her godmother. I promised I would always protect her.",
+    "ミャミャ…私は彼女の名付け親です。いつも守ると約束したのに。",
+    "confused"
+   ],
+   [
+    "nilar",
+    "ကျွန်မ ကတိမတည်ခဲ့ဘူး။ အဲဒါကို တစ်နေ့တစ်ရက်မှ မမေ့ဘူး။",
+    "I broke that promise. I have not forgotten it for a single day.",
+    "私はその約束を守れなかった。一日たりとも忘れたことはありません。"
+   ]
+  ],
+  "m_q1": [
+   [
+    "minthant",
+    "ကျွန်တော်က ဦးကျော်ဇင်ရဲ့ အတွင်းရေးမှူးပါ။ ညဆယ်တစ်နာရီမှာ သူက စာရေးနေတာ၊ ကျွန်တော့်ကို သွားအိပ်ဖို့ပြောတယ်။",
+    "I'm Mr. Kyaw Zin's secretary. I left him writing letters at eleven; he told me to get some sleep.",
+    "私はチョーズィン氏の秘書です。十一時には彼は手紙を書いていて、先に寝るように言われました。"
+   ],
+   [
+    "detective",
+    "သူ့မှာ ရန်သူရှိလား။",
+    "Did he have enemies?",
+    "彼に敵はいましたか？"
+   ],
+   [
+    "minthant",
+    "ရေတွက်လို့မပြီးဘူး။ ခြိမ်းခြောက်စာတွေ ရခဲ့တယ်၊ ဒါပေမဲ့ သူက အမြဲမီးရှို့ပစ်တယ်။",
+    "Too many to count. He got threatening letters, but he always burned them.",
+    "数えきれません。脅迫状も届いていましたが、いつも燃やしていました。"
+   ]
+  ],
+  "m_q2": [
+   [
+    "detective",
+    "ခြိမ်းခြောက်စာတွေကို အမြဲမီးရှို့တယ်ဆို။ ဒီတစ်စောင်က အကုန်မလောင်ဘူး။",
+    "You say he always burned the threats. This one didn't burn completely.",
+    "脅迫状はいつも燃やしていたと言う。だがこれは燃え切っていない。"
+   ],
+   [
+    "minthant",
+    "မီးပုံထဲက ကျန်သွားတာ ဖြစ်မယ်။ ဘာမှမဟုတ်ပါဘူး။",
+    "It must have fallen out of the grate. It's nothing.",
+    "暖炉から落ちたのでしょう。何でもありません。",
+    "confused"
+   ],
+   [
+    "detective",
+    "'တရားမျှတမှုက မစောင့်ဘူး' ဆိုတာ ဘာမှမဟုတ်ဘူးလား။",
+    "'Justice will not wait.' That is nothing?",
+    "『正義は待ってくれない』が、何でもないと？",
+    "think"
+   ]
+  ],
+  "m_clip": [
+   [
+    "detective",
+    "ဒီဖြတ်ပိုင်းကို ကြည့်ပါ။",
+    "Look at this clipping.",
+    "この切り抜きを見てください。"
+   ],
+   [
+    "minthant",
+    "(အသံတုန်ရင်လာတယ်) ဒီအမှုမှာ အစိုးရရှေ့နေက ကျွန်တော့်အဖေပါ။ သူရှုံးခဲ့တယ်။ ဘဝတစ်လျှောက်လုံး ဒီစီရင်ချက်ကို မမေ့နိုင်ခဲ့ဘူး။",
+    "(His voice shakes.) The prosecutor in that case was my father. He lost. He never forgave himself for that verdict.",
+    "（声が震える）その事件の検事は私の父でした。父は敗れ、あの判決を生涯悔やみ続けた。",
+    "confused"
+   ],
+   [
+    "minthant",
+    "ဒီအလုပ်ကို ကျွန်တော်ယူခဲ့တာ တမင်ပါ။ ဒါပေမဲ့ ဘာမှမလုပ်ခဲ့ဘူးလို့ ပြောရင် ခင်ဗျား မယုံဘူးမလား။",
+    "I took this job on purpose. But if I said I did nothing, you wouldn't believe me, would you?",
+    "この仕事は、わざと選んだんです。でも『何もしていない』と言っても、信じないでしょう？"
+   ]
+  ],
+  "m_photo": [
+   [
+    "detective",
+    "ဒီကလေးမလေးကို မြင်ဖူးလား။",
+    "Have you ever seen this girl?",
+    "この少女を見たことは？"
+   ],
+   [
+    "minthant",
+    "မမြင်ဖူးဘူး။ တစ်ခါမှ မမြင်ဖူးဘူး။",
+    "Never. I have never seen her.",
+    "ありません。一度も見たことがない。",
+    "confused"
+   ],
+   [
+    "detective",
+    "(ပြောနေတုန်း သူ့လက်တွေ တုန်နေတာကို မှတ်မိလိုက်တယ်။)",
+    "(I notice his hands shaking as he says it.)",
+    "（そう言う彼の手が震えているのに気づいた。）",
+    "think"
+   ]
+  ],
+  "no_reaction": [
+   [
+    "@",
+    "ဒါကိုတော့ မသိပါဘူး၊ စုံထောက်ကြီး။",
+    "I know nothing about that, Detective.",
+    "それについては何も知りません、刑事さん。"
+   ]
+  ],
+  "not_yet": [
+   [
+    "detective",
+    "အချက်အလက်တွေ မပြည့်စုံသေးဘူး။ လူတိုင်းကို မေးပြီး အထောက်အထားတွေကို သူတို့ကို ပြရဦးမယ်။",
+    "I'm not ready yet. I still need to question everyone and show them my evidence.",
+    "まだ準備が整っていない。全員に質問し、証拠を見せる必要がある。",
+    "think"
+   ],
+   [
+    "detective",
+    "နာရီ၊ ခြေရာ၊ ကီမိုနို၊ ဒဏ်ရာ၊ ကလေးမလေး… အဲဒါတွေကို တွဲကြည့်နိုင်တဲ့အထိ ဆက်စုံစမ်းမယ်။",
+    "The watch, the prints, the kimono, the wounds, the little girl... I'll keep digging until they fit together.",
+    "時計、足跡、着物、傷、そして少女…それらが噛み合うまで調べ続けよう。"
+   ]
+  ],
+  "board_intro": [
+   [
+    "detective",
+    "လူတိုင်း ကျွန်တော့်ကို နားထောင်ပါ။ ဒီည ဘာဖြစ်ခဲ့လဲဆိုတာ ကျွန်တော် စီပေးမယ်။",
+    "Everyone, please listen. I'm going to lay out what truly happened tonight.",
+    "皆さん、聞いてください。今夜何が起きたのか、順を追って説明します。"
+   ],
+   [
+    "detective",
+    "အထောက်အထားတွေကို တစ်ခုချင်းစီ ဆက်ကြည့်ရအောင်။",
+    "Let me connect the evidence, piece by piece.",
+    "証拠をひとつひとつ繋げていこう。",
+    "think"
+   ]
+  ],
+  "board_after": [
+   [
+    "detective",
+    "စုံထောက်ဘုတ်ပေါ်က အဖြေတွေက တစ်ခုတည်းကို ညွှန်နေတယ်။",
+    "Every answer on the board points to the same truth.",
+    "ボードの答えはすべて、ひとつの真実を指している。",
+    "think"
+   ]
+  ],
+  "finale": [
+   [
+    "detective",
+    "ဒဏ်ရာ ၁၂ ခု၊ ကွဲပြားတဲ့လက်တွေ။ ၁ နာရီ ၁၅ မှာ ပြင်ထားတဲ့နာရီ။ ရထားပေါ်က မထွက်ခဲ့တဲ့ ဘွတ်ဖိနပ်ရာ။ မရှိခဲ့တဲ့ အနီရောင်ကီမိုနိုမိန်းမ။",
+    "Twelve wounds from different hands. A watch set to 1:15. Boot prints that never left the train. A woman in red who never existed.",
+    "異なる手による十二の傷。一時十五分に合わせられた時計。列車を出なかったブーツの跡。存在しなかった赤い着物の女。",
+    "think"
+   ],
+   [
+    "detective",
+    "အပြင်က လူသတ်သမားမရှိခဲ့ဘူး။ လူသတ်သမားက ဒီအခန်းထဲမှာ ရှိတယ်။ တစ်ယောက်မဟုတ်ဘူး၊ ခင်ဗျားတို့အားလုံး။",
+    "There was no intruder. The killer is in this room. Not one of you. All of you.",
+    "侵入者などいなかった。犯人はこの部屋にいる。誰か一人ではない。あなたたち全員だ。"
+   ],
+   [
+    "hla",
+    "…ဟုတ်ပါတယ်။ ကျွန်မတို့ အားလုံးပါ။",
+    "...Yes. All of us.",
+    "…ええ。私たち全員です。",
+    "confused"
+   ],
+   [
+    "thiri",
+    "မြမြရဲ့ လက်ကို ကျွန်မ ကိုင်ထားခဲ့တယ်။ အဲဒီနေ့မှာ သူ့ကို ကျွန်မ မကာကွယ်နိုင်ခဲ့ဘူး။ ဒီည ကျွန်မလက်က ဓားကိုကိုင်တယ်။",
+    "I held Mya Mya's hand that day and could not protect her. Tonight my hand held the knife.",
+    "あの日、私はミャミャの手を握っていたのに守れなかった。今夜、私の手はナイフを握った。",
+    "confused"
+   ],
+   [
+    "nilar",
+    "ကျွန်မက သူ့ရဲ့ godmother။ တရားမျှတမှု မရတဲ့ကလေးကို ကျွန်မတို့ကိုယ်တိုင် ရှာပေးရတာပါ။",
+    "I am her godmother. When the court gave her no justice, we gave it ourselves.",
+    "私は彼女の名付け親。法廷が正義を与えなかったから、私たちが自分で与えたのです。"
+   ],
+   [
+    "minthant",
+    "အဖေက တရားဥပဒေရှုံးပြီး ဆုံးသွားတယ်။ ကျွန်တော်က အဲဒီဥပဒေကို အဆုံးသတ်ပေးလိုက်တာပါ။",
+    "My father died believing the law had failed. I decided it hadn't finished.",
+    "父は法が敗れたと信じて死にました。私は、法はまだ終わっていないと決めたんです。"
+   ],
+   [
+    "soenaing",
+    "ကလေးရဲ့အမေကို ကျွန်တော် မကယ်နိုင်ခဲ့ဘူး။ ဒါကြောင့် ကျွန်တော် နာရီအချိန်ကို လိမ်ပေးခဲ့တယ်။",
+    "I couldn't save the child's mother. So tonight I lied about the time.",
+    "少女の母を救えなかった。だから今夜、私は時刻について嘘をついた。"
+   ],
+   [
+    "aungmyo",
+    "ကျွန်တော်ကတော့ တံခါးတွေပိတ်ပြီး ရထားပေါ်ကို အပြင်လူမဝင်စေဖို့ ကြည့်ခဲ့တယ်။ ခြောက်ယောက်၊ ဒဏ်ရာ ၁၂ ခု။ တစ်ယောက်ကို နှစ်ခု။",
+    "I locked the doors so no one could come in or go out. Six of us, twelve wounds. Two each.",
+    "私は扉に鍵をかけ、誰も出入りできないようにした。六人、十二の傷。ひとり二か所ずつ。"
+   ],
+   [
+    "detective",
+    "ခြောက်ယောက်နဲ့ ဂျူရီအဖွဲ့တစ်ခု။ တရားရုံးက မပေးခဲ့တဲ့ စီရင်ချက်ကို ခင်ဗျားတို့ ပေးခဲ့တယ်။",
+    "A jury of six. You gave the verdict the court refused to give.",
+    "六人の陪審。法廷が下さなかった評決を、あなたたちが下した。",
+    "think"
+   ],
+   [
+    "detective",
+    "ကျွန်တော်က တရားသူကြီးမဟုတ်ဘူး။ ဒါပေမဲ့ ဒီအမှုကို နောက်ဘူတာမှာ လာမယ့်သူတွေကို ပြောပြရမယ်။ မနက်မိုးလင်းရင် လမ်းဖွင့်ပါလိမ့်မယ်။",
+    "I am not a judge. But when the line opens at dawn, I must tell the truth to whoever arrives.",
+    "私は裁判官ではない。だが夜が明けて路線が開いたら、到着した者に真実を告げなければならない。"
+   ],
+   [
+    "detective",
+    "နာရီကို ပြန်ကြည့်တယ်။ ၁ နာရီ ၁၅ မိနစ်။ အချိန်ကိုယ်တိုင်လည်း စစ်ဆေးခံရတာပါပဲ။",
+    "I look at the watch again. 1:15. Time itself was put on trial tonight.",
+    "もう一度時計を見る。一時十五分。今夜は、時間そのものが裁かれた。",
+    "think"
+   ]
+  ],
+  "clipping_solved": [
+   [
+    "detective",
+    "ဒါဆို အဲဒီအချက်က ဒီလိုပဲ။ ဦးကျော်ဇင်က ကလေးမလေး မြမြကို ပြန်ပေးဆွဲခဲ့ပြီး တရားရုံးက လွှတ်ပေးလိုက်တာ။",
+    "So that's the fact: U Kyaw Zin kidnapped little Mya Mya Thein, and the court set him free.",
+    "つまり事実はこうだ。ウー・チョーズィンは少女ミャミャ・テインを誘拐し、法廷は彼を自由にした。"
+   ],
+   [
+    "detective",
+    "'တရားမျှတမှုက မစောင့်ဘူး' ဆိုတဲ့စာနဲ့ ကိုက်ညီတယ်။ ဒီအချက်ကို ရထားပေါ်က လူတွေကို ပြရမယ်။",
+    "That matches the letter: justice will not wait. Now to see who aboard reacts to this.",
+    "あの手紙の『正義は待ってくれない』と一致する。さて、車内の誰が反応するか。",
+    "think"
+   ]
+  ],
+  "clip_unread": [
+   [
+    "detective",
+    "ဒီသတင်းစာကို ကျွန်တော် သေချာမဖတ်ရသေးဘူး။ အရင်ဖတ်ပြီး အချက်အလက်ကို ရွေးထုတ်ရမယ်။",
+    "I haven't worked out what this clipping says yet. I should read it closely first.",
+    "この切り抜きが何を言っているか、まだ読み解けていない。まず、じっくり読もう。",
+    "think"
+   ]
+  ]
+ },
+ "menus": {
+  "aungmyo": {
+   "title": {
+    "my": "U Aung Myo (Conductor)",
+    "en": "U Aung Myo (Conductor)",
+    "ja": "U Aung Myo (Conductor)"
+   },
+   "options": [
+    {
+     "label": {
+      "my": "What happened tonight?",
+      "en": "What happened tonight?",
+      "ja": "What happened tonight?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "a_q1"
+      },
+      {
+       "do": "note",
+       "id": "st_aungmyo"
+      },
+      {
+       "do": "flag",
+       "set": "talked_aungmyo"
+      },
+      {
+       "do": "if",
+       "cond": "talked_aungmyo & talked_hla & talked_thiri & talked_nilar & talked_minthant & talked_soenaing",
+       "then": [
+        {
+         "do": "if",
+         "cond": "!all_talked",
+         "then": [
+          {
+           "do": "flag",
+           "set": "all_talked"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "You have spoken to every passenger.",
+            "en": "You have spoken to every passenger.",
+            "ja": "You have spoken to every passenger."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "Where do the muddy prints lead?",
+      "en": "Where do the muddy prints lead?",
+      "ja": "Where do the muddy prints lead?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "a_q2"
+      }
+     ],
+     "when": "has_note:footprints"
+    },
+    {
+     "label": {
+      "my": "Nobody left the train. So why was the rear door open?",
+      "en": "Nobody left the train. So why was the rear door open?",
+      "ja": "Nobody left the train. So why was the rear door open?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "a_q3"
+      },
+      {
+       "do": "flag",
+       "set": "pressed_conductor"
+      }
+     ],
+     "when": "has_note:outside_untouched"
+    }
+   ]
+  },
+  "soenaing": {
+   "title": {
+    "my": "Dr. Soe Naing",
+    "en": "Dr. Soe Naing",
+    "ja": "Dr. Soe Naing"
+   },
+   "options": [
+    {
+     "label": {
+      "my": "How long has he been dead?",
+      "en": "How long has he been dead?",
+      "ja": "How long has he been dead?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "s_q1"
+      },
+      {
+       "do": "note",
+       "id": "st_soenaing"
+      },
+      {
+       "do": "flag",
+       "set": "talked_soenaing"
+      },
+      {
+       "do": "if",
+       "cond": "talked_aungmyo & talked_hla & talked_thiri & talked_nilar & talked_minthant & talked_soenaing",
+       "then": [
+        {
+         "do": "if",
+         "cond": "!all_talked",
+         "then": [
+          {
+           "do": "flag",
+           "set": "all_talked"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "You have spoken to every passenger.",
+            "en": "You have spoken to every passenger.",
+            "ja": "You have spoken to every passenger."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "Tell me about the wounds.",
+      "en": "Tell me about the wounds.",
+      "ja": "Tell me about the wounds."
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "s_q2"
+      },
+      {
+       "do": "note",
+       "id": "many_hands"
+      },
+      {
+       "do": "if",
+       "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+       "then": [
+        {
+         "do": "flag",
+         "set": "review_toast"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+          "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+          "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has_note:knife_wound"
+    },
+    {
+     "label": {
+      "my": "The watch says 1:15. Are you sure about the time?",
+      "en": "The watch says 1:15. Are you sure about the time?",
+      "ja": "The watch says 1:15. Are you sure about the time?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "s_q3"
+      }
+     ],
+     "when": "has_note:watch_time"
+    }
+   ]
+  },
+  "hla": {
+   "title": {
+    "my": "Daw Khin Hla",
+    "en": "Daw Khin Hla",
+    "ja": "Daw Khin Hla"
+   },
+   "options": [
+    {
+     "label": {
+      "my": "Did you see anything tonight?",
+      "en": "Did you see anything tonight?",
+      "ja": "Did you see anything tonight?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_q1"
+      },
+      {
+       "do": "note",
+       "id": "st_hla"
+      },
+      {
+       "do": "flag",
+       "set": "kimono_open"
+      },
+      {
+       "do": "flag",
+       "set": "know_thiri"
+      },
+      {
+       "do": "dialogue",
+       "id": "hla_after"
+      },
+      {
+       "do": "flag",
+       "set": "talked_hla"
+      },
+      {
+       "do": "if",
+       "cond": "talked_aungmyo & talked_hla & talked_thiri & talked_nilar & talked_minthant & talked_soenaing",
+       "then": [
+        {
+         "do": "if",
+         "cond": "!all_talked",
+         "then": [
+          {
+           "do": "flag",
+           "set": "all_talked"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "You have spoken to every passenger.",
+            "en": "You have spoken to every passenger.",
+            "ja": "You have spoken to every passenger."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "The kimono was hidden under his bed. Who carried it?",
+      "en": "The kimono was hidden under his bed. Who carried it?",
+      "ja": "The kimono was hidden under his bed. Who carried it?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_q2"
+      }
+     ],
+     "when": "has_note:kimono_note"
+    },
+    {
+     "label": {
+      "my": "Why were you in his compartment?",
+      "en": "Why were you in his compartment?",
+      "ja": "Why were you in his compartment?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_q3"
+      }
+     ],
+     "when": "has_note:hla_handkerchief"
+    }
+   ]
+  },
+  "thiri": {
+   "title": {
+    "my": "Ma Thiri Win",
+    "en": "Ma Thiri Win",
+    "ja": "Ma Thiri Win"
+   },
+   "options": [
+    {
+     "label": {
+      "my": "Where were you tonight?",
+      "en": "Where were you tonight?",
+      "ja": "Where were you tonight?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_q1"
+      },
+      {
+       "do": "note",
+       "id": "st_thiri"
+      },
+      {
+       "do": "flag",
+       "set": "talked_thiri"
+      },
+      {
+       "do": "if",
+       "cond": "talked_aungmyo & talked_hla & talked_thiri & talked_nilar & talked_minthant & talked_soenaing",
+       "then": [
+        {
+         "do": "if",
+         "cond": "!all_talked",
+         "then": [
+          {
+           "do": "flag",
+           "set": "all_talked"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "You have spoken to every passenger.",
+            "en": "You have spoken to every passenger.",
+            "ja": "You have spoken to every passenger."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "Daw Khin Hla saw a woman in red. Was it you?",
+      "en": "Daw Khin Hla saw a woman in red. Was it you?",
+      "ja": "Daw Khin Hla saw a woman in red. Was it you?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_q2"
+      }
+     ],
+     "when": "has_note:st_hla"
+    },
+    {
+     "label": {
+      "my": "Whose red kimono is this?",
+      "en": "Whose red kimono is this?",
+      "ja": "Whose red kimono is this?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_q3"
+      },
+      {
+       "do": "flag",
+       "set": "kimono_is_nilars"
+      }
+     ],
+     "when": "has_note:kimono_note"
+    }
+   ]
+  },
+  "nilar": {
+   "title": {
+    "my": "Daw Nilar Aye",
+    "en": "Daw Nilar Aye",
+    "ja": "Daw Nilar Aye"
+   },
+   "options": [
+    {
+     "label": {
+      "my": "Did you hear anything?",
+      "en": "Did you hear anything?",
+      "ja": "Did you hear anything?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_q1"
+      },
+      {
+       "do": "note",
+       "id": "st_nilar"
+      },
+      {
+       "do": "flag",
+       "set": "talked_nilar"
+      },
+      {
+       "do": "if",
+       "cond": "talked_aungmyo & talked_hla & talked_thiri & talked_nilar & talked_minthant & talked_soenaing",
+       "then": [
+        {
+         "do": "if",
+         "cond": "!all_talked",
+         "then": [
+          {
+           "do": "flag",
+           "set": "all_talked"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "You have spoken to every passenger.",
+            "en": "You have spoken to every passenger.",
+            "ja": "You have spoken to every passenger."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "The boots never left the train. Who wore them?",
+      "en": "The boots never left the train. Who wore them?",
+      "ja": "The boots never left the train. Who wore them?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_q2"
+      }
+     ],
+     "when": "has_note:outside_untouched"
+    },
+    {
+     "label": {
+      "my": "Is the red kimono yours?",
+      "en": "Is the red kimono yours?",
+      "ja": "Is the red kimono yours?"
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_q3"
+      }
+     ],
+     "when": "kimono_is_nilars"
+    }
+   ]
+  },
+  "minthant": {
+   "title": {
+    "my": "Ko Min Thant",
+    "en": "Ko Min Thant",
+    "ja": "Ko Min Thant"
+   },
+   "options": [
+    {
+     "label": {
+      "my": "Tell me about Mr. Kyaw Zin.",
+      "en": "Tell me about Mr. Kyaw Zin.",
+      "ja": "Tell me about Mr. Kyaw Zin."
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_q1"
+      },
+      {
+       "do": "note",
+       "id": "st_minthant"
+      },
+      {
+       "do": "flag",
+       "set": "talked_minthant"
+      },
+      {
+       "do": "if",
+       "cond": "talked_aungmyo & talked_hla & talked_thiri & talked_nilar & talked_minthant & talked_soenaing",
+       "then": [
+        {
+         "do": "if",
+         "cond": "!all_talked",
+         "then": [
+          {
+           "do": "flag",
+           "set": "all_talked"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "You have spoken to every passenger.",
+            "en": "You have spoken to every passenger.",
+            "ja": "You have spoken to every passenger."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "He always burned his threats. This one survived.",
+      "en": "He always burned his threats. This one survived.",
+      "ja": "He always burned his threats. This one survived."
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_q2"
+      }
+     ],
+     "when": "has_note:letter_threat"
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "room": {
+   "bg": "img/c2_room.jpg",
+   "music": "train_rain",
+   "title": "Compartment 7",
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "intro"
+    },
+    {
+     "do": "scare",
+     "id": "thunder"
+    }
+   ],
+   "objects": [
+    {
+     "id": "body",
+     "x": 14,
+     "y": 45,
+     "w": 33,
+     "h": 45,
+     "label": {
+      "my": "Body",
+      "en": "Body",
+      "ja": "Body"
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "room_body"
+      }
+     ]
+    },
+    {
+     "id": "bedside",
+     "x": 46,
+     "y": 44,
+     "w": 13,
+     "h": 36,
+     "label": {
+      "my": "Bedside Table",
+      "en": "Bedside Table",
+      "ja": "Bedside Table"
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "bedside"
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "x": 62,
+     "y": 40,
+     "w": 24,
+     "h": 32,
+     "label": {
+      "my": "Writing Desk",
+      "en": "Writing Desk",
+      "ja": "Writing Desk"
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "desk"
+      }
+     ]
+    },
+    {
+     "id": "satchel",
+     "x": 51,
+     "y": 83,
+     "w": 10,
+     "h": 14,
+     "label": {
+      "my": "Leather Satchel",
+      "en": "Leather Satchel",
+      "ja": "Leather Satchel"
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "bag_view"
+      }
+     ]
+    },
+    {
+     "id": "under_bed_locked",
+     "x": 15,
+     "y": 80,
+     "w": 28,
+     "h": 15,
+     "label": {
+      "my": "Under the Bed",
+      "en": "Under the Bed",
+      "ja": "Under the Bed"
+     },
+     "when": "!kimono_open",
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "locked_kimono"
+      }
+     ]
+    },
+    {
+     "id": "under_bed",
+     "x": 15,
+     "y": 80,
+     "w": 28,
+     "h": 15,
+     "label": {
+      "my": "Under the Bed",
+      "en": "Under the Bed",
+      "ja": "Under the Bed"
+     },
+     "when": "kimono_open",
+     "click": [
+      {
+       "do": "goto",
+       "scene": "under_bed"
+      }
+     ]
+    },
+    {
+     "id": "door",
+     "x": 84,
+     "y": 5,
+     "w": 14,
+     "h": 90,
+     "label": {
+      "my": "Door",
+      "en": "Door",
+      "ja": "Door"
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "corridor"
+      }
+     ]
+    }
+   ]
+  },
+  "room_body": {
+   "bg": "img/c2_body.jpg",
+   "music": "train_rain",
+   "title": "Compartment 7 - The Victim",
+   "exit": {
+    "scene": "room",
+    "label": "Leave",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "body_look"
+    }
+   ],
+   "objects": [
+    {
+     "id": "wound",
+     "x": 12,
+     "y": 36,
+     "w": 56,
+     "h": 40,
+     "label": {
+      "my": "Body",
+      "en": "Body",
+      "ja": "Body"
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!got_knife_note",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "heartbeat"
+        },
+        {
+         "do": "dialogue",
+         "id": "body_exam"
+        },
+        {
+         "do": "note",
+         "id": "knife_wound"
+        },
+        {
+         "do": "flag",
+         "set": "got_knife_note"
+        }
+       ],
+       "else": [
+        {
+         "do": "toast",
+         "text": {
+          "my": "There is nothing more to find on the body.",
+          "en": "There is nothing more to find on the body.",
+          "ja": "There is nothing more to find on the body."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bedside": {
+   "bg": "img/c2_bedside_1.jpg",
+   "music": "train_rain",
+   "title": "Compartment 7 - Bedside Table",
+   "bgs": [
+    {
+     "when": "took_watch & took_towel",
+     "bg": "img/c2_bedside_4.jpg"
+    },
+    {
+     "when": "took_towel",
+     "bg": "img/c2_bedside_2.jpg"
+    },
+    {
+     "when": "took_watch",
+     "bg": "img/c2_bedside_3.jpg"
+    }
+   ],
+   "exit": {
+    "scene": "room",
+    "label": "Leave",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "watch",
+     "x": 32,
+     "y": 28,
+     "w": 18,
+     "h": 45,
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "watch_found"
+      },
+      {
+       "do": "flag",
+       "set": "took_watch"
+      },
+      {
+       "do": "give",
+       "item": "pocket_watch"
+      },
+      {
+       "do": "note",
+       "id": "watch_time"
+      },
+      {
+       "do": "scare",
+       "id": "flicker"
+      }
+     ],
+     "label": {
+      "my": "အိတ်ဆောင်နာရီ",
+      "en": "Pocket Watch",
+      "ja": "懐中時計"
+     },
+     "when": "!took_watch"
+    },
+    {
+     "id": "towel",
+     "x": 9,
+     "y": 38,
+     "w": 14,
+     "h": 16,
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "towel_found"
+      },
+      {
+       "do": "flag",
+       "set": "took_towel"
+      },
+      {
+       "do": "give",
+       "item": "handkerchief"
+      },
+      {
+       "do": "note",
+       "id": "handkerchief_h"
+      }
+     ],
+     "label": {
+      "my": "လက်ကိုင်ပဝါ",
+      "en": "Handkerchief",
+      "ja": "ハンカチ"
+     },
+     "when": "!took_towel"
+    },
+    {
+     "id": "table_empty",
+     "x": 28,
+     "y": 20,
+     "w": 48,
+     "h": 60,
+     "click": [
+      {
+       "do": "toast",
+       "text": {
+        "my": "စားပွဲပေါ်မှာ တခြားဘာမှ မရှိတော့ဘူး။",
+        "en": "There is nothing else on the table.",
+        "ja": "テーブルにはもう何もない。"
+       }
+      }
+     ],
+     "when": "took_watch & took_towel"
+    }
+   ]
+  },
+  "desk": {
+   "bg": "img/c2_desk_paper.jpg",
+   "music": "train_rain",
+   "title": "Compartment 7 - Writing Desk",
+   "bgs": [
+    {
+     "when": "took_paper",
+     "bg": "img/c2_desk_empty.jpg"
+    }
+   ],
+   "exit": {
+    "scene": "room",
+    "label": "Leave",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "paper",
+     "x": 39,
+     "y": 28,
+     "w": 27,
+     "h": 52,
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "paper_found"
+      },
+      {
+       "do": "flag",
+       "set": "took_paper"
+      },
+      {
+       "do": "give",
+       "item": "burned_letter"
+      },
+      {
+       "do": "note",
+       "id": "letter_threat"
+      }
+     ],
+     "label": {
+      "my": "မီးကျွမ်းစာ",
+      "en": "Burned Letter",
+      "ja": "焼けた手紙"
+     },
+     "when": "!took_paper"
+    },
+    {
+     "id": "desk_empty",
+     "x": 10,
+     "y": 15,
+     "w": 80,
+     "h": 70,
+     "click": [
+      {
+       "do": "toast",
+       "text": {
+        "my": "စားပွဲပေါ်မှာ တခြားဘာမှ မရှိတော့ဘူး။",
+        "en": "There is nothing else on the desk.",
+        "ja": "机にはもう何もない。"
+       }
+      }
+     ],
+     "when": "took_paper"
+    }
+   ]
+  },
+  "under_bed": {
+   "bg": "img/c2_under_1.jpg",
+   "music": "train_rain",
+   "title": "Compartment 7 - Under the Bed",
+   "bgs": [
+    {
+     "when": "took_kimono",
+     "bg": "img/c2_under_3.jpg"
+    },
+    {
+     "when": "suitcase_open",
+     "bg": "img/c2_under_2.jpg"
+    }
+   ],
+   "exit": {
+    "scene": "room",
+    "label": "Leave",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "suitcase",
+     "x": 8,
+     "y": 52,
+     "w": 54,
+     "h": 32,
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "dialogue",
+       "id": "suitcase_open"
+      },
+      {
+       "do": "flag",
+       "set": "suitcase_open"
+      },
+      {
+       "do": "scare",
+       "id": "thunder_soft"
+      }
+     ],
+     "label": {
+      "my": "သေတ္တာ",
+      "en": "Suitcase",
+      "ja": "スーツケース"
+     },
+     "when": "!suitcase_open"
+    },
+    {
+     "id": "kimono",
+     "x": 15,
+     "y": 58,
+     "w": 35,
+     "h": 18,
+     "click": [
+      {
+       "do": "sfx",
+       "id": "whisper"
+      },
+      {
+       "do": "dialogue",
+       "id": "kimono_found"
+      },
+      {
+       "do": "flag",
+       "set": "took_kimono"
+      },
+      {
+       "do": "give",
+       "item": "red_kimono"
+      },
+      {
+       "do": "note",
+       "id": "kimono_note"
+      }
+     ],
+     "label": {
+      "my": "အနီရောင်ကီမိုနို",
+      "en": "Red Kimono",
+      "ja": "赤い着物"
+     },
+     "when": "suitcase_open & !took_kimono"
+    },
+    {
+     "id": "empty_case",
+     "x": 8,
+     "y": 52,
+     "w": 54,
+     "h": 32,
+     "click": [
+      {
+       "do": "toast",
+       "text": {
+        "my": "သေတ္တာထဲမှာ ဘာမှမကျန်တော့ဘူး။",
+        "en": "The suitcase is empty now.",
+        "ja": "スーツケースは空になった。"
+       }
+      }
+     ],
+     "when": "took_kimono"
+    }
+   ]
+  },
+  "bag_view": {
+   "bg": "img/c2_bag_full.jpg",
+   "music": "train_rain",
+   "title": "Victim's Satchel",
+   "bgs": [
+    {
+     "when": "took_clipping & took_photo",
+     "bg": "img/c2_bag_empty.jpg"
+    },
+    {
+     "when": "took_clipping",
+     "bg": "img/c2_bag_noclip.jpg"
+    },
+    {
+     "when": "took_photo",
+     "bg": "img/c2_bag_nophoto.jpg"
+    }
+   ],
+   "exit": {
+    "scene": "room",
+    "label": "Leave",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "bag_found"
+    }
+   ],
+   "objects": [
+    {
+     "id": "clipping",
+     "x": 28,
+     "y": 22,
+     "w": 22,
+     "h": 30,
+     "label": {
+      "my": "Newspaper Clipping",
+      "en": "Newspaper Clipping",
+      "ja": "Newspaper Clipping"
+     },
+     "when": "!took_clipping",
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "dialogue",
+       "id": "clipping_found"
+      },
+      {
+       "do": "flag",
+       "set": "took_clipping"
+      },
+      {
+       "do": "give",
+       "item": "clipping"
+      },
+      {
+       "do": "puzzle",
+       "id": "newspaper",
+       "then": [
+        {
+         "do": "note",
+         "id": "clipping_note"
+        },
+        {
+         "do": "dialogue",
+         "id": "clipping_solved"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "photo",
+     "x": 52.5,
+     "y": 26,
+     "w": 12.5,
+     "h": 24,
+     "label": {
+      "my": "Photo",
+      "en": "Photo",
+      "ja": "Photo"
+     },
+     "when": "!took_photo",
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "dialogue",
+       "id": "photo_found"
+      },
+      {
+       "do": "flag",
+       "set": "took_photo"
+      },
+      {
+       "do": "give",
+       "item": "child_photo"
+      },
+      {
+       "do": "note",
+       "id": "child_photo"
+      }
+     ]
+    },
+    {
+     "id": "empty_bag",
+     "x": 22,
+     "y": 15,
+     "w": 56,
+     "h": 75,
+     "when": "took_clipping & took_photo",
+     "click": [
+      {
+       "do": "toast",
+       "text": {
+        "my": "The satchel is empty now.",
+        "en": "The satchel is empty now.",
+        "ja": "The satchel is empty now."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "corridor": {
+   "bg": "img/c2_corridor.jpg",
+   "music": "train_rain",
+   "title": "Night Express - Corridor",
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "corridor_intro"
+    },
+    {
+     "do": "scare",
+     "id": "thunder_soft"
+    }
+   ],
+   "objects": [
+    {
+     "id": "comp_door",
+     "x": 4,
+     "y": 5,
+     "w": 18,
+     "h": 88,
+     "label": {
+      "my": "Compartment 7",
+      "en": "Compartment 7",
+      "ja": "Compartment 7"
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "room"
+      }
+     ]
+    },
+    {
+     "id": "prints",
+     "x": 38,
+     "y": 79,
+     "w": 13,
+     "h": 19,
+     "label": {
+      "my": "Muddy Prints",
+      "en": "Muddy Prints",
+      "ja": "Muddy Prints"
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!seen_footprints",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "footprints_look"
+        },
+        {
+         "do": "note",
+         "id": "footprints"
+        },
+        {
+         "do": "flag",
+         "set": "seen_footprints"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "no_more"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dining_door",
+     "x": 44,
+     "y": 27,
+     "w": 12,
+     "h": 22,
+     "label": {
+      "my": "Dining Car",
+      "en": "Dining Car",
+      "ja": "Dining Car"
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "dining"
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "x": 70,
+     "y": 6,
+     "w": 29,
+     "h": 68,
+     "label": {
+      "my": "Rear Door",
+      "en": "Rear Door",
+      "ja": "Rear Door"
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "outside"
+      }
+     ]
+    }
+   ]
+  },
+  "outside": {
+   "bg": "img/c2_outside.jpg",
+   "music": "train_rain",
+   "title": "Night Express - Rear Door",
+   "exit": {
+    "scene": "corridor",
+    "label": "Leave",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "outside_intro"
+    },
+    {
+     "do": "scare",
+     "id": "thunder"
+    }
+   ],
+   "objects": [
+    {
+     "id": "rear_door",
+     "x": 2,
+     "y": 20,
+     "w": 14,
+     "h": 55,
+     "label": {
+      "my": "Open Door",
+      "en": "Open Door",
+      "ja": "Open Door"
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "door_look"
+      }
+     ]
+    },
+    {
+     "id": "ground",
+     "x": 16,
+     "y": 74,
+     "w": 40,
+     "h": 25,
+     "label": {
+      "my": "Ground Below the Step",
+      "en": "Ground Below the Step",
+      "ja": "Ground Below the Step"
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!has_note:outside_untouched",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "ground_look"
+        },
+        {
+         "do": "note",
+         "id": "outside_untouched"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "no_more"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "landslide",
+     "x": 55,
+     "y": 38,
+     "w": 44,
+     "h": 50,
+     "label": {
+      "my": "Landslide",
+      "en": "Landslide",
+      "ja": "Landslide"
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "landslide_look"
+      }
+     ]
+    }
+   ]
+  },
+  "dining": {
+   "bg": "img/c2_dining.jpg",
+   "music": "train_rain",
+   "title": "Night Express - Dining Car",
+   "exit": {
+    "scene": "corridor",
+    "label": "Leave",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "dining_intro"
+    },
+    {
+     "do": "scare",
+     "id": "thunder_soft"
+    }
+   ],
+   "objects": [
+    {
+     "id": "thiri",
+     "label": {
+      "my": "မသီရိဝင်း",
+      "en": "Ma Thiri Win",
+      "ja": "ティリ・ウィン"
+     },
+     "x": 25,
+     "y": 40,
+     "w": 10,
+     "h": 27,
+     "char": "thiri",
+     "click": [
+      {
+       "do": "menu",
+       "id": "thiri"
+      }
+     ],
+     "unlock": "know_thiri",
+     "drops": {
+      "child_photo": [
+       {
+        "do": "dialogue",
+        "id": "t_photo"
+       },
+       {
+        "do": "note",
+        "id": "thiri_nanny"
+       },
+       {
+        "do": "if",
+        "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+        "then": [
+         {
+          "do": "flag",
+          "set": "review_toast"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+          }
+         }
+        ]
+       }
+      ],
+      "clipping": [
+       {
+        "do": "if",
+        "cond": "has_note:clipping_note",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "no_reaction"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "clip_unread"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "hla",
+     "label": {
+      "my": "ဒေါ်ခင်လှ",
+      "en": "Daw Khin Hla",
+      "ja": "ダウ・キンフラ"
+     },
+     "x": 37,
+     "y": 37,
+     "w": 6,
+     "h": 17,
+     "char": "hla",
+     "click": [
+      {
+       "do": "menu",
+       "id": "hla"
+      }
+     ],
+     "drops": {
+      "handkerchief": [
+       {
+        "do": "dialogue",
+        "id": "h_hanky"
+       },
+       {
+        "do": "note",
+        "id": "hla_handkerchief"
+       },
+       {
+        "do": "if",
+        "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+        "then": [
+         {
+          "do": "flag",
+          "set": "review_toast"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+          }
+         }
+        ]
+       }
+      ],
+      "child_photo": [
+       {
+        "do": "dialogue",
+        "id": "h_photo"
+       },
+       {
+        "do": "note",
+        "id": "hla_grandmother"
+       },
+       {
+        "do": "if",
+        "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+        "then": [
+         {
+          "do": "flag",
+          "set": "review_toast"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "aungmyo",
+     "label": {
+      "my": "ဦးအောင်မျိုး",
+      "en": "U Aung Myo",
+      "ja": "ウー・アウンミョー"
+     },
+     "x": 49.5,
+     "y": 28,
+     "w": 7,
+     "h": 44,
+     "char": "aungmyo",
+     "click": [
+      {
+       "do": "menu",
+       "id": "aungmyo"
+      }
+     ],
+     "drops": {
+      "clipping": [
+       {
+        "do": "if",
+        "cond": "has_note:clipping_note",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "a_clip"
+         },
+         {
+          "do": "note",
+          "id": "aungmyo_link"
+         },
+         {
+          "do": "if",
+          "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+          "then": [
+           {
+            "do": "flag",
+            "set": "review_toast"
+           },
+           {
+            "do": "toast",
+            "text": {
+             "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+            }
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "clip_unread"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "soenaing",
+     "label": {
+      "my": "ဒေါက်တာစိုးနိုင်",
+      "en": "Dr. Soe Naing",
+      "ja": "ドクター・ソーナイン"
+     },
+     "x": 58.5,
+     "y": 37,
+     "w": 7.5,
+     "h": 14,
+     "char": "soenaing",
+     "click": [
+      {
+       "do": "menu",
+       "id": "soenaing"
+      }
+     ],
+     "unlock": "got_knife_note",
+     "drops": {
+      "pocket_watch": [
+       {
+        "do": "dialogue",
+        "id": "s_watch"
+       },
+       {
+        "do": "note",
+        "id": "doctor_time"
+       },
+       {
+        "do": "if",
+        "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+        "then": [
+         {
+          "do": "flag",
+          "set": "review_toast"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+          }
+         }
+        ]
+       }
+      ],
+      "clipping": [
+       {
+        "do": "if",
+        "cond": "has_note:clipping_note",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "s_clip"
+         },
+         {
+          "do": "note",
+          "id": "soenaing_link"
+         },
+         {
+          "do": "if",
+          "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+          "then": [
+           {
+            "do": "flag",
+            "set": "review_toast"
+           },
+           {
+            "do": "toast",
+            "text": {
+             "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+            }
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "clip_unread"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "nilar",
+     "label": {
+      "my": "ဒေါ်နီလာအေး",
+      "en": "Daw Nilar Aye",
+      "ja": "ダウ・ニラ・エー"
+     },
+     "x": 66,
+     "y": 40,
+     "w": 10,
+     "h": 26,
+     "char": "nilar",
+     "click": [
+      {
+       "do": "menu",
+       "id": "nilar"
+      }
+     ],
+     "unlock": "has_note:footprints",
+     "drops": {
+      "child_photo": [
+       {
+        "do": "dialogue",
+        "id": "n_photo"
+       },
+       {
+        "do": "note",
+        "id": "nilar_godmother"
+       },
+       {
+        "do": "if",
+        "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+        "then": [
+         {
+          "do": "flag",
+          "set": "review_toast"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+          }
+         }
+        ]
+       }
+      ],
+      "red_kimono": [
+       {
+        "do": "dialogue",
+        "id": "n_q3"
+       },
+       {
+        "do": "flag",
+        "set": "kimono_is_nilars"
+       }
+      ]
+     }
+    },
+    {
+     "id": "minthant",
+     "label": {
+      "my": "ကိုမင်းသန့်",
+      "en": "Ko Min Thant",
+      "ja": "コー・ミンタン"
+     },
+     "x": 77.5,
+     "y": 48,
+     "w": 19,
+     "h": 45,
+     "char": "minthant",
+     "click": [
+      {
+       "do": "menu",
+       "id": "minthant"
+      }
+     ],
+     "unlock": "has_note:letter_threat",
+     "drops": {
+      "clipping": [
+       {
+        "do": "if",
+        "cond": "has_note:clipping_note",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "m_clip"
+         },
+         {
+          "do": "note",
+          "id": "minthant_father"
+         },
+         {
+          "do": "if",
+          "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
+          "then": [
+           {
+            "do": "flag",
+            "set": "review_toast"
+           },
+           {
+            "do": "toast",
+            "text": {
+             "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+            }
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "clip_unread"
+         }
+        ]
+       }
+      ],
+      "child_photo": [
+       {
+        "do": "dialogue",
+        "id": "m_photo"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "guide": [
+  {
+   "text": {
+    "my": "Examine the body in the room.",
+    "en": "Examine the body in the room.",
+    "ja": "Examine the body in the room."
+   },
+   "done": "got_knife_note"
+  },
+  {
+   "text": {
+    "my": "Search the bedside table, the writing desk and the leather satchel. Read the newspaper closely: tap words to collect them, then fill in the fact.",
+    "en": "Search the bedside table, the writing desk and the leather satchel. Read the newspaper closely: tap words to collect them, then fill in the fact.",
+    "ja": "Search the bedside table, the writing desk and the leather satchel. Read the newspaper closely: tap words to collect them, then fill in the fact."
+   },
+   "done": "took_watch & took_towel & took_paper & has_note:clipping_note & took_photo"
+  },
+  {
+   "text": {
+    "my": "Inspect the muddy prints in the corridor, then look at the rear door.",
+    "en": "Inspect the muddy prints in the corridor, then look at the rear door.",
+    "ja": "Inspect the muddy prints in the corridor, then look at the rear door."
+   },
+   "done": "seen_footprints & has_note:outside_untouched"
+  },
+  {
+   "text": {
+    "my": "Question the passengers in the dining car. Ask again when you learn something new.",
+    "en": "Question the passengers in the dining car. Ask again when you learn something new.",
+    "ja": "Question the passengers in the dining car. Ask again when you learn something new."
+   },
+   "done": "all_talked"
+  },
+  {
+   "text": {
+    "my": "Daw Khin Hla mentions a red kimono. Search under the bed again.",
+    "en": "Daw Khin Hla mentions a red kimono. Search under the bed again.",
+    "ja": "Daw Khin Hla mentions a red kimono. Search under the bed again."
+   },
+   "done": "took_kimono"
+  },
+  {
+   "text": {
+    "my": "Show your evidence to the right people: the watch, the handkerchief, the clipping, the photo.",
+    "en": "Show your evidence to the right people: the watch, the handkerchief, the clipping, the photo.",
+    "ja": "Show your evidence to the right people: the watch, the handkerchief, the clipping, the photo."
+   },
+   "done": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother"
+  },
+  {
+   "text": {
+    "my": "Open your notebook and press REVIEW to start the Detective Board.",
+    "en": "Open your notebook and press REVIEW to start the Detective Board.",
+    "ja": "Open your notebook and press REVIEW to start the Detective Board."
+   },
+   "done": "detective_board_done"
+  }
+ ],
+ "reviewActs": [
+  {
+   "do": "goto",
+   "scene": "dining"
+  },
+  {
+   "do": "dialogue",
+   "id": "board_intro"
+  },
+  {
+   "do": "puzzle",
+   "id": "detective_board",
+   "then": [
+    {
+     "do": "flag",
+     "set": "detective_board_done"
+    },
+    {
+     "do": "flag",
+     "set": "completed_final_puzzle"
+    },
+    {
+     "do": "dialogue",
+     "id": "board_after"
+    },
+    {
+     "do": "scare",
+     "id": "thunder"
+    },
+    {
+     "do": "dialogue",
+     "id": "finale"
+    },
+    {
+     "do": "ending"
+    }
+   ]
+  }
+ ]
+}

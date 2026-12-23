@@ -1,0 +1,270 @@
+[
+  {
+    "id": "scene_entrance",
+    "title": {"my": "ကျောင်းဝင်ခန်း", "en": "School entrance", "ja": "学校の入口"},
+    "scope": "scene", "scene": "entrance",
+    "tiers": [
+      {"text": {"my": "ပထမဦးစွာ ကျောင်းထဲဝင်ပါ။ မိန်းကလေးသားအိမ်သာသို့ သွားရန် Go to the toilet ကိုရွေးပါ။", "en": "Begin inside the school. Choose Go to the toilet to reach the female toilet; choosing to look around takes a longer route.", "ja": "学校に入ります。『Go to the toilet』を選ぶと女子トイレへ行けます。先に学校を見て回る道もあります。"}},
+      {"text": {"my": "စုံထောက်နှင့် ရဲအရာရှိကို နှိပ်ကြည့်နိုင်သော်လည်း အဓိကအရာရှိမှတ်စုများကို ကျောင်းအတွင်းမှ ရှာဖွေပါ။", "en": "You can speak at the entrance, but the key evidence must be found inside the school.", "ja": "入口でも会話できますが、重要な証拠は学校内で探す必要があります。"}}
+    ]
+  },
+  {
+    "id": "scene_hall1",
+    "title": {"my": "၁ ထပ် အခန်းကြီး", "en": "School 1F hall", "ja": "1階ホール"},
+    "scope": "scene", "scene": "hall1",
+    "tiers": [
+      {"text": {"my": "Storage room နှင့် toilet လမ်းကိုစစ်ဆေးပါ။", "en": "Check both the storage room and the route to the toilet.", "ja": "倉庫とトイレへの通路を確認してください。"}},
+      {"text": {"my": "ပထမထပ်ရှိမှတ်စုများရှာပြီးမှ elevator ဖြင့် ဒုတိယထပ်သို့တက်ပါ။", "en": "Gather what is available on this floor before using the elevator to floor two.", "ja": "この階の手がかりを集めてから、エレベーターで2階へ上がってください。"}}
+    ]
+  },
+  {
+    "id": "scene_toilet_hall",
+    "title": {"my": "အိမ်သာလမ်း", "en": "Toilet hallway", "ja": "トイレの通路"},
+    "scope": "scene", "scene": "toilet_hall",
+    "tiers": [
+      {"text": {"my": "Female toilet ကိုဖွင့်ပါ။ Male toilet ပိတ်နေသည်။", "en": "Open the female toilet. The male toilet is locked.", "ja": "女子トイレを開きます。男子トイレは施錠されています。"}},
+      {"text": {"my": "လမ်းအဆုံး Window ကိုနှိပ်ပြီး အတွင်းပိုင်းကိုကြည့်ပါ။", "en": "At the end of the hallway, click Window View and inspect inside the window.", "ja": "通路の終わりにある Window View をクリックし、窓の中を調べてください。"}}
+    ]
+  },
+  {
+    "id": "scene_toilet_in",
+    "title": {"my": "မိန်းကလေးသားအိမ်သာ", "en": "Female toilet", "ja": "女子トイレ"},
+    "scope": "scene", "scene": "toilet_in",
+    "tiers": [
+      {"text": {"my": "Bag နှင့် stalls ကိုစစ်ဆေးပါ။ Police ကို ဆေးရုံအစီရင်ခံစာရှိလျှင် ပေးပါ။", "en": "Check the bag and stalls. If you have the medical report, give it to the police officer.", "ja": "バッグと個室を調べます。診断書を持っているなら警官へ渡してください。"}, "when": ""},
+      {"text": {"my": "Medical report ကို police ဆီပေးလျှင် ဦးခေါင်းနှင့် ဝမ်းဗိုက်ဒဏ်ရာ မှတ်စုများရမည်။", "en": "Giving the medical report to the police officer adds the head-injury and abdominal-wound notes.", "ja": "診断書を警官へ渡すと、頭部外傷と腹部の傷に関するノートが追加されます。"}, "when": "has:medical_report"}
+    ]
+  },
+  {
+    "id": "scene_bag_view",
+    "title": {"my": "အိမ်သာအိတ်", "en": "Bag", "ja": "バッグ"},
+    "scope": "scene", "scene": "bag_view",
+    "tiers": [
+      {"text": {"my": "Phone နှင့် locker key ကိုယူပါ။", "en": "Take the phone and locker key.", "ja": "電話とロッカーの鍵を取ってください。"}},
+      {"text": {"my": "နောက်ပိုင်း phone ကို body ဆီဆွဲချ၍ call log ရယူပါ။", "en": "Keep the phone; you will need to drag it onto the body to obtain the call log.", "ja": "電話は持ち帰り、後で死体へドラッグして通話記録を確認してください。"}}
+    ]
+  },
+  {
+    "id": "scene_toilet_stalls",
+    "title": {"my": "အိမ်သာခွင်များ", "en": "Toilet stalls", "ja": "個室一覧"},
+    "scope": "scene", "scene": "toilet_stalls",
+    "tiers": [
+      {"text": {"my": "တတိယခွင်သည် Stall 3 ဖြစ်သည်။ အခြားခွင်များသည် လမ်းလွဲသွားမည်။", "en": "The third stall is Stall 3. The other stalls lead to an empty stall.", "ja": "3番目の個室が Stall 3 です。他の個室は空の個室へ移動します。"}},
+      {"text": {"my": "Stall 3 ကိုသခင်ဖွင့်ပြီး body ကိုစစ်ဆေးပါ။", "en": "Choose the third stall and examine the body.", "ja": "3番目の個室を選び、死体を調べてください。"}}
+    ]
+  },
+  {
+    "id": "scene_toilet_empty",
+    "title": {"my": "လပ်သောခွင်", "en": "Empty stall", "ja": "空の個室"},
+    "scope": "scene", "scene": "toilet_empty",
+    "tiers": [
+      {"text": {"my": "ဤခွင်သည် မှားသောခွင်ဖြစ်သည်။ ပြန်သွားပြီး Stall 3 ကိုဖွင့်ပါ။", "en": "This is the wrong stall. Return to the list and open the third stall.", "ja": "この個室は違います。戻って3番目の個室を開いてください。"}},
+      {"text": {"my": "ဤခွင်တွင် မှတ်စုအသစ်မရှိပါ။", "en": "There are no new clues in this empty stall.", "ja": "空の個室には新しい手がかりはありません。"}}
+    ]
+  },
+  {
+    "id": "scene_toilet_body",
+    "title": {"my": "တတိယခွင်", "en": "Stall 3", "ja": "Stall 3"},
+    "scope": "scene", "scene": "toilet_body",
+    "tiers": [
+      {"text": {"my": "Body ကို စစ်ဆေးပြီး trash can အနားကဓားကိုရှာပါ။", "en": "Examine the body and search near the trash can for the knife.", "ja": "死体を調べ、ゴミ箱の近くでナイフを探してください。"}},
+      {"text": {"my": "Phone ကို body ဆီဆွဲချ၍ call log ရယူပါ။ Medical report ကို police ဆီပေးပါ။", "en": "Drag the phone onto the body for the call log. Give the medical report to the police officer.", "ja": "電話を死体へドラッグして通話記録を確認します。診断書は警官へ渡してください。"}},
+      {"text": {"my": "Unknown phone ရပြီးလျှင် call log ဆီဆွဲချ၍ ဖုန်းနံပါတ်တူညီမှုကိုစစ်ပါ။", "en": "If you found the unknown phone, drag it onto the call log to compare the number.", "ja": "番号不明の電話を手に入れたら、通話記録へドラッグして番号を照合してください。"}, "when": "has:call_log"}
+    ]
+  },
+  {
+    "id": "scene_storeroom",
+    "title": {"my": "Storage room", "en": "Storage room", "ja": "倉庫"},
+    "scope": "scene", "scene": "storeroom",
+    "tiers": [
+      {"text": {"my": "ပြိုလဲနေသောထိုင်ခုံကိုနှိပ်ပြီး Look closer ကိုစစ်ပါ။", "en": "Click the fallen chair and inspect it more closely.", "ja": "倒れた椅子をクリックし、詳しく調べてください。"}},
+      {"text": {"my": "ထိုင်ခုံကိုပိုစစ်ဆေးပြီး ထဲတွင်ရှိသည်ကို ယူပါ။", "en": "Inspect the chair more closely and take what is inside it.", "ja": "椅子をさらに詳しく調べ、中にあるものを取ってください。"}}
+    ]
+  },
+  {
+    "id": "scene_storeroom_zoom",
+    "title": {"my": "ထိုင်ခုံအနီး", "en": "Broken chair", "ja": "壊れた椅子"},
+    "scope": "scene", "scene": "storeroom_zoom",
+    "tiers": [
+      {"text": {"my": "Wallet ကိုယူပါ။ Broken chair အစအနများကိုကြည့်ပါ။", "en": "Take the wallet. Look at what is broken on the chair.", "ja": "財布を取り、椅子のどの部分が壊れているか確認してください。"}},
+      {"text": {"my": "ပြတင်းပေါက်အနားက metal rod ရှိလျှင် chair ဆီဆွဲချ၍ storage_doubt မှတ်စုရယူပါ။", "en": "If you have the metal rod from the window, drag it onto the chair for the storage-room connection.", "ja": "窓から見つけた金属棒を椅子へドラッグし、倉庫とのつながりを確認してください。"}, "when": "has:iron_stick"}
+    ]
+  },
+  {
+    "id": "scene_window",
+    "title": {"my": "ပြတင်းပေါက်", "en": "Window", "ja": "窓"},
+    "scope": "scene", "scene": "window",
+    "tiers": [
+      {"text": {"my": "ပြတင်းပေါက်ဘေးမှ metal rod ကိုယူပါ။", "en": "Take the metal rod from the window sill.", "ja": "窓辺にある金属棒を取ってください。"}},
+      {"text": {"my": "Rod ကို storage room ထဲက broken chair နှင့် တိုက်စစ်ပါ။", "en": "Compare the rod with the broken chair in the storage room.", "ja": "金属棒を倉庫の壊れた椅子と照合してください。"}}
+    ]
+  },
+  {
+    "id": "scene_hall2",
+    "title": {"my": "ဒုတိယထပ်", "en": "School 2F hall", "ja": "2階ホール"},
+    "scope": "scene", "scene": "hall2",
+    "tiers": [
+      {"text": {"my": "Classroom၊ office နှင့် locker room တို့ရှိသည်။", "en": "Choose the classroom, school office, or locker room.", "ja": "教室、職員室、ロッカールームを選べます。"}},
+      {"text": {"my": "Knife ရှိလျှင် office သို့။ Photo evidence လိုလျှင် lockers သို့။ Classroom တွင် witness များနှင့် Detective Board ရှိသည်။", "en": "Take a knife to the office. Visit lockers for another clue. In the classroom, interview witnesses and use the Detective Board.", "ja": "ナイフは職員室へ。ロッカーでは別の証拠を探します。教室では証人への取り調べと Detective Board を行います。"}}
+    ]
+  },
+  {
+    "id": "scene_locker_room",
+    "title": {"my": "Locker room", "en": "Locker room", "ja": "ロッカールーム"},
+    "scope": "scene", "scene": "locker_room",
+    "tiers": [
+      {"text": {"my": "Left lockers သို့သွားပါ။ Right lockers ပိတ်နေသည်။", "en": "Use the lockers on the left. The right lockers are locked.", "ja": "左側のロッカーを使ってください。右側は施錠されています。"}},
+      {"text": {"my": "Locker key ရှိလျှင် puzzle ဖြေပြီး Phyo's locker ဖွင့်ပါ။", "en": "If you have the locker key, solve the key puzzle and open Phyo's locker.", "ja": "ロッカーの鍵を持っているなら、パズルを解いて Phyo のロッカーを開きます。"}, "when": "has:locker_key"}
+    ]
+  },
+  {
+    "id": "scene_locker_row",
+    "title": {"my": "Lockers", "en": "Lockers", "ja": "ロッカー列"},
+    "scope": "scene", "scene": "locker_row",
+    "tiers": [
+      {"text": {"my": "Phyo's locker ကို locker key နဲ့ဖွင့်ရန် key puzzle လိုသည်။", "en": "Phyo's locker needs the locker key puzzle first.", "ja": "Phyo のロッカーには、まず鍵パズルで鍵を開ける必要があります。"}},
+      {"text": {"my": "Key puzzle ဖွင့်လျှင် လက်ရှိလမ်းညွှန်ချက်အတိုင်း key ကိုထိုးသွင်းပြီး ညာဘက်လှည့်ပါ။", "en": "When the puzzle opens, insert the key and drag right to turn it, following the on-screen instructions.", "ja": "パズルが開いたら鍵を差し込み、画面の案内に従って右へドラッグして回します。"}, "when": "has:locker_key"}
+    ]
+  },
+  {
+    "id": "scene_locker_open",
+    "title": {"my": "Phyo's locker", "en": "Phyo's locker", "ja": "Phyo のロッカー"},
+    "scope": "scene", "scene": "locker_open",
+    "tiers": [
+      {"text": {"my": "Photo ကိုယူပါ။ ကျန်ပစ္စည်းများ သာမန်အရာရှိမှတ်စုမပေးပါ။", "en": "Take the photo. The pencil case and school books do not add evidence.", "ja": "写真を取ってください。筆箱と教科書には新しい証拠はありません。"}},
+      {"text": {"my": "Photo ကို classroom တွင် Aye ဆီဆွဲချပါ။", "en": "Back in the classroom, drag the photo onto Aye.", "ja": "教室へ戻り、写真を Aye へドラッグしてください。"}, "when": "has:photo"}
+    ]
+  },
+  {
+    "id": "scene_office",
+    "title": {"my": "School office", "en": "School office", "ja": "職員室"},
+    "scope": "scene", "scene": "office",
+    "tiers": [
+      {"text": {"my": "Zin Paing ကိုနှိပ်ပြီး မေးမြန်းပါ။", "en": "Speak with Zin Paing (Headmaster).", "ja": "Zin Paing（校長）に話しかけてください。"}},
+      {"text": {"my": "Knife ရှိလျှင် headmaster ဆီဆွဲချ၍ n_knife မှတ်စုရယူပါ။", "en": "If you have the knife, drag it onto the headmaster to learn who borrowed it.", "ja": "ナイフを持っているなら校長へドラッグし、誰が借りたのか確認してください。"}, "when": "has:knife"}
+    ]
+  },
+  {
+    "id": "scene_classroom",
+    "title": {"my": "Classroom", "en": "Classroom", "ja": "教室"},
+    "scope": "scene", "scene": "classroom",
+    "tiers": [
+      {"text": {"my": "Aye၊ Hein၊ Jue၊ Nang Khin၊ Kaung Khant Kyaw နှင့် Thet Paing Min တို့ကို မေးမြန်းပါ။", "en": "Interview Aye, Hein, Jue, Nang Khin, Kaung Khant Kyaw, and Thet Paing Min.", "ja": "Aye、Hein、Jue、Nang Khin、Kaung Khant Kyaw、Thet Paing Min に話を聞いてください。"}},
+      {"text": {"my": "Photo ကို Aye ဆီ၊ wallet ကို Thet ဆီ ဆွဲချပါ။ မေးနိုင်သောမေးခွန်းများအားလုံးကို မေးပါ။", "en": "Drag photo onto Aye and wallet onto Thet. Ask every currently available question.", "ja": "写真を Aye、財布を Thet へドラッグします。現在選べる質問はすべて尋ねてください。"}, "when": "has:photo & has:wallet"}
+    ]
+  },
+  {
+    "id": "scene_classroom_major",
+    "title": {"my": "Detective Board", "en": "Detective Board", "ja": "探偵ボード"},
+    "scope": "scene", "scene": "classroom", "when": "has_note:translator & !detective_board_done",
+    "tiers": [
+      {"text": {"my": "Detective ကိုနှိပ်ပြီး German letter clue ရရှိပြီဖြစ်သည်။ Board လိုအပ်သည်။", "en": "Click Detective. The German-letter clue has unlocked the Detective Board.", "ja": "Detective をクリックしてください。ドイツ語の手紙の手がかりでボードが解放されました。"}},
+      {"text": {"my": "လိုအပ်သောမှတ်စုများကို အမှားအယွင်းမချန်ဘဲ လိုအပ်သည်အလိုက် ဖြေပါ။", "en": "Place only the required notes for the current question; incorrect combinations reset after the prompt.", "ja": "現在の問題に必要なノートだけを置いてください。誤った組み合わせは表示後にリセットされます。"}}
+    ]
+  },
+  {
+    "id": "scene_classroom_done",
+    "title": {"my": "Final review", "en": "Final review", "ja": "最終レビュー"},
+    "scope": "scene", "scene": "classroom", "when": "detective_board_done",
+    "tiers": [
+      {"text": {"my": "Detective Board လေးပုဒ်လုံးပြီးပါပြီ။ Classroom Kaung ကိုနှိပ်ပြီး confession ကြည့်ပါ။", "en": "All four board questions are complete. Click Kaung in the classroom to hear his confession.", "ja": "4つの問題が完了しました。教室の Kaung をクリックして供述を聞いてください。"}},
+      {"text": {"my": "ဤ classroom scene တွင် Kaung ကိုနှိပ်လျှင် confession ပြီး ending မဖြစ်သေးဘဲ review major hint flow ပြီးသားဖြစ်သည်။", "en": "Clicking Kaung here hears the confession; the separate final-review route may already have been completed.", "ja": "ここで Kaung を押すと供述を聞けます。別の最終レビュー経路が完了済みの場合もあります。"}}
+    ]
+  },
+  {
+    "id": "scene_after_puzzle",
+    "title": {"my": "Final classroom", "en": "Final classroom", "ja": "最終教室"},
+    "scope": "scene", "scene": "after_puzzle",
+    "tiers": [
+      {"text": {"my": "Final review ပြီးပြီ။ Kaung Khant Kyaw ကိုနှိပ်၍ k_board confession ကြည့်ပါ။", "en": "Final review is complete. Click Kaung Khant Kyaw to hear his confession.", "ja": "最終レビューが完了しました。Kaung Khant Kyaw をクリックして供述を聞いてください。"}},
+      {"text": {"my": "Confession ပြီးလျှင် Kaung Khant Kyaw was Panda. Case closed.", "en": "After his confession, the conclusion is Kaung Khant Kyaw was Panda. The case can then close.", "ja": "供述の後、結論は Kaung Khant Kyaw was Panda。その後事件を終えられます。"}}
+    ]
+  },
+
+  {
+    "id": "puzzle_key_overview",
+    "title": {"my": "Locker key puzzle", "en": "Locker key puzzle", "ja": "ロッカーの鍵パズル"},
+    "scope": "puzzle_key",
+    "tiers": [
+      {"text": {"my": "ပထမဆုံး key ကိုထိုးသွင်းရန် သော့ပုံအပေါ်နှိပ်ပါ။", "en": "Click the key to insert it into the lock.", "ja": "鍵の絵をクリックして、鍵を鍵穴へ差し込みます。"}},
+      {"text": {"my": "Key insertion ပြီးပါက key ကို ညာဘက်ဆွဲ၍ လှည့်ပါ။", "en": "After insertion, drag to the right to turn the key.", "ja": "差し込んだら右へドラッグして鍵を回します。"}},
+      {"text": {"my": "Frame နောက်ဆုံးရောက်ပါက locker unlocked ဖြစ်သည်။", "en": "Continue dragging right until the final frame appears; the locker is then unlocked.", "ja": "最後の画像が表示されるまで右へドラッグすると、ロッカーが開きます。"}}
+    ]
+  },
+  {
+    "id": "puzzle_language_overview",
+    "title": {"my": "German message puzzle", "en": "German message puzzle", "ja": "ドイツ語メッセージパズル"},
+    "scope": "puzzle_language",
+    "tiers": [
+      {"text": {"my": "ပထမအဆင့်တွင် \"Ich liebe dich\" ရေးထားသော message ၏ဘာသာစကားကိုရွေးပါ။", "en": "At step one, identify which language the message \"Ich liebe dich\" is in.", "ja": "第1段階では、『Ich liebe dich』と書かれたメッセージの言語を選びます。"}},
+      {"text": {"my": "Message သည် German ဖြစ်သည်။", "en": "The message is in German.", "ja": "このメッセージはドイツ語です。"}},
+      {"text": {"my": "ဒုတိယအဆင့် German word တစ်လုံးချင်းစီကို အဓိပ္ပါယ်တွဲပါ။", "en": "At step two, match each German word with its meaning.", "ja": "第2段階では、ドイツ語の単語をそれぞれ意味と対応させます。"}}
+    ]
+  },
+  {
+    "id": "puzzle_language_answer",
+    "title": {"my": "Translation", "en": "Translation", "ja": "翻訳"},
+    "scope": "puzzle_language",
+    "tiers": [
+      {"text": {"my": "German words သုံးလုံးကို ကိုက်ညီသော meaning တွဲပါ။", "en": "Pair the three German words with the correct meanings.", "ja": "3つのドイツ語単語を正しい意味と対応させます。"}},
+      {"text": {"my": "Ich = I၊ liebe = love၊ dich = you။", "en": "Ich = I, liebe = love, dich = you.", "ja": "Ich = I、liebe = love、dich = you。"}},
+      {"text": {"my": "\"Ich liebe dich\" = \"I love you\"။", "en": "\"Ich liebe dich\" means \"I love you.\"", "ja": "『Ich liebe dich』は『I love you』の意味です。"}}
+    ]
+  },
+
+  {
+    "id": "board_q1_how_kaung_got_knife",
+    "title": {"my": "Q1 knife", "en": "Q1: knife", "ja": "Q1 ナイフ"},
+    "scope": "detective_board_q1_how_kaung_got_knife",
+    "tiers": [
+      {"text": {"my": "ဤမေးခွန်းတွင် ဓားရှင်းပြစရာမဟုတ်ဘဲ ဓားပိုင်ဆိုင်မှု/ရရှိနိုင်သောလမ်းကိုကြည့်ပါ။", "en": "Focus on who had access to the knife, not only who found it.", "ja": "誰がナイフを見つけたかだけでなく、誰が使えたかに注目してください。"}},
+      {"text": {"my": "n_knife က Nang Khin ခေးထားသောဓားဟုပြောသည်။", "en": "n_knife says Nang Khin borrowed the knife found near the body.", "ja": "n_knife は、現場近くで見つかったナイフが Nang Khin の借り物だと述べています。"}, "when": "has_note:n_knife"},
+      {"text": {"my": "n_other က Kaung Khant Kyaw ဓားယူသွားဖို့အခွင့်ရှိသည်ဟုပြောသည်။", "en": "n_other says Kaung Khant Kyaw had an opportunity to take it.", "ja": "n_other は、Kaung Khant Kyaw にそのナイフを取る機会があったと述べています。"}, "when": "has_note:n_other"},
+      {"text": {"my": "လိုအပ်သောပေါင်းစပ်ချက်မှာ n_knife + n_other။ အခြားမှတ်စုများ မထည့်ပါနှင့်။", "en": "The required combination is n_knife + n_other; add no unrelated notes.", "ja": "必要な組み合わせは n_knife + n_other。無関係なノートは置かないでください。"}, "when": "has_note:n_knife & has_note:n_other"}
+    ]
+  },
+  {
+    "id": "board_q2_why_metal_rod_near_window",
+    "title": {"my": "Q2 rod", "en": "Q2: rod", "ja": "Q2 金属棒"},
+    "scope": "detective_board_q2_why_metal_rod_near_window",
+    "tiers": [
+      {"text": {"my": "Window ဘေး metal rod နှင့် storage room ထိုင်ခုံကို တိုက်စစ်ပါ။", "en": "Compare the rod at the window with the chair in the storage room.", "ja": "窓の金属棒と倉庫の椅子を照合してください。"}},
+      {"text": {"my": "storage_doubt က rod သည် storage room broken chair နဲ့ဆက်စပ်သည်ဟုဖော်ပြသည်။", "en": "storage_doubt connects the rod with a broken chair in the storage room.", "ja": "storage_doubt は、金属棒が倉庫の壊れた椅子と関係することを示します。"}, "when": "has_note:storage_doubt"},
+      {"text": {"my": "h_wallet က Hein wallet တွေ့သည်။ h_k_encounter က Hein ပြန်လာစဉ် K ကိုတွေ့သည်ဟုပြောသည်။", "en": "h_wallet records Hein's wallet; h_k_encounter says Hein saw K on leaving.", "ja": "h_wallet は Hein の財布、h_k_encounter は Hein が出て行く際に K を見たことを示します。"}, "when": "has_note:h_wallet & has_note:h_k_encounter"},
+      {"text": {"my": "လိုအပ်သောပေါင်းစပ်ချက်မှာ storage_doubt + h_wallet + h_k_encounter။ ဘယ်သူရွှေ့သလဲဆိုတာမသေချာဘဲ သက်သေမလုံးဝထပ်ပါ။", "en": "Required: storage_doubt + h_wallet + h_k_encounter. Keep the question of who moved the rod appropriately cautious.", "ja": "必要な組み合わせは storage_doubt + h_wallet + h_k_encounter。誰が動かしたかは過度に断定しないでください。"}, "when": "has_note:storage_doubt & has_note:h_wallet & has_note:h_k_encounter"}
+    ]
+  },
+  {
+    "id": "board_q3_why_k_lied_leaving_early",
+    "title": {"my": "Q3 early", "en": "Q3: early leaving", "ja": "Q3 早退"},
+    "scope": "detective_board_q3_why_k_lied_leaving_early",
+    "tiers": [
+      {"text": {"my": "Kaung အိမ်ပြန်လို့အစောလို့လိမ်သနည်း မေးခွန်းတွင် သူကျောင်းရှိရာ အထောက်အထားတွေ့ပါ။", "en": "Find what contradicts Kaung's claim that he had already left school.", "ja": "Kaung の『早退した』という言葉に反する証拠を探してください。"}},
+      {"text": {"my": "t_k_unsure က Thet Paing Min သည် K ထွက်ချိန်မသေချာကြောင်းပြောသည်။", "en": "t_k_unsure records Thet Paing Min saying Kaung's departure time is uncertain.", "ja": "t_k_unsure は、Thet Paing Min が Kaung の退出時間を知らないと言っていることを示します。"}, "when": "has_note:t_k_unsure"},
+      {"text": {"my": "k_not_home က Kaung အိမ်ပြန်လို့အစောမဟုတ်ကြောင်း၊ h_k_encounter က Hein K ကိုတွေ့ကြောင်းဖြစ်သည်။", "en": "k_not_home contradicts leaving early; h_k_encounter places Kaung at school.", "ja": "k_not_home は早退に反し、h_k_encounter は Kaung が学校にいたことを示します。"}, "when": "has_note:k_not_home"},
+      {"text": {"my": "လိုအပ်သောပေါင်းစပ်ချက်မှာ t_k_unsure + k_not_home + h_k_encounter။ ဤအရာက လုပ်ခဲ့သူအနေနဲ့ မလုံးဝထိုးသက်သေမပြသေးပါ။", "en": "Required: t_k_unsure + k_not_home + h_k_encounter. These disprove leaving early; they don't alone conclude he committed murder.", "ja": "必要な組み合わせは t_k_unsure + k_not_home + h_k_encounter。早退の虚偽は示しても、これだけで殺人を結論付けないでください。"}, "when": "has_note:t_k_unsure & has_note:k_not_home & has_note:h_k_encounter"}
+    ]
+  },
+  {
+    "id": "board_q4_who_is_panda",
+    "title": {"my": "Q4 Panda", "en": "Q4: Panda", "ja": "Q4 Panda"},
+    "scope": "detective_board_q4_who_is_panda",
+    "tiers": [
+      {"text": {"my": "Panda ဆိုသည်မှာ မသိသောဖုန်းနံပါတ်မဟုတ်ဘဲ လူတစ်ဦးကို ဆက်စပ်မည်ဖြစ်သည်။", "en": "Panda is not just an unknown number; clues are converging on a person.", "ja": "Panda は単なる知らない番号ではなく、一人の人物へ絞り込めます。"}},
+      {"text": {"my": "call_log + unknown_phone က Panda last call နှင့် Jue threatened phone number တူညီသည်ဟုပြသသည်။", "en": "call_log + unknown_phone match Panda's last call with the number used to threaten Jue.", "ja": "call_log + unknown_phone は、Panda の最後の発信番号と Jue を脅した番号が一致することを示します。"}, "when": "has_note:call_log & has_note:unknown_phone"},
+      {"text": {"my": "j_threat + j_k_conversation က Jue threat + Kaung-Jue conversation ဆက်စပ်သည်။", "en": "j_threat + j_k_conversation connect the threat with Kaung Khant Kyaw's conversation with Jue.", "ja": "j_threat + j_k_conversation は、脅迫と Kaung Khant Kyaw と Jue の会話を結びつけます。"}, "when": "has_note:j_threat & has_note:j_k_conversation"},
+      {"text": {"my": "nickname + translator က Phyo Kaung ကို Panda လို့ခေါ်သည်၊ Kaung German message translation လုပ်နိုင်သည်၊ အခြား German clue တွေနှင့်ဆက်သည်။ လိုအပ်သော ids ခြောက်ခုလုံးပါစေ။", "en": "nickname + translator add Phyo's name for Kaung and Kaung's German connection; include all six required ids.", "ja": "nickname + translator は Phyo が Kaung を Panda と呼んだこととドイツ語のつながりを加えます。6つすべての id を揃えてください。"}, "when": "has_note:nickname & has_note:translator"},
+      {"text": {"my": "Correct conclusion: Kaung Khant Kyaw was Panda. ဤအရာသည် Panda ဖြစ်သည်ဟုဖြေပြီး လုပ်ခဲ့သူအနေနဲ့ မလုံးဝထပ်ပိုမပြုပါ။", "en": "Correct conclusion: Kaung Khant Kyaw was Panda. This identifies Panda; don't overstate beyond what the clues show.", "ja": "正しい結論：Kaung Khant Kyaw was Panda。Panda の正体を示しますが、証拠以上のことは断定しません。"}, "when": "has_note:call_log & has_note:unknown_phone & has_note:j_threat & has_note:j_k_conversation & has_note:nickname & has_note:translator"}
+    ]
+  },
+
+  {
+    "id": "case_detective_recap",
+    "title": {"my": "Detective recap", "en": "Detective recap", "ja": "推理のまとめ"},
+    "scope": "case", "when": "detective_board_done & !case_done",
+    "tiers": [
+      {"text": {"my": "Panda = Kaung Khant Kyaw၊ Phyo Kaung ကို Panda လို့ခေါ်ခဲ့သည်၊ phone + Jue + Kaung + German clues ဆက်သည်။", "en": "Panda = Kaung Khant Kyaw. Phyo called him Panda; phone, Jue, Kaung, and German-letter clues converge.", "ja": "Panda = Kaung Khant Kyaw。Phyo は Kaung を Panda と呼び、電話・Jue・Kaung・ドイツ語の手紙の手がかりが一致します。"}},
+      {"text": {"my": "Q4 clues သည် Panda ဖြစ်သူကို ဖော်ပြသည်။ Kaung confession / k_board မှ နောက်ပိုင်း case facts ဖတ်ပါ။", "en": "The board identifies Panda; read Kaung's separate confession for the case facts it actually states.", "ja": "ボードは Panda の正体を示します。事件の詳細は Kaung の別の供述を確認してください。"}}
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "case1",
+    "number": 1,
+    "file": "/story/case1.json",
+    "title": "The Whisper Path",
+    "description": "A student has been found dead in the school toilet. Search the school, collect evidence and question everyone.",
+    "available": true,
+    "killerName": "Kaung Khant Kyaw",
+    "killerAsset": "chars/face_kaung.png",
+    "killerAlias": "ALSO KNOWN AS [PANDA]",
+    "finalWords": "At last, the truth has come to light. Behind the lies, the threats, and the carefully arranged clues was Kaung Khant Kyaw - the one responsible for this crime.\nThe mystery is solved. But the consequences of his actions will remain."
+  },
+  {
+    "id": "case2",
+    "number": 2,
+    "file": "/story/case2.json",
+    "title": "Night Express",
+    "description": "A businessman is stabbed on a night train trapped by a landslide. Search his compartment and satchel, question six passengers again and again, and use your evidence to break their stories.",
+    "available": true,
+    "finalWords": "Six passengers. Twelve wounds. A watch that lied about the time.\nThe court never gave Mya Mya justice, so they gave it themselves. The storm is fading, and dawn is coming.",
+    "killerName": "The Six Passengers",
+    "killerAsset": "chars/c2_face_all.png",
+    "killerAlias": "A JURY OF SIX - TWELVE WOUNDS"
+  },
+  {
+    "id": "case3",
+    "number": 3,
+    "file": "/story/case3.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case4",
+    "number": 4,
+    "file": "/story/case4.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case5",
+    "number": 5,
+    "file": "/story/case5.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case6",
+    "number": 6,
+    "file": "/story/case6.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case7",
+    "number": 7,
+    "file": "/story/case7.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case8",
+    "number": 8,
+    "file": "/story/case8.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case9",
+    "number": 9,
+    "file": "/story/case9.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case10",
+    "number": 10,
+    "file": "/story/case10.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case11",
+    "number": 11,
+    "file": "/story/case11.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  },
+  {
+    "id": "case12",
+    "number": 12,
+    "file": "/story/case12.json",
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false
+  }
+]
