@@ -1,0 +1,354 @@
+[
+ {
+  "id": "c2_room",
+  "title": {
+   "my": "Compartment 7",
+   "en": "Compartment 7",
+   "ja": "7号客室"
+  },
+  "scope": "scene",
+  "scene": "room",
+  "tiers": [
+   {
+    "text": {
+     "my": "Examine the body first, then the bedside table, the writing desk and the leather satchel by the bed.",
+     "en": "Examine the body first, then the bedside table, the writing desk and the leather satchel by the bed.",
+     "ja": "まず遺体、次にナイトテーブル、書き物机、ベッド脇の革のカバンを調べよう。"
+    }
+   },
+   {
+    "text": {
+     "my": "Some places stay closed until you know more. Come back after you have talked to the passengers.",
+     "en": "Some places stay closed until you know more. Come back after you have talked to the passengers.",
+     "ja": "Some places stay closed until you know more. Come back after you have talked to the passengers."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_body",
+  "title": {
+   "my": "The victim",
+   "en": "The victim",
+   "ja": "被害者"
+  },
+  "scope": "scene",
+  "scene": "room_body",
+  "tiers": [
+   {
+    "text": {
+     "my": "Look at the wounds and the watch. When did the victim really die?",
+     "en": "Look at the wounds and the watch. When did the victim really die?",
+     "ja": "傷と腕時計を見よう。被害者は本当はいつ死んだ？"
+    }
+   },
+   {
+    "text": {
+     "my": "The watch stopped at a time that does not match the doctor's report. Take both notes.",
+     "en": "The watch stopped at a time that does not match the doctor's report. Take both notes.",
+     "ja": "The watch stopped at a time that does not match the doctor's report. Take both notes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_bedside",
+  "title": {
+   "my": "Bedside table",
+   "en": "Bedside table",
+   "ja": "ナイトテーブル"
+  },
+  "scope": "scene",
+  "scene": "bedside",
+  "tiers": [
+   {
+    "text": {
+     "my": "Open the drawers and read everything you find.",
+     "en": "Open the drawers and read everything you find.",
+     "ja": "Open the drawers and read everything you find."
+    }
+   },
+   {
+    "text": {
+     "my": "A threat letter and a stopped clock tell their own story.",
+     "en": "A threat letter and a stopped clock tell their own story.",
+     "ja": "A threat letter and a stopped clock tell their own story."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_desk",
+  "title": {
+   "my": "Writing desk",
+   "en": "Writing desk",
+   "ja": "書き物机"
+  },
+  "scope": "scene",
+  "scene": "desk",
+  "tiers": [
+   {
+    "text": {
+     "my": "Check the papers on the desk carefully.",
+     "en": "Check the papers on the desk carefully.",
+     "ja": "Check the papers on the desk carefully."
+    }
+   },
+   {
+    "text": {
+     "my": "Look for a name that appears more than once.",
+     "en": "Look for a name that appears more than once.",
+     "ja": "Look for a name that appears more than once."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_under",
+  "title": {
+   "my": "Under the bed",
+   "en": "Under the bed",
+   "ja": "ベッドの下"
+  },
+  "scope": "scene",
+  "scene": "under_bed",
+  "tiers": [
+   {
+    "text": {
+     "my": "The space under the bed opens when someone mentions a red kimono.",
+     "en": "The space under the bed opens when someone mentions a red kimono.",
+     "ja": "The space under the bed opens when someone mentions a red kimono."
+    }
+   },
+   {
+    "text": {
+     "my": "Take the kimono and compare it with what the passengers say.",
+     "en": "Take the kimono and compare it with what the passengers say.",
+     "ja": "Take the kimono and compare it with what the passengers say."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_bag",
+  "title": {
+   "my": "The leather satchel",
+   "en": "The leather satchel",
+   "ja": "革のカバン"
+  },
+  "scope": "scene",
+  "scene": "bag_view",
+  "tiers": [
+   {
+    "text": {
+     "my": "Open the satchel and take the newspaper clipping and the photo.",
+     "en": "Open the satchel and take the newspaper clipping and the photo.",
+     "ja": "カバンを開けて新聞の切り抜きと写真を取ろう。"
+    }
+   },
+   {
+    "text": {
+     "my": "Inspect the newspaper: tap the UNDERLINED words to collect them. The word bank holds exactly 9 words, the same as the blanks in the fact sentence.",
+     "en": "Inspect the newspaper: tap the UNDERLINED words to collect them. The word bank holds exactly 9 words, the same as the blanks in the fact sentence.",
+     "ja": "新聞を調べて下線の言葉をタップして集めよう。単語バンクは文の空欄と同じ9語まで。"
+    }
+   },
+   {
+    "text": {
+     "my": "Some underlined words are decoys: look-alike numbers and verbs (seven/six, freed/free). Mya and Mya are two separate words. Drag each word into its blank, then press Check.",
+     "en": "Some underlined words are decoys: look-alike numbers and verbs (seven/six, freed/free). Mya and Mya are two separate words. Drag each word into its blank, then press Check.",
+     "ja": "Some underlined words are decoys: look-alike numbers and verbs (seven/six, freed/free). Mya and Mya are two separate words. Drag each word into its blank, then press Check."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_corridor",
+  "title": {
+   "my": "The corridor",
+   "en": "The corridor",
+   "ja": "廊下"
+  },
+  "scope": "scene",
+  "scene": "corridor",
+  "tiers": [
+   {
+    "text": {
+     "my": "Tap the muddy footprints painted on the floor, then look at the rear door.",
+     "en": "Tap the muddy footprints painted on the floor, then look at the rear door.",
+     "ja": "Tap the muddy footprints painted on the floor, then look at the rear door."
+    }
+   },
+   {
+    "text": {
+     "my": "The prints only come in. Nothing goes out.",
+     "en": "The prints only come in. Nothing goes out.",
+     "ja": "The prints only come in. Nothing goes out."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_outside",
+  "title": {
+   "my": "Outside the train",
+   "en": "Outside the train",
+   "ja": "列車の外"
+  },
+  "scope": "scene",
+  "scene": "outside",
+  "tiers": [
+   {
+    "text": {
+     "my": "Look at the ground and the landslide.",
+     "en": "Look at the ground and the landslide.",
+     "ja": "Look at the ground and the landslide."
+    }
+   },
+   {
+    "text": {
+     "my": "The snow and mud outside are untouched. Nobody left the train.",
+     "en": "The snow and mud outside are untouched. Nobody left the train.",
+     "ja": "The snow and mud outside are untouched. Nobody left the train."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_dining",
+  "title": {
+   "my": "Dining car",
+   "en": "Dining car",
+   "ja": "食堂車"
+  },
+  "scope": "scene",
+  "scene": "dining",
+  "tiers": [
+   {
+    "text": {
+     "my": "Question each passenger. Ask again when you learn something new: some questions only appear after you show evidence to that passenger.",
+     "en": "Question each passenger. Ask again when you learn something new: some questions only appear after you show evidence to that passenger.",
+     "ja": "乗客全員に質問しよう。新しい手がかりが見つかったら、もう一度聞こう。"
+    }
+   },
+   {
+    "text": {
+     "my": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it.",
+     "en": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it.",
+     "ja": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it."
+    }
+   },
+   {
+    "text": {
+     "my": "Daw Khin Hla, Thiri, Nilar, Min Thant, Soe Naing and Aung Myo each hide a link to the Armstrong case. When your notebook is complete, open it and press REVIEW.",
+     "en": "Daw Khin Hla, Thiri, Nilar, Min Thant, Soe Naing and Aung Myo each hide a link to the Armstrong case. When your notebook is complete, open it and press REVIEW.",
+     "ja": "Daw Khin Hla, Thiri, Nilar, Min Thant, Soe Naing and Aung Myo each hide a link to the Armstrong case. When your notebook is complete, open it and press REVIEW."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_puzzle_newspaper",
+  "title": {
+   "my": "Newspaper puzzle",
+   "en": "Newspaper puzzle",
+   "ja": "新聞パズル"
+  },
+  "scope": "puzzle_newspaper",
+  "tiers": [
+   {
+    "text": {
+     "my": "Underlined words can be collected. You can collect only 9: choose carefully.",
+     "en": "Underlined words can be collected. You can collect only 9: choose carefully.",
+     "ja": "下線の言葉だけ集められる。集められるのは9語まで。"
+    }
+   },
+   {
+    "text": {
+     "my": "The sentence says who did what to whom, and how old she was.",
+     "en": "The sentence says who did what to whom, and how old she was.",
+     "ja": "The sentence says who did what to whom, and how old she was."
+    }
+   },
+   {
+    "text": {
+     "my": "Kyaw Zin, kidnapped, Mya Mya Thein, six, court, free.",
+     "en": "Kyaw Zin, kidnapped, Mya Mya Thein, six, court, free.",
+     "ja": "Kyaw Zin, kidnapped, Mya Mya Thein, six, court, free."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_b1",
+  "title": {
+   "my": "Q1 the watch",
+   "en": "Q1 the watch",
+   "ja": "Q1 腕時計"
+  },
+  "scope": "detective_board_q1_watch_1_15",
+  "tiers": [
+   {
+    "text": {
+     "my": "Combine the time on the watch with the doctor's estimate.",
+     "en": "Combine the time on the watch with the doctor's estimate.",
+     "ja": "Combine the time on the watch with the doctor's estimate."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_b2",
+  "title": {
+   "my": "Q2 no intruder",
+   "en": "Q2 no intruder",
+   "ja": "Q2 侵入者なし"
+  },
+  "scope": "detective_board_q2_no_intruder",
+  "tiers": [
+   {
+    "text": {
+     "my": "Think about the footprints and the untouched snow outside.",
+     "en": "Think about the footprints and the untouched snow outside.",
+     "ja": "Think about the footprints and the untouched snow outside."
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_b3",
+  "title": {
+   "my": "Q3 woman in red",
+   "en": "Q3 woman in red",
+   "ja": "Q3 赤い服の女"
+  },
+  "scope": "detective_board_q3_woman_in_red",
+  "tiers": [
+   {
+    "text": {
+     "my": "Which passenger owns the kimono and the handkerchief?",
+     "en": "Which passenger owns the kimono and the handkerchief?",
+     "ja": "Which passenger owns the kimono and the handkerchief?"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2_b4",
+  "title": {
+   "my": "Q4 who killed",
+   "en": "Q4 who killed",
+   "ja": "Q4 犯人"
+  },
+  "scope": "detective_board_q4_who_killed",
+  "tiers": [
+   {
+    "text": {
+     "my": "Everyone in the dining car is connected to the kidnapped child. Use the clipping.",
+     "en": "Everyone in the dining car is connected to the kidnapped child. Use the clipping.",
+     "ja": "Everyone in the dining car is connected to the kidnapped child. Use the clipping."
+    }
+   }
+  ]
+ }
+]
