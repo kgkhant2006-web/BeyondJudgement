@@ -80,10 +80,12 @@ public final class DetectiveBoardScreen extends Screen {
     private final Runnable onBack;
     private Button hintsButton;
     private Button backButton;
+    private Button presentButton;
     private final List<Slot> slots=new ArrayList<>(); private final List<Placement> placed=new ArrayList<>();
+    private final Set<String> ruledOut=new LinkedHashSet<>(); private final Set<String> pendingUnsupported=new LinkedHashSet<>();
     private final List<BoardQuestion> questions=new ArrayList<>(); private int questionIndex;
-    private final Label status=new Label(); private final Button undo=new Button("Undo"); private VBox sourceRows;
-    private Label questionLabel; private Pane pane; private VBox notebookSide; private Canvas stringCanvas;
+    private final Label status=new Label(); private final Button undo=new Button("Undo"); private VBox sourceRows; private VBox ruledOutRows; private Label ruledOutTitle; private ScrollPane ruledOutScroll;
+    private Label questionLabel; private Label attemptLabel; private Pane pane; private VBox notebookSide; private Canvas stringCanvas;
     private Phase phase=Phase.PLAYING; private javafx.animation.Animation activeAnimation; private PauseTransition feedbackTimer; private boolean feedbackError; private StackPane boardPopup;
 
     public DetectiveBoardScreen(Story story,GameState st,Runnable onSolved){ this(story,st,onSolved,() -> { }, null, null); }
@@ -124,14 +126,19 @@ public final class DetectiveBoardScreen extends Screen {
 
         questionLabel=new Label();questionLabel.setFont(Fx.text(lang(),30));questionLabel.setTextFill(Color.web("#f1e8cc"));questionLabel.setStyle("-fx-background-color: rgba(20,14,8,0.72); -fx-padding: 10 18 10 18; -fx-background-radius: 6; -fx-border-radius: 6;");questionLabel.setWrapText(true);questionLabel.setMaxWidth(460);questionLabel.setAlignment(Pos.CENTER);questionLabel.setMouseTransparent(true);questionLabel.setLayoutX(W/2-230-90);questionLabel.setLayoutY(H/2-30);
 
-        sourceRows=new VBox(8);sourceRows.setPadding(new Insets(4));sourceRows.setStyle("-fx-background-color: transparent;");rebuildSources();
-        ScrollPane sourceScroll=new ScrollPane(sourceRows);sourceScroll.setFitToWidth(true);sourceScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);sourceScroll.setMinHeight(300);sourceScroll.setPrefHeight(H-110);javafx.scene.layout.VBox.setVgrow(sourceScroll,javafx.scene.layout.Priority.ALWAYS);sourceScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+        attemptLabel=new Label();attemptLabel.setFont(Fx.text(lang(),15));attemptLabel.setTextFill(Color.web("#d9c9a3"));attemptLabel.setWrapText(true);attemptLabel.setMaxWidth(260);
+        sourceRows=new VBox(8);sourceRows.setPadding(new Insets(4));sourceRows.setStyle("-fx-background-color: transparent;");
+        ScrollPane sourceScroll=new ScrollPane(sourceRows);sourceScroll.setFitToWidth(true);sourceScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);sourceScroll.setMinHeight(160);sourceScroll.setPrefHeight(H-180);javafx.scene.layout.VBox.setVgrow(sourceScroll,javafx.scene.layout.Priority.ALWAYS);sourceScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+        ruledOutTitle=new Label(L("ဤမေးခွန်းအတွက် ဖယ်ထုတ်ထားသည်","RULED OUT FOR THIS QUESTION","この質問では除外"));ruledOutTitle.setFont(Fx.text(lang(),14));ruledOutTitle.setTextFill(Color.web("#e0a0a0"));ruledOutTitle.setWrapText(true);ruledOutTitle.setMaxWidth(260);
+        ruledOutRows=new VBox(6);ruledOutRows.setPadding(new Insets(2,4,2,4));ruledOutRows.setStyle("-fx-background-color: transparent;");
+        ruledOutScroll=new ScrollPane(ruledOutRows);ruledOutScroll.setFitToWidth(true);ruledOutScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);ruledOutScroll.setPrefHeight(150);ruledOutScroll.setMinHeight(0);ruledOutScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");ruledOutTitle.setVisible(false);ruledOutTitle.setManaged(false);ruledOutScroll.setVisible(false);ruledOutScroll.setManaged(false);
+        rebuildSources();
         Label notesTitle=new Label(L("မှတ်စုစာအုပ်","NOTEBOOK","ノート"));notesTitle.setFont(Fx.text(lang(),22));notesTitle.setTextFill(Color.web("#f1e8cc"));
-        VBox right=new VBox(10,notesTitle,sourceScroll);right.setAlignment(Pos.TOP_LEFT);right.setPadding(new Insets(18,12,18,12));right.setStyle("-fx-background-color: rgba(30,23,17,0.90); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;");right.setPrefWidth(300);right.setMinWidth(300);right.setMaxWidth(300);right.setLayoutX(W-300-16);right.setLayoutY(16);right.setPrefHeight(H-32);right.setMinHeight(H-32);right.setMaxHeight(H-32);notebookSide=right;
+        VBox right=new VBox(10,attemptLabel,notesTitle,sourceScroll,ruledOutTitle,ruledOutScroll);right.setAlignment(Pos.TOP_LEFT);right.setPadding(new Insets(18,12,18,12));right.setStyle("-fx-background-color: rgba(30,23,17,0.90); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;");right.setPrefWidth(300);right.setMinWidth(300);right.setMaxWidth(300);right.setLayoutX(W-300-16);right.setLayoutY(16);right.setPrefHeight(H-32);right.setMinHeight(H-32);right.setMaxHeight(H-32);notebookSide=right;
 
         undo.getStyleClass().add("btn");undo.setFocusTraversable(false);Cursors.handButton(undo);undo.setLayoutX(margin);undo.setLayoutY(H-58);undo.setOnAction(e->{App.sfx("click");undoLast();});
-        status.setFont(Fx.text(lang(),20));status.setTextFill(Color.web("#ffd166"));status.setStyle(STATUS_STYLE);status.setWrapText(true);status.setMinWidth(540);status.setPrefWidth(540);status.setMaxWidth(540);status.setAlignment(Pos.CENTER);status.setMouseTransparent(true);
-        StackPane statusBox=new StackPane(status);statusBox.setAlignment(Pos.CENTER);statusBox.setLayoutX((W-316)/2-270);statusBox.setLayoutY(H-90);statusBox.setPrefWidth(540);
+        status.setFont(Fx.text(lang(),20));status.setTextFill(Color.web("#ffd166"));status.setStyle(STATUS_STYLE);status.setWrapText(true);status.setMinWidth(480);status.setPrefWidth(480);status.setMaxWidth(480);status.setAlignment(Pos.CENTER);status.setMouseTransparent(true);
+        StackPane statusBox=new StackPane(status);statusBox.setAlignment(Pos.CENTER);statusBox.setLayoutX(((W-316)-480)/2);statusBox.setLayoutY(H-90);statusBox.setPrefWidth(480);
         Label title=new Label("DETECTIVE BOARD");title.setFont(Fx.serif(24));title.setTextFill(Color.web("#f1e8cc"));title.setLayoutX(margin+124);title.setLayoutY(16);
         backButton=Fx.button(L("ပြန်သွားရန်","Back","戻る"),this::goBack);
         backButton.setStyle(Fx.cssFont(lang()));
@@ -143,9 +150,16 @@ public final class DetectiveBoardScreen extends Screen {
         double backW="my".equals(lang())?160:108, hintW="my".equals(lang())?160:130;
         backButton.setPrefWidth(backW);backButton.setPrefHeight(38);backButton.setLayoutX(margin);backButton.setLayoutY(12);
         hintsButton.setPrefWidth(hintW);hintsButton.setPrefHeight(38);hintsButton.setLayoutX(W-316-16-hintW);hintsButton.setLayoutY(12);
+        presentButton=Fx.button(L("အနှစ်ချုပ် တင်ပြရန်","Present Deduction","推理を提示"),this::submitPresentation);
+        presentButton.getStyleClass().add("btn-red");
+        presentButton.setStyle(Fx.cssFont(lang())+"-fx-font-size: 18px; -fx-padding: 8 12 8 12;");
+        presentButton.setFocusTraversable(false);
+        presentButton.setPrefWidth(214);presentButton.setMinWidth(214);presentButton.setMaxWidth(214);presentButton.setPrefHeight(44);
+        presentButton.setLayoutX(W-316-16-214);presentButton.setLayoutY(654);
+        presentButton.setDisable(true);
 
         stringCanvas=new Canvas(W,H);stringCanvas.setMouseTransparent(true);stringCanvas.setLayoutX(0);stringCanvas.setLayoutY(0);
-        pane=new Pane(back,board,shade,backButton,title,questionLabel,undo,statusBox,hintsButton);pane.setPrefSize(W,H);pane.setMinSize(W,H);pane.setMaxSize(W,H);
+        pane=new Pane(back,board,shade,backButton,title,questionLabel,undo,statusBox,hintsButton,presentButton);pane.setPrefSize(W,H);pane.setMinSize(W,H);pane.setMaxSize(W,H);
         title.setLayoutX(margin+backW+16);
         // canvas is inserted BEFORE slots: strings appear behind notes, not covering text
         pane.getChildren().add(stringCanvas);
@@ -207,7 +221,47 @@ public final class DetectiveBoardScreen extends Screen {
     }
 
     private void rebuildSources(){
-        sourceRows.getChildren().clear();List<String> ids=new ArrayList<>(st.notes.keySet());Collections.sort(ids);for(String id:ids){Story.Note n=story.notes.get(id);if(n!=null)sourceRows.getChildren().add(sourceRow(id,n));}if(sourceRows.getChildren().isEmpty()){Label empty=new Label(L("မှတ်စုမရှိ","No clues yet.","手がかりはまだない"));empty.setFont(Fx.text(lang(),15));empty.setTextFill(Color.web("#f1e8cc"));sourceRows.getChildren().add(empty);}refreshSourceState();
+        if(sourceRows==null)return;
+        sourceRows.getChildren().clear();
+        List<String> ids=new ArrayList<>(st.notes.keySet());Collections.sort(ids);
+        for(String id:ids){
+            if(ruledOut.contains(id))continue;
+            Story.Note n=story.notes.get(id);if(n!=null)sourceRows.getChildren().add(sourceRow(id,n));
+        }
+        if(sourceRows.getChildren().isEmpty()){
+            String msg=st.notes.isEmpty()?L("မှတ်စုမရှိ","No clues yet.","手がかりはまだない"):L("ဤမေးခွန်းအတွက် မှတ်စုများ မကျန်ပါ","No active notes left for this question.","この質問で使えるメモはありません");
+            Label empty=new Label(msg);empty.setFont(Fx.text(lang(),15));empty.setTextFill(Color.web("#f1e8cc"));empty.setWrapText(true);empty.setMaxWidth(240);sourceRows.getChildren().add(empty);
+        }
+        refreshSourceState();
+        rebuildRuledOutRows();
+    }
+
+    private Node ruledOutRow(String id,Story.Note n){
+        ImageView sticky=stickyImage(32,id);sticky.setOpacity(0.35);
+        javafx.scene.text.Text name=new javafx.scene.text.Text(displayText(n));
+        name.setFont(Fx.text(lang(),14));name.setFill(Color.web("#8f826c"));name.setWrappingWidth(170);name.setStrikethrough(true);
+        StackPane textPane=new StackPane(name);textPane.setAlignment(Pos.CENTER_LEFT);textPane.setMaxWidth(Double.MAX_VALUE);
+        HBox row=new HBox(8,sticky,textPane);row.setAlignment(Pos.CENTER_LEFT);row.setPadding(new Insets(6,8,6,8));
+        double rowH=Math.max(46,name.getLayoutBounds().getHeight()+18);
+        row.setMinHeight(rowH);row.setPrefHeight(rowH);row.setMaxWidth(Double.MAX_VALUE);row.setOpacity(0.72);
+        row.setStyle("-fx-background-color: rgba(45,37,28,0.85); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6;");
+        row.setUserData(id);return row;
+    }
+
+    private void rebuildRuledOutRows(){
+        if(ruledOutRows==null||ruledOutTitle==null||ruledOutScroll==null)return;
+        ruledOutRows.getChildren().clear();
+        List<String> ids=new ArrayList<>(ruledOut);Collections.sort(ids);
+        int shown=0;
+        for(String id:ids){
+            if(!st.notes.containsKey(id))continue;
+            Story.Note n=story.notes.get(id);
+            if(n!=null){ruledOutRows.getChildren().add(ruledOutRow(id,n));shown++;}
+        }
+        boolean show=shown>0;
+        ruledOutTitle.setVisible(show);ruledOutTitle.setManaged(show);
+        ruledOutScroll.setVisible(show);ruledOutScroll.setManaged(show);
+        if(show)ruledOutScroll.setPrefHeight(Math.min(170,18+shown*58));
     }
     private Node sourceRow(String id,Story.Note n){ImageView sticky=stickyImage(42,id);Label name=new Label(displayText(n));name.setWrapText(true);name.setMaxWidth(178);name.setPrefWidth(178);name.setFont(Fx.text(lang(),15));name.setTextFill(Color.web("#1d1a14"));
         // Noto/System Myanmar can wrap to 3 lines in this narrow sidebar; size the row for the real wrapped text.
@@ -225,7 +279,7 @@ public final class DetectiveBoardScreen extends Screen {
     }
     private String displayText(Story.Note n){if(n.text==null)return"";return n.text.get(lang());}
 
-    private void installSourceDrag(Node node,String id){node.setOnDragDetected(e->{if(phase!=Phase.PLAYING||isPlaced(id)){e.consume();return;}Dragboard db=node.startDragAndDrop(TransferMode.MOVE);ClipboardContent cc=new ClipboardContent();cc.putString(id);db.setContent(cc);e.consume();});}
+    private void installSourceDrag(Node node,String id){node.setOnDragDetected(e->{if(phase!=Phase.PLAYING||isPlaced(id)||isRuledOut(id)){e.consume();return;}Dragboard db=node.startDragAndDrop(TransferMode.MOVE);ClipboardContent cc=new ClipboardContent();cc.putString(id);db.setContent(cc);e.consume();});}
     private void installDrop(Slot slot){slot.node.setOnDragOver(e->{if(acceptable(e))e.acceptTransferModes(TransferMode.MOVE);e.consume();});slot.node.setOnDragEntered(e->e.consume());slot.node.setOnDragExited(e->e.consume());slot.node.setOnDragDropped(e->{boolean ok=false;if(acceptable(e))ok=place(slot.index,e.getDragboard().getString());e.setDropCompleted(ok);e.consume();});slot.node.setOnMouseClicked(e->{if(phase==Phase.PLAYING&&slot.noteId!=null){removePlacedAt(slot);e.consume();}});}
 
     /** Takes one note back off the board so the player can swap it for another note. */
@@ -238,17 +292,25 @@ public final class DetectiveBoardScreen extends Screen {
         renderSlots();
         refreshAll();
     }
-    private boolean acceptable(javafx.scene.input.DragEvent e){if(phase!=Phase.PLAYING||!e.getDragboard().hasString())return false;String id=e.getDragboard().getString();return id!=null&&!id.isEmpty()&&!isPlaced(id);}
+    private boolean acceptable(javafx.scene.input.DragEvent e){if(phase!=Phase.PLAYING||!e.getDragboard().hasString())return false;String id=e.getDragboard().getString();return id!=null&&!id.isEmpty()&&!isPlaced(id)&&!isRuledOut(id);}
 
     public boolean place(int slotIndex,String id){
-        if(phase!=Phase.PLAYING||id==null||id.isEmpty()||isPlaced(id))return false;Slot slot=slotFor(slotIndex);if(slot==null||slot.noteId!=null)return false;if(story!=null&&!story.notes.containsKey(id))return false;
-        BoardQuestion q=currentQuestion();
-        // Notes are not judged one by one: any note can go into an empty slot. The board is checked
-        // only when every slot is filled (see evaluate).
-        clearFeedbackIfShown();slot.noteId=id;placed.add(new Placement(slotIndex,id));renderSlot(slot);refreshAll();if(placed.size()>=q.requiredNoteIds.size())evaluate();return true;
+        if(phase!=Phase.PLAYING||id==null||id.isEmpty()||isPlaced(id)||isRuledOut(id))return false;Slot slot=slotFor(slotIndex);if(slot==null||slot.noteId!=null)return false;if(story!=null&&!story.notes.containsKey(id))return false;
+        // Notes are not judged one by one: any note can go into an empty slot. Checking happens
+        // only when the player presses Present Deduction with every slot filled (see submitPresentation).
+        clearFeedbackIfShown();slot.noteId=id;placed.add(new Placement(slotIndex,id));renderSlot(slot);refreshAll();return true;
     }
     private boolean isPlaced(String id){for(Placement p:placed)if(p.noteId.equals(id))return true;return false;}
+    private boolean isRuledOut(String id){return id!=null&&ruledOut.contains(id);}
     private Slot slotFor(int index){for(Slot s:slots)if(s.index==index)return s;return null;}
+
+    /** Explicit submission: one complete presentation counts as one attempt. */
+    private void submitPresentation(){
+        if(phase!=Phase.PLAYING||hasModal())return;
+        BoardQuestion q=currentQuestion();
+        if(q==null||placed.size()<q.requiredNoteIds.size())return;
+        evaluate();
+    }
 
     /** Validate after exactly required count; any order; exact ids; no duplicates; incorrect doesn't complete. */
     public void evaluate(){
@@ -256,8 +318,9 @@ public final class DetectiveBoardScreen extends Screen {
         int total=q.requiredNoteIds.size();
         if(placed.size()<total)return;Set<String> chosen=new LinkedHashSet<>();int correctCount=0;for(Placement p:placed){chosen.add(p.noteId);if(q.requiredNoteIds.contains(p.noteId))correctCount++;}
         boolean isCorrect=chosen.size()==total&&chosen.containsAll(q.requiredNoteIds);
-        // Only the very first evaluation per question affects first-attempt deduction accuracy; retries never add penalties.
-        st.recordBoardAttempt(q.id,total,isCorrect);
+        // Every complete presentation counts as an attempt, while the very first presentation still
+        // decides first-attempt deduction accuracy; later submissions never overwrite that record.
+        st.recordBoardSubmission(q.id,total,isCorrect);
         notifyHintProgress();
         if(isCorrect)correct(q);else incorrect(correctCount,total);
     }
@@ -299,13 +362,24 @@ public final class DetectiveBoardScreen extends Screen {
         hideNotebookSide(false);
     }
 
-    private void completeQuestion(BoardQuestion q){st.flags.add(flagFor(q));if(allCompleted())st.flags.add(FLAG_ALL_DONE);closePanels();clearStrings();phase=Phase.PLAYING;if(allCompleted()){phase=Phase.WON;cancelFeedbackTimer();clearStatus();status.setText("YOU WIN!");renderSlots();refreshAll();if(onSolved!=null)onSolved.run();return;}restoreQuestionIndex();resetQuestion();if(onSolved==null){} }
+    private void completeQuestion(BoardQuestion q){
+        st.flags.add(flagFor(q));st.clearBoardRuledOut(q.id);ruledOut.clear();pendingUnsupported.clear();
+        if(allCompleted())st.flags.add(FLAG_ALL_DONE);
+        closePanels();clearStrings();phase=Phase.PLAYING;
+        if(allCompleted()){
+            phase=Phase.WON;cancelFeedbackTimer();clearStatus();status.setText("YOU WIN!");rebuildSources();renderSlots();refreshAll();if(onSolved!=null)onSolved.run();return;
+        }
+        restoreQuestionIndex();resetQuestion();
+    }
     public boolean allCompleted(){for(BoardQuestion q:questions)if(!st.flags.contains(flagFor(q)))return false;return true;}
 
     private void incorrect(int correctCount,int total){
         if(activeAnimation!=null){activeAnimation.stop();activeAnimation=null;}
         cancelFeedbackTimer();
         phase=Phase.LOSING;
+        pendingUnsupported.clear();
+        BoardQuestion q=currentQuestion();
+        for(Placement p:placed)if(!q.requiredNoteIds.contains(p.noteId))pendingUnsupported.add(p.noteId);
         clearStrings();
         feedbackError=true;
         renderSlots();
@@ -315,37 +389,56 @@ public final class DetectiveBoardScreen extends Screen {
         showBoardFullPopup(correctCount,total);
     }
 
-    /** Small popup shown only after every slot is filled: tells how many notes are correct.
-     *  The notes stay on the board so the player can take a note back and swap it. */
+    /** Popup shown after each complete wrong presentation: tells how many notes fit and marks the unsupported ones.
+     *  After dismissal the unsupported notes move to the per-question Ruled out section. */
     private void showBoardFullPopup(int correctCount,int total){
         removeBoardPopup();
         String my=("မှတ်စု "+total+" ခုအနက် "+correctCount+" ခု မှန်ပါသည်။");
-        String en=(correctCount+" of "+total+" notes are correct.");
-        String ja=(total+" 枚中 "+correctCount+" 枚が正解です。");
-        String hintMy="မှတ်စုကို နှိပ်ပြီး ဖယ်ကာ အခြားမှတ်စုတစ်ခုဖြင့် အစားထိုးကြည့်ပါ။";
-        String hintEn="Click a note on the board to remove it, then place a different note.";
-        String hintJa="ボード上のメモをクリックして外し、別のメモを置いてみてください。";
+        String en=(correctCount+" of "+total+" notes fit your theory.");
+        String ja=(total+" 枚中 "+correctCount+" 枚が推論に合います。");
+        String hintMy="အနီရောင်ဖြင့် မှတ်ထားသော မှတ်စုများသည် မကိုက်ညီပါ။ ဆက်လုပ်ပြီးပါက ၎င်းတို့ကို ဤမေးခွန်းအတွက် ဖယ်ထုတ်ထားသည့်စာရင်းသို့ ရွှေ့ပြီး ဤမေးခွန်းတွင် ထပ်မံအသုံးမပြုနိုင်ပါ။";
+        String hintEn="Notes marked in red are unsupported. Continue to move them to Ruled out for this question; they cannot be used again for this question.";
+        String hintJa="赤く表示されたメモは一致しません。続けると「この質問では除外」に移動し、この質問では使えなくなります。";
+        List<String> names=new ArrayList<>();
+        for(String id:pendingUnsupported){Story.Note n=story.notes.get(id);if(n!=null)names.add(displayText(n));}
+        String joined=String.join(", ",names);
         Label text=new Label(L(my,en,ja));
-        text.setFont(Fx.text(lang(),21));text.setTextFill(Color.web("#f1e8cc"));text.setWrapText(true);text.setMaxWidth(360);text.setAlignment(Pos.CENTER);
+        text.setFont(Fx.text(lang(),21));text.setTextFill(Color.web("#f1e8cc"));text.setWrapText(true);text.setMaxWidth(390);text.setAlignment(Pos.CENTER);
+        Label wrong=new Label(L("မကိုက်ညီသော မှတ်စု - "+joined,"Unsupported: "+joined,"一致しないメモ: "+joined));
+        wrong.setFont(Fx.text(lang(),16));wrong.setTextFill(Color.web("#ff9b9b"));wrong.setWrapText(true);wrong.setMaxWidth(390);wrong.setAlignment(Pos.CENTER);
         Label hint=new Label(L(hintMy,hintEn,hintJa));
-        hint.setFont(Fx.text(lang(),15));hint.setTextFill(Color.web("#d9c9a3"));hint.setWrapText(true);hint.setMaxWidth(360);hint.setAlignment(Pos.CENTER);
-        Button ok=Fx.button(L("နားလည်ပါပြီ","OK","OK"),()->{App.sfx("click");dismissBoardFeedback();});
+        hint.setFont(Fx.text(lang(),15));hint.setTextFill(Color.web("#d9c9a3"));hint.setWrapText(true);hint.setMaxWidth(390);hint.setAlignment(Pos.CENTER);
+        Button ok=Fx.button(L("ဆက်လုပ်ရန်","Continue","続ける"),()->{App.sfx("click");dismissBoardFeedback();});
         ok.getStyleClass().add("btn");ok.setStyle(Fx.cssFont(lang()));ok.setFocusTraversable(false);Cursors.handButton(ok);
-        VBox box=new VBox(10,text,hint,ok);box.setAlignment(Pos.CENTER);box.setPadding(new Insets(20,26,20,26));box.setMaxWidth(420);box.setMaxHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        VBox box=new VBox(10,text,wrong,hint,ok);box.setAlignment(Pos.CENTER);box.setPadding(new Insets(20,26,20,26));box.setMaxWidth(440);box.setMaxHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         box.setStyle("-fx-background-color: rgba(30,23,17,0.98); -fx-border-color: #e05a5a; -fx-border-width: 2; -fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 18, 0.25, 0, 6);");
         double boardW=App.W-316;
-        StackPane layer=new StackPane(box);layer.setAlignment(Pos.CENTER);layer.setPrefSize(boardW,260);layer.setMinSize(boardW,260);layer.setMaxSize(boardW,260);layer.setLayoutX(0);layer.setLayoutY(App.H*0.42-130);layer.setStyle("-fx-background-color: transparent;");
+        StackPane layer=new StackPane(box);layer.setAlignment(Pos.CENTER);layer.setPrefSize(boardW,330);layer.setMinSize(boardW,330);layer.setMaxSize(boardW,330);layer.setLayoutX(0);layer.setLayoutY(App.H*0.42-165);layer.setStyle("-fx-background-color: transparent;");
         boardPopup=layer;pane.getChildren().add(layer);
         box.setOpacity(0);box.setScaleX(0.92);box.setScaleY(0.92);
         Timeline in=new Timeline(new KeyFrame(Duration.millis(180),new KeyValue(box.opacityProperty(),1,Interpolator.EASE_OUT),new KeyValue(box.scaleXProperty(),1,Interpolator.EASE_OUT),new KeyValue(box.scaleYProperty(),1,Interpolator.EASE_OUT)));
         in.play();
     }
 
-    /** Closes the feedback popup and lets the player adjust the notes still on the board. */
+    /** Closes the feedback popup, moves unsupported notes to the temporary ruled-out section, and resumes placing. */
     private void dismissBoardFeedback(){
         removeBoardPopup();
-        if(phase==Phase.LOSING)phase=Phase.PLAYING;
+        boolean moved=false;
+        if(phase==Phase.LOSING){
+            BoardQuestion q=currentQuestion();
+            if(!pendingUnsupported.isEmpty()){
+                Set<String> unsupported=new LinkedHashSet<>(pendingUnsupported);
+                placed.removeIf(p->unsupported.contains(p.noteId));
+                for(Slot s:slots)if(s.noteId!=null&&unsupported.contains(s.noteId))s.noteId=null;
+                ruledOut.addAll(unsupported);
+                st.recordBoardRuledOut(q.id,unsupported);
+                pendingUnsupported.clear();
+                moved=true;
+            }
+            phase=Phase.PLAYING;
+        }
         feedbackError=false;
+        if(moved)rebuildSources();
         renderSlots();
         refreshAll();
     }
@@ -358,15 +451,28 @@ public final class DetectiveBoardScreen extends Screen {
     private void clearStatus(){status.setText("");status.setStyle(STATUS_STYLE);feedbackError=false;}
 
     public void resetQuestion(){resetQuestion(false);}
-    private void resetQuestion(boolean keepMessage){if(activeAnimation!=null){activeAnimation.stop();activeAnimation=null;}cancelFeedbackTimer();removeBoardPopup();clearStrings();closePanels();placed.clear();phase=Phase.PLAYING;if(!keepMessage)clearStatus();rebuildSlots();renderSlots();rebuildSources();refreshAll();if(questionLabel!=null)questionLabel.setText(tx(currentQuestion().title));}
+    private void resetQuestion(boolean keepMessage){
+        if(activeAnimation!=null){activeAnimation.stop();activeAnimation=null;}
+        cancelFeedbackTimer();removeBoardPopup();clearStrings();closePanels();
+        placed.clear();pendingUnsupported.clear();ruledOut.clear();
+        BoardQuestion q=currentQuestion();
+        if(q!=null&&st.notes!=null)for(String id:st.boardRuledOut(q.id))if(st.notes.containsKey(id))ruledOut.add(id);
+        phase=Phase.PLAYING;
+        if(!keepMessage)clearStatus();
+        rebuildSlots();renderSlots();rebuildSources();refreshAll();
+        if(questionLabel!=null)questionLabel.setText(tx(currentQuestion().title));
+    }
     private void renderSlots(){for(Slot s:slots)renderSlot(s);}
     private void renderSlot(Slot slot){
-        slot.node.getChildren().clear();if(slot.noteId==null){Cursors.arrow(slot.node);Rectangle hole=new Rectangle(slot.node.getPrefWidth()-18,slot.node.getPrefHeight()-18);hole.setArcWidth(12);hole.setArcHeight(12);hole.setFill(Color.TRANSPARENT);hole.setStroke(Color.rgb(255,255,255,0.45));hole.setStrokeWidth(1.5);hole.getStrokeDashArray().addAll(6.0,5.0);slot.node.getChildren().add(hole);return;}
+        slot.node.getChildren().clear();slot.node.setStyle("");
+        if(slot.noteId==null){Cursors.arrow(slot.node);Rectangle hole=new Rectangle(slot.node.getPrefWidth()-18,slot.node.getPrefHeight()-18);hole.setArcWidth(12);hole.setArcHeight(12);hole.setFill(Color.TRANSPARENT);hole.setStroke(Color.rgb(255,255,255,0.45));hole.setStrokeWidth(1.5);hole.getStrokeDashArray().addAll(6.0,5.0);slot.node.getChildren().add(hole);return;}
         Story.Note n=story.notes.get(slot.noteId);ImageView sticky=stickyImage(0,slot.noteId);sticky.setFitWidth(slot.node.getPrefWidth());sticky.setFitHeight(slot.node.getPrefHeight());sticky.prefWidth(slot.node.getPrefWidth());sticky.prefHeight(slot.node.getPrefHeight());sticky.setMouseTransparent(true);
         // Prepared per-note sticky-note photos already contain their own readable text; don't overlay duplicate JavaFX text.
         slot.node.getChildren().add(sticky);
         if(phase==Phase.PLAYING)Cursors.hand(slot.node);else Cursors.arrow(slot.node);
-        if(phase==Phase.STRING_ANIMATION||phase==Phase.CONNECTION||phase==Phase.DEDUCTION||phase==Phase.WON)slot.node.setStyle("-fx-effect: dropshadow(gaussian, rgba(255,209,102,0.85), 12, 0.35, 0, 0);");else if(phase==Phase.LOSING)slot.node.setStyle("-fx-effect: dropshadow(gaussian, rgba(224,70,70,0.9), 16, 0.45, 0, 0);");else slot.node.setStyle("");
+        if(phase==Phase.STRING_ANIMATION||phase==Phase.CONNECTION||phase==Phase.DEDUCTION||phase==Phase.WON)slot.node.setStyle("-fx-effect: dropshadow(gaussian, rgba(255,209,102,0.85), 12, 0.35, 0, 0);");
+        else if(phase==Phase.LOSING&&pendingUnsupported.contains(slot.noteId))slot.node.setStyle("-fx-effect: dropshadow(gaussian, rgba(224,70,70,0.95), 18, 0.5, 0, 0);");
+        else slot.node.setStyle("");
     }
 
     private void animateConnections(BoardQuestion q,Runnable done){List<Slot> ordered=new ArrayList<>();for(String required:q.requiredNoteIds){for(Slot s:slots)if(required.equals(s.noteId)){ordered.add(s);break;}}clearStrings();if(ordered.isEmpty()){done.run();return;}runSegments(ordered,0,done);}
@@ -376,7 +482,28 @@ public final class DetectiveBoardScreen extends Screen {
     private void clearStrings(){if(stringCanvas!=null)stringCanvas.getGraphicsContext2D().clearRect(0,0,stringCanvas.getWidth(),stringCanvas.getHeight());}
 
     public void undoLast(){if(phase!=Phase.PLAYING||placed.isEmpty())return;cancelFeedbackTimer();clearStatus();Placement last=placed.remove(placed.size()-1);Slot s=slotFor(last.slot);if(s!=null)s.noteId=null;renderSlots();refreshAll();}
-    private void refreshAll(){boolean canUndo=phase==Phase.PLAYING&&!placed.isEmpty();undo.setDisable(!canUndo);if(hintsButton!=null)hintsButton.setDisable(phase!=Phase.PLAYING);refreshSourceState();}
+    private void refreshAll(){
+        boolean canUndo=phase==Phase.PLAYING&&!placed.isEmpty();undo.setDisable(!canUndo);
+        BoardQuestion q=currentQuestion();
+        boolean canPresent=phase==Phase.PLAYING&&q!=null&&placed.size()>=q.requiredNoteIds.size();
+        if(presentButton!=null)presentButton.setDisable(!canPresent);
+        if(hintsButton!=null)hintsButton.setDisable(phase!=Phase.PLAYING);
+        if(attemptLabel!=null&&q!=null){
+            int completed=st.boardAttempts(q.id);
+            boolean solved=st.flags.contains(flagFor(q))||phase==Phase.STRING_ANIMATION||phase==Phase.CONNECTION||phase==Phase.DEDUCTION||phase==Phase.WON;
+            if(solved){
+                int used=Math.max(1,completed);
+                attemptLabel.setText(L("မေးခွန်း "+(questionIndex+1)+"/"+questions.size()+" • "+used+" ကြိမ်ဖြင့် ဖြေရှင်းပြီး","Question "+(questionIndex+1)+" of "+questions.size()+"  •  Solved in "+used+(used==1?" attempt":" attempts"),"質問 "+(questionIndex+1)+"/"+questions.size()+" ・ "+used+" 回で解決"));
+            }else if(phase==Phase.LOSING){
+                int failed=Math.max(1,completed);
+                attemptLabel.setText(L("မေးခွန်း "+(questionIndex+1)+"/"+questions.size()+" • ကြိုးစားမှု "+failed+" မအောင်မြင်ပါ","Question "+(questionIndex+1)+" of "+questions.size()+"  •  Attempt "+failed+" failed","質問 "+(questionIndex+1)+"/"+questions.size()+" ・ 試行 "+failed+" は失敗"));
+            }else{
+                int next=completed+1;
+                attemptLabel.setText(L("မေးခွန်း "+(questionIndex+1)+"/"+questions.size()+" • ကြိုးစားမှု "+next,"Question "+(questionIndex+1)+" of "+questions.size()+"  •  Attempt "+next,"質問 "+(questionIndex+1)+"/"+questions.size()+" ・ 試行 "+next));
+            }
+        }
+        refreshSourceState();
+    }
     private void refreshSourceState(){if(sourceRows==null)return;for(Node n:sourceRows.getChildren()){Object id=n.getUserData();if(id==null)continue;boolean used=isPlaced(id.toString()),blocked=phase!=Phase.PLAYING||used;Object cv=n.getProperties().get("usedCover");if(cv instanceof Node cover)cover.setVisible(used);n.setOpacity(phase!=Phase.PLAYING&&!used?0.45:1.0);n.setStyle("-fx-background-color: #f1e8cc; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6;");if(blocked)Cursors.arrow(n);else Cursors.hand(n);}}
     public void dispose(){cancelFeedbackTimer();removeBoardPopup();if(activeAnimation!=null){activeAnimation.stop();activeAnimation=null;}closePanels();clearStrings();}
     public void enter(){resetQuestion();}
