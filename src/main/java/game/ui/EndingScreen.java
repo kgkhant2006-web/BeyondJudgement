@@ -10,6 +10,8 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -25,6 +27,8 @@ public final class EndingScreen extends Screen {
     private static final Color DIVIDER = Color.web("#181818");
     private static final Color KILLER_TAG_TEXT = Color.web("#E56B70");
     private static final Color FINAL_WORDS_TEXT = Color.web("#E0E0E0");
+
+    private static final double FRAME_PICTURE_H = 544;
 
     /** Backwards-compatible constructor used only when no case is available. */
     public EndingScreen(Text ending) {
@@ -82,8 +86,10 @@ public final class EndingScreen extends Screen {
         killer.setPrefWidth(340);
         killer.setMinWidth(340);
         killer.setMaxWidth(340);
+        // A whole picture (mugshot) gets its own tall frame; other cases keep the small face card.
+        boolean fullFrame = def != null && def.killerFullFrame && def.killerAsset != null && Fx.exists(def.killerAsset);
         if (def != null && def.killerName != null && !def.killerName.isBlank()) {
-            if (def.killerAsset != null && !def.killerAsset.isBlank() && Fx.exists(def.killerAsset)) {
+            if (!fullFrame && def.killerAsset != null && !def.killerAsset.isBlank() && Fx.exists(def.killerAsset)) {
                 ImageView portrait = new ImageView(Fx.img(def.killerAsset));
                 portrait.setPreserveRatio(true);
                 portrait.setFitHeight(230);
@@ -125,6 +131,19 @@ public final class EndingScreen extends Screen {
         right.setMinWidth(760);
         right.setMaxWidth(760);
         HBox.setHgrow(right, Priority.ALWAYS);
+
+        if (fullFrame) {
+            // The name, tag and alias move to the top of the right side; the picture takes the whole left side.
+            killer.setSpacing(6);
+            killer.setPadding(new Insets(0, 4, 4, 4));
+            killer.setMinWidth(720);
+            killer.setPrefWidth(720);
+            killer.setMaxWidth(720);
+            right.getChildren().add(killer);
+            right.setPrefWidth(740);
+            right.setMinWidth(740);
+            right.setMaxWidth(740);
+        }
 
         // Detective's final words (from the manifest, falling back to the story ending text).
         String words = null;
@@ -169,7 +188,7 @@ public final class EndingScreen extends Screen {
         returnBox.setPadding(new Insets(4, 0, 4, 4));
         right.getChildren().add(returnBox);
 
-        HBox body = new HBox(20, killer, right);
+        HBox body = new HBox(20, fullFrame ? framedPicture(def) : killer, right);
         body.setAlignment(Pos.TOP_LEFT);
         body.setPadding(new Insets(8, 48, 16, 48));
         body.setPrefHeight(560);
@@ -184,6 +203,20 @@ public final class EndingScreen extends Screen {
         getChildren().add(root);
         Fx.fadeIn(root, 1.6);
         if (outcome != null) CareerNotifications.showCompletion(this, outcome);
+    }
+
+    /** The whole picture (nothing cropped) inside a gold frame, as tall as the screen allows. */
+    private static StackPane framedPicture(CaseDefinition def) {
+        ImageView picture = new ImageView(Fx.img(def.killerAsset));
+        picture.setPreserveRatio(true);
+        picture.setFitHeight(FRAME_PICTURE_H);
+        picture.setSmooth(true);
+        picture.setAccessibleText(def.killerName + ", killer picture");
+        StackPane frame = new StackPane(picture);
+        frame.setStyle("-fx-border-color: #C6A66B; -fx-border-width: 3; -fx-padding: 5; -fx-background-color: #000000;");
+        frame.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        frame.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        return frame;
     }
 
     private static List<String> splitParagraphs(String text) {

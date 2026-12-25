@@ -12,6 +12,8 @@ public final class CaseDefinition {
     public String killerName;
     public String killerAsset;
     public String killerAlias;
+    /** true: killerAsset is a whole picture (like a mugshot), shown in a tall frame instead of the small face card. */
+    public boolean killerFullFrame;
     public String finalWords;
 
     public String label() { return String.format("CASE %03d", number); }

@@ -226,16 +226,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Question each passenger. Ask again when you learn something new: some questions only appear after you find evidence.",
-     "en": "Question each passenger. Ask again when you learn something new: some questions only appear after you find evidence.",
+     "my": "Question each passenger. Ask again when you learn something new: some questions only appear after you show evidence to that passenger.",
+     "en": "Question each passenger. Ask again when you learn something new: some questions only appear after you show evidence to that passenger.",
      "ja": "乗客全員に質問しよう。新しい手がかりが見つかったら、もう一度聞こう。"
     }
    },
    {
     "text": {
-     "my": "Drag an item from your notebook onto a passenger to show it to them.",
-     "en": "Drag an item from your notebook onto a passenger to show it to them.",
-     "ja": "Drag an item from your notebook onto a passenger to show it to them."
+     "my": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it.",
+     "en": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it.",
+     "ja": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it."
     }
    },
    {

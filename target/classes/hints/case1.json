@@ -150,7 +150,7 @@
     "scope": "scene", "scene": "classroom",
     "tiers": [
       {"text": {"my": "Aye၊ Hein၊ Jue၊ Nang Khin၊ Kaung Khant Kyaw နှင့် Thet Paing Min တို့ကို မေးမြန်းပါ။", "en": "Interview Aye, Hein, Jue, Nang Khin, Kaung Khant Kyaw, and Thet Paing Min.", "ja": "Aye、Hein、Jue、Nang Khin、Kaung Khant Kyaw、Thet Paing Min に話を聞いてください。"}},
-      {"text": {"my": "Photo ကို Aye ဆီ၊ wallet ကို Thet ဆီ ဆွဲချပါ။ မေးနိုင်သောမေးခွန်းများအားလုံးကို မေးပါ။", "en": "Drag photo onto Aye and wallet onto Thet. Ask every currently available question.", "ja": "写真を Aye、財布を Thet へドラッグします。現在選べる質問はすべて尋ねてください。"}, "when": "has:photo & has:wallet"}
+      {"text": {"my": "Photo ကို Aye ဆီ၊ wallet ကို Thet ဆီ ဆွဲချပါ။ မေးနိုင်သောမေးခွန်းများအားလုံးကို မေးပါ။", "en": "Drag photo onto Aye and wallet onto Thet. Then show the wallet to Hein to open his storage-room question. Ask every currently available question.", "ja": "写真を Aye、財布を Thet へドラッグします。現在選べる質問はすべて尋ねてください。"}, "when": "has:photo & has:wallet"}
     ]
   },
   {

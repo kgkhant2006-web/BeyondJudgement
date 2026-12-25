@@ -211,7 +211,7 @@
     "ja": "窓辺から落ちた壊れた金属の棒。"
    }
   },
-  "wallet": {
+  "wallet": { "usedOn": ["thet", "hein"],
    "name": {
     "my": "ပိုက်ဆအိတ်",
     "en": "Wallet",
@@ -590,7 +590,8 @@
     "aye",
     "Phyo Ei Zin က သူ့ကောင်လေး Hein Tay Zar နဲ့ စကားများထားလို့ စိတ်မကောင်းဖြစ်နေခဲ့တာပါ။",
     "Phyo Ei Zin had argued with her boyfriend Hein Tay Zar, so she was feeling down.",
-    "Phyo Ei ZinはボーイフレンドのHein Tay Zarとケンカして、落ち込んでいました。"
+    "Phyo Ei ZinはボーイフレンドのHein Tay Zarとケンカして、落ち込んでいました。",
+    "3"
    ],
    [
     "detective",
@@ -603,7 +604,8 @@
     "aye",
     "ဟုတ်ပါတယ်။ Phyo Ei Zin ကိုသတ်ချင်တယ်အထိပါပြောလို့ ကျွန်မတို့တောင် တော်တော်ဒေါသထွက်ခဲ့တာ။",
     "Yes. He even said he wanted to kill Phyo Ei Zin, so even we got really angry.",
-    "はい。Phyo Ei Zinを殺したいとまで言ったので、私たちもかなり怒りました。"
+    "はい。Phyo Ei Zinを殺したいとまで言ったので、私たちもかなり怒りました。",
+    "2"
    ]
   ],
   "a_q2": [
@@ -611,25 +613,29 @@
     "aye",
     "ကျွန်မသူငယ်ချင်းနဲ့ အပြင်သွားဖိုတိုင်ပင်နေတုန်း ကောင်မလေးတစ်ယောက်က ဖုန်းဆက်လာတယ်",
     "While I was making a plan to go out with my friend, a girl called me.",
-    "友達と出かける予定について相談しているとき、女の子から電話がかかってきました。"
+    "友達と出かける予定について相談しているとき、女の子から電話がかかってきました。",
+    "3"
    ],
    [
     "aye",
     "ပြီးတော့ အိမ်အမြန်ပြန်ခိုင်းနေတာ ကျွန်မက ဘာလိုလဲလိုမေးတော့လည်း မဖြေဘူး",
     "Then, she told me to go home immediately. When I asked her why, she wouldn’t answer.",
-    " それから、彼女は私にすぐ家に帰るように言いました。理由を聞いても、何も答えてくれませんでした。"
+    " それから、彼女は私にすぐ家に帰るように言いました。理由を聞いても、何も答えてくれませんでした。",
+    "3"
    ],
    [
     "aye",
     "ကျွန်မဆီလိမ်ပြီးဖုန်းဆက်တာလိုထင်ပင်မဲ့ အိမ်ကိုအရင်သေချာအောင်သွားစစ်ခဲ့တာ",
     " Although I suspected that the phone call was a trick, I went home first to make sure.",
-    " 電話は嘘かもしれないと思いましたが、念のため先に家に帰って確認しました。"
+    " 電話は嘘かもしれないと思いましたが、念のため先に家に帰って確認しました。",
+    "2"
    ],
    [
     "aye",
     "ပြီးရင် ဝမ်းနည်းနေတဲ့ ကျွန်မသူငယ်ချင်းစီပြန်လာပြီး သူနဲ့လျှောက်လည်ပေးဖို တွေးထားခဲ့တာ…",
     "After that, I planned to return to my upset friend and spend some time going around with her...",
-    " その後、悲しんでいる友達のところに戻って、一緒に出かけようと思っていました……。"
+    " その後、悲しんでいる友達のところに戻って、一緒に出かけようと思っていました……。",
+    "2"
    ],
    [
     "detective",
@@ -642,7 +648,8 @@
     "aye",
     "ကျွန်မတို့အခန်းထဲက Jue Nadi Lwin အသံနဲ့တော့ တော်တော်တူတယ်။",
     "Her voice sounded a lot like Jue Nadi Lwin from our class.",
-    "同じクラスのジュエ・ナディ・ルインの声にかなり似ていました。"
+    "同じクラスのジュエ・ナディ・ルインの声にかなり似ていました。",
+    "3"
    ]
   ],
   "a_photo": [
@@ -657,7 +664,8 @@
     "aye",
     "အဲ့တာ Kaung Khant Kyaw ပါ။ Phyo Ei Zin ရဲ့ ငယ်သူငယ်ချင်း။",
     "That's Kaung Khant Kyaw. Phyo Ei Zin's childhood friend.",
-    "それはKaung Khant Kyawです。Phyo Ei Zinの幼なじみ。"
+    "それはKaung Khant Kyawです。Phyo Ei Zinの幼なじみ。",
+    "3"
    ],
    [
     "detective",
@@ -670,7 +678,8 @@
     "aye",
     "နေမကောင်းဘူးဆိုပြီး အစောပြန်သွားတာ။",
     "He said he wasn't feeling well and went home early.",
-    "具合が悪いと言って早退しました。"
+    "具合が悪いと言って早退しました。",
+    "2"
    ]
   ],
   "t_q1": [
@@ -685,7 +694,8 @@
     "thet",
     "ကျွန်တော်က ကျွန်တော့်သူငယ်ချင်းတွေနဲ့ရှိနေတာပါ။",
     "I was with my friends.",
-    "僕は友達と一緒にいました。"
+    "僕は友達と一緒にいました。",
+    "3"
    ]
   ],
   "t_q2": [
@@ -700,7 +710,8 @@
     "thet",
     "တွေ့မိပါတယ်။ ပွဲမပြီးခင် Kaung Khant Kyaw နဲ့စကားပြောနေတာ။",
     "Yes. Before the event ended she was talking with Kaung Khant Kyaw.",
-    "見かけました。イベントが終わる前にKaung Khant Kyawと話していました。"
+    "見かけました。イベントが終わる前にKaung Khant Kyawと話していました。",
+    "4"
    ],
    [
     "detective",
@@ -713,7 +724,8 @@
     "thet",
     "မဟုတ်ပါဘူး။ ကျွန်တော် သေချာတွေ့ခဲ့တာပါ။",
     "No. I clearly saw him.",
-    "違います。僕ははっきり見ました。"
+    "違います。僕ははっきり見ました。",
+    "3"
    ]
   ],
   "detective_board_after": [
@@ -762,7 +774,8 @@
     "kaung",
     "ဟုတ်တယ် ကျွန်တော် အစတည်းက သူ့ကို သတ်ဖို စိတ်ကူးရှိခဲ့တယ်",
     "That's right. I had planned to kill them from the very beginning.",
-    "そうだ。最初からあいつを殺すつもりだった。"
+    "そうだ。最初からあいつを殺すつもりだった。",
+    "3"
    ],
    [
     "detective",
@@ -782,7 +795,8 @@
     "kaung",
     "အဲ့လိုဆိုရင်တောင် သူက ကျွန်တော့်ကိုပြန်မချစ်ပဲ ဟိုကောင်ကို…",
     "Even so, she didn't love me back. She chose that guy instead…",
-    "それでも、彼女は僕のことを好きになってくれず、あいつのほうを……"
+    "それでも、彼女は僕のことを好きになってくれず、あいつのほうを……",
+    "2"
    ],
    [
     "kaung",
@@ -794,25 +808,29 @@
     "kaung",
     "သူ့ကို Aye Myat Kyi Phyuနဲ့ ကွဲပြီး တစ်ယောက်တည်း ဖြစ်အောင် လုပ်တာလည်း ကျွန်တော်ပဲ",
     "I was also the one who made Aye Myat Kyi Phyu to leave her all alone.",
-    "Aye Myat Kyi Phyuと彼女を仲違いさせて、彼女を一人ぼっちにしたのも僕です。"
+    "Aye Myat Kyi Phyuと彼女を仲違いさせて、彼女を一人ぼっちにしたのも僕です。",
+    "2"
    ],
    [
     "kaung",
     "အစကတော့ နန်းခင်ကိုပဲ ချောက်ချမလို",
     "At first, I was planning to frame Nang Khin.",
-    "最初は、ナン・キンに罪を着せるつもりだった。"
+    "最初は、ナン・キンに罪を着せるつもりだった。",
+    "3"
    ],
    [
     "kaung",
     "စတိုခန်းထဲ အသုံးဝင်မဲ့ ပစ္စည်း တစ်ခုခုရှိမလားလိုဝင်ရှာရင်း Hein Tay Zarအိတ်ကိုတွေ့သွားတော့..",
     "While searching the storage room for something useful, I happened to find Hein Tay Zar's wallet",
-    "倉庫で何か使えそうなものがないか探していたら、Hein Tay Zarの鞄を見つけたんだ。"
+    "倉庫で何か使えそうなものがないか探していたら、Hein Tay Zarの鞄を見つけたんだ。",
+    "3"
    ],
    [
     "kaung",
     "သူ့ပါတစ်ခါတည်း ဒီအမှုထဲဆွဲသွင်းလိုက်တာ",
     "So, I decided to drag him into this case as well.",
-    "それで、彼もこの事件に巻き込むことにしたんだ。"
+    "それで、彼もこの事件に巻き込むことにしたんだ。",
+    "2"
    ],
    [
     "detective",
@@ -845,7 +863,8 @@
     "kaung",
     "အာ...ဟုတ်ပါတယ်။ ကျွန်တော် အဲ့အချိန်တုန်းက Phyo Ei Zin ကိုရှောင်ချင်လို့ပါ။",
     "Ah... yes. At that time I wanted to avoid Phyo Ei Zin.",
-    "あ…はい。あの時はPhyo Ei Zinを避けたかったんです。"
+    "あ…はい。あの時はPhyo Ei Zinを避けたかったんです。",
+    "2"
    ],
    [
     "detective",
@@ -858,7 +877,8 @@
     "kaung",
     "ကျွန်တော့်ကို ငြင်းသွားလို့။",
     "Because she turned me down.",
-    "僕を振ったからです。"
+    "僕を振ったからです。",
+    "3"
    ],
    [
     "detective",
@@ -879,7 +899,8 @@
     "kaung",
     "ပြောခဲ့ပါတယ်။ သူပုံစံကြည့်ရတာ မူမမှန်နေလို့ မေးကြည့်ရုံပါ။",
     "Yes. She looked off, so I just asked her about it.",
-    "話しました。様子がおかしかったので聞いただけです。"
+    "話しました。様子がおかしかったので聞いただけです。",
+    "2"
    ]
   ],
   "j_q1": [
@@ -900,13 +921,15 @@
     "jue",
     "ဟုတ်ပါတယ်။ ကျွန်မ ဖုန်းဆက်ခဲ့တာပါ။ ဒါပေမဲ့ ကျွန်မဆန္ဒနဲ့ လုပ်ခဲ့တာ မဟုတ်ပါဘူး။",
     "Yes. I made the call. But I didn't do it of my own will.",
-    "はい。私が電話しました。でも自分の意思でやったのではありません。"
+    "はい。私が電話しました。でも自分の意思でやったのではありません。",
+    "2"
    ],
    [
     "jue",
     "ကျွန်မဆီကို Anonymous Message တွေ ပို့ပြီး ခြိမ်းခြောက်ခဲ့တာပါ။",
     "I was threatened with anonymous messages.",
-    "匿名のメッセージで脅されたんです。"
+    "匿名のメッセージで脅されたんです。",
+    "2"
    ],
    [
     "detective",
@@ -919,7 +942,8 @@
     "jue",
     "ဟုတ်ကဲ့ ရပါတယ်။",
     "Yes, I can.",
-    "はい、できます。"
+    "はい、できます。",
+    "3"
    ]
   ],
   "j_q2": [
@@ -934,7 +958,8 @@
     "jue",
     "ဟုတ် ပြောခဲ့ပါတယ်။",
     "Yes, I did.",
-    "はい、話しました。"
+    "はい、話しました。",
+    "3"
    ],
    [
     "detective",
@@ -946,7 +971,8 @@
     "jue",
     "ဘာမှထွေထွေထူးထူးမဟုတ်ပါဘူး။",
     "Nothing special.",
-    "特に何でもありません。"
+    "特に何でもありません。",
+    "3"
    ]
   ],
   "hm_help": [
@@ -954,7 +980,8 @@
     "headmaster",
     "ကျွန်တော်ဘာများကူညီပေးရမလဲ",
     "How may I help you?",
-    "何かお手伝いできますか？"
+    "何かお手伝いできますか？",
+    "2"
    ]
   ],
   "hm_knife": [
@@ -969,7 +996,8 @@
     "headmaster",
     "ရပါတယ်။ ဘာပစ္စည်းကို ရှာနေတာလဲ။",
     "Of course. What are you looking for?",
-    "いいですよ。何をお探しですか？"
+    "いいですよ。何をお探しですか？",
+    "2"
    ],
    [
     "detective",
@@ -981,13 +1009,15 @@
     "headmaster",
     "ခဏလေးပါ။ စာရင်းကို ရှာပေးပါမယ်။",
     "One moment. I'll find the record.",
-    "少々お待ちを。記録を探します。"
+    "少々お待ちを。記録を探します。",
+    "3"
    ],
    [
     "headmaster",
     "ရှိတယ်။ ဒီဓားက နန်းခင်ငှားခဲ့တာပဲ။ ပြန်တောင်မအပ်ရသေးဘူး။",
     "Here it is. Nang Khin borrowed this knife. It hasn't even been returned yet.",
-    "ありました。このナイフはナン・キンが借りています。まだ返却されていません。"
+    "ありました。このナイフはナン・キンが借りています。まだ返却されていません。",
+    "2"
    ]
   ],
   "hm_q1": [
@@ -1002,7 +1032,8 @@
     "headmaster",
     "Phyo Ei Zin က ကျောင်းမှာ စာအရမ်းတော်တဲ့ ကလေးပါ။",
     "Phyo Ei Zin was a very bright student at this school.",
-    "Phyo Ei Zinはこの学校でとても成績の良い子でした。"
+    "Phyo Ei Zinはこの学校でとても成績の良い子でした。",
+    "2"
    ]
   ],
   "hm_q2": [
@@ -1017,7 +1048,8 @@
     "headmaster",
     "ကလေးနှစ်ယောက်က မတည့်ကြဘူး။ ခဏတိုင်းရန်ဖြစ်လို့ တစ်ခါတစ်လေကျ ကျောင်းက ဆရာမတွေပါတားယူရတယ်။",
     "Those two didn't get along. They fought so often that teachers sometimes had to step in.",
-    "二人は仲が悪く、よくケンカして、時には先生が止めに入るほどでした。"
+    "二人は仲が悪く、よくケンカして、時には先生が止めに入るほどでした。",
+    "3"
    ]
   ],
   "n_q1": [
@@ -1032,7 +1064,8 @@
     "nang",
     "ဟုတ်ပါတယ်။",
     "Yes.",
-    "はい。"
+    "はい。",
+    "3"
    ],
    [
     "detective",
@@ -1045,7 +1078,8 @@
     "nang",
     "ကျွန်မပြန်လာတော့ ဓားမရှိတော့တာနဲ့ တစ်ယောက်ယောက်သုံးဖို့ ယူသွားတယ်ထင်ပြီး လိုက်မမေးမိတာ။",
     "When I came back the knife was gone, and I figured someone had taken it to use, so I didn't ask.",
-    "戻るとナイフがなくなっていて、誰かが使うために持って行ったと思い、聞きませんでした。"
+    "戻るとナイフがなくなっていて、誰かが使うために持って行ったと思い、聞きませんでした。",
+    "4"
    ],
    [
     "detective",
@@ -1058,7 +1092,8 @@
     "nang",
     "...Phyo Ei Zin နဲ့ရန်ဖြစ်ပြီး။",
     "...After fighting with Phyo Ei Zin.",
-    "…Phyo Ei Zinとケンカした後です。"
+    "…Phyo Ei Zinとケンカした後です。",
+    "3"
    ],
    [
     "detective",
@@ -1070,7 +1105,8 @@
     "nang",
     "ဘာ...? ကျွန်မကိုပဲ သက်သက်ချောက်ချနေတာပဲ ဖြစ်မှာပါ။",
     "What...? Someone must be trying to frame me.",
-    "え…？きっと誰かが私をはめようとしているんです。"
+    "え…？きっと誰かが私をはめようとしているんです。",
+    "2"
    ]
   ],
   "n_q2": [
@@ -1085,13 +1121,15 @@
     "nang",
     "ဘာမှ မဖြစ်ပါဘူး။ ခဏ...",
     "Nothing. Wait...",
-    "何もありません。待って…"
+    "何もありません。待って…",
+    "3"
    ],
    [
     "nang",
     "ကျွန်မ ပြန်လာတော့ booth နားကနေ Kaung Khant Kyaw ကုတ်ချောင်း ကုတ်ချောင်းနဲ့ ထွက်သွားတာတော့တွေ့လိုက်တယ်။",
     "When I came back, I saw Kaung Khant Kyaw sneaking away from near the booth.",
-    "戻ってくると、ブースの近くからKaung Khant Kyawがこそこそ出て行くのを見ました。"
+    "戻ってくると、ブースの近くからKaung Khant Kyawがこそこそ出て行くのを見ました。",
+    "4"
    ],
    [
     "detective",
@@ -1104,7 +1142,8 @@
     "nang",
     "ဟုတ် ပါတယ် မလိမ်ပါဘူး။",
     "Yes, I'm not lying.",
-    "はい、嘘ではありません。"
+    "はい、嘘ではありません。",
+    "2"
    ]
   ],
   "h_q1": [
@@ -1119,7 +1158,8 @@
     "hein",
     "အဲ့တာ စိတ်တိုတုန်း ပြောခဲ့ မိတာပါ။",
     "I only said that in anger.",
-    "あれは腹が立って言ってしまっただけです。"
+    "あれは腹が立って言ってしまっただけです。",
+    "3"
    ]
   ],
   "h_q2": [
@@ -1134,7 +1174,8 @@
     "hein",
     "ဟုတ် ဟုတ်ပါတယ် စုံထောက်ကြီးဘယ်လိုတွေ့တာလဲ။",
     "Yes, it is. Detective, how did you find it?",
-    "はい、そうです。刑事さん、どこで見つけたんですか？"
+    "はい、そうです。刑事さん、どこで見つけたんですか？",
+    "2"
    ],
    [
     "detective",
@@ -1147,7 +1188,8 @@
     "hein",
     "ပွဲပြီးသွားလို့ အကအဖွဲ့က စတိုခန်းထဲက ယူခဲ့တဲ့ခုံ ပြန်ထားပေးပါဆ်ူလို့လာပြန်ထားတာ",
     "Because a member of dance group asked me to return the chair that they borrowed.",
-    "ダンスグループのメンバーに、借りていた椅子を返すように頼まれたからです。"
+    "ダンスグループのメンバーに、借りていた椅子を返すように頼まれたからです。",
+    "2"
    ],
    [
     "detective",
@@ -1160,7 +1202,8 @@
     "hein",
     "ကျွန်တော်ပြန်ထွက်လာတဲ့အချိန် Khaung Khant Kyaw ကို တွေ့ခဲ့သေးတယ်။",
     "I saw Khaung Khant Kyaw when I was leaving.",
-    "私が帰ろうとしたとき、Khaung Khant Kyawを見かけました。"
+    "私が帰ろうとしたとき、Khaung Khant Kyawを見かけました。",
+    "3"
    ]
   ],
   "wallet_look": [
@@ -1184,7 +1227,8 @@
     "thet",
     "ဟုတ် အဲ့တာ ကျွန်တော့်သူငယ်ချင်း Hein Tay Zar ရဲ့အိတ်ပဲ။",
     "Yes, that's my friend Hein Tay Zar's wallet.",
-    "はい、それは友達のHein Tay Zarの財布です。"
+    "はい、それは友達のHein Tay Zarの財布です。",
+    "3"
    ],
    [
     "detective",
@@ -1197,7 +1241,8 @@
     "thet",
     "Phyo Ei Zin ရဲ့ကောင်လေး Hein Tay Zar လေ။",
     "Phyo Ei Zin's boyfriend, Hein Tay Zar.",
-    "Phyo Ei Zinの恋人のHein Tay Zarです。"
+    "Phyo Ei Zinの恋人のHein Tay Zarです。",
+    "4"
    ]
   ],
   "wallet_other": [
@@ -1205,7 +1250,8 @@
     "@",
     "မမြင်ဖူးပါဘူး။",
     "I've never seen it.",
-    "見たことがありません。"
+    "見たことがありません。",
+    "2"
    ]
   ],
   "window_open": [
@@ -1261,7 +1307,8 @@
     "@",
     "ဟုတ်ကဲ့ ပြောပါ။",
     "Sure, go ahead.",
-    "はい、どうぞ。"
+    "はい、どうぞ。",
+    "2"
    ],
    [
     "detective",
@@ -1310,7 +1357,8 @@
     "kaung",
     "ဒါဂျာမာန်လို ချစ်တယ်လို ပြောတာပဲ ဦးလေးကို အားကျတယ်ဗျာ…",
     "So, it says \"I love you\" in German. I'm really jealous of you, Uncle...",
-    "これはドイツ語で「愛してる」という意味ですね。叔父さんが羨ましいです……。"
+    "これはドイツ語で「愛してる」という意味ですね。叔父さんが羨ましいです……。",
+    "2"
    ],
    [
     "detective",
@@ -1323,7 +1371,8 @@
     "kaung",
     "ဦးလေးက အာ့တာမို ဦးထုပ်ကြီးဆောင်းနေတာကို ကျောင်းထဲလည်း…",
     "That's why you're always wearing that hat, Uncle… Even inside the school…",
-    "だから、そんな大きな帽子をかぶっているんですね、叔父さん……学校の中でも……。"
+    "だから、そんな大きな帽子をかぶっているんですね、叔父さん……学校の中でも……。",
+    "3"
    ],
    [
     "detective",
@@ -1343,7 +1392,8 @@
     "kaung",
     "ကျွန်တော်က မျက်ကွင်းညိုလို့ ပန်ဒါလို့ ခေါ်တာ သူက တခြားသူတွေတောင် ကျွန်တော့်ကိုအဲ့လိုမခေါ်ဘူး",
     "She called me \"Panda\" because I have dark circles under my eyes. She's the only one who calls me that. No one else does.",
-    "目の下にクマがあるから、「パンダ」って呼ばれていました。そんなふうに呼ぶのはあの人だけです。他の人は誰もそう呼びません。"
+    "目の下にクマがあるから、「パンダ」って呼ばれていました。そんなふうに呼ぶのはあの人だけです。他の人は誰もそう呼びません。",
+    "2"
    ]
   ]
  },
@@ -1555,6 +1605,7 @@
       "en": "What were you doing in the storage room?",
       "ja": "倉庫で何をしていた？"
      },
+     "when": "shown_wallet_hein",
      "acts": [
       {
        "do": "dialogue",
@@ -2415,10 +2466,10 @@
       "en": "Look closer",
       "ja": "Look closer"
      },
-     "x": 26,
-     "y": 72,
-     "w": 20,
-     "h": 23,
+     "x": 15,
+     "y": 64,
+     "w": 31,
+     "h": 35,
      "click": [
       {
        "do": "goto",
@@ -2470,10 +2521,10 @@
       "en": "Broken chair",
       "ja": "Broken chair"
      },
-     "x": 38,
-     "y": 48,
-     "w": 28,
-     "h": 40,
+     "x": 20,
+     "y": 30,
+     "w": 50,
+     "h": 64,
      "click": [
       {
        "do": "toast",
@@ -3104,7 +3155,8 @@
      "w": 11,
      "h": 26.5,
      "char": "hein",
-     "click": [
+     "drops": { "wallet": [ { "do": "dialogue", "id": "h_q2" }, { "do": "note", "id": "h_k_encounter" }, { "do": "shown", "item": "wallet" } ] },
+          "click": [
       {
        "do": "menu",
        "id": "hein"
@@ -3261,10 +3313,7 @@
        }
       ],
       "wallet": [
-       {
-        "do": "use",
-        "item": "wallet"
-       },
+       
        {
         "do": "dialogue",
         "id": "wallet_t"
@@ -3276,7 +3325,7 @@
        {
         "do": "flag",
         "set": "wallet_shown"
-       }
+       }, { "do": "shown", "item": "wallet" }
       ]
      },
      "unlock": "asked_a_about_k"
@@ -3577,9 +3626,9 @@
   },
   {
    "text": {
-    "my": "Drag the wallet onto Thet, then interview every student. Ask all questions until the Notebook Review unlocks.",
-    "en": "Drag the wallet onto Thet, then interview every student. Ask all questions until the Notebook Review unlocks.",
-    "ja": "Drag the wallet onto Thet, then interview every student. Ask all questions until the Notebook Review unlocks."
+    "my": "Drag the wallet onto Thet, then onto Hein Tay Zar, and interview every student. Ask all questions until the Notebook Review unlocks.",
+    "en": "Drag the wallet onto Thet, then onto Hein Tay Zar, and interview every student. Ask all questions until the Notebook Review unlocks.",
+    "ja": "Drag the wallet onto Thet, then onto Hein Tay Zar, and interview every student. Ask all questions until the Notebook Review unlocks."
    },
    "done": "has_note:head_injury & has_note:n_knife & has_note:n_other & has_note:h_threatened & has_note:k_not_home & has_note:h_wallet & has_note:j_threat"
   },

@@ -49,7 +49,10 @@
     "my": "၁ နာရီ ၁၅ မိနစ်မှာ ရပ်နေတယ်။ ဖန်သားကွဲနေတယ်။ အလောင်းကို ဖတ်တတ်သူကို ပြပါ။",
     "en": "Stopped at 1:15. The glass is cracked. Show it to someone who can read a body.",
     "ja": "一時十五分で止まっている。ガラスにひびが入っている。遺体を診られる人に見せよう。"
-   }
+   },
+   "usedOn": [
+    "soenaing"
+   ]
   },
   "handkerchief": {
    "name": {
@@ -62,7 +65,10 @@
     "my": "H စာလုံး ပန်းထိုးထားတယ်။ သေသူ့ဟာမဟုတ်ဘူး။ ရထားပေါ်က တစ်ယောက်ယောက်ပိုင်တာ။",
     "en": "Embroidered with an H. Not the victim's. Someone aboard owns it.",
     "ja": "Hの刺繍入り。被害者のものではない。車内の誰かのものだ。"
-   }
+   },
+   "usedOn": [
+    "hla"
+   ]
   },
   "burned_letter": {
    "name": {
@@ -75,7 +81,10 @@
     "my": "ကလေးမလေးနဲ့ တရားမျှတမှုအကြောင်း ပါတယ်။",
     "en": "Mentions a little girl and justice.",
     "ja": "少女と正義について書かれている。"
-   }
+   },
+   "usedOn": [
+    "minthant"
+   ]
   },
   "red_kimono": {
    "name": {
@@ -88,7 +97,12 @@
     "my": "ချယ်ရီပန်းပုံ။ အနားစွန်း စိုနေတုန်း။",
     "en": "Cherry blossoms. The hem is still damp.",
     "ja": "桜柄。裾はまだ湿っている。"
-   }
+   },
+   "usedOn": [
+    "hla",
+    "thiri",
+    "nilar"
+   ]
   },
   "clipping": {
    "name": {
@@ -121,6 +135,11 @@
       }
      ]
     }
+   ],
+   "usedOn": [
+    "aungmyo",
+    "soenaing",
+    "minthant"
    ]
   },
   "child_photo": {
@@ -137,7 +156,13 @@
     "my": "ဖဲကြိုးနီပါတဲ့ ကောင်မလေး။ ကျောဘက်မှာ 'မြမြ၊ ၆ နှစ်' လို့ရေးထားတယ်။ ရထားပေါ်မှာ သူ့ကို သိတဲ့သူရှိတယ်။",
     "en": "A girl with a red ribbon. 'Mya Mya, 6' is written on the back. Someone aboard knows her.",
     "ja": "赤いリボンの少女。裏には『ミャミャ、6歳』とある。車内の誰かが彼女を知っている。"
-   }
+   },
+   "usedOn": [
+    "thiri",
+    "hla",
+    "nilar",
+    "minthant"
+   ]
   }
  },
  "notes": {
@@ -1520,10 +1545,10 @@
      "acts": [
       {
        "do": "dialogue",
-       "id": "s_q3"
+       "id": "s_watch"
       }
      ],
-     "when": "has_note:watch_time"
+     "when": "shown_pocket_watch_soenaing"
     }
    ]
   },
@@ -1560,6 +1585,29 @@
       {
        "do": "dialogue",
        "id": "hla_after"
+      },
+      {
+       "do": "if",
+       "cond": "!kimono_popup & !took_kimono",
+       "then": [
+        {
+         "do": "flag",
+         "set": "kimono_popup"
+        },
+        {
+         "do": "popup",
+         "text": {
+          "my": "ဒေါ်ခင်လှက အနီရောင် ကီမိုနိုအကြောင်း ပြောခဲ့ပါတယ်။ အခန်းနံပါတ် ၇ ကို ပြန်သွားပြီး ကုတင်အောက်ကို စစ်ဆေးပါ။",
+          "en": "Daw Khin Hla mentioned a red kimono. Go back to Compartment 7 and check under the bed.",
+          "ja": "ダウ・キンフラが赤い着物のことを話した。7号客室に戻って、ベッドの下を調べよう。"
+         },
+         "heading": {
+          "my": "သဲလွန်စ အသစ်",
+          "en": "New lead",
+          "ja": "新しい手がかり"
+         }
+        }
+       ]
       },
       {
        "do": "flag",
@@ -1603,7 +1651,7 @@
        "id": "h_q2"
       }
      ],
-     "when": "has_note:kimono_note"
+     "when": "shown_red_kimono_hla"
     },
     {
      "label": {
@@ -1703,7 +1751,7 @@
        "set": "kimono_is_nilars"
       }
      ],
-     "when": "has_note:kimono_note"
+     "when": "shown_red_kimono_thiri"
     }
    ]
   },
@@ -1785,7 +1833,7 @@
        "id": "n_q3"
       }
      ],
-     "when": "kimono_is_nilars"
+     "when": "shown_red_kimono_nilar"
     }
    ]
   },
@@ -1853,7 +1901,7 @@
        "id": "m_q2"
       }
      ],
-     "when": "has_note:letter_threat"
+     "when": "shown_burned_letter_minthant"
     }
    ]
   }
@@ -1930,10 +1978,10 @@
     },
     {
      "id": "satchel",
-     "x": 51,
-     "y": 83,
-     "w": 10,
-     "h": 14,
+     "x": 55,
+     "y": 63.5,
+     "w": 12,
+     "h": 18.5,
      "label": {
       "my": "Leather Satchel",
       "en": "Leather Satchel",
@@ -2010,7 +2058,13 @@
       }
      ]
     }
-   ]
+   ],
+   "exit": {
+    "scene": "corridor",
+    "label": "Leave",
+    "edge": true,
+    "both": true
+   }
   },
   "room_body": {
    "bg": "img/c2_body.jpg",
@@ -2391,10 +2445,10 @@
    "objects": [
     {
      "id": "clipping",
-     "x": 28,
-     "y": 22,
-     "w": 22,
-     "h": 30,
+     "x": 50.5,
+     "y": 36.5,
+     "w": 24,
+     "h": 38.5,
      "label": {
       "my": "Newspaper Clipping",
       "en": "Newspaper Clipping",
@@ -2436,10 +2490,10 @@
     },
     {
      "id": "photo",
-     "x": 52.5,
-     "y": 26,
-     "w": 12.5,
-     "h": 24,
+     "x": 32,
+     "y": 39,
+     "w": 18.5,
+     "h": 36.5,
      "label": {
       "my": "Photo",
       "en": "Photo",
@@ -2471,10 +2525,10 @@
     },
     {
      "id": "empty_bag",
-     "x": 22,
-     "y": 15,
-     "w": 56,
-     "h": 75,
+     "x": 15,
+     "y": 14,
+     "w": 70,
+     "h": 80,
      "when": "took_clipping & took_photo",
      "click": [
       {
@@ -2506,10 +2560,10 @@
    "objects": [
     {
      "id": "comp_door",
-     "x": 4,
-     "y": 5,
-     "w": 18,
-     "h": 88,
+     "x": 22.5,
+     "y": 4,
+     "w": 9,
+     "h": 92,
      "label": {
       "my": "Compartment 7",
       "en": "Compartment 7",
@@ -2748,6 +2802,10 @@
         "id": "thiri_nanny"
        },
        {
+        "do": "shown",
+        "item": "child_photo"
+       },
+       {
         "do": "if",
         "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
         "then": [
@@ -2783,6 +2841,20 @@
          }
         ]
        }
+      ],
+      "red_kimono": [
+       {
+        "do": "dialogue",
+        "id": "t_q3"
+       },
+       {
+        "do": "flag",
+        "set": "kimono_is_nilars"
+       },
+       {
+        "do": "shown",
+        "item": "red_kimono"
+       }
       ]
      }
     },
@@ -2815,6 +2887,10 @@
         "id": "hla_handkerchief"
        },
        {
+        "do": "shown",
+        "item": "handkerchief"
+       },
+       {
         "do": "if",
         "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
         "then": [
@@ -2843,6 +2919,10 @@
         "id": "hla_grandmother"
        },
        {
+        "do": "shown",
+        "item": "child_photo"
+       },
+       {
         "do": "if",
         "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
         "then": [
@@ -2859,6 +2939,16 @@
           }
          }
         ]
+       }
+      ],
+      "red_kimono": [
+       {
+        "do": "dialogue",
+        "id": "h_q2"
+       },
+       {
+        "do": "shown",
+        "item": "red_kimono"
        }
       ]
      }
@@ -2894,6 +2984,10 @@
          {
           "do": "note",
           "id": "aungmyo_link"
+         },
+         {
+          "do": "shown",
+          "item": "clipping"
          },
          {
           "do": "if",
@@ -2947,11 +3041,19 @@
       "pocket_watch": [
        {
         "do": "dialogue",
+        "id": "s_q3"
+       },
+       {
+        "do": "dialogue",
         "id": "s_watch"
        },
        {
         "do": "note",
         "id": "doctor_time"
+       },
+       {
+        "do": "shown",
+        "item": "pocket_watch"
        },
        {
         "do": "if",
@@ -2984,6 +3086,10 @@
          {
           "do": "note",
           "id": "soenaing_link"
+         },
+         {
+          "do": "shown",
+          "item": "clipping"
          },
          {
           "do": "if",
@@ -3044,6 +3150,10 @@
         "id": "nilar_godmother"
        },
        {
+        "do": "shown",
+        "item": "child_photo"
+       },
+       {
         "do": "if",
         "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
         "then": [
@@ -3070,6 +3180,10 @@
        {
         "do": "flag",
         "set": "kimono_is_nilars"
+       },
+       {
+        "do": "shown",
+        "item": "red_kimono"
        }
       ]
      }
@@ -3108,6 +3222,10 @@
           "id": "minthant_father"
          },
          {
+          "do": "shown",
+          "item": "clipping"
+         },
+         {
           "do": "if",
           "cond": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother & !review_toast",
           "then": [
@@ -3138,6 +3256,20 @@
        {
         "do": "dialogue",
         "id": "m_photo"
+       },
+       {
+        "do": "shown",
+        "item": "child_photo"
+       }
+      ],
+      "burned_letter": [
+       {
+        "do": "dialogue",
+        "id": "m_q2"
+       },
+       {
+        "do": "shown",
+        "item": "burned_letter"
        }
       ]
      }

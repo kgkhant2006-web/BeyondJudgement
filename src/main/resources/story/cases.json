@@ -7,7 +7,8 @@
     "description": "A student has been found dead in the school toilet. Search the school, collect evidence and question everyone.",
     "available": true,
     "killerName": "Kaung Khant Kyaw",
-    "killerAsset": "chars/face_kaung.png",
+    "killerAsset": "chars/prison_kaung.jpg",
+    "killerFullFrame": true,
     "killerAlias": "ALSO KNOWN AS [PANDA]",
     "finalWords": "At last, the truth has come to light. Behind the lies, the threats, and the carefully arranged clues was Kaung Khant Kyaw - the one responsible for this crime.\nThe mystery is solved. But the consequences of his actions will remain."
   },
