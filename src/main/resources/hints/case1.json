@@ -87,7 +87,7 @@
     "scope": "scene", "scene": "storeroom_zoom",
     "tiers": [
       {"text": {"my": "Wallet ကိုယူပါ။ Broken chair အစအနများကိုကြည့်ပါ။", "en": "Take the wallet. Look at what is broken on the chair.", "ja": "財布を取り、椅子のどの部分が壊れているか確認してください。"}},
-      {"text": {"my": "ပြတင်းပေါက်အနားက metal rod ရှိလျှင် chair ဆီဆွဲချ၍ storage_doubt မှတ်စုရယူပါ။", "en": "If you have the metal rod from the window, drag it onto the chair for the storage-room connection.", "ja": "窓から見つけた金属棒を椅子へドラッグし、倉庫とのつながりを確認してください。"}, "when": "has:iron_stick"}
+      {"text": {"my": "ပြတင်းပေါက်အနားက metal rod ရှိလျှင် chair ဆီဆွဲချ၍ ထိုင်ခုံနှင့် သတ္တုတုတ်ကြား ဆက်စပ်မှုကို စစ်ဆေးပါ။", "en": "If you have the metal rod from the window, drag it onto the chair for the storage-room connection.", "ja": "窓から見つけた金属棒を椅子へドラッグし、倉庫とのつながりを確認してください。"}, "when": "has:iron_stick"}
     ]
   },
   {
@@ -141,7 +141,7 @@
     "scope": "scene", "scene": "office",
     "tiers": [
       {"text": {"my": "Zin Paing ကိုနှိပ်ပြီး မေးမြန်းပါ။", "en": "Speak with Zin Paing (Headmaster).", "ja": "Zin Paing（校長）に話しかけてください。"}},
-      {"text": {"my": "Knife ရှိလျှင် headmaster ဆီဆွဲချ၍ n_knife မှတ်စုရယူပါ။", "en": "If you have the knife, drag it onto the headmaster to learn who borrowed it.", "ja": "ナイフを持っているなら校長へドラッグし、誰が借りたのか確認してください。"}, "when": "has:knife"}
+      {"text": {"my": "Knife ရှိလျှင် headmaster ဆီဆွဲချ၍ ဓားကို မည်သူငှားခဲ့သည်ကို လေ့လာပါ။", "en": "If you have the knife, drag it onto the headmaster to learn who borrowed it.", "ja": "ナイフを持っているなら校長へドラッグし、誰が借りたのか確認してください。"}, "when": "has:knife"}
     ]
   },
   {
@@ -149,7 +149,7 @@
     "title": {"my": "Classroom", "en": "Classroom", "ja": "教室"},
     "scope": "scene", "scene": "classroom",
     "tiers": [
-      {"text": {"my": "Aye၊ Hein၊ Jue၊ Nang Khin၊ Kaung Khant Kyaw နှင့် Thet Paing Min တို့ကို မေးမြန်းပါ။", "en": "Interview Aye, Hein, Jue, Nang Khin, Kaung Khant Kyaw, and Thet Paing Min.", "ja": "Aye、Hein、Jue、Nang Khin、Kaung Khant Kyaw、Thet Paing Min に話を聞いてください。"}},
+      {"text": {"my": "Aye၊ Hein၊ Jue၊ Nann Khin၊ Kaung Khant Kyaw နှင့် Thet Paing Min တို့ကို မေးမြန်းပါ။", "en": "Interview Aye, Hein, Jue, Nann Khin, Kaung Khant Kyaw, and Thet Paing Min.", "ja": "Aye、Hein、Jue、Nann Khin、Kaung Khant Kyaw、Thet Paing Min に話を聞いてください。"}},
       {"text": {"my": "Photo ကို Aye ဆီ၊ wallet ကို Thet ဆီ ဆွဲချပါ။ မေးနိုင်သောမေးခွန်းများအားလုံးကို မေးပါ။", "en": "Drag photo onto Aye and wallet onto Thet. Ask every currently available question.", "ja": "写真を Aye、財布を Thet へドラッグします。現在選べる質問はすべて尋ねてください。"}, "when": "has:photo & has:wallet"}
     ]
   },
@@ -174,10 +174,28 @@
   {
     "id": "scene_after_puzzle",
     "title": {"my": "Final classroom", "en": "Final classroom", "ja": "最終教室"},
-    "scope": "scene", "scene": "after_puzzle",
+    "scope": "scene", "scene": "after_puzzle", "when": "detective_board_done",
     "tiers": [
-      {"text": {"my": "Final review ပြီးပြီ။ Kaung Khant Kyaw ကိုနှိပ်၍ k_board confession ကြည့်ပါ။", "en": "Final review is complete. Click Kaung Khant Kyaw to hear his confession.", "ja": "最終レビューが完了しました。Kaung Khant Kyaw をクリックして供述を聞いてください。"}},
-      {"text": {"my": "Confession ပြီးလျှင် Kaung Khant Kyaw was Panda. Case closed.", "en": "After his confession, the conclusion is Kaung Khant Kyaw was Panda. The case can then close.", "ja": "供述の後、結論は Kaung Khant Kyaw was Panda。その後事件を終えられます。"}}
+      {"text": {"my": "စုံထောက်ဘုတ် မေးခွန်းလေးခုလုံး ပြီးပါပြီ။ Kaung Khant Kyaw ကိုနှိပ်၍ သူ၏ဝန်ခံချက်ကို ကြားပါ။", "en": "All four board questions are complete. Click Kaung Khant Kyaw to hear his confession.", "ja": "探偵ボードの4つの問題がすべて完了しました。Kaung Khant Kyaw をクリックして供述を聞いてください。"}},
+      {"text": {"my": "ဝန်ခံချက်ပြီးလျှင် Kaung Khant Kyaw သည် Panda ဖြစ်သည်ဟု ကောက်ချက်ချနိုင်ပြီး အမှုကို ပိတ်နိုင်ပါသည်။", "en": "After his confession, the conclusion is that Kaung Khant Kyaw was Panda. The case can then be closed.", "ja": "供述の後、Kaung Khant Kyaw が Panda だったという結論に至り、事件を終結できます。"}}
+    ]
+  },
+  {
+    "id": "scene_after_puzzle_letter",
+    "title": {"my": "စာကို ဘာသာပြန်ပါ", "en": "Translate the letter", "ja": "手紙を翻訳する"},
+    "scope": "scene", "scene": "after_puzzle", "when": "has:deutsch_letter & !has_note:translator & !detective_board_done",
+    "tiers": [
+      {"text": {"my": "ဂျာမန်ဘာသာဖြင့် ရေးထားသော အချစ်စာကို ရရှိထားသည်။ ဘာသာပြန်နိုင်သူ ကျောင်းသားကို ရှာပြီး စာကို သူ့ထံ ပေးအပ်ပါ။", "en": "You now have the German letter. Find the student who can translate it, then hand the letter over to that student.", "ja": "ドイツ語で書かれた手紙を手に入れました。翻訳できる生徒を探し、その生徒に手紙を渡してください。"}},
+      {"text": {"my": "ပစ္စည်းဘားမှ အချစ်စာကို ဆွဲယူပြီး ဂျာမန်ဘာသာ ဘာသာပြန်နိုင်သူ Kaung Khant Kyaw ထံ ချပေးပါ။", "en": "Drag the Love Letter from your item bar onto Kaung Khant Kyaw, the only student who can translate German.", "ja": "アイテムバーからラブレターをドラッグし、ドイツ語を翻訳できる唯一の生徒 Kaung Khant Kyaw に渡してください。"}}
+    ]
+  },
+  {
+    "id": "scene_after_puzzle_board",
+    "title": {"my": "Detective Board", "en": "Detective Board", "ja": "探偵ボード"},
+    "scope": "scene", "scene": "after_puzzle", "when": "has_note:translator & !detective_board_done",
+    "tiers": [
+      {"text": {"my": "စာကို ဘာသာပြန်ပြီးပါပြီ။ ယခု စုံထောက်ကို နှိပ်ပြီး သက်သေဘုတ်ကို ဖွင့်ပါ။", "en": "The letter has been translated, unlocking the Detective Board. Click the Detective to open it.", "ja": "手紙の翻訳が終わり、探偵ボードが解放されました。探偵をクリックしてボードを開いてください。"}},
+      {"text": {"my": "စုံထောက်ဘုတ်ရှိ မေးခွန်းလေးခုလုံးကို ဖြေဆိုပြီး နောက်ဆုံးအဆင့်သို့ ရောက်ပါ။", "en": "Solve all four questions on the Detective Board to unlock the final confrontation.", "ja": "探偵ボードの4つの問題すべてを解いて、最終対決へ進んでください。"}}
     ]
   },
 
@@ -218,9 +236,9 @@
     "scope": "detective_board_q1_how_kaung_got_knife",
     "tiers": [
       {"text": {"my": "ဤမေးခွန်းတွင် ဓားရှင်းပြစရာမဟုတ်ဘဲ ဓားပိုင်ဆိုင်မှု/ရရှိနိုင်သောလမ်းကိုကြည့်ပါ။", "en": "Focus on who had access to the knife, not only who found it.", "ja": "誰がナイフを見つけたかだけでなく、誰が使えたかに注目してください。"}},
-      {"text": {"my": "n_knife က Nang Khin ခေးထားသောဓားဟုပြောသည်။", "en": "n_knife says Nang Khin borrowed the knife found near the body.", "ja": "n_knife は、現場近くで見つかったナイフが Nang Khin の借り物だと述べています。"}, "when": "has_note:n_knife"},
-      {"text": {"my": "n_other က Kaung Khant Kyaw ဓားယူသွားဖို့အခွင့်ရှိသည်ဟုပြောသည်။", "en": "n_other says Kaung Khant Kyaw had an opportunity to take it.", "ja": "n_other は、Kaung Khant Kyaw にそのナイフを取る機会があったと述べています。"}, "when": "has_note:n_other"},
-      {"text": {"my": "လိုအပ်သောပေါင်းစပ်ချက်မှာ n_knife + n_other။ အခြားမှတ်စုများ မထည့်ပါနှင့်။", "en": "The required combination is n_knife + n_other; add no unrelated notes.", "ja": "必要な組み合わせは n_knife + n_other。無関係なノートは置かないでください。"}, "when": "has_note:n_knife & has_note:n_other"}
+      {"text": {"my": "မှတ်စုတွင် နင်းခင်က အလောင်းအနီးတွေ့ရှိသော ဓားကို ချေးငှားခဲ့သည်ဟု ဖော်ပြထားသည်။", "en": "The note from the headmaster says Nann Khin borrowed the knife found near the body.", "ja": "校長のメモには、現場近くで見つかったナイフを Nann Khin が借りたものだと書かれています。"}, "when": "has_note:n_knife"},
+      {"text": {"my": "နင်းခင်၏ မှတ်စုအရ ကောင်းခန့်ကြာတွင် ဓားကို ယူသွားနိုင်သည့် အခွင့်အရေးရှိခဲ့သည်ဟု ဆိုသည်။", "en": "The note from Nann Khin says Kaung Khant Kyaw may have had an opportunity to take the knife.", "ja": "Nann Khin のメモには、Kaung Khant Kyaw にナイフを取る機会があった可能性が書かれています。"}, "when": "has_note:n_other"},
+      {"text": {"my": "မှတ်စုနှစ်ခုလုံးကို သုံးပါ — ငှားထားသောဓားအကြောင်း ကျောင်းအုပ်ကြီး၏ မှတ်စုနှင့် ကောင်းခန့်ကြာ၏ အခွင့်အရေးအကြောင်း နင်းခင်၏ မှတ်စု။ မဆိုင်သောမှတ်စုများ မထည့်ပါနှင့်။", "en": "Use both notes: the headmaster's note about the borrowed knife and Nann Khin's note about Kaung Khant Kyaw's opportunity. Add no unrelated notes.", "ja": "校長のメモ（借りられたナイフ）と Nann Khin のメモ（Kaung に取る機会があった可能性）の両方を使ってください。無関係なノートは置かないでください。"}, "when": "has_note:n_knife & has_note:n_other"}
     ]
   },
   {
@@ -229,9 +247,9 @@
     "scope": "detective_board_q2_why_metal_rod_near_window",
     "tiers": [
       {"text": {"my": "Window ဘေး metal rod နှင့် storage room ထိုင်ခုံကို တိုက်စစ်ပါ။", "en": "Compare the rod at the window with the chair in the storage room.", "ja": "窓の金属棒と倉庫の椅子を照合してください。"}},
-      {"text": {"my": "storage_doubt က rod သည် storage room broken chair နဲ့ဆက်စပ်သည်ဟုဖော်ပြသည်။", "en": "storage_doubt connects the rod with a broken chair in the storage room.", "ja": "storage_doubt は、金属棒が倉庫の壊れた椅子と関係することを示します。"}, "when": "has_note:storage_doubt"},
-      {"text": {"my": "h_wallet က Hein wallet တွေ့သည်။ h_k_encounter က Hein ပြန်လာစဉ် K ကိုတွေ့သည်ဟုပြောသည်။", "en": "h_wallet records Hein's wallet; h_k_encounter says Hein saw K on leaving.", "ja": "h_wallet は Hein の財布、h_k_encounter は Hein が出て行く際に K を見たことを示します。"}, "when": "has_note:h_wallet & has_note:h_k_encounter"},
-      {"text": {"my": "လိုအပ်သောပေါင်းစပ်ချက်မှာ storage_doubt + h_wallet + h_k_encounter။ ဘယ်သူရွှေ့သလဲဆိုတာမသေချာဘဲ သက်သေမလုံးဝထပ်ပါ။", "en": "Required: storage_doubt + h_wallet + h_k_encounter. Keep the question of who moved the rod appropriately cautious.", "ja": "必要な組み合わせは storage_doubt + h_wallet + h_k_encounter。誰が動かしたかは過度に断定しないでください。"}, "when": "has_note:storage_doubt & has_note:h_wallet & has_note:h_k_encounter"}
+      {"text": {"my": "သတ္တုတုတ်မှ မှတ်စုတွင် သတ္တုတုတ်သည် သိမ်းဆည်းခန်းတွင် တွေ့ရသော ကျိုးနေသည့်ထိုင်ခုံနှင့် ဆက်စပ်နေသည်ဟု ဖော်ပြထားသည်။", "en": "The note from the metal rod links it to the broken chair found in the storage room.", "ja": "金属棒のメモは、その棒が物置で見つかった壊れた椅子と関係することを示しています。"}, "when": "has_note:storage_doubt"},
+      {"text": {"my": "ပိုက်ဆံအိတ်မှတ်စုအရ ဟိန်းတေဇာ၏ ပိုက်ဆံအိတ်ကို အိမ်သာနားရှိ သိမ်းဆည်းခန်းတွင် တွေ့ရှိသည်။ ဟိန်းထွက်ခွာစဉ် မှတ်စုအရ ဟိန်းသည် သိမ်းဆည်းခန်းအနီးတွင် ကောင်းခန့်ကြာကို တွေ့ခဲ့သည်။", "en": "The wallet note says Hein Tay Zar's wallet was found in the storage room near the toilet. The note about Hein leaving says he saw Kaung Khant Kyaw near the storage room.", "ja": "財布のメモには、Hein Tay Zar の財布がトイレ近くの物置で見つかったとあります。Hein の退出時のメモには、物置の近くで Kaung Khant Kyaw を見たとあります。"}, "when": "has_note:h_wallet & has_note:h_k_encounter"},
+      {"text": {"my": "မှတ်စုသုံးခုကို သုံးပါ — ကျိုးနေသည့်ထိုင်ခုံနှင့် ဆက်စပ်နေသော သတ္တုတုတ်၊ သိမ်းဆည်းခန်းအနီးတွင် တွေ့ရသော ပိုက်ဆံအိတ်၊ သိမ်းဆည်းခန်းအနီးတွင် ဟိန်း ကောင်းခန့်ကြာကို တွေ့ခြင်း။ သတ္တုတုတ်ကို မည်သူ ရွှေ့ခဲ့သည်ဆိုသည်ကို သက်သေမပြည့်စုံသေးသလို သတိထားပါ။", "en": "Use three notes: the rod linked to the broken chair, the wallet found near the storage room, and Hein seeing Kaung near the storage room. Keep the question of who moved the rod appropriately cautious.", "ja": "壊れた椅子と結びつく金属棒、物置の近くで見つかった財布、物置の近くで Kaung を見たという 3 つのメモを使ってください。金属棒を誰が動かしたかは断定しすぎないでください。"}, "when": "has_note:storage_doubt & has_note:h_wallet & has_note:h_k_encounter"}
     ]
   },
   {
@@ -240,9 +258,9 @@
     "scope": "detective_board_q3_why_k_lied_leaving_early",
     "tiers": [
       {"text": {"my": "Kaung အိမ်ပြန်လို့အစောလို့လိမ်သနည်း မေးခွန်းတွင် သူကျောင်းရှိရာ အထောက်အထားတွေ့ပါ။", "en": "Find what contradicts Kaung's claim that he had already left school.", "ja": "Kaung の『早退した』という言葉に反する証拠を探してください。"}},
-      {"text": {"my": "t_k_unsure က Thet Paing Min သည် K ထွက်ချိန်မသေချာကြောင်းပြောသည်။", "en": "t_k_unsure records Thet Paing Min saying Kaung's departure time is uncertain.", "ja": "t_k_unsure は、Thet Paing Min が Kaung の退出時間を知らないと言っていることを示します。"}, "when": "has_note:t_k_unsure"},
-      {"text": {"my": "k_not_home က Kaung အိမ်ပြန်လို့အစောမဟုတ်ကြောင်း၊ h_k_encounter က Hein K ကိုတွေ့ကြောင်းဖြစ်သည်။", "en": "k_not_home contradicts leaving early; h_k_encounter places Kaung at school.", "ja": "k_not_home は早退に反し、h_k_encounter は Kaung が学校にいたことを示します。"}, "when": "has_note:k_not_home"},
-      {"text": {"my": "လိုအပ်သောပေါင်းစပ်ချက်မှာ t_k_unsure + k_not_home + h_k_encounter။ ဤအရာက လုပ်ခဲ့သူအနေနဲ့ မလုံးဝထိုးသက်သေမပြသေးပါ။", "en": "Required: t_k_unsure + k_not_home + h_k_encounter. These disprove leaving early; they don't alone conclude he committed murder.", "ja": "必要な組み合わせは t_k_unsure + k_not_home + h_k_encounter。早退の虚偽は示しても、これだけで殺人を結論付けないでください。"}, "when": "has_note:t_k_unsure & has_note:k_not_home & has_note:h_k_encounter"}
+      {"text": {"my": "သက်ပိုင်းမင်း၏ မှတ်စုအရ ကောင်းခန့်ကြာ ထွက်ခွာခဲ့သည့်အချိန်ကို မသေချာကြောင်း ဆိုသည်။", "en": "The note from Thet Paing Min says Kaung Khant Kyaw's departure time is uncertain.", "ja": "Thet Paing Min のメモには、Kaung Khant Kyaw の退出時刻ははっきりしないと書かれています。"}, "when": "has_note:t_k_unsure"},
+      {"text": {"my": "ကောင်းခန့်ကြာအကြောင်း မှတ်စုတွင် သူသည် အိမ်သို့ အစောမပြန်ခဲ့ဟု ဆိုသည်။ ဟိန်းထွက်ခွာစဉ် မှတ်စုအရ ကောင်းခန့်ကြာသည် သိမ်းဆည်းခန်းအနီးတွင် ရှိခဲ့သည်။", "en": "The note about Kaung says he did not go home early. The note about Hein leaving places Kaung near the storage room.", "ja": "Kaung についてのメモには、彼が早く帰宅しなかったとあります。Hein の退出時のメモは、Kaung が物置の近くにいたことを示します。"}, "when": "has_note:k_not_home"},
+      {"text": {"my": "မှတ်စုသုံးခုကို သုံးပါ — မသေချာသော ထွက်ခွာချိန်၊ ကောင်းခန့်ကြာ အစောမပြန်ခြင်း၊ သိမ်းဆည်းခန်းအနီးတွင် ဟိန်း သူ့ကိုတွေ့ခြင်း။ ဤအချက်များက အစောထွက်ခွာခဲ့သည်ဟူသော အဆိုကို ချေဖျက်သော်လည်း မည်သူက လူသတ်မှုကျူးလွန်ခဲ့သည်ကို ဤမှတ်စုများတစ်ခုတည်းဖြင့် မသက်သေပြသေးပါ။", "en": "Use three notes: the uncertain departure time, that Kaung did not go home early, and that Hein saw him near the storage room. These disprove leaving early; they don't alone prove who committed the murder.", "ja": "はっきりしない退出時刻、Kaung が早く帰宅しなかったこと、物置の近くで Hein が彼を見たことの 3 つのメモを使ってください。早退の虚偽は示せますが、それだけで誰が殺害したかまでは結論づけられません。"}, "when": "has_note:t_k_unsure & has_note:k_not_home & has_note:h_k_encounter"}
     ]
   },
   {
@@ -251,9 +269,9 @@
     "scope": "detective_board_q4_who_is_panda",
     "tiers": [
       {"text": {"my": "Panda ဆိုသည်မှာ မသိသောဖုန်းနံပါတ်မဟုတ်ဘဲ လူတစ်ဦးကို ဆက်စပ်မည်ဖြစ်သည်။", "en": "Panda is not just an unknown number; clues are converging on a person.", "ja": "Panda は単なる知らない番号ではなく、一人の人物へ絞り込めます。"}},
-      {"text": {"my": "call_log + unknown_phone က Panda last call နှင့် Jue threatened phone number တူညီသည်ဟုပြသသည်။", "en": "call_log + unknown_phone match Panda's last call with the number used to threaten Jue.", "ja": "call_log + unknown_phone は、Panda の最後の発信番号と Jue を脅した番号が一致することを示します。"}, "when": "has_note:call_log & has_note:unknown_phone"},
-      {"text": {"my": "j_threat + j_k_conversation က Jue threat + Kaung-Jue conversation ဆက်စပ်သည်။", "en": "j_threat + j_k_conversation connect the threat with Kaung Khant Kyaw's conversation with Jue.", "ja": "j_threat + j_k_conversation は、脅迫と Kaung Khant Kyaw と Jue の会話を結びつけます。"}, "when": "has_note:j_threat & has_note:j_k_conversation"},
-      {"text": {"my": "nickname + translator က Phyo Kaung ကို Panda လို့ခေါ်သည်၊ Kaung German message translation လုပ်နိုင်သည်၊ အခြား German clue တွေနှင့်ဆက်သည်။ လိုအပ်သော ids ခြောက်ခုလုံးပါစေ။", "en": "nickname + translator add Phyo's name for Kaung and Kaung's German connection; include all six required ids.", "ja": "nickname + translator は Phyo が Kaung を Panda と呼んだこととドイツ語のつながりを加えます。6つすべての id を揃えてください。"}, "when": "has_note:nickname & has_note:translator"},
+      {"text": {"my": "ဖုန်းခေါ်မှတ်တမ်း မှတ်စုအရ Panda သည် ဖြိုးထံ နောက်ဆုံးဖုန်းဆက်ခဲ့သူဖြစ်သည်။ မသိသောဖုန်းနံပါတ် မှတ်စုအရ သားကောင်၏ နောက်ဆုံးဖုန်းခေါ်ဆိုမှုနှင့် ဂျူးကို ခြိမ်းခြောက်ရာတွင် သုံးခဲ့သော နံပါတ်သည် တူညီသည်။", "en": "The call-log note says Panda was the last person to call Phyo. The unknown-phone note says the victim's last call matches the number used to threaten Jue.", "ja": "通話履歴のメモには、Panda が Phyo に最後に電話した相手だとあります。番号不明の電話のメモには、被害者の最後の通話と Jue を脅した番号が一致するとあります。"}, "when": "has_note:call_log & has_note:unknown_phone"},
+      {"text": {"my": "ခြိမ်းခြောက်မှုမှတ်စုအရ တစ်စုံတစ်ဦးက ဂျူးကို ခြိမ်းခြောက်ပြီး အေမြတ်ကြည်ဖြူကို ဖမ်းခေါ်ရန် အတင်းအကြပ်ခိုင်းခဲ့သည်။ စကားပြောမှတ်စုအရ ကောင်းခန့်ကြာသည် ဂျူးနှင့် စကားပြောခဲ့သည်။", "en": "The threat note says someone threatened Jue and forced her to lure Aye Myat Kyi Phyu. The conversation note says Kaung Khant Kyaw talked with Jue.", "ja": "脅迫のメモには、何者かが Jue を脅して Aye Myat Kyi Phyu をおびき出させたとあります。会話のメモには、Kaung Khant Kyaw が Jue と話したとあります。"}, "when": "has_note:j_threat & has_note:j_k_conversation"},
+      {"text": {"my": "အမည်ပြောင်မှတ်စုအရ ဖြိုးသည် ကောင်းခန့်ကြာကို 'Panda' ဟု ခေါ်ခဲ့သည်။ ဂျာမန်စာမှတ်စုအရ ကောင်းခန့်ကြာသည်သာ ဂျာမန်စာကို ဘာသာပြန်နိုင်သူဖြစ်သည်။ ဤနှစ်ခုအပါအဝင် မှတ်စုခြောက်ခုလုံး လိုအပ်သည်။", "en": "The nickname note says Phyo called Kaung Khant Kyaw 'Panda'. The German-message note says Kaung is the only student who can translate it. Together with the other clues, all six notes are needed.", "ja": "あだ名のメモには、Phyo が Kaung Khant Kyaw を「Panda」と呼んだとあります。ドイツ語のメモには、Kaung だけがそのメッセージを翻訳できるとあります。この 2 つを含む 6 つのメモすべてが必要です。"}, "when": "has_note:nickname & has_note:translator"},
       {"text": {"my": "Correct conclusion: Kaung Khant Kyaw was Panda. ဤအရာသည် Panda ဖြစ်သည်ဟုဖြေပြီး လုပ်ခဲ့သူအနေနဲ့ မလုံးဝထပ်ပိုမပြုပါ။", "en": "Correct conclusion: Kaung Khant Kyaw was Panda. This identifies Panda; don't overstate beyond what the clues show.", "ja": "正しい結論：Kaung Khant Kyaw was Panda。Panda の正体を示しますが、証拠以上のことは断定しません。"}, "when": "has_note:call_log & has_note:unknown_phone & has_note:j_threat & has_note:j_k_conversation & has_note:nickname & has_note:translator"}
     ]
   },
@@ -264,7 +282,7 @@
     "scope": "case", "when": "detective_board_done & !case_done",
     "tiers": [
       {"text": {"my": "Panda = Kaung Khant Kyaw၊ Phyo Kaung ကို Panda လို့ခေါ်ခဲ့သည်၊ phone + Jue + Kaung + German clues ဆက်သည်။", "en": "Panda = Kaung Khant Kyaw. Phyo called him Panda; phone, Jue, Kaung, and German-letter clues converge.", "ja": "Panda = Kaung Khant Kyaw。Phyo は Kaung を Panda と呼び、電話・Jue・Kaung・ドイツ語の手紙の手がかりが一致します。"}},
-      {"text": {"my": "Q4 clues သည် Panda ဖြစ်သူကို ဖော်ပြသည်။ Kaung confession / k_board မှ နောက်ပိုင်း case facts ဖတ်ပါ။", "en": "The board identifies Panda; read Kaung's separate confession for the case facts it actually states.", "ja": "ボードは Panda の正体を示します。事件の詳細は Kaung の別の供述を確認してください。"}}
+      {"text": {"my": "Q4 မှတ်စုများက Panda သည် မည်သူဖြစ်သည်ကို ဖော်ပြသည်။ ဖြစ်ရပ်အချက်အလက်များကို Kaung ၏ သီးခြားဝန်ခံချက်တွင် ဆက်ဖတ်ပါ။", "en": "The board identifies Panda; read Kaung's separate confession for the case facts it actually states.", "ja": "ボードは Panda の正体を示します。事件の詳細は Kaung の別の供述を確認してください。"}}
     ]
   }
 ]

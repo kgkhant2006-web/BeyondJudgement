@@ -824,15 +824,28 @@ public final class AchievementDashboardScreen extends Screen {
                 Label score = pixel("SCORE " + r.bestScore + "   ·   GRADE " + (r.grade == null ? "—" : r.grade), 14, STAMP, true);
                 score.setLayoutX(14);
                 score.setLayoutY(68);
-                String acc = r.totalRequiredPlacements <= 0 ? "N/A"
-                        : Math.round(r.deductionAccuracy * 100) + "%";
-                Label hints = pixel("HINTS " + r.hintsUsed + "/" + r.totalHints + "   ·   DEDUCTION " + acc, 11, INK_SOFT, false);
+                String date = r.completedAt == null ? "—" : (r.completedAt.length() >= 10 ? r.completedAt.substring(0, 10) : r.completedAt);
+                boolean oldScoring = r.scoringVersion < 2;
+                String summary;
+                String footSummary;
+                if (oldScoring) {
+                    String acc = r.totalRequiredPlacements <= 0 ? "N/A"
+                            : Math.round(r.deductionAccuracy * 100) + "%";
+                    summary = "HINTS " + r.hintsUsed + "/" + r.totalHints + "   ·   DEDUCTION " + acc;
+                    String first = r.totalRequiredPlacements <= 0 ? "no board"
+                            : r.correctFirstAttempts + "/" + r.totalRequiredPlacements;
+                    footSummary = "FIRST TRY " + first;
+                } else {
+                    summary = "HINTS " + r.hintsUsed + "/" + r.totalHints
+                            + "   ·   DEDUCTION " + String.format("%.1f/50", r.deductionScore);
+                    footSummary = r.totalRequiredPlacements <= 0 ? "NO BOARD"
+                            : "SOLVED " + r.solvedQuestions + "/" + r.totalQuestions
+                            + "   ·   WRONG " + r.wrongRounds;
+                }
+                Label hints = pixel(summary, 11, INK_SOFT, false);
                 hints.setLayoutX(14);
                 hints.setLayoutY(93);
-                String first = r.totalRequiredPlacements <= 0 ? "no board"
-                        : r.correctFirstAttempts + "/" + r.totalRequiredPlacements;
-                String date = r.completedAt == null ? "—" : (r.completedAt.length() >= 10 ? r.completedAt.substring(0, 10) : r.completedAt);
-                Label foot = pixel("FIRST TRY " + first + "   ·   " + date, 10, INK_MUTED, false);
+                Label foot = pixel(footSummary + "   ·   " + date, 10, INK_MUTED, false);
                 foot.setLayoutX(14);
                 foot.setLayoutY(114);
                 card.getChildren().addAll(score, hints, foot);
@@ -972,14 +985,23 @@ public final class AchievementDashboardScreen extends Screen {
             score.setLayoutY(178);
             panel.getChildren().addAll(scoreCap, score);
 
-            double hintMax = 60.0, dedMax = 40.0;
+            boolean oldScoring = r.scoringVersion < 2;
+            double hintMax = oldScoring ? 60.0 : 50.0, dedMax = oldScoring ? 40.0 : 50.0;
             addReportRow(panel, 278, 258, "HINT SCORE", String.format("%.1f / %.0f", r.hintScore, hintMax),
                     "Hints used: " + r.hintsUsed + " of " + r.totalHints + " available");
+            String deductionDetail;
+            if (r.totalRequiredPlacements <= 0) {
+                deductionDetail = "No deduction board in this case";
+            } else if (oldScoring) {
+                deductionDetail = "First-attempt accuracy: " + Math.round(r.deductionAccuracy * 100) + "%  ("
+                        + r.correctFirstAttempts + " / " + r.totalRequiredPlacements + " required placements)";
+            } else {
+                deductionDetail = "Solved " + r.solvedQuestions + " / " + r.totalQuestions + " questions  ·  wrong rounds: "
+                        + r.wrongRounds + "  ·  first-try " + Math.round(r.deductionAccuracy * 100) + "%  ("
+                        + r.correctFirstAttempts + " / " + r.totalRequiredPlacements + " notes)";
+            }
             addReportRow(panel, 278, 326, "DEDUCTION SCORE", String.format("%.1f / %.0f", r.deductionScore, dedMax),
-                    r.totalRequiredPlacements <= 0
-                            ? "No deduction board in this case"
-                            : "First-attempt accuracy: " + Math.round(r.deductionAccuracy * 100) + "%  ("
-                            + r.correctFirstAttempts + " / " + r.totalRequiredPlacements + " required placements)");
+                    deductionDetail);
             addReportRow(panel, 278, 394, "COMPLETED", safe(r.completedAt),
                     "Best record kept  ·  completions: " + r.completions
                             + (r.updatedAt != null && !r.updatedAt.isBlank() ? "  ·  best updated " + r.updatedAt : ""));
@@ -994,7 +1016,9 @@ public final class AchievementDashboardScreen extends Screen {
         close.setOnMouseExited(e -> close.setStyle(buttonStyle(false)));
         panel.getChildren().add(close);
 
-        Label scoring = pixel("TOTAL 100 = HINT 60 + DEDUCTION 40", 10, INK_MUTED, true);
+        boolean oldScoring = r.scoringVersion < 2;
+        Label scoring = pixel(oldScoring ? "TOTAL 100 = HINT 60 + DEDUCTION 40"
+                : "TOTAL 100 = HINT 50 + DEDUCTION 50", 10, INK_MUTED, true);
         scoring.setLayoutX(640);
         scoring.setLayoutY(534);
         panel.getChildren().add(scoring);

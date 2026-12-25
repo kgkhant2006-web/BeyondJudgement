@@ -12,6 +12,11 @@ public final class CaseRecord {
     public int correctFirstAttempts;
     public int totalRequiredPlacements;
     public double deductionAccuracy;
+    public int solvedQuestions;
+    public int totalQuestions;
+    public int wrongRounds;
+    /** 1 = older 60/40 scoring record, 2 = current 50/50 scoring rules. */
+    public int scoringVersion = 1;
     public int completions;
     public String completedAt;
     public String updatedAt;
@@ -32,6 +37,10 @@ public final class CaseRecord {
         r.correctFirstAttempts = correctFirstAttempts;
         r.totalRequiredPlacements = totalRequiredPlacements;
         r.deductionAccuracy = deductionAccuracy;
+        r.solvedQuestions = solvedQuestions;
+        r.totalQuestions = totalQuestions;
+        r.wrongRounds = wrongRounds;
+        r.scoringVersion = scoringVersion;
         r.completions = completions;
         r.completedAt = completedAt;
         r.updatedAt = updatedAt;

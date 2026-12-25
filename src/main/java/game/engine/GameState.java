@@ -27,18 +27,26 @@ public final class GameState {
 
     /**
      * A board question's required placement count, whether its very first evaluation was correct,
-     * how many complete submissions were made to pass it, and notes ruled out for this question.
+     * how many complete submissions were made, how many were wrong rounds, whether it was eventually
+     * solved and notes ruled out for this question.
      */
     public static final class BoardQuestionStat {
         public int requiredPlacements;
         public boolean firstAttemptCorrect;
         public int attempts;
+        public int wrongRounds;
+        public boolean solved;
+        /** 0 in saves from before wrong-round tracking; 2 once recorded by the current scoring rules. */
+        public int scoringVersion;
         public List<String> ruledOutNotes = new ArrayList<>();
         public BoardQuestionStat() { }
         public BoardQuestionStat(int requiredPlacements, boolean firstAttemptCorrect) {
             this.requiredPlacements = Math.max(0, requiredPlacements);
             this.firstAttemptCorrect = firstAttemptCorrect;
             this.attempts = 1;
+            this.wrongRounds = firstAttemptCorrect ? 0 : 1;
+            this.solved = firstAttemptCorrect;
+            this.scoringVersion = 2;
         }
     }
 
@@ -53,27 +61,30 @@ public final class GameState {
         hintsUsed++;
     }
 
-    /** Record the first evaluation of a deduction-board question. Retries never overwrite it. */
+    /** Record one complete board submission. Retries never overwrite firstAttemptCorrect. */
     public void recordBoardAttempt(String questionId, int requiredPlacements, boolean correct) {
-        if (questionId == null || questionId.isBlank()) return;
-        if (boardQuestionStats == null) boardQuestionStats = new LinkedHashMap<>();
-        if (boardQuestionStats.containsKey(questionId)) return;
-        boardQuestionStats.put(questionId, new BoardQuestionStat(requiredPlacements, correct));
+        recordBoardSubmission(questionId, requiredPlacements, correct);
     }
 
     /**
      * Record one complete submission for a question. The first submission still decides
-     * first-attempt accuracy (for scoring/career); every submission increments the attempt count.
+     * first-attempt accuracy (for display/achievements); every complete submission increments
+     * the attempt count, a wrong one adds a wrong round, and a correct one marks it solved.
      */
     public void recordBoardSubmission(String questionId, int requiredPlacements, boolean correct) {
         if (questionId == null || questionId.isBlank()) return;
         if (boardQuestionStats == null) boardQuestionStats = new LinkedHashMap<>();
+        int required = Math.max(0, requiredPlacements);
         BoardQuestionStat stat = boardQuestionStats.get(questionId);
         if (stat == null) {
-            boardQuestionStats.put(questionId, new BoardQuestionStat(requiredPlacements, correct));
+            boardQuestionStats.put(questionId, new BoardQuestionStat(required, correct));
             return;
         }
-        stat.attempts = Math.max(1, stat.attempts) + 1;
+        stat.scoringVersion = 2;
+        if (required > stat.requiredPlacements) stat.requiredPlacements = required;
+        stat.attempts = Math.max(0, stat.attempts) + 1;
+        if (correct) stat.solved = true;
+        else stat.wrongRounds = Math.max(0, stat.wrongRounds) + 1;
     }
 
     /** How many complete submissions have been recorded for a board question. */
@@ -81,6 +92,20 @@ public final class GameState {
         if (questionId == null || boardQuestionStats == null) return 0;
         BoardQuestionStat stat = boardQuestionStats.get(questionId);
         return stat == null ? 0 : Math.max(0, stat.attempts);
+    }
+
+    /** How many wrong complete rounds have been recorded for a board question. */
+    public int boardWrongRounds(String questionId) {
+        if (questionId == null || boardQuestionStats == null) return 0;
+        BoardQuestionStat stat = boardQuestionStats.get(questionId);
+        return stat == null ? 0 : Math.max(0, stat.wrongRounds);
+    }
+
+    /** Whether a board question has eventually been solved in this playthrough. */
+    public boolean boardSolved(String questionId) {
+        if (questionId == null || boardQuestionStats == null) return false;
+        BoardQuestionStat stat = boardQuestionStats.get(questionId);
+        return stat != null && stat.solved;
     }
 
     /** Notes already ruled out for one board question (never used to block other questions). */
@@ -195,8 +220,22 @@ public final class GameState {
                 for (Map.Entry<String, BoardQuestionStat> e : g.boardQuestionStats.entrySet()) {
                     if (e.getKey() == null || e.getKey().isBlank() || e.getValue() == null) continue;
                     BoardQuestionStat s = e.getValue();
-                    BoardQuestionStat clean = new BoardQuestionStat(Math.max(0, s.requiredPlacements), s.firstAttemptCorrect);
+                    BoardQuestionStat clean = new BoardQuestionStat();
+                    clean.requiredPlacements = Math.max(0, s.requiredPlacements);
+                    clean.firstAttemptCorrect = s.firstAttemptCorrect;
                     clean.attempts = Math.max(1, s.attempts);
+                    if (s.scoringVersion >= 2) {
+                        clean.solved = s.solved;
+                        clean.wrongRounds = Math.max(0, s.wrongRounds);
+                    } else {
+                        // Legacy saves only stored the first-attempt outcome and attempt count.
+                        boolean solvedFlag = g.flags.contains("detective_board_" + e.getKey());
+                        clean.solved = s.firstAttemptCorrect || solvedFlag;
+                        if (s.firstAttemptCorrect) clean.wrongRounds = 0;
+                        else if (clean.solved) clean.wrongRounds = Math.max(1, clean.attempts - 1);
+                        else clean.wrongRounds = clean.attempts;
+                    }
+                    clean.scoringVersion = 2;
                     if (s.ruledOutNotes != null) {
                         LinkedHashSet<String> ruledOut = new LinkedHashSet<>();
                         for (String noteId : s.ruledOutNotes) {

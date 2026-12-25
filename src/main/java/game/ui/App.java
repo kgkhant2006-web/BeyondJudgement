@@ -45,6 +45,7 @@ public final class App extends Application {
     public void start(Stage primary) {
         stage = primary;
         Fx.loadFonts();
+        AUDIO.preload("click", "page", "evidence", "error", "ding");
         view = new Pane();
         view.setPrefSize(W, H);
         view.setMinSize(W, H);
@@ -143,14 +144,16 @@ public final class App extends Application {
             Settings loaded = Settings.fromJson(SaveStore.getSettings(Session.pid));
             String saved = SaveStore.getName(Session.pid);
             String savedAvatar = SaveStore.getAvatar(Session.pid);
+            boolean ageConfirmed = SaveStore.isAgeConfirmed(Session.pid);
             Platform.runLater(() -> {
                 Session.settings = loaded;
                 Session.name = saved;
                 Session.avatar = savedAvatar;
+                Session.ageConfirmed = ageConfirmed;
                 PlayerAvatar.rememberLatest(savedAvatar);
                 applySettings();
-                // first start (no name saved yet): ask for it once, then go to the office
-                if (saved.isBlank()) show(new NameScreen(() -> show(new OfficeScreen())));
+                // first start (no name or no age confirmation yet): ask once before entering the office
+                if (saved.isBlank() || !ageConfirmed) show(new NameScreen(() -> show(new OfficeScreen())));
                 else show(new OfficeScreen());
             });
         });
@@ -166,6 +169,7 @@ public final class App extends Application {
         Session.settings = new Settings();
         Session.name = "";
         Session.avatar = "";
+        Session.ageConfirmed = false;
         BG.execute(() -> {
             Db.init();
             Platform.runLater(() -> {

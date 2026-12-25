@@ -9,6 +9,8 @@ public final class Session {
     public static String name = "";
     /** The chosen profile portrait: "" follows the rank portrait, a default asset path, or "custom:file". */
     public static String avatar = "";
+    /** True once this profile has confirmed the player is old enough (13+) to play. */
+    public static boolean ageConfirmed = false;
     public static Settings settings = new Settings();
     private Session() {}
 }

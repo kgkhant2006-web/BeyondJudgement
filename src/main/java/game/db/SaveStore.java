@@ -1,5 +1,7 @@
 package game.db;
 
+import game.engine.ProfileRules;
+
 import java.sql.*;
 import java.util.*;
 
@@ -31,6 +33,8 @@ public final class SaveStore {
     static final String SQL_SET_NAME = "UPDATE profile SET name=? WHERE profile_id=?";
     static final String SQL_GET_AVATAR = "SELECT avatar FROM profile WHERE profile_id=?";
     static final String SQL_SET_AVATAR = "UPDATE profile SET avatar=? WHERE profile_id=?";
+    static final String SQL_GET_AGE_CONFIRMED = "SELECT age_confirmed FROM profile WHERE profile_id=?";
+    static final String SQL_SET_AGE_CONFIRMED = "UPDATE profile SET age_confirmed=? WHERE profile_id=?";
 
     public static Progress load(int pid, String caseId) {
         Progress p = new Progress();
@@ -66,14 +70,19 @@ public final class SaveStore {
     public static String getName(int pid) {
         try (Connection c = Db.conn(); PreparedStatement ps = c.prepareStatement(SQL_GET_NAME)) {
             ps.setInt(1, pid);
-            try (ResultSet rs = ps.executeQuery()) { if (rs.next() && rs.getString(1) != null) return rs.getString(1); }
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next() && rs.getString(1) != null) return ProfileRules.cleanName(rs.getString(1));
+            }
         } catch (SQLException e) { Db.log(e); }
         return "";
     }
 
+    /** Saves a valid, normalised detective name. Invalid or unsafe text is ignored. */
     public static void setName(int pid, String name) {
+        if (!ProfileRules.isValidName(name)) return;
+        String safe = ProfileRules.cleanName(name);
         try (Connection c = Db.conn(); PreparedStatement ps = c.prepareStatement(SQL_SET_NAME)) {
-            ps.setString(1, name); ps.setInt(2, pid); ps.executeUpdate();
+            ps.setString(1, safe); ps.setInt(2, pid); ps.executeUpdate();
         } catch (SQLException e) { Db.log(e); }
     }
 
@@ -89,6 +98,21 @@ public final class SaveStore {
     public static void setAvatar(int pid, String avatar) {
         try (Connection c = Db.conn(); PreparedStatement ps = c.prepareStatement(SQL_SET_AVATAR)) {
             ps.setString(1, avatar == null ? "" : avatar); ps.setInt(2, pid); ps.executeUpdate();
+        } catch (SQLException e) { Db.log(e); }
+    }
+
+    /** Whether this profile has confirmed that the player is old enough to play (13+). */
+    public static boolean isAgeConfirmed(int pid) {
+        try (Connection c = Db.conn(); PreparedStatement ps = c.prepareStatement(SQL_GET_AGE_CONFIRMED)) {
+            ps.setInt(1, pid);
+            try (ResultSet rs = ps.executeQuery()) { if (rs.next()) return rs.getInt(1) != 0; }
+        } catch (SQLException e) { Db.log(e); }
+        return false;
+    }
+
+    public static void setAgeConfirmed(int pid, boolean confirmed) {
+        try (Connection c = Db.conn(); PreparedStatement ps = c.prepareStatement(SQL_SET_AGE_CONFIRMED)) {
+            ps.setInt(1, confirmed ? 1 : 0); ps.setInt(2, pid); ps.executeUpdate();
         } catch (SQLException e) { Db.log(e); }
     }
 

@@ -61,3 +61,94 @@
 .help-scroll .scroll-bar .thumb { -fx-background-color: rgba(90,70,40,0.45); -fx-background-radius: 4; }
 .help-scroll .scroll-bar .increment-button, .help-scroll .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
 .help-scroll .scroll-bar .increment-arrow, .help-scroll .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+
+/* ---- Language puzzle dossier (LanguagePuzzle) ---- */
+.lp-top-btn { -fx-background-color: rgba(20,15,10,0.88); -fx-text-fill: #f1e8cc; -fx-font-family: "Palatino Linotype"; -fx-font-weight: bold; -fx-font-size: 17px; -fx-border-color: #c9a24a; -fx-border-width: 1; -fx-background-radius: 4; -fx-border-radius: 4; -fx-padding: 6 14 6 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 8, 0.2, 2, 3); }
+.lp-top-btn:hover { -fx-background-color: #2b2116; -fx-text-fill: #fff6d8; -fx-border-color: #f1d28a; }
+.lp-title { -fx-font-family: "Palatino Linotype"; -fx-font-weight: bold; -fx-font-size: 29px; -fx-text-fill: #211a12; }
+.lp-option { -fx-font-family: "Consolas"; -fx-font-weight: bold; -fx-font-size: 20px; -fx-background-color: #f6eed7; -fx-text-fill: #241c13; -fx-border-color: #8a7652; -fx-border-width: 1.5; -fx-background-radius: 3; -fx-border-radius: 3; -fx-effect: dropshadow(gaussian, rgba(40,28,10,0.25), 4, 0.15, 1, 2); }
+.lp-option:hover { -fx-background-color: #fff8e4; -fx-border-color: #8e1b1b; }
+.lp-option:disabled { -fx-opacity: 1; -fx-background-color: #d9cfb4; -fx-text-fill: #8a7a5c; -fx-border-color: #b3a482; -fx-effect: none; }
+.lp-word { -fx-font-family: "Consolas"; -fx-font-weight: bold; -fx-font-size: 25px; -fx-background-color: #f6eed7; -fx-text-fill: #241c13; -fx-border-color: #8a7652; -fx-border-width: 1.5; -fx-background-radius: 3; -fx-border-radius: 3; -fx-padding: 9 20 9 20; -fx-effect: dropshadow(gaussian, rgba(40,28,10,0.28), 4, 0.15, 1, 2); }
+.lp-word:hover { -fx-background-color: #fff8e4; -fx-border-color: #8e1b1b; }
+.lp-word.btn-on { -fx-background-color: #241c13; -fx-text-fill: #f6eed7; -fx-border-color: #a02020; }
+.lp-word.btn-on:hover { -fx-background-color: #33281b; -fx-text-fill: #fff6d8; }
+.lp-word:disabled, .lp-word.btn-on:disabled { -fx-opacity: 1; -fx-background-color: #ded4b8; -fx-text-fill: #5c4e38; -fx-border-color: #8a7652; -fx-effect: none; }
+.lp-answer { -fx-font-family: "Consolas"; -fx-font-size: 21px; -fx-background-color: #e9e0c8; -fx-text-fill: #2a2118; -fx-border-color: #a89874; -fx-border-width: 1; -fx-background-radius: 2; -fx-border-radius: 2; -fx-padding: 9 16 9 16; -fx-effect: dropshadow(gaussian, rgba(40,28,10,0.18), 3, 0.1, 1, 1); }
+.lp-answer:hover { -fx-background-color: #fbf4df; -fx-border-color: #8e1b1b; }
+.lp-answer:disabled { -fx-opacity: 1; -fx-background-color: #e1d7bd; -fx-text-fill: #3a2e1e; -fx-border-color: #8e1b1b; -fx-border-width: 1.5; -fx-effect: none; }
+
+/* ---- Main office menu (OfficeScreen): quiet dark-glass rows over the warm evidence desk ---- */
+.office-item {
+    -fx-background-color: rgba(12, 7, 5, 0.42);
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+    -fx-border-color: transparent transparent rgba(198, 172, 122, 0.18) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-radius: 3;
+    -fx-text-fill: #eee5cf;
+    -fx-padding: 0 18 0 19;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.42), 6, 0.15, 1, 2);
+}
+.office-item:hover {
+    -fx-background-color: linear-gradient(to right, rgba(46, 28, 16, 0.88), rgba(20, 12, 8, 0.32));
+    -fx-border-color: transparent transparent rgba(201, 162, 74, 0.58) #c9a24a;
+    -fx-border-width: 0 0 1 3;
+    -fx-text-fill: #fff5dc;
+    -fx-effect: dropshadow(gaussian, rgba(201, 162, 74, 0.34), 14, 0.25, 2, 3);
+}
+.office-item:pressed {
+    -fx-background-color: linear-gradient(to right, rgba(34, 21, 12, 0.92), rgba(14, 9, 6, 0.44));
+    -fx-text-fill: #f1dfb8;
+}
+.office-help {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-background-color: rgba(14, 9, 6, 0.74);
+    -fx-text-fill: #f1e8cc;
+    -fx-background-radius: 23;
+    -fx-border-radius: 23;
+    -fx-border-width: 1.2;
+    -fx-border-color: rgba(201, 162, 74, 0.74);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 10, 0.2, 2, 3);
+}
+.office-help:hover {
+    -fx-background-color: rgba(43, 33, 22, 0.94);
+    -fx-text-fill: #fff6d8;
+    -fx-border-color: #e8cf8a;
+    -fx-effect: dropshadow(gaussian, rgba(201, 162, 74, 0.48), 14, 0.25, 2, 3);
+}
+
+/* ---- Case-closed dossier final words (EndingScreen) ---- */
+.paper-scroll, .paper-scroll .viewport { -fx-background-color: transparent; }
+.paper-scroll { -fx-background: transparent; -fx-padding: 0; -fx-background-insets: 0; }
+.paper-scroll .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 10; }
+.paper-scroll .scroll-bar .track { -fx-background-color: rgba(90, 70, 40, 0.14); -fx-background-radius: 4; }
+.paper-scroll .scroll-bar .thumb { -fx-background-color: rgba(122, 31, 36, 0.42); -fx-background-radius: 4; }
+.paper-scroll .scroll-bar .increment-button, .paper-scroll .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
+.paper-scroll .scroll-bar .increment-arrow, .paper-scroll .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+
+/* ---- Detective Board dossier ---- */
+.board-note {
+    -fx-background-color: linear-gradient(to bottom, #f8f1dd, #efe4c7);
+    -fx-border-color: #b9a06a #b9a06a #b9a06a #a03428;
+    -fx-border-width: 1 1 1 3;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 5, 0.2, 1, 2);
+}
+.board-note:hover {
+    -fx-background-color: linear-gradient(to bottom, #fff8e4, #f4ebd2);
+    -fx-border-color: #c9a24a #c9a24a #c9a24a #8e1b1b;
+}
+.board-scroll, .board-scroll .viewport { -fx-background-color: transparent; }
+.board-scroll { -fx-background: transparent; -fx-padding: 0; -fx-background-insets: 0; }
+.board-scroll .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 10; }
+.board-scroll .scroll-bar .track { -fx-background-color: rgba(201, 162, 74, 0.12); -fx-background-radius: 4; }
+.board-scroll .scroll-bar .thumb { -fx-background-color: rgba(201, 162, 74, 0.55); -fx-background-radius: 4; }
+.board-scroll .scroll-bar .increment-button, .board-scroll .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
+.board-scroll .scroll-bar .increment-arrow, .board-scroll .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+.board-scroll .corner { -fx-background-color: transparent; }

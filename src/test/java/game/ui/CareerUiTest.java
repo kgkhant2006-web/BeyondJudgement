@@ -14,7 +14,9 @@ import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.Effect;
 import javafx.scene.image.ImageView;
@@ -414,11 +416,11 @@ public final class CareerUiTest {
             check(hasLabel(c1, "SCORE 100"), "case1 card shows SCORE 100");
             check(hasLabel(c1, "GRADE S"), "case1 card shows GRADE S");
             check(hasLabel(c1, "HINTS 0/"), "case1 card shows hints 0/total");
-            check(hasLabel(c1, "DEDUCTION 100%"), "case1 card shows first-attempt deduction 100%");
-            check(hasLabel(c1, "FIRST TRY 14/14"), "case1 card shows 14/14 first try");
+            check(hasLabel(c1, "DEDUCTION 50.0/50"), "case1 card shows full deduction 50.0/50");
+            check(hasLabel(c1, "SOLVED 4/4") && hasLabel(c1, "WRONG 0"), "case1 card shows solved/wrong-round stats");
             Node c2 = findById(dash, "case-card-case2");
             check(hasLabel(c2, "SCORE 100") && hasLabel(c2, "GRADE S"), "case2 card score/grade");
-            check(hasLabel(c2, "DEDUCTION N/A") && hasLabel(c2, "FIRST TRY no board"), "case2 card records no board");
+            check(hasLabel(c2, "DEDUCTION 50.0/50") && hasLabel(c2, "NO BOARD"), "case2 card records no board");
             Node c4 = findById(dash, "case-card-case4");
             check(hasLabel(c4, "CASE FILE NOT YET RELEASED"), "case4 card truthfully says the story is not released yet");
             boolean invented = labels(c4).stream().anyMatch(l -> l.getText() != null && l.getText().contains("GRADE"));
@@ -445,10 +447,12 @@ public final class CareerUiTest {
                 check(hasLabel(panel, "KILLER: KAUNG KHANT KYAW"), "report shows killer from case manifest");
                 check("S".equals(labelText(panel, "report-grade")), "report grade S");
                 check("100 / 100".equals(labelText(panel, "report-score")), "report score 100 / 100");
-                check(hasLabel(panel, "HINT SCORE") && hasLabel(panel, "60.0 / 60"), "report hint score 60.0 / 60");
-                check(hasLabel(panel, "DEDUCTION SCORE") && hasLabel(panel, "40.0 / 40"), "report deduction score 40.0 / 40");
+                check(hasLabel(panel, "HINT SCORE") && hasLabel(panel, "50.0 / 50"), "report hint score 50.0 / 50");
+                check(hasLabel(panel, "DEDUCTION SCORE") && hasLabel(panel, "50.0 / 50"), "report deduction score 50.0 / 50");
                 check(hasLabel(panel, "Hints used: 0 of "), "report hints used 0 of total");
-                check(hasLabel(panel, "100%  (14 / 14 required placements)"), "report first-attempt deduction accuracy");
+                check(hasLabel(panel, "Solved 4 / 4 questions") && hasLabel(panel, "first-try 100%  (14 / 14 notes)"),
+                        "report solved/wrong-round and first-try details");
+                check(hasLabel(panel, "TOTAL 100 = HINT 50 + DEDUCTION 50"), "report explains 50/50 split");
                 check(hasLabel(panel, "Best record kept"), "report notes best record preserved");
                 check(hasLabel(panel, "completions: 1"), "report completion count 1");
             }
@@ -467,7 +471,8 @@ public final class CareerUiTest {
                 check(hasLabel(panel2, "SCORE 100") || "100 / 100".equals(labelText(panel2, "report-score")),
                         "case2 report score 100 / 100");
                 check(hasLabel(panel2, "No deduction board in this case"), "case2 report explains no deduction board");
-                check(hasLabel(panel2, "60.0 / 60") && hasLabel(panel2, "40.0 / 40"), "case2 full hint+deduction scores");
+                check(hasLabel(panel2, "50.0 / 50"), "case2 full hint+deduction scores");
+                check(hasLabel(panel2, "TOTAL 100 = HINT 50 + DEDUCTION 50"), "case2 report explains 50/50 split");
             }
             dash.key(escape());
             check(!dash.hasModal(), "Escape closes the case report modal");
@@ -621,6 +626,53 @@ public final class CareerUiTest {
             // Escape without modal also returns to office
             fullDash.key(escape());
             check(App.current() instanceof OfficeScreen, "Escape on dashboard returns to OfficeScreen");
+        });
+
+        // ---------- 9. Initial profile screen: age confirmation + safe name input ----------
+        runFx(() -> {
+            String oldName = Session.name, oldAvatar = Session.avatar;
+            boolean oldAge = Session.ageConfirmed;
+            Session.name = "";
+            Session.avatar = "";
+            Session.ageConfirmed = false;
+            boolean[] done = {false};
+            NameScreen ns = new NameScreen(() -> done[0] = true);
+            TextField name = (TextField) findById(ns, "name-field");
+            CheckBox age = (CheckBox) findById(ns, "name-age-confirm");
+            Button start = (Button) findById(ns, "name-start");
+            check(name != null && age != null && start != null, "name screen has name, age confirm and start controls");
+            check(findById(ns, "name-age-field") == null, "numeric age field is gone");
+            check(hasLabel(ns, "CONTENT WARNING"), "content warning is shown");
+            check(hasLabel(ns, "disturbing scenes"), "content warning mentions dark scenes");
+            check(age != null && age.getText() != null && age.getText().contains("13 years old or older"),
+                    "age confirmation text states 13+");
+
+            // unchecked confirmation cannot start
+            name.setText("A. Marlowe");
+            age.setSelected(false);
+            start.fire();
+            check(!done[0] && !Session.ageConfirmed, "unconfirmed age blocked on initial profile screen");
+            check(hasLabel(ns, "confirm that you are 13 or older"), "unconfirmed age shows requirement message");
+
+            // confirmed 13+ is accepted, but malicious name text is rejected
+            age.setSelected(true);
+            name.setText("'; DROP TABLE profile;--");
+            start.fire();
+            check(!done[0] && !Session.ageConfirmed, "malicious name blocked on initial profile screen");
+            check(findById(ns, "name-error") instanceof Label le && le.getText() != null && !le.getText().isBlank(),
+                    "malicious name shows validation error");
+
+            // valid name + confirmation starts and records confirmation
+            name.setText("A. Marlowe");
+            start.fire();
+            check(done[0] && Session.ageConfirmed && "A. Marlowe".equals(Session.name)
+                            && "A. Marlowe".equals(name.getText()),
+                    "valid name and age confirmation continue to the game");
+            try { App.BG.submit(() -> { }).get(5, TimeUnit.SECONDS); }
+            catch (Exception e) { throw new RuntimeException(e); }
+            Session.name = oldName;
+            Session.avatar = oldAvatar;
+            Session.ageConfirmed = oldAge;
         });
     }
 }

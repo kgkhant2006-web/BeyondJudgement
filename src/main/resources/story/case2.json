@@ -1863,6 +1863,7 @@
    "bg": "img/c2_room.jpg",
    "music": "train_rain",
    "title": "Compartment 7",
+   "titles": {"my": "အခန်း ၇", "en": "Compartment 7", "ja": "7号客室"},
    "onFirstEnter": [
     {
      "do": "dialogue",
@@ -2016,6 +2017,7 @@
    "bg": "img/c2_body.jpg",
    "music": "train_rain",
    "title": "Compartment 7 - The Victim",
+   "titles": {"my": "အခန်း ၇ - သေဆုံးသူ", "en": "Compartment 7 - The Victim", "ja": "7号客室 - 被害者"},
    "exit": {
     "scene": "room",
     "label": "Leave",
@@ -2080,6 +2082,7 @@
    "bg": "img/c2_bedside_1.jpg",
    "music": "train_rain",
    "title": "Compartment 7 - Bedside Table",
+   "titles": {"my": "အခန်း ၇ - ကုတင်ဘေးစားပွဲ", "en": "Compartment 7 - Bedside Table", "ja": "7号客室 - ナイトテーブル"},
    "bgs": [
     {
      "when": "took_watch & took_towel",
@@ -2190,6 +2193,7 @@
    "bg": "img/c2_desk_paper.jpg",
    "music": "train_rain",
    "title": "Compartment 7 - Writing Desk",
+   "titles": {"my": "အခန်း ၇ - စာရေးစားပွဲ", "en": "Compartment 7 - Writing Desk", "ja": "7号客室 - 書き物机"},
    "bgs": [
     {
      "when": "took_paper",
@@ -2257,6 +2261,7 @@
    "bg": "img/c2_under_1.jpg",
    "music": "train_rain",
    "title": "Compartment 7 - Under the Bed",
+   "titles": {"my": "အခန်း ၇ - ကုတင်အောက်", "en": "Compartment 7 - Under the Bed", "ja": "7号客室 - ベッドの下"},
    "bgs": [
     {
      "when": "took_kimono",
@@ -2363,6 +2368,7 @@
    "bg": "img/c2_bag_full.jpg",
    "music": "train_rain",
    "title": "Victim's Satchel",
+   "titles": {"my": "သေဆုံးသူ၏ သားရေလွယ်အိတ်", "en": "Victim's Satchel", "ja": "被害者の革のカバン"},
    "bgs": [
     {
      "when": "took_clipping & took_photo",
@@ -2493,6 +2499,7 @@
    "bg": "img/c2_corridor.jpg",
    "music": "train_rain",
    "title": "Night Express - Corridor",
+   "titles": {"my": "ညရထား - စင်္ကြံ", "en": "Night Express - Corridor", "ja": "夜行列車 - 廊下"},
    "onFirstEnter": [
     {
      "do": "dialogue",
@@ -2610,6 +2617,7 @@
    "bg": "img/c2_outside.jpg",
    "music": "train_rain",
    "title": "Night Express - Rear Door",
+   "titles": {"my": "ညရထား - နောက်တံခါး", "en": "Night Express - Rear Door", "ja": "夜行列車 - 後部ドア"},
    "exit": {
     "scene": "corridor",
     "label": "Leave",
@@ -2702,6 +2710,7 @@
    "bg": "img/c2_dining.jpg",
    "music": "train_rain",
    "title": "Night Express - Dining Car",
+   "titles": {"my": "ညရထား - စားသောက်ခန်းတွဲ", "en": "Night Express - Dining Car", "ja": "夜行列車 - 食堂車"},
    "exit": {
     "scene": "corridor",
     "label": "Leave",

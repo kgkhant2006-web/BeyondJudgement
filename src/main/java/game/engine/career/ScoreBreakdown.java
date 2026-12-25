@@ -12,9 +12,13 @@ public record ScoreBreakdown(
         int correctFirstAttempts,
         int totalRequiredPlacements,
         double deductionAccuracy,
-        boolean perfect
+        boolean perfect,
+        int solvedQuestions,
+        int totalQuestions,
+        int wrongRounds
 ) {
     public boolean flawlessDeduction() {
-        return totalRequiredPlacements == 0 || correctFirstAttempts == totalRequiredPlacements;
+        return totalRequiredPlacements == 0
+                || (totalQuestions > 0 && solvedQuestions == totalQuestions && wrongRounds == 0);
     }
 }

@@ -30,7 +30,8 @@ public final class Runner {
     /** Show the saved scene again without replaying its first-visit actions. */
     public void resume() {
         if (st.scene == null || !story.scenes.containsKey(st.scene)) { st.history.clear(); st.scene = null; startNewGame(); return; }
-        ui.sceneChanged(story.scenes.get(st.scene));
+        Story.Scene sc = story.scenes.get(st.scene);
+        ui.transition(() -> ui.sceneChanged(sc), () -> { });
     }
 
     /** The way out of the current room (a door or the left-edge strip). There is no Back button. */
@@ -56,9 +57,19 @@ public final class Runner {
     }
 
     private void goScene(String id, Runnable done) {
-        List<Story.Act> entry = beginScene(id);
-        if (entry == null) { ui.toast("Missing scene: " + id); done.run(); return; }
-        run(entry, null, done);
+        if (!story.scenes.containsKey(id)) { ui.toast("Missing scene: " + id); done.run(); return; }
+        final List<Story.Act>[] entry = new List[1];
+        Runnable swap = () -> entry[0] = beginScene(id);
+        Runnable after = () -> run(entry[0], null, done);
+        if (id.equals(st.scene)) {
+            // Same-room refresh (e.g. the picture changes after an item is taken): no blackout, no door sound.
+            swap.run();
+            after.run();
+        } else if (story.scenes.get(id).instantFirstEnter && !st.visited.contains(id)) {
+            ui.instantTransition(swap, after);   // cut straight in so a first-entry scare hits on the click
+        } else {
+            ui.transition(swap, after);     // fade out, load the room behind black, title + fade in, then entry actions
+        }
     }
 
     /** Switches to the scene and returns its entry actions (not yet run). */
@@ -139,7 +150,7 @@ public final class Runner {
                     Text t = new Text(); t.my = r.get(1); t.en = r.get(2); t.ja = r.get(3);
                     lines.add(new Ui.Line(spk, t, r.size() > 4 && !r.get(4).isEmpty() ? r.get(4) : null));
                 }
-                ui.dialogue(lines, next);
+                ui.dialogue(a.id, lines, next);
             }
             case "menu" -> runMenu(a.id, who, next);
             case "choice" -> {
@@ -152,7 +163,7 @@ public final class Runner {
             case "elevator" -> {
                 Story.Scene target = story.scenes.get(a.scene);
                 @SuppressWarnings("unchecked") List<Story.Act>[] entry = new List[1];
-                ui.elevator(a.from, a.to, target == null ? "" : target.title, () -> entry[0] = beginScene(a.scene), () -> run(entry[0], null, next));
+                ui.elevator(a.from, a.to, target == null ? "" : target.titleFor(lang()), () -> entry[0] = beginScene(a.scene), () -> run(entry[0], null, next));
             }
             case "use" -> { st.used.add(a.item); next.run(); }
             case "give" -> {

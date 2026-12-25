@@ -24,11 +24,15 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
@@ -37,7 +41,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Beyond Judgement - original Detective Board, upgraded in place with four questions. No UI redesign. */
+/** Beyond Judgement - Detective Board with four deduction questions and a classic dossier-style UI. */
 public final class DetectiveBoardScreen extends Screen {
 
     public static final Set<String> CORRECT_NOTES = Set.of("h_k_encounter", "n_other", "k_not_home"); // backwards compat
@@ -48,9 +52,18 @@ public final class DetectiveBoardScreen extends Screen {
     private static final String BOARD_IMAGE = "img/detective_board.png";
     private static final String STICKY_IMAGE = "img/sticky_note.png";
     private static final String STATUS_STYLE =
-            "-fx-background-color: rgba(20,14,8,0.78); -fx-padding: 8 18 8 18; -fx-background-radius: 6;";
+            "-fx-background-color: rgba(22,15,10,0.94); -fx-text-fill: #ffd166; -fx-border-color: #c9a24a; -fx-border-width: 1; -fx-padding: 8 20 8 20; -fx-background-radius: 4; -fx-border-radius: 4; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 10, 0.25, 0, 3);";
     private static final String STATUS_ERROR_STYLE =
-            "-fx-background-color: rgba(78,16,16,0.94); -fx-border-color: #e05a5a; -fx-border-width: 2; -fx-padding: 8 18 8 18; -fx-background-radius: 6; -fx-border-radius: 6;";
+            "-fx-background-color: rgba(78,16,16,0.96); -fx-text-fill: #fff1e0; -fx-border-color: #e05a5a; -fx-border-width: 1.5; -fx-padding: 8 20 8 20; -fx-background-radius: 4; -fx-border-radius: 4; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 10, 0.25, 0, 3);";
+    private static final String STATUS_EMPTY_STYLE = "-fx-background-color: transparent; -fx-padding: 8 20 8 20;";
+    private static final String PAPER_CARD_STYLE =
+            "-fx-background-color: linear-gradient(to bottom, #fbf5e4, #efe4c7); -fx-border-color: #c9b88f #b9a06a #b9a06a #a03428; -fx-border-width: 1 1 1 4; -fx-background-radius: 4; -fx-border-radius: 4; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 12, 0.25, 2, 4);";
+    // Classic three-column / sidebar geometry shared by the header, question card and slot grid.
+    private static final double AREA_X = 28, SIDEBAR_W = 292, SIDEBAR_GAP = 18;
+    private static final double SLOT_W = 232, SLOT_H = 190, SLOT_GAP_X = 28, SLOT_GAP_Y = 18;
+    private static final double QUESTION_CARD_W = 680, QUESTION_CARD_H = 130;
+    private static final double SLOT_BAND_TOP = 218, SLOT_BAND_BOTTOM = 622;
+    private static final double PANEL_W = 384;
     private static final String FLAG_PREFIX = "detective_board_";
     private static final String FLAG_ALL_DONE = "detective_board_done";
 
@@ -70,7 +83,7 @@ public final class DetectiveBoardScreen extends Screen {
 
     private static final class Slot {
         final int index; final StackPane node=new StackPane(); String noteId;
-        Slot(int index,double x,double y){ this.index=index; node.setPrefSize(248,204); node.setMinSize(248,204); node.setMaxSize(248,204); node.setLayoutX(x); node.setLayoutY(y); }
+        Slot(int index,double x,double y){ this.index=index; node.setPrefSize(SLOT_W,SLOT_H); node.setMinSize(SLOT_W,SLOT_H); node.setMaxSize(SLOT_W,SLOT_H); node.setLayoutX(x); node.setLayoutY(y); }
     }
     private static final class Placement { final int slot; final String noteId; Placement(int slot,String noteId){this.slot=slot;this.noteId=noteId;} }
 
@@ -85,7 +98,7 @@ public final class DetectiveBoardScreen extends Screen {
     private final Set<String> ruledOut=new LinkedHashSet<>(); private final Set<String> pendingUnsupported=new LinkedHashSet<>();
     private final List<BoardQuestion> questions=new ArrayList<>(); private int questionIndex;
     private final Label status=new Label(); private final Button undo=new Button("Undo"); private VBox sourceRows; private VBox ruledOutRows; private Label ruledOutTitle; private ScrollPane ruledOutScroll;
-    private Label questionLabel; private Label attemptLabel; private Pane pane; private VBox notebookSide; private Canvas stringCanvas;
+    private Label questionLabel; private Label questionKicker; private VBox questionCard; private Label attemptLabel; private Pane pane; private VBox notebookSide; private Canvas stringCanvas;
     private Phase phase=Phase.PLAYING; private javafx.animation.Animation activeAnimation; private PauseTransition feedbackTimer; private boolean feedbackError; private StackPane boardPopup;
 
     public DetectiveBoardScreen(Story story,GameState st,Runnable onSolved){ this(story,st,onSolved,() -> { }, null, null); }
@@ -118,54 +131,77 @@ public final class DetectiveBoardScreen extends Screen {
     public List<Placement> placements(){return placed;}
     private void restoreQuestionIndex(){for(int i=0;i<questions.size();i++)if(!st.flags.contains(flagFor(questions.get(i)))){questionIndex=i;return;}questionIndex=questions.size()-1;}
 
+    private static Rectangle panelRect(double x,double y,double w,double h,double arc,Color fill,Color stroke,double border){
+        Rectangle r=new Rectangle(x,y,w,h);r.setArcWidth(arc*2);r.setArcHeight(arc*2);r.setFill(fill);r.setStroke(stroke);r.setStrokeWidth(border);r.setMouseTransparent(true);return r;
+    }
+
     private void build(){
-        double W=App.W,H=App.H,margin=46,slotW=248,slotH=204;
-        Rectangle back=new Rectangle(W,H,Color.BLACK);back.setOpacity(0.85);back.setMouseTransparent(true);
+        double W=App.W,H=App.H;
+        double sidebarX=W-SIDEBAR_W-16;
+        double areaRight=sidebarX-SIDEBAR_GAP;
+        double areaW=areaRight-AREA_X;
+        Rectangle back=new Rectangle(W,H,Color.BLACK);back.setOpacity(0.72);back.setMouseTransparent(true);
         ImageView board=new ImageView(Fx.exists(BOARD_IMAGE)?Fx.img(BOARD_IMAGE):null);board.setFitWidth(W);board.setFitHeight(H);board.setPreserveRatio(true);board.setMouseTransparent(true);
-        Rectangle shade=new Rectangle(W,H,Color.rgb(0,0,0,0.28));shade.setMouseTransparent(true);
+        Rectangle shade=new Rectangle(W,H,Color.rgb(0,0,0,0.22));shade.setMouseTransparent(true);
 
-        questionLabel=new Label();questionLabel.setFont(Fx.text(lang(),30));questionLabel.setTextFill(Color.web("#f1e8cc"));questionLabel.setStyle("-fx-background-color: rgba(20,14,8,0.72); -fx-padding: 10 18 10 18; -fx-background-radius: 6; -fx-border-radius: 6;");questionLabel.setWrapText(true);questionLabel.setMaxWidth(460);questionLabel.setAlignment(Pos.CENTER);questionLabel.setMouseTransparent(true);questionLabel.setLayoutX(W/2-230-90);questionLabel.setLayoutY(H/2-30);
-
-        attemptLabel=new Label();attemptLabel.setFont(Fx.text(lang(),15));attemptLabel.setTextFill(Color.web("#d9c9a3"));attemptLabel.setWrapText(true);attemptLabel.setMaxWidth(260);
-        sourceRows=new VBox(8);sourceRows.setPadding(new Insets(4));sourceRows.setStyle("-fx-background-color: transparent;");
-        ScrollPane sourceScroll=new ScrollPane(sourceRows);sourceScroll.setFitToWidth(true);sourceScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);sourceScroll.setMinHeight(160);sourceScroll.setPrefHeight(H-180);javafx.scene.layout.VBox.setVgrow(sourceScroll,javafx.scene.layout.Priority.ALWAYS);sourceScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
-        ruledOutTitle=new Label(L("ဤမေးခွန်းအတွက် ဖယ်ထုတ်ထားသည်","RULED OUT FOR THIS QUESTION","この質問では除外"));ruledOutTitle.setFont(Fx.text(lang(),14));ruledOutTitle.setTextFill(Color.web("#e0a0a0"));ruledOutTitle.setWrapText(true);ruledOutTitle.setMaxWidth(260);
-        ruledOutRows=new VBox(6);ruledOutRows.setPadding(new Insets(2,4,2,4));ruledOutRows.setStyle("-fx-background-color: transparent;");
-        ruledOutScroll=new ScrollPane(ruledOutRows);ruledOutScroll.setFitToWidth(true);ruledOutScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);ruledOutScroll.setPrefHeight(150);ruledOutScroll.setMinHeight(0);ruledOutScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");ruledOutTitle.setVisible(false);ruledOutTitle.setManaged(false);ruledOutScroll.setVisible(false);ruledOutScroll.setManaged(false);
-        rebuildSources();
-        Label notesTitle=new Label(L("မှတ်စုစာအုပ်","NOTEBOOK","ノート"));notesTitle.setFont(Fx.text(lang(),22));notesTitle.setTextFill(Color.web("#f1e8cc"));
-        VBox right=new VBox(10,attemptLabel,notesTitle,sourceScroll,ruledOutTitle,ruledOutScroll);right.setAlignment(Pos.TOP_LEFT);right.setPadding(new Insets(18,12,18,12));right.setStyle("-fx-background-color: rgba(30,23,17,0.90); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;");right.setPrefWidth(300);right.setMinWidth(300);right.setMaxWidth(300);right.setLayoutX(W-300-16);right.setLayoutY(16);right.setPrefHeight(H-32);right.setMinHeight(H-32);right.setMaxHeight(H-32);notebookSide=right;
-
-        undo.getStyleClass().add("btn");undo.setFocusTraversable(false);Cursors.handButton(undo);undo.setLayoutX(margin);undo.setLayoutY(H-58);undo.setOnAction(e->{App.sfx("click");undoLast();});
-        status.setFont(Fx.text(lang(),20));status.setTextFill(Color.web("#ffd166"));status.setStyle(STATUS_STYLE);status.setWrapText(true);status.setMinWidth(480);status.setPrefWidth(480);status.setMaxWidth(480);status.setAlignment(Pos.CENTER);status.setMouseTransparent(true);
-        StackPane statusBox=new StackPane(status);statusBox.setAlignment(Pos.CENTER);statusBox.setLayoutX(((W-316)-480)/2);statusBox.setLayoutY(H-90);statusBox.setPrefWidth(480);
-        Label title=new Label("DETECTIVE BOARD");title.setFont(Fx.serif(24));title.setTextFill(Color.web("#f1e8cc"));title.setLayoutX(margin+124);title.setLayoutY(16);
+        // ---- Header strip: Back, engraved title, Hints ----
+        Rectangle headerBar=panelRect(AREA_X,14,areaW,46,6,Color.rgb(22,15,10,0.84),Color.web("#c9a24a",0.40),1);
+        Line headerRule=new Line(AREA_X,60,areaRight,60);headerRule.setStroke(Color.web("#c9a24a",0.22));headerRule.setStrokeWidth(1);headerRule.setMouseTransparent(true);
+        // Myanmar labels are longer: give the two header buttons enough room (no "..." truncation).
+        double backW="my".equals(lang())?160:108, hintW="my".equals(lang())?160:130;
+        double btnY=18, btnH=38;
         backButton=Fx.button(L("ပြန်သွားရန်","Back","戻る"),this::goBack);
         backButton.setStyle(Fx.cssFont(lang()));
         backButton.setFocusTraversable(false);
+        backButton.setPrefWidth(backW);backButton.setMinWidth(backW);backButton.setPrefHeight(btnH);backButton.setLayoutX(AREA_X+10);backButton.setLayoutY(btnY);
         hintsButton=Fx.button(L("အရိပ်အမြွက်","Hints","ヒント"),this::openQuestionHints);
         hintsButton.setStyle(Fx.cssFont(lang()));
         hintsButton.setFocusTraversable(false);
-        // Myanmar labels are longer: give the two header buttons enough room (no "..." truncation).
-        double backW="my".equals(lang())?160:108, hintW="my".equals(lang())?160:130;
-        backButton.setPrefWidth(backW);backButton.setPrefHeight(38);backButton.setLayoutX(margin);backButton.setLayoutY(12);
-        hintsButton.setPrefWidth(hintW);hintsButton.setPrefHeight(38);hintsButton.setLayoutX(W-316-16-hintW);hintsButton.setLayoutY(12);
+        hintsButton.setPrefWidth(hintW);hintsButton.setMinWidth(hintW);hintsButton.setPrefHeight(btnH);hintsButton.setLayoutX(areaRight-10-hintW);hintsButton.setLayoutY(btnY);
+        Label title=new Label("DETECTIVE BOARD");title.setFont(Fx.serif(25));title.setTextFill(Color.web("#f1e8cc"));title.setMouseTransparent(true);
+        double titleX=AREA_X+10+backW+20;title.setLayoutX(titleX);title.setLayoutY(btnY+6);
+        Line titleRule=new Line(titleX-11,btnY+5,titleX-11,btnY+btnH-5);titleRule.setStroke(Color.web("#c9a24a",0.55));titleRule.setStrokeWidth(1);titleRule.setMouseTransparent(true);
+
+        // ---- Question slip: cream paper card above the evidence row ----
+        double cardX=AREA_X+(areaW-QUESTION_CARD_W)/2,cardY=78;
+        questionKicker=new Label();questionKicker.setFont(Font.font(Fx.text(lang(),13).getFamily(),FontWeight.BOLD,13));questionKicker.setTextFill(Color.web("#8e1b1b"));questionKicker.setAlignment(Pos.CENTER);questionKicker.setMouseTransparent(true);
+        questionLabel=new Label();questionLabel.setFont(Fx.text(lang(),26));questionLabel.setTextFill(Color.web("#241c13"));questionLabel.setWrapText(true);questionLabel.setMaxWidth(QUESTION_CARD_W-64);questionLabel.setAlignment(Pos.CENTER);questionLabel.setMouseTransparent(true);
+        questionCard=new VBox(7,questionKicker,questionLabel);questionCard.setAlignment(Pos.CENTER);questionCard.setPadding(new Insets(12,28,14,32));
+        questionCard.setPrefSize(QUESTION_CARD_W,QUESTION_CARD_H);questionCard.setMinSize(QUESTION_CARD_W,QUESTION_CARD_H);questionCard.setMaxSize(QUESTION_CARD_W,QUESTION_CARD_H);questionCard.setLayoutX(cardX);questionCard.setLayoutY(cardY);questionCard.setStyle(PAPER_CARD_STYLE);questionCard.setMouseTransparent(true);
+
+        // ---- Footer strip: Undo, status, Present Deduction ----
+        Rectangle footerBar=panelRect(AREA_X,626,areaW,72,6,Color.rgb(22,15,10,0.84),Color.web("#c9a24a",0.40),1);
+        undo.getStyleClass().add("btn");undo.setFocusTraversable(false);Cursors.handButton(undo);undo.setPrefWidth(112);undo.setMinWidth(112);undo.setPrefHeight(40);undo.setLayoutX(AREA_X+12);undo.setLayoutY(642);undo.setOnAction(e->{App.sfx("click");undoLast();});
+        status.setFont(Fx.text(lang(),20));status.setTextFill(Color.web("#ffd166"));status.setStyle(STATUS_EMPTY_STYLE);status.setWrapText(true);status.setMinWidth(540);status.setPrefWidth(540);status.setMaxWidth(540);status.setAlignment(Pos.CENTER);status.setMouseTransparent(true);
+        StackPane statusBox=new StackPane(status);statusBox.setAlignment(Pos.CENTER);statusBox.setLayoutX(AREA_X+136);statusBox.setLayoutY(628);statusBox.setPrefWidth(areaW-136-238);statusBox.setPrefHeight(68);statusBox.setMaxHeight(68);
         presentButton=Fx.button(L("အနှစ်ချုပ် တင်ပြရန်","Present Deduction","推理を提示"),this::submitPresentation);
         presentButton.getStyleClass().add("btn-red");
         presentButton.setStyle(Fx.cssFont(lang())+"-fx-font-size: 18px; -fx-padding: 8 12 8 12;");
         presentButton.setFocusTraversable(false);
         presentButton.setPrefWidth(214);presentButton.setMinWidth(214);presentButton.setMaxWidth(214);presentButton.setPrefHeight(44);
-        presentButton.setLayoutX(W-316-16-214);presentButton.setLayoutY(654);
+        presentButton.setLayoutX(areaRight-12-214);presentButton.setLayoutY(640);
         presentButton.setDisable(true);
 
+        // ---- Right-hand notebook dossier ----
+        attemptLabel=new Label();attemptLabel.setFont(Fx.text(lang(),14));attemptLabel.setTextFill(Color.web("#d9c9a3"));attemptLabel.setWrapText(true);attemptLabel.setMaxWidth(SIDEBAR_W-24);
+        sourceRows=new VBox(8);sourceRows.setPadding(new Insets(2,2,6,2));sourceRows.setStyle("-fx-background-color: transparent;");
+        ScrollPane sourceScroll=new ScrollPane(sourceRows);sourceScroll.getStyleClass().add("board-scroll");sourceScroll.setFitToWidth(true);sourceScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);sourceScroll.setMinHeight(160);sourceScroll.setPrefHeight(510);VBox.setVgrow(sourceScroll,Priority.ALWAYS);sourceScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;");
+        ruledOutTitle=new Label(L("ဤမေးခွန်းအတွက် ဖယ်ထုတ်ထားသည်","RULED OUT FOR THIS QUESTION","この質問では除外"));ruledOutTitle.setFont(Fx.text(lang(),13));ruledOutTitle.setTextFill(Color.web("#e0a0a0"));ruledOutTitle.setWrapText(true);ruledOutTitle.setMaxWidth(SIDEBAR_W-24);
+        ruledOutRows=new VBox(6);ruledOutRows.setPadding(new Insets(2,2,4,2));ruledOutRows.setStyle("-fx-background-color: transparent;");
+        ruledOutScroll=new ScrollPane(ruledOutRows);ruledOutScroll.getStyleClass().add("board-scroll");ruledOutScroll.setFitToWidth(true);ruledOutScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);ruledOutScroll.setPrefHeight(150);ruledOutScroll.setMinHeight(0);ruledOutScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;");ruledOutTitle.setVisible(false);ruledOutTitle.setManaged(false);ruledOutScroll.setVisible(false);ruledOutScroll.setManaged(false);
+        rebuildSources();
+        Label notesTitle=new Label(L("မှတ်စုစာအုပ်","NOTEBOOK","ノート"));notesTitle.setFont(Fx.serif(22));notesTitle.setTextFill(Color.web("#f1e8cc"));
+        Region sideRule=new Region();sideRule.setPrefHeight(1);sideRule.setMinHeight(1);sideRule.setMaxWidth(Double.MAX_VALUE);sideRule.setStyle("-fx-background-color: rgba(201,162,74,0.45);");
+        VBox right=new VBox(9,attemptLabel,notesTitle,sideRule,sourceScroll,ruledOutTitle,ruledOutScroll);right.setAlignment(Pos.TOP_LEFT);right.setPadding(new Insets(14,12,14,12));
+        right.setStyle("-fx-background-color: linear-gradient(to bottom, rgba(36,27,18,0.96), rgba(22,15,10,0.96)); -fx-border-color: #8a7652 #4a3d2c #4a3d2c #4a3d2c; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 16, 0.25, 0, 5);");
+        right.setPrefWidth(SIDEBAR_W);right.setMinWidth(SIDEBAR_W);right.setMaxWidth(SIDEBAR_W);right.setLayoutX(sidebarX);right.setLayoutY(16);right.setPrefHeight(H-32);right.setMinHeight(H-32);right.setMaxHeight(H-32);notebookSide=right;
+
         stringCanvas=new Canvas(W,H);stringCanvas.setMouseTransparent(true);stringCanvas.setLayoutX(0);stringCanvas.setLayoutY(0);
-        pane=new Pane(back,board,shade,backButton,title,questionLabel,undo,statusBox,hintsButton,presentButton);pane.setPrefSize(W,H);pane.setMinSize(W,H);pane.setMaxSize(W,H);
-        title.setLayoutX(margin+backW+16);
+        pane=new Pane(back,board,shade,headerBar,headerRule,footerBar,titleRule,backButton,title,questionCard,undo,statusBox,hintsButton,presentButton);pane.setPrefSize(W,H);pane.setMinSize(W,H);pane.setMaxSize(W,H);
         // canvas is inserted BEFORE slots: strings appear behind notes, not covering text
         pane.getChildren().add(stringCanvas);
         getChildren().addAll(pane,right);
-        // `margin`,`slotW`,`slotH` retained; slots are rebuilt per question
-        rebuildSlots(margin,slotW,slotH);renderSlots();refreshAll();
+        rebuildSlots();renderSlots();refreshAll();
     }
 
     private void openQuestionHints(){
@@ -176,47 +212,27 @@ public final class DetectiveBoardScreen extends Screen {
     }
     private void notifyHintProgress(){try{onHintProgress.run();}catch(RuntimeException ignored){}}
 
-    private void rebuildSlots(double margin,double slotW,double slotH){ rebuildSlots(); }
     private void rebuildSlots(){
         if(pane==null)return;
         for(Slot s:slots) pane.getChildren().remove(s.node);
         slots.clear();
 
         int need=currentQuestion().requiredNoteIds.size();
-        double W=App.W,H=App.H;
-        double slotW=220,slotH=190,gapX=22,gapY=20;
+        double W=App.W;
+        double areaRight=W-SIDEBAR_W-16-SIDEBAR_GAP;
+        double areaW=areaRight-AREA_X;
         int cols=Math.min(3,Math.max(1,need));
         int rows=(int)Math.ceil(need/(double)cols);
-
-        // Keep notes out of the central question. Two 3-note questions + Q1 use top/bottom around it;
-        // six-note Q4 uses a tidy two-row grid in the clear upper band + lower band, never overlapping centre.
-        if(need==3){
-            // three notes around centre, with explicit clear spacing; no note sits on main question
-            Slot s0=new Slot(0, W*0.25 - slotW/2, H*0.50 - slotH - 58);       // upper-left of centre
-            Slot s1=new Slot(1, W*0.50 + 72,      H*0.50 - slotH - 42);       // upper-right of centre
-            Slot s2=new Slot(2, W*0.38 - slotW/2, H*0.50 + 74);               // lower, clear of centre
-            s0.node.setPrefWidth(slotW);s0.node.setMinWidth(slotW);s0.node.setMaxWidth(slotW);s0.node.setPrefHeight(slotH);s0.node.setMinHeight(slotH);s0.node.setMaxHeight(slotH);
-            s1.node.setPrefWidth(slotW);s1.node.setMinWidth(slotW);s1.node.setMaxWidth(slotW);s1.node.setPrefHeight(slotH);s1.node.setMinHeight(slotH);s1.node.setMaxHeight(slotH);
-            s2.node.setPrefWidth(slotW);s2.node.setMinWidth(slotW);s2.node.setMaxWidth(slotW);s2.node.setPrefHeight(slotH);s2.node.setMinHeight(slotH);s2.node.setMaxHeight(slotH);
-            for(Slot s:List.of(s0,s1,s2)){slots.add(s);installDrop(s);pane.getChildren().add(s.node);}
-        }else{
-            // e.g. six notes: grid in safe outer margins; central question remains readable
-            double totalW=cols*slotW+(cols-1)*gapX;
-            double totalH=rows*slotH+(rows-1)*gapY;
-            double startX=Math.max(36,(W*0.58-totalW)/2);   // left-centre available area
-            double startY=112;                               // below header; content flows down, not over question
-            // For six notes, split rows above + below centre if needed
-            if(need==6){ startY=54; } 
-            for(int i=0;i<need;i++){
-                int r=i/cols,c=i%cols;
-                double x=startX+c*(slotW+gapX);
-                double y=startY+r*(slotH+gapY);
-                // push lower rows below central question band when needed
-                if(need==6 && r>=1) y += 108;
-                Slot s=new Slot(i,x,y);
-                s.node.setPrefWidth(slotW);s.node.setMinWidth(slotW);s.node.setMaxWidth(slotW);s.node.setPrefHeight(slotH);s.node.setMinHeight(slotH);s.node.setMaxHeight(slotH);
-                slots.add(s);installDrop(s);pane.getChildren().add(s.node);
-            }
+        double totalW=cols*SLOT_W+(cols-1)*SLOT_GAP_X;
+        double totalH=rows*SLOT_H+(rows-1)*SLOT_GAP_Y;
+        double startX=AREA_X+(areaW-totalW)/2;
+        double startY=SLOT_BAND_TOP+(SLOT_BAND_BOTTOM-SLOT_BAND_TOP-totalH)/2;
+        for(int i=0;i<need;i++){
+            int r=i/cols,c=i%cols;
+            double x=startX+c*(SLOT_W+SLOT_GAP_X);
+            double y=startY+r*(SLOT_H+SLOT_GAP_Y);
+            Slot s=new Slot(i,x,y);
+            slots.add(s);installDrop(s);pane.getChildren().add(s.node);
         }
     }
 
@@ -239,12 +255,12 @@ public final class DetectiveBoardScreen extends Screen {
     private Node ruledOutRow(String id,Story.Note n){
         ImageView sticky=stickyImage(32,id);sticky.setOpacity(0.35);
         javafx.scene.text.Text name=new javafx.scene.text.Text(displayText(n));
-        name.setFont(Fx.text(lang(),14));name.setFill(Color.web("#8f826c"));name.setWrappingWidth(170);name.setStrikethrough(true);
+        name.setFont(Fx.text(lang(),14));name.setFill(Color.web("#b8a88c"));name.setWrappingWidth(170);name.setStrikethrough(true);
         StackPane textPane=new StackPane(name);textPane.setAlignment(Pos.CENTER_LEFT);textPane.setMaxWidth(Double.MAX_VALUE);
         HBox row=new HBox(8,sticky,textPane);row.setAlignment(Pos.CENTER_LEFT);row.setPadding(new Insets(6,8,6,8));
         double rowH=Math.max(46,name.getLayoutBounds().getHeight()+18);
         row.setMinHeight(rowH);row.setPrefHeight(rowH);row.setMaxWidth(Double.MAX_VALUE);row.setOpacity(0.72);
-        row.setStyle("-fx-background-color: rgba(45,37,28,0.85); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6;");
+        row.setStyle("-fx-background-color: rgba(35,27,19,0.90); -fx-border-color: #5a4630; -fx-border-width: 1; -fx-background-radius: 4; -fx-border-radius: 4;");
         row.setUserData(id);return row;
     }
 
@@ -263,15 +279,15 @@ public final class DetectiveBoardScreen extends Screen {
         ruledOutScroll.setVisible(show);ruledOutScroll.setManaged(show);
         if(show)ruledOutScroll.setPrefHeight(Math.min(170,18+shown*58));
     }
-    private Node sourceRow(String id,Story.Note n){ImageView sticky=stickyImage(42,id);Label name=new Label(displayText(n));name.setWrapText(true);name.setMaxWidth(178);name.setPrefWidth(178);name.setFont(Fx.text(lang(),15));name.setTextFill(Color.web("#1d1a14"));
+    private Node sourceRow(String id,Story.Note n){ImageView sticky=stickyImage(42,id);Label name=new Label(displayText(n));name.setWrapText(true);name.setMaxWidth(178);name.setPrefWidth(178);name.setFont(Fx.text(lang(),15));name.setTextFill(Color.web("#241c13"));
         // Noto/System Myanmar can wrap to 3 lines in this narrow sidebar; size the row for the real wrapped text.
         javafx.scene.text.Text measure=new javafx.scene.text.Text(name.getText());measure.setFont(name.getFont());measure.setWrappingWidth(178);
         double rowH=Math.max(54,measure.getLayoutBounds().getHeight()+30);
         HBox row=new HBox(8,sticky,name);row.setAlignment(Pos.CENTER_LEFT);row.setPadding(new Insets(6,8,6,8));row.setMaxWidth(Double.MAX_VALUE);row.setMinHeight(rowH);row.setPrefHeight(rowH);
         // black cover with a white X: shown while this note is already used on the board (see refreshSourceState)
-        StackPane cover=new StackPane();cover.setStyle("-fx-background-color: rgba(0,0,0,0.85); -fx-background-radius: 6;");cover.setMouseTransparent(true);cover.setVisible(false);
+        StackPane cover=new StackPane();cover.setStyle("-fx-background-color: rgba(0,0,0,0.85); -fx-background-radius: 3;");cover.setMouseTransparent(true);cover.setVisible(false);
         Line x1=new Line(0,0,24,24),x2=new Line(24,0,0,24);for(Line ln:new Line[]{x1,x2}){ln.setStroke(Color.WHITE);ln.setStrokeWidth(5);ln.setStrokeLineCap(javafx.scene.shape.StrokeLineCap.ROUND);}cover.getChildren().addAll(x1,x2);
-        StackPane wrap=new StackPane(row,cover);wrap.setMaxWidth(Double.MAX_VALUE);wrap.setMinHeight(rowH);wrap.setPrefHeight(rowH);wrap.setUserData(id);wrap.getProperties().put("usedCover",cover);installSourceDrag(wrap,id);return wrap;}
+        StackPane wrap=new StackPane(row,cover);wrap.getStyleClass().add("board-note");wrap.setMaxWidth(Double.MAX_VALUE);wrap.setMinHeight(rowH);wrap.setPrefHeight(rowH);wrap.setUserData(id);wrap.getProperties().put("usedCover",cover);installSourceDrag(wrap,id);return wrap;}
     private ImageView stickyImage(double size){ return stickyImage(size,null); }
     private ImageView stickyImage(double size,String noteId){String p=stickyImageFor(noteId);ImageView v=new ImageView(Fx.exists(p)?Fx.img(p):null);v.setPreserveRatio(true);v.setFitWidth(size);v.setFitHeight(size);return v;}
     private String stickyImageFor(String noteId){
@@ -318,8 +334,9 @@ public final class DetectiveBoardScreen extends Screen {
         int total=q.requiredNoteIds.size();
         if(placed.size()<total)return;Set<String> chosen=new LinkedHashSet<>();int correctCount=0;for(Placement p:placed){chosen.add(p.noteId);if(q.requiredNoteIds.contains(p.noteId))correctCount++;}
         boolean isCorrect=chosen.size()==total&&chosen.containsAll(q.requiredNoteIds);
-        // Every complete presentation counts as an attempt, while the very first presentation still
-        // decides first-attempt deduction accuracy; later submissions never overwrite that record.
+        // Every complete presentation counts as one attempt (and, when wrong, one wrong round).
+        // The very first presentation still decides first-try accuracy for records and achievements;
+        // later submissions never overwrite that first-attempt result.
         st.recordBoardSubmission(q.id,total,isCorrect);
         notifyHintProgress();
         if(isCorrect)correct(q);else incorrect(correctCount,total);
@@ -335,23 +352,18 @@ public final class DetectiveBoardScreen extends Screen {
     private void showPanel(String heading,String body,String buttonText,Runnable next){
         closePanels();
         double W=App.W,H=App.H;
-        // three-part layout: header + left detective board + right explanation/deduction panel
-        // Hide notebook side so board can use left; restored in closePanels().
+        // Hide notebook and question slip so the board stays visible on the left and the dossier panel sits on the right.
         hideNotebookSide(true);
-
-        Pane container=new Pane();container.setPrefSize(W,H);container.setMinSize(W,H);container.setMaxSize(W,H);container.setUserData("detectiveBoardPanel");container.setStyle("-fx-background-color: rgba(10,10,12,0.35);");
-        // don't blanket-shade; keep board readable
-        container.setStyle("-fx-background-color: transparent;");
-
-        // The board background must not move or resize when an explanation opens.
-        // Only the right-hand explanation panel is placed on top of it.
         if(hintsButton!=null)hintsButton.setVisible(false);
+        if(questionCard!=null)questionCard.setVisible(false);
 
-        // right panel (heading included inside it, so no top banner pushes the screen down)
-        VBox panel=new VBox(14);panel.setAlignment(Pos.TOP_LEFT);panel.setPrefSize(500,H-150);panel.setPadding(new Insets(24));panel.setStyle("-fx-background-color: rgba(30,23,17,0.98); -fx-border-color: #c9a24a; -fx-border-width: 2; -fx-background-radius: 10; -fx-border-radius: 10;");panel.setLayoutX(W/2+12);panel.setLayoutY(96);
-        Label h=new Label(heading);h.setFont(Fx.text(lang(),30));h.setTextFill(Color.web("#ffd166"));h.setWrapText(true);h.setMaxWidth(430);h.setLineSpacing(4);
-        Label b=new Label(body);b.setFont(Fx.text(lang(),18));b.setTextFill(Color.web("#f1e8cc"));b.setWrapText(true);b.setMaxWidth(430);b.setLineSpacing(4);ScrollPane scroll=new ScrollPane(b);scroll.setFitToWidth(true);scroll.setPrefHeight(H-320);scroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
-        Button cont=new Button(buttonText);cont.getStyleClass().add("btn");cont.setStyle(Fx.cssFont(lang()));cont.setFocusTraversable(false);Cursors.handButton(cont);cont.setOnAction(e->{App.sfx("click");next.run();});panel.getChildren().addAll(h,scroll,cont);container.getChildren().add(panel);getChildren().add(container);
+        Pane container=new Pane();container.setPrefSize(W,H);container.setMinSize(W,H);container.setMaxSize(W,H);container.setUserData("detectiveBoardPanel");container.setStyle("-fx-background-color: transparent;");
+        VBox panel=new VBox(12);panel.setAlignment(Pos.TOP_LEFT);panel.setPrefSize(PANEL_W,540);panel.setMinSize(PANEL_W,540);panel.setMaxSize(PANEL_W,540);panel.setPadding(new Insets(22,24,22,28));panel.setStyle(PAPER_CARD_STYLE);panel.setLayoutX(W-PANEL_W-16);panel.setLayoutY(78);
+        Label h=new Label(heading);h.setFont(Font.font(Fx.text(lang(),26).getFamily(),FontWeight.BOLD,26));h.setTextFill(Color.web("#8e1b1b"));h.setWrapText(true);h.setPrefWidth(PANEL_W-60);h.setMaxWidth(PANEL_W-60);h.setMinHeight(Region.USE_PREF_SIZE);h.setLineSpacing(4);
+        Label b=new Label(body);b.setFont(Fx.text(lang(),17));b.setTextFill(Color.web("#241c13"));b.setWrapText(true);b.setPrefWidth(PANEL_W-64);b.setMaxWidth(PANEL_W-64);b.setMinHeight(Region.USE_PREF_SIZE);b.setLineSpacing(5);
+        ScrollPane scroll=new ScrollPane(b);scroll.getStyleClass().add("paper-scroll");scroll.setFitToWidth(true);scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);scroll.setMinHeight(80);scroll.setPrefHeight(360);VBox.setVgrow(scroll,Priority.ALWAYS);scroll.setStyle("-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;");
+        Button cont=new Button(buttonText);cont.getStyleClass().addAll("btn","btn-on");cont.setStyle(Fx.cssFont(lang())+"-fx-font-size: 18px; -fx-padding: 8 22 8 22;");cont.setFocusTraversable(false);Cursors.handButton(cont);cont.setOnAction(e->{App.sfx("click");next.run();});
+        panel.getChildren().addAll(h,scroll,cont);container.getChildren().add(panel);getChildren().add(container);
     }
 
     private void hideNotebookSide(boolean hide){ if(notebookSide!=null)notebookSide.setVisible(!hide); }
@@ -359,6 +371,7 @@ public final class DetectiveBoardScreen extends Screen {
     private void closePanels(){
         getChildren().removeIf(n->"detectiveBoardPanel".equals(n.getUserData()));
         if(hintsButton!=null)hintsButton.setVisible(true);
+        if(questionCard!=null)questionCard.setVisible(true);
         hideNotebookSide(false);
     }
 
@@ -367,7 +380,7 @@ public final class DetectiveBoardScreen extends Screen {
         if(allCompleted())st.flags.add(FLAG_ALL_DONE);
         closePanels();clearStrings();phase=Phase.PLAYING;
         if(allCompleted()){
-            phase=Phase.WON;cancelFeedbackTimer();clearStatus();status.setText("YOU WIN!");rebuildSources();renderSlots();refreshAll();if(onSolved!=null)onSolved.run();return;
+            phase=Phase.WON;cancelFeedbackTimer();clearStatus();status.setText("YOU WIN!");status.setStyle(STATUS_STYLE);rebuildSources();renderSlots();refreshAll();if(onSolved!=null)onSolved.run();return;
         }
         restoreQuestionIndex();resetQuestion();
     }
@@ -412,8 +425,8 @@ public final class DetectiveBoardScreen extends Screen {
         ok.getStyleClass().add("btn");ok.setStyle(Fx.cssFont(lang()));ok.setFocusTraversable(false);Cursors.handButton(ok);
         VBox box=new VBox(10,text,wrong,hint,ok);box.setAlignment(Pos.CENTER);box.setPadding(new Insets(20,26,20,26));box.setMaxWidth(440);box.setMaxHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         box.setStyle("-fx-background-color: rgba(30,23,17,0.98); -fx-border-color: #e05a5a; -fx-border-width: 2; -fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 18, 0.25, 0, 6);");
-        double boardW=App.W-316;
-        StackPane layer=new StackPane(box);layer.setAlignment(Pos.CENTER);layer.setPrefSize(boardW,330);layer.setMinSize(boardW,330);layer.setMaxSize(boardW,330);layer.setLayoutX(0);layer.setLayoutY(App.H*0.42-165);layer.setStyle("-fx-background-color: transparent;");
+        double boardW=App.W-SIDEBAR_W-16-SIDEBAR_GAP-AREA_X;
+        StackPane layer=new StackPane(box);layer.setAlignment(Pos.CENTER);layer.setPrefSize(boardW,330);layer.setMinSize(boardW,330);layer.setMaxSize(boardW,330);layer.setLayoutX(AREA_X);layer.setLayoutY(App.H*0.5-180);layer.setStyle("-fx-background-color: transparent;");
         boardPopup=layer;pane.getChildren().add(layer);
         box.setOpacity(0);box.setScaleX(0.92);box.setScaleY(0.92);
         Timeline in=new Timeline(new KeyFrame(Duration.millis(180),new KeyValue(box.opacityProperty(),1,Interpolator.EASE_OUT),new KeyValue(box.scaleXProperty(),1,Interpolator.EASE_OUT),new KeyValue(box.scaleYProperty(),1,Interpolator.EASE_OUT)));
@@ -448,7 +461,7 @@ public final class DetectiveBoardScreen extends Screen {
 
     private void cancelFeedbackTimer(){if(feedbackTimer!=null){feedbackTimer.stop();feedbackTimer=null;}}
     private void clearFeedbackIfShown(){cancelFeedbackTimer();if(phase==Phase.PLAYING&&feedbackError)clearStatus();}
-    private void clearStatus(){status.setText("");status.setStyle(STATUS_STYLE);feedbackError=false;}
+    private void clearStatus(){status.setText("");status.setStyle(STATUS_EMPTY_STYLE);feedbackError=false;}
 
     public void resetQuestion(){resetQuestion(false);}
     private void resetQuestion(boolean keepMessage){
@@ -460,13 +473,21 @@ public final class DetectiveBoardScreen extends Screen {
         phase=Phase.PLAYING;
         if(!keepMessage)clearStatus();
         rebuildSlots();renderSlots();rebuildSources();refreshAll();
-        if(questionLabel!=null)questionLabel.setText(tx(currentQuestion().title));
+        if(questionLabel!=null&&currentQuestion()!=null)questionLabel.setText(tx(currentQuestion().title));
     }
     private void renderSlots(){for(Slot s:slots)renderSlot(s);}
     private void renderSlot(Slot slot){
         slot.node.getChildren().clear();slot.node.setStyle("");
-        if(slot.noteId==null){Cursors.arrow(slot.node);Rectangle hole=new Rectangle(slot.node.getPrefWidth()-18,slot.node.getPrefHeight()-18);hole.setArcWidth(12);hole.setArcHeight(12);hole.setFill(Color.TRANSPARENT);hole.setStroke(Color.rgb(255,255,255,0.45));hole.setStrokeWidth(1.5);hole.getStrokeDashArray().addAll(6.0,5.0);slot.node.getChildren().add(hole);return;}
-        Story.Note n=story.notes.get(slot.noteId);ImageView sticky=stickyImage(0,slot.noteId);sticky.setFitWidth(slot.node.getPrefWidth());sticky.setFitHeight(slot.node.getPrefHeight());sticky.prefWidth(slot.node.getPrefWidth());sticky.prefHeight(slot.node.getPrefHeight());sticky.setMouseTransparent(true);
+        double sw=slot.node.getPrefWidth(),sh=slot.node.getPrefHeight();
+        if(slot.noteId==null){
+            Cursors.arrow(slot.node);
+            Rectangle hole=new Rectangle(sw-16,sh-16);hole.setArcWidth(14);hole.setArcHeight(14);hole.setFill(Color.rgb(241,232,204,0.06));hole.setStroke(Color.web("#c9a24a",0.55));hole.setStrokeWidth(1.5);hole.getStrokeDashArray().addAll(8.0,6.0);
+            Label hint=new Label(L("မှတ်စုကို ဤနေရာတွင် ထည့်ပါ","Drop a note here","ここにメモを置く"));
+            hint.setFont(Fx.text(lang(),15));hint.setTextFill(Color.web("#cdbd9a",0.78));hint.setMouseTransparent(true);
+            StackPane empty=new StackPane(hole,hint);empty.setMouseTransparent(true);
+            slot.node.getChildren().add(empty);return;
+        }
+        Story.Note n=story.notes.get(slot.noteId);ImageView sticky=stickyImage(0,slot.noteId);sticky.setFitWidth(sw);sticky.setFitHeight(sh);sticky.prefWidth(sw);sticky.prefHeight(sh);sticky.setMouseTransparent(true);
         // Prepared per-note sticky-note photos already contain their own readable text; don't overlay duplicate JavaFX text.
         slot.node.getChildren().add(sticky);
         if(phase==Phase.PLAYING)Cursors.hand(slot.node);else Cursors.arrow(slot.node);
@@ -488,6 +509,7 @@ public final class DetectiveBoardScreen extends Screen {
         boolean canPresent=phase==Phase.PLAYING&&q!=null&&placed.size()>=q.requiredNoteIds.size();
         if(presentButton!=null)presentButton.setDisable(!canPresent);
         if(hintsButton!=null)hintsButton.setDisable(phase!=Phase.PLAYING);
+        if(questionKicker!=null&&q!=null)questionKicker.setText(L("မေးခွန်း "+(questionIndex+1)+" / "+questions.size(),"QUESTION "+(questionIndex+1)+" OF "+questions.size(),"質問 "+(questionIndex+1)+" / "+questions.size()));
         if(attemptLabel!=null&&q!=null){
             int completed=st.boardAttempts(q.id);
             boolean solved=st.flags.contains(flagFor(q))||phase==Phase.STRING_ANIMATION||phase==Phase.CONNECTION||phase==Phase.DEDUCTION||phase==Phase.WON;
@@ -504,7 +526,7 @@ public final class DetectiveBoardScreen extends Screen {
         }
         refreshSourceState();
     }
-    private void refreshSourceState(){if(sourceRows==null)return;for(Node n:sourceRows.getChildren()){Object id=n.getUserData();if(id==null)continue;boolean used=isPlaced(id.toString()),blocked=phase!=Phase.PLAYING||used;Object cv=n.getProperties().get("usedCover");if(cv instanceof Node cover)cover.setVisible(used);n.setOpacity(phase!=Phase.PLAYING&&!used?0.45:1.0);n.setStyle("-fx-background-color: #f1e8cc; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6;");if(blocked)Cursors.arrow(n);else Cursors.hand(n);}}
+    private void refreshSourceState(){if(sourceRows==null)return;for(Node n:sourceRows.getChildren()){Object id=n.getUserData();if(id==null)continue;boolean used=isPlaced(id.toString()),blocked=phase!=Phase.PLAYING||used;Object cv=n.getProperties().get("usedCover");if(cv instanceof Node cover)cover.setVisible(used);n.setOpacity(phase!=Phase.PLAYING&&!used?0.45:1.0);if(blocked)Cursors.arrow(n);else Cursors.hand(n);}}
     public void dispose(){cancelFeedbackTimer();removeBoardPopup();if(activeAnimation!=null){activeAnimation.stop();activeAnimation=null;}closePanels();clearStrings();}
     public void enter(){resetQuestion();}
     @Override public void leave(){dispose();}
@@ -524,7 +546,7 @@ public final class DetectiveBoardScreen extends Screen {
     // ------------------------------------------------------------ QUESTION DATA
     public static final class QuestionData {
         public static List<BoardQuestion> all(){List<BoardQuestion> qs=new ArrayList<>();qs.add(q1());qs.add(q2());qs.add(q3());qs.add(q4());return qs;}
-        private static BoardQuestion q1(){return new BoardQuestion("q1_how_kaung_got_knife",T("How did Kaung Khant Kyaw get the knife?","How did Kaung Khant Kyaw get the knife?","How did Kaung Khant Kyaw get the knife?"),List.of("n_knife","n_other"),T("The knife found near Phyo's body was originally borrowed by Nang Khin. However, according to Nang Khin, Kaung Khant Kyaw had an opportunity to take it.\\n\\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nang Khin’s knife to divert suspicion away from himself.","The knife found near Phyo's body was originally borrowed by Nang Khin. However, according to Nang Khin, Kaung Khant Kyaw had an opportunity to take it.\n\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nang Khin’s knife to divert suspicion away from himself.","The knife found near Phyo's body was originally borrowed by Nang Khin. However, according to Nang Khin, Kaung Khant Kyaw had an opportunity to take it.\\n\\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nang Khin’s knife to divert suspicion away from himself."),T("K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it.","K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it.","K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it."));}
+        private static BoardQuestion q1(){return new BoardQuestion("q1_how_kaung_got_knife",T("How did Kaung Khant Kyaw get the knife?","How did Kaung Khant Kyaw get the knife?","How did Kaung Khant Kyaw get the knife?"),List.of("n_knife","n_other"),T("The knife found near Phyo's body was originally borrowed by Nann Khin. However, according to Nann Khin, Kaung Khant Kyaw had an opportunity to take it.\\n\\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nann Khin’s knife to divert suspicion away from himself.","The knife found near Phyo's body was originally borrowed by Nann Khin. However, according to Nann Khin, Kaung Khant Kyaw had an opportunity to take it.\n\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nann Khin’s knife to divert suspicion away from himself.","The knife found near Phyo's body was originally borrowed by Nann Khin. However, according to Nann Khin, Kaung Khant Kyaw had an opportunity to take it.\\n\\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nann Khin’s knife to divert suspicion away from himself."),T("K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it.","K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it.","K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it."));}
         private static BoardQuestion q2(){return new BoardQuestion("q2_why_metal_rod_near_window",T("Why did murderer leave the rod on the window?","Why did murderer leave the rod on the window?","Why did murderer leave the rod on the window?"),List.of("storage_doubt","h_wallet","h_k_encounter"),T("\\\"The broken metal rod found near the window appears to be connected to the damaged chair in the storage room.\\n\" + \"\\n\" + \"Hein Tay Zar's wallet was also discovered in that room, while his statement places Kaung Khant Kyaw near the storage room.\\n\" + \"\\n\" + \"These discoveries raise questions about who had access to the area and how the rod ended up near the window.\\\" \"","\"The broken metal rod found near the window appears to be connected to the damaged chair in the storage room.\n" + "\n" + "Hein Tay Zar's wallet was also discovered in that room, while his statement places Kaung Khant Kyaw near the storage room.\n" + "\n" + "These discoveries raise questions about who had access to the area and how the rod ended up near the window.\" ","\\\"The broken metal rod found near the window appears to be connected to the damaged chair in the storage room.\\n\" + \"\\n\" + \"Hein Tay Zar's wallet was also discovered in that room, while his statement places Kaung Khant Kyaw near the storage room.\\n\" + \"\\n\" + \"These discoveries raise questions about who had access to the area and how the rod ended up near the window.\\\" "),T("If Hein Tay Zar were the murderer, he wouldn’t have left the metal rod behind at the crime scene.","If Hein Tay Zar were the murderer, he wouldn’t have left the metal rod behind at the crime scene.","If Hein Tay Zar were the murderer, he wouldn’t have left the metal rod behind at the crime scene."));}
         private static BoardQuestion q3(){return new BoardQuestion("q3_why_k_lied_leaving_early",T("Why did Kaung Khant Kyaw lie about leaving school early?","Why did Kaung Khant Kyaw lie about leaving school early?","Why did Kaung Khant Kyaw lie about leaving school early?"),List.of("t_k_unsure","k_not_home","h_k_encounter"),T("Kaung Khant Kyaw initially claimed that he had left school early because he was feeling sick.\n\nHowever, Thet Paing Min's statement makes his departure time uncertain. Furthermore, Hein Tay Zar saw K near the storage room.\n\nThese statements contradict K's claim that he had already gone home. He was still at school, and his actual movements remain unexplained.","Kaung Khant Kyaw initially claimed that he had left school early because he was feeling sick.\n\nHowever, Thet Paing Min's statement makes his departure time uncertain. Furthermore, Hein Tay Zar saw K near the storage room.\n\nThese statements contradict K's claim that he had already gone home. He was still at school, and his actual movements remain unexplained.","Kaung Khant Kyaw initially claimed that he had left school early because he was feeling sick.\n\nHowever, Thet Paing Min's statement makes his departure time uncertain. Furthermore, Hein Tay Zar saw K near the storage room.\n\nThese statements contradict K's claim that he had already gone home. He was still at school, and his actual movements remain unexplained."),T("Kaung Khant Kyaw lied about leaving school early. He wanted us to believe that he was no longer at school, but the witness statements suggest otherwise.\n\nIf he wasn't home, where was he during the incident?","Kaung Khant Kyaw lied about leaving school early. He wanted us to believe that he was no longer at school, but the witness statements suggest otherwise.\n\nIf he wasn't home, where was he during the incident?","Kaung Khant Kyaw lied about leaving school early. He wanted us to believe that he was no longer at school, but the witness statements suggest otherwise.\n\nIf he wasn't home, where was he during the incident?"));}
         private static BoardQuestion q4(){return new BoardQuestion("q4_who_is_panda",T("Who is Panda?","Who is Panda?","Who is Panda?"),List.of("call_log","unknown_phone","j_threat","j_k_conversation","nickname","translator"),T("The phone records reveal that Panda was the last person to contact Phyo before her death.\n\nThe same phone number was also used to threaten Jue, who was forced to lure Aye Myat Kyi Phyu.\n\nFurthermore, Kaung Khant Kyaw was seen talking with Jue Nadi Lwin, connecting him to someone involved in the threatening incident.\n\nBut there is another important clue.\n\nPhyo Ei Zin used to call Kaung Khant Kyaw 'Panda'.","The phone records reveal that Panda was the last person to contact Phyo before her death.\n\nThe same phone number was also used to threaten Jue, who was forced to lure Aye Myat Kyi Phyu.\n\nFurthermore, Kaung Khant Kyaw was seen talking with Jue Nadi Lwin, connecting him to someone involved in the threatening incident.\n\nBut there is another important clue.\n\nPhyo Ei Zin used to call Kaung Khant Kyaw 'Panda'.","The phone records reveal that Panda was the last person to contact Phyo before her death.\n\nThe same phone number was also used to threaten Jue, who was forced to lure Aye Myat Kyi Phyu.\n\nFurthermore, Kaung Khant Kyaw was seen talking with Jue Nadi Lwin, connecting him to someone involved in the threatening incident.\n\nBut there is another important clue.\n\nPhyo Ei Zin used to call Kaung Khant Kyaw 'Panda'."),T("Panda wasn't just an unknown person.\n\nPhyo had been calling Kaung Khant Kyaw by that nickname all along.\n\nThe phone records, the threats, and the German letter finally point to the same person.\n\nKaung Khant Kyaw was Panda.","Panda wasn't just an unknown person.\n\nPhyo had been calling Kaung Khant Kyaw by that nickname all along.\n\nThe phone records, the threats, and the German letter finally point to the same person.\n\nKaung Khant Kyaw was Panda.","Panda wasn't just an unknown person.\n\nPhyo had been calling Kaung Khant Kyaw by that nickname all along.\n\nThe phone records, the threats, and the German letter finally point to the same person.\n\nKaung Khant Kyaw was Panda."));}

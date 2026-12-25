@@ -1,6 +1,7 @@
 package game.ui;
 
 import game.db.SaveStore;
+import game.engine.ProfileRules;
 import game.engine.career.CareerService;
 import game.engine.career.CareerSnapshot;
 import game.engine.career.Rank;
@@ -82,13 +83,15 @@ public final class ProfilePanel {
 
     /** Applies the staged name and portrait only when the player clicks DONE. */
     private void confirmAndClose() {
-        String n = nameField.getText() == null ? "" : nameField.getText().trim();
-        if (n.isEmpty()) {
+        String raw = nameField.getText() == null ? "" : nameField.getText().trim();
+        String nameMsg = ProfileRules.validateName(raw);
+        if (nameMsg != null) {
             App.sfx("error");
-            setNameStatus("Please type a name first.", true);
+            setNameStatus(nameMsg, true);
+            nameField.requestFocus();
             return;
         }
-        if (n.length() > NameScreen.MAX_LENGTH) n = n.substring(0, NameScreen.MAX_LENGTH);
+        String n = ProfileRules.cleanName(raw);
         if (!n.equals(nameField.getText())) nameField.setText(n);
         setNameStatus("", false);
 
@@ -297,7 +300,11 @@ public final class ProfilePanel {
                 return;
             }
             updateNameCount();
-            setNameStatus("", false);
+            if (b == null || b.trim().isEmpty()) setNameStatus("", false);
+            else {
+                String msg = ProfileRules.validateName(b);
+                setNameStatus(msg == null ? "" : msg, msg != null);
+            }
         });
         nameField.setOnAction(e -> {
             if (cropOverlay != null) return;
@@ -426,13 +433,14 @@ public final class ProfilePanel {
     }
 
     private void saveName() {
-        String n = nameField.getText() == null ? "" : nameField.getText().trim();
-        if (n.isEmpty()) {
+        String raw = nameField.getText() == null ? "" : nameField.getText().trim();
+        String nameMsg = ProfileRules.validateName(raw);
+        if (nameMsg != null) {
             App.sfx("error");
-            setNameStatus("Please type a name first.", true);
+            setNameStatus(nameMsg, true);
             return;
         }
-        if (n.length() > NameScreen.MAX_LENGTH) n = n.substring(0, NameScreen.MAX_LENGTH);
+        String n = ProfileRules.cleanName(raw);
         if (!n.equals(nameField.getText())) nameField.setText(n);
         if (n.equals(Session.name)) {
             setNameStatus("Name is unchanged.", false);

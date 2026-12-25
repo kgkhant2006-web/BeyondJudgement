@@ -5,22 +5,33 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelFormat;
+import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
 
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.metadata.IIOMetadata;
+import javax.imageio.metadata.IIOMetadataNode;
+import javax.imageio.stream.ImageInputStream;
+import java.awt.image.BufferedImage;
 import java.io.InputStream;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Small helpers: image cache, fonts, quick buttons and labels. */
 public final class Fx {
     private static final Map<String, Image> IMAGES = new HashMap<>();
+    private static final Map<String, Gif> GIFS = new HashMap<>();
     public static String myFamily = "Arial";
     private static String uiFamily, handFamily, jaFamily;
     private Fx() {}
@@ -82,6 +93,60 @@ public final class Fx {
     }
 
     public static boolean exists(String path) { return Fx.class.getResource("/" + path) != null; }
+
+    /** All frames of an animated GIF plus its average frame time. JavaFX's Image only shows the first frame. */
+    public record Gif(List<Image> frames, double frameMs) { }
+
+    /** Decodes an animated GIF once (with transparency) into JavaFX images, cached by resource path. */
+    public static Gif gif(String path) {
+        Gif cached = GIFS.get(path);
+        if (cached != null) return cached.frames().isEmpty() ? null : cached;
+        URL u = Fx.class.getResource("/" + path);
+        Gif result = new Gif(List.of(), 100);
+        if (u != null) {
+            try (InputStream in = u.openStream(); ImageInputStream iis = ImageIO.createImageInputStream(in)) {
+                ImageReader reader = ImageIO.getImageReadersByFormatName("gif").next();
+                try {
+                    reader.setInput(iis, false, false);
+                    int n = reader.getNumImages(true);
+                    List<Image> frames = new ArrayList<>(n);
+                    double delaySum = 0;
+                    int delays = 0;
+                    for (int i = 0; i < n; i++) {
+                        BufferedImage raw = reader.read(i);
+                        int w = raw.getWidth(), h = raw.getHeight();
+                        WritableImage wi = new WritableImage(w, h);
+                        wi.getPixelWriter().setPixels(0, 0, w, h, PixelFormat.getIntArgbInstance(),
+                                raw.getRGB(0, 0, w, h, null, 0, w), 0, w);
+                        frames.add(wi);
+                        int d = gifDelay(reader, i);
+                        if (d > 0) { delaySum += d; delays++; }
+                    }
+                    if (!frames.isEmpty()) {
+                        double ms = delays > 0 ? delaySum / delays : 100;
+                        result = new Gif(frames, Math.max(40, ms));
+                    }
+                } finally {
+                    reader.dispose();
+                }
+            } catch (Exception e) {
+                System.err.println("[Fx] could not decode gif " + path + ": " + e);
+            }
+        }
+        GIFS.put(path, result);
+        return result.frames().isEmpty() ? null : result;
+    }
+
+    /** GIF frame delay in milliseconds from the GraphicControlExtension (delayTime is in 1/100 s). */
+    private static int gifDelay(ImageReader reader, int index) {
+        try {
+            IIOMetadata md = reader.getImageMetadata(index);
+            IIOMetadataNode root = (IIOMetadataNode) md.getAsTree("javax_imageio_gif_image_1.0");
+            IIOMetadataNode gce = (IIOMetadataNode) root.getElementsByTagName("GraphicControlExtension").item(0);
+            if (gce != null) return Integer.parseInt(gce.getAttribute("delayTime")) * 10;
+        } catch (Exception ignored) { }
+        return 0;
+    }
 
     /** Media/audio need a real file URI; resources inside a jar are copied to a temp file once. */
     public static String fileUri(String path) {

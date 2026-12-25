@@ -83,12 +83,25 @@ public final class Story {
 
     public static final class Scene {
         public String id, bg, music, title;
+        /** Optional localized location names (my/en/ja); falls back to title when absent. */
+        public Text titles;
         public String[] banner;            // optional hint card shown at the top of the screen the whole time (title line, small line)
         public String fg;                  // optional picture drawn in front of the people (desk fronts, so seated students sit behind them)
         public boolean dim, noBack;
+        /** First entry cuts straight to the room (no fade or title card) so entry actions can hit at once. */
+        public boolean instantFirstEnter;
         public List<BgRule> bgs;           // first rule whose condition is true replaces bg
         public Exit exit;                  // door / left-edge way out (there is no Back button)
         public List<Act> onEnter, onFirstEnter;
         public List<Obj> objects = new ArrayList<>();
+
+        /** Location name in the chosen language, falling back to the plain title. */
+        public String titleFor(String lang) {
+            if (titles != null) {
+                String s = titles.get(lang);
+                if (s != null && !s.isBlank()) return s;
+            }
+            return title == null ? "" : title;
+        }
     }
 }

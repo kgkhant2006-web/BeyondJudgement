@@ -52,7 +52,7 @@ public final class IntroScreen extends Screen {
         Cursors.hand(this);
         Rectangle black = new Rectangle(App.W, App.H, Color.BLACK);
         getChildren().add(black);
-        setOnMouseClicked(e -> { if (!requireSkipButton) finish(); });
+        setOnMouseClicked(e -> { if (!requireSkipButton) { App.sfx("click"); finish(); } });
 
         if (text == GAME) App.AUDIO.playMusic("ambient");
 
@@ -194,7 +194,7 @@ public final class IntroScreen extends Screen {
 
     @Override public void key(KeyEvent e) {
         if (requireSkipButton) return; // case1_intro: only the Skip button skips
-        if (e.getCode() == KeyCode.SPACE || e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.ESCAPE) { finish(); e.consume(); }
+        if (e.getCode() == KeyCode.SPACE || e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.ESCAPE) { App.sfx("click"); finish(); e.consume(); }
     }
 
     @Override public void leave() { stop(); }

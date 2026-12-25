@@ -1,10 +1,12 @@
 package game.ui;
 
 import game.db.SaveStore;
+import game.engine.ProfileRules;
 import game.engine.career.Rank;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
@@ -27,7 +29,7 @@ import javafx.scene.text.FontWeight;
  * in the 'profile' table; a custom image can also be changed later from the profile card.
  */
 public final class NameScreen extends Screen {
-    public static final int MAX_LENGTH = 20;
+    public static final int MAX_LENGTH = ProfileRules.MAX_NAME_LENGTH;
 
     private static final Color INK = Color.web("#1d1a14");
     private static final Color INK_SOFT = Color.web("#4a3a27");
@@ -36,7 +38,9 @@ public final class NameScreen extends Screen {
     private static final String[] SUGGESTIONS = {"A. Marlowe", "V. Vance", "D. Hale"};
 
     private final TextField field = new TextField();
+    private final CheckBox ageConfirm = new CheckBox();
     private final Label error = new Label("");
+    private final Label ageError = new Label("");
     private final Label count = new Label("0 / " + MAX_LENGTH);
     private final ImageView preview = new ImageView();
     private final Label avatarStatus = new Label("");
@@ -48,14 +52,18 @@ public final class NameScreen extends Screen {
     private final Label uploadHint = new Label("PHOTO");
     private final String[] chosenAvatar;
     private final Runnable done;
+    private final boolean existingProfile;
     private Pane cropOverlay;
 
     public NameScreen(Runnable done) {
         this.done = done;
+        this.existingProfile = Session.name != null && !Session.name.isBlank();
         this.chosenAvatar = new String[]{Session.avatar == null ? "" : Session.avatar};
         // First run is always a Rookie: a portrait from a higher rank cannot be used yet.
         Rank savedRank = PlayerAvatar.rankOfDefault(this.chosenAvatar[0]);
-        if (savedRank != null && savedRank.ordinal() > Rank.ROOKIE.ordinal()) this.chosenAvatar[0] = "";
+        if (!existingProfile && savedRank != null && savedRank.ordinal() > Rank.ROOKIE.ordinal()) {
+            this.chosenAvatar[0] = "";
+        }
 
         ImageView bg = new ImageView(Fx.bg("img/detective_office.jpg"));
         bg.setFitWidth(App.W);
@@ -98,14 +106,16 @@ public final class NameScreen extends Screen {
         title.setTextFill(INK);
         title.setLayoutX(42); title.setLayoutY(58);
 
-        Label stamp = mono("NEW RECRUIT", 14, STAMP, true);
+        Label stamp = mono(existingProfile ? "AGE CHECK" : "NEW RECRUIT", 14, STAMP, true);
         stamp.setStyle("-fx-border-color: #7a1f24; -fx-border-width: 2; -fx-padding: 5 10 5 10; " +
                 "-fx-background-color: rgba(122,31,36,0.05); -fx-background-radius: 4; -fx-border-radius: 4;");
         stamp.setLayoutX(828); stamp.setLayoutY(78);
         stamp.setRotate(-6);
         stamp.setOpacity(0.78);
 
-        Label intro = new Label("Register your name and choose a portrait for your office ID. You can change both later.");
+        Label intro = new Label(existingProfile
+                ? "Confirm you are 13 or older to continue. You can also update your name or portrait before entering the office."
+                : "Register your name, confirm you are 13 or older and choose a portrait for your office ID. You can change both later.");
         intro.setFont(Fx.ui(15));
         intro.setTextFill(INK_SOFT);
         intro.setLayoutX(42); intro.setLayoutY(116);
@@ -198,47 +208,79 @@ public final class NameScreen extends Screen {
         Rectangle divider = new Rectangle(1, 392, Color.rgb(74, 58, 39, 0.35));
         divider.setX(430); divider.setY(150);
 
-        // ---- right column: name entry + suggestions + start
+        // ---- right column: name + age + suggestions + start
         Label nameTag = mono("DETECTIVE NAME", 13, INK_MUTED, true);
-        nameTag.setLayoutX(466); nameTag.setLayoutY(152);
+        nameTag.setLayoutX(466); nameTag.setLayoutY(146);
 
         field.setId("name-field");
         field.setPromptText("Type your detective name");
-        field.setLayoutX(466); field.setLayoutY(178);
-        field.setPrefSize(400, 58);
-        field.setStyle("-fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; -fx-font-size: 26px; " +
+        field.setLayoutX(466); field.setLayoutY(168);
+        field.setPrefSize(400, 54);
+        field.setStyle("-fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; -fx-font-size: 24px; " +
                 "-fx-background-color: #fff6d8; -fx-border-color: #3b2f1f; -fx-border-width: 2; " +
                 "-fx-background-radius: 6; -fx-border-radius: 6; " +
                 "-fx-text-fill: #1d1a14; -fx-prompt-text-fill: #9a8f72; -fx-padding: 8 12 8 12;");
+        if (existingProfile) field.setText(Session.name.trim());
         field.textProperty().addListener((o, a, b) -> {
             if (b != null && b.length() > MAX_LENGTH) {
                 field.setText(b.substring(0, MAX_LENGTH));
                 return;
             }
             updateCount();
-            error.setText("");
+            if (b == null || b.trim().isEmpty()) error.setText("");
+            else {
+                String msg = ProfileRules.validateName(b);
+                error.setText(msg == null ? "" : msg);
+            }
         });
         field.setOnAction(e -> confirm());
 
         count.setId("name-count");
         count.setFont(Fx.ui(FontWeight.BOLD, 14));
         count.setTextFill(INK_MUTED);
-        count.setLayoutX(884); count.setLayoutY(200);
+        count.setLayoutX(884); count.setLayoutY(188);
         count.setPrefWidth(74);
         count.setAlignment(Pos.CENTER_RIGHT);
 
         error.setId("name-error");
-        error.setFont(Fx.ui(FontWeight.BOLD, 15));
+        error.setFont(Fx.ui(FontWeight.BOLD, 14));
         error.setTextFill(Color.web("#a02020"));
-        error.setLayoutX(466); error.setLayoutY(246);
+        error.setLayoutX(466); error.setLayoutY(226);
 
-        Label helper = mono("Any letters, up to 20 characters. This name appears on your office ID.", 13, INK_MUTED, false);
-        helper.setLayoutX(466); helper.setLayoutY(270);
+        Label helper = mono("Letters, numbers, spaces and . ' - only (up to " + MAX_LENGTH + "). Shown on your office ID.", 12, INK_MUTED, false);
+        helper.setLayoutX(466); helper.setLayoutY(248);
         helper.setMaxWidth(492);
         helper.setWrapText(true);
 
+        Label ageTag = mono("AGE & CONTENT CONFIRMATION", 13, STAMP, true);
+        ageTag.setLayoutX(466); ageTag.setLayoutY(274);
+
+        Label warning = new Label(ProfileRules.CONTENT_WARNING);
+        warning.setId("name-content-warning");
+        warning.setFont(Fx.ui(FontWeight.BOLD, 13));
+        warning.setTextFill(Color.web("#7a1f24"));
+        warning.setWrapText(true);
+        warning.setPrefWidth(492); warning.setMaxWidth(492);
+        warning.setLayoutX(466); warning.setLayoutY(294);
+        warning.setStyle("-fx-background-color: rgba(122,31,36,0.08); -fx-border-color: rgba(122,31,36,0.45); " +
+                "-fx-border-width: 1; -fx-background-radius: 4; -fx-border-radius: 4; -fx-padding: 6 8 6 8;");
+
+        ageConfirm.setId("name-age-confirm");
+        ageConfirm.setText(ProfileRules.AGE_CONFIRMATION_TEXT);
+        ageConfirm.setLayoutX(466); ageConfirm.setLayoutY(350);
+        ageConfirm.setStyle("-fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; -fx-font-size: 15px; " +
+                "-fx-text-fill: #1d1a14; -fx-mark-color: #7a1f24;");
+        ageConfirm.selectedProperty().addListener((o, a, b) -> ageError.setText(""));
+
+        ageError.setId("name-age-error");
+        ageError.setFont(Fx.ui(FontWeight.BOLD, 13));
+        ageError.setTextFill(Color.web("#a02020"));
+        ageError.setLayoutX(466); ageError.setLayoutY(378);
+        ageError.setMaxWidth(492);
+        ageError.setWrapText(true);
+
         Label suggestTag = mono("NO IDEA? TRY ONE OF THESE:", 12, INK_MUTED, true);
-        suggestTag.setLayoutX(466); suggestTag.setLayoutY(312);
+        suggestTag.setLayoutX(466); suggestTag.setLayoutY(400);
         for (int i = 0; i < SUGGESTIONS.length; i++) {
             final String name = SUGGESTIONS[i];
             Button chip = new Button(name);
@@ -255,31 +297,33 @@ public final class NameScreen extends Screen {
                 field.requestFocus();
             });
             chip.setLayoutX(466 + i * 138);
-            chip.setLayoutY(336);
-            chip.setPrefSize(130, 34);
+            chip.setLayoutY(420);
+            chip.setPrefSize(130, 32);
             card.getChildren().add(chip);
         }
 
-        Button start = Fx.button("START INVESTIGATION", this::confirm);
+        Button start = Fx.button(existingProfile ? "CONFIRM & CONTINUE" : "START INVESTIGATION", this::confirm);
         start.setId("name-start");
         start.getStyleClass().add("btn-red");
         start.setStyle("-fx-font-size: 22px; -fx-padding: 12 24 12 24;");
-        start.setLayoutX(466); start.setLayoutY(404);
-        start.setPrefSize(400, 58);
+        start.setLayoutX(466); start.setLayoutY(460);
+        start.setPrefSize(400, 54);
 
-        Label note = mono("Your profile is stored only on this computer.\nChange your name or portrait anytime from your office ID.", 13, INK_SOFT, false);
-        note.setLayoutX(466); note.setLayoutY(482);
+        Label note = mono("Stored only on this computer. You must be 13 or older to play.\n"
+                + "Change your name or portrait anytime from your office ID.", 12, INK_SOFT, false);
+        note.setLayoutX(466); note.setLayoutY(522);
         note.setMaxWidth(492);
         note.setWrapText(true);
-        note.setLineSpacing(3);
+        note.setLineSpacing(2);
 
         card.getChildren().addAll(frame1, frame2, formTag, formNo, topRule, title, stamp, intro,
                 portraitTag, frame, pick, avatarStatus, divider,
-                nameTag, field, count, error, helper, suggestTag, start, note);
+                nameTag, field, count, error, helper, ageTag, warning, ageConfirm, ageError,
+                suggestTag, start, note);
         getChildren().addAll(bg, shade, vignette, card);
         refreshAvatarUi();
         updateCount();
-        Platform.runLater(field::requestFocus);
+        Platform.runLater(existingProfile ? ageConfirm::requestFocus : field::requestFocus);
     }
 
     private void selectAvatar(String value) {
@@ -382,22 +426,35 @@ public final class NameScreen extends Screen {
 
     private void confirm() {
         if (cropOverlay != null) return;
-        String n = field.getText() == null ? "" : field.getText().trim();
-        if (n.isEmpty()) {
+        String rawName = field.getText() == null ? "" : field.getText().trim();
+        String nameMsg = ProfileRules.validateName(rawName);
+        if (nameMsg != null) {
             App.sfx("error");
-            error.setText("Please type a name first.");
+            error.setText(nameMsg);
             field.requestFocus();
             return;
         }
-        if (n.length() > MAX_LENGTH) n = n.substring(0, MAX_LENGTH);
+        String ageMsg = ProfileRules.validateAgeConfirmation(ageConfirm.isSelected());
+        if (ageMsg != null) {
+            App.sfx("error");
+            ageError.setText(ageMsg);
+            ageConfirm.requestFocus();
+            return;
+        }
+        String n = ProfileRules.cleanName(rawName);
+        if (!n.equals(field.getText())) field.setText(n);
+        error.setText("");
+        ageError.setText("");
         Session.name = n;
         Session.avatar = chosenAvatar[0] == null ? "" : chosenAvatar[0];
+        Session.ageConfirmed = true;
         final int pid = Session.pid;
         final String savedName = n;
         final String savedAvatar = Session.avatar;
         App.BG.execute(() -> {
             SaveStore.setName(pid, savedName);
             SaveStore.setAvatar(pid, savedAvatar);
+            SaveStore.setAgeConfirmed(pid, true);
         });
         done.run();
     }

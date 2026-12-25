@@ -70,6 +70,23 @@ public final class HintSystemTest {
         check(idsFor(st, "scene", "classroom").contains("scene_classroom_done"), "done unlocks recap");
         check(!idsFor(st, "scene", "classroom").contains("scene_classroom_major"), "major hidden when done");
 
+        // The final classroom (after_puzzle) advances through three separate hints:
+        // letter -> board -> final confrontation. Later hints never appear early.
+        GameState f = new GameState(); f.scene = "after_puzzle"; f.inventory.add("deutsch_letter");
+        Set<String> f0 = idsFor(f, "scene", "after_puzzle");
+        check(f0.contains("scene_after_puzzle_letter"), "final classroom: letter hint after receiving the letter");
+        check(!f0.contains("scene_after_puzzle_board"), "final classroom: board hint hidden before translator note");
+        check(!f0.contains("scene_after_puzzle"), "final classroom: final hint hidden before board");
+        f.inventory.remove("deutsch_letter"); f.notes.put("translator", false);   // handed to Kaung, note unread
+        Set<String> f1 = idsFor(f, "scene", "after_puzzle");
+        check(!f1.contains("scene_after_puzzle_letter"), "final classroom: letter hint hidden after handing it over");
+        check(f1.contains("scene_after_puzzle_board"), "final classroom: board hint after handing letter to Kaung");
+        check(!f1.contains("scene_after_puzzle"), "final classroom: final hint still hidden before board done");
+        f.flags.add("detective_board_done");
+        Set<String> f2 = idsFor(f, "scene", "after_puzzle");
+        check(!f2.contains("scene_after_puzzle_board"), "final classroom: board hint hidden after board done");
+        check(f2.contains("scene_after_puzzle"), "final classroom: final hint appears after board done");
+
         check(HintSelector.available(st, "case1", "scene", "entrance").stream().noneMatch(h -> "scene_classroom".equals(h.id)), "scene scope matching");
         check(HintSelector.available(st, "case1", null, null).isEmpty(), "null scope safe");
         check(HintSelector.available(null, "case1", "scene", "classroom").isEmpty(), "null state safe");

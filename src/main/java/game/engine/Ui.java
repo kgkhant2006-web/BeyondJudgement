@@ -16,6 +16,11 @@ public interface Ui {
     }
 
     void dialogue(List<Line> lines, Runnable done);
+    /**
+     * Dialogue with its story id (e.g. "k_board"), so the screen can pick dialogue-specific music.
+     * Headless UIs only implement the id-less method; the default drops the id.
+     */
+    default void dialogue(String id, List<Line> lines, Runnable done) { dialogue(lines, done); }
     /** Show interview options. Call picked with the index in 'visible', or -1 for Goodbye. */
     void menu(Story.Menu menu, List<Story.Option> visible, IntConsumer picked);
     void choice(List<Story.Choice> visible, IntConsumer picked);
@@ -30,4 +35,18 @@ public interface Ui {
     void elevator(int from, int to, String title, Runnable mid, Runnable done);
     /** kind: flash, ghost, flicker, whisper. */
     void scare(String kind, Runnable done);
+    /**
+     * Room-to-room transition: fade the current room out, call swap (switch GameState + sceneChanged),
+     * show the destination name and fade in, then call after (entry actions / restore interaction).
+     * The default keeps headless UIs immediate; the JavaFX screen overrides it with the cinematic fade.
+     */
+    default void transition(Runnable swap, Runnable after) {
+        swap.run();
+        if (after != null) after.run();
+    }
+    /**
+     * Hard-cut room change for a scene marked instantFirstEnter: no fade or title card, so its first-entry
+     * actions start on the same click. Headless UIs treat it as one ordinary transition.
+     */
+    default void instantTransition(Runnable swap, Runnable after) { transition(swap, after); }
 }

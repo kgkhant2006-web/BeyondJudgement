@@ -1,7 +1,7 @@
 # Beyond Judgement – The Whisper Path (JavaFX + SQLite, fully offline)
 
 Pure JavaFX / Java Maven project. No login, no server, no database to install.
-On the very first start the game asks for your detective name once (saved in the `profile` table).
+On the very first start the game asks for your detective name, confirms you are 13 or older after a dark-content warning, and lets you choose a portrait once (saved in the `profile` table). Names are restricted to safe letters/numbers and common name punctuation; all SQL uses prepared statements.
 
 ## Run (IntelliJ)
 1. Open the folder as a Maven project (JDK per pom, JavaFX 25.0.2). Let Maven download the libraries once (needs internet the first time: JavaFX, Gson, sqlite-jdbc).
@@ -13,7 +13,7 @@ On the very first start the game asks for your detective name once (saved in the
    The game updates never touch this file, so progress survives a new version.
 
 ## Save file and backups
-- Tables are defined in `src/main/resources/db/schema.sql` (schema version 5, 9 tables; you can open the .db file with any SQLite viewer; `db/beyond_judgement.dbml` draws the ER diagram on dbdiagram.io, `db/Beyond_Judgement_Database_Tables.pdf` lists every column).
+- Tables are defined in `src/main/resources/db/schema.sql` (schema version 8, 9 tables; you can open the .db file with any SQLite viewer; `db/beyond_judgement.dbml` draws the ER diagram on dbdiagram.io, `db/Beyond_Judgement_Database_Tables.pdf` lists every column).
 - **Every table has its own integer primary key.** The old text names (`case1`, item and note ids) are stored in the `code` column of `cases` and `clues`, so the story files and the Java code still use them unchanged.
 - The six base tables are `profile`, `cases`, `clues`, `player_progress` (saved runs and completed cases), `player_clues` (found items and notes) and `player_notes` (notebook memos).
 - The three career tables are `career_case_records` (one best record per completed case), `career_stats` (boards, no-hint clears, S streaks, playthrough completions) and `career_achievements` (unlocked badges and dates).
@@ -44,27 +44,27 @@ On the very first start the game asks for your detective name once (saved in the
 | SERGEANT | 9-12 | Highest rank; at 12/12 the dashboard shows the completed career state |
 
 - Hints, grades and badges never affect rank. Replaying a completed case never counts as a second case toward rank. The rank section shows the current rank name, avatar and emblem, short description, 12-segment career progress bar, completed cases, cases remaining to the next rank and the four-rank ladder. At Sergeant the section shows `CAREER STATUS: COMPLETE - HIGHEST RANK ACHIEVED` and `ALL 12 CASE FILES CLOSED` once all 12 files are closed.
-- **Case records (12 slots):** only real saved progress is shown. Completed slots display case number/title, status `COMPLETED`, best final score, best grade, hints used, first-attempt deduction accuracy and completion date. Clicking a completed card opens a detailed `CASE CLOSED` report consistent with the ending screen (killer, grade box, score, hint/deduction breakdown, first-attempt count, completion date, completions). Unfinished slots are darkened and show `LOCKED` or `NOT COMPLETED` with no invented score or grade; cases whose story is not released yet say `CASE FILE NOT YET RELEASED`. Cases completed before scoring existed show `LEGACY COMPLETION` and count for rank only.
-- **Scoring (per playthrough, total 100):** `FinalScore = round(HintScore + DeductionScore)`.
-  - `HintScore = 60 * (1 - hintsUsed / totalHints)`; if the case has no hints configured, HintScore is a full 60. Only actual hint activations count: opening the hint menu or a locked hint costs nothing; `HintPanel` records a hint after `HintSelector.revealNext` succeeds. The count covers all hint tiers in the case (`hints/caseN.json`).
-  - `DeductionScore = 40 * (correctFirstAttempts / totalRequiredPlacements)`; if the case has no required placements (no deduction board), DeductionScore is a full 40. Only the very first evaluation of each board question affects accuracy: a wrong first attempt loses that question's required placements, and retries never add further penalties. Unlimited retries remain.
-  - Grades: `S = 100 only`, `A = 90-99`, `B = 70-89`, `C = 50-69`, `D = 0-49`. `S` additionally requires zero hints and every required placement correct on the first attempt.
+- **Case records (12 slots):** only real saved progress is shown. Completed slots display case number/title, status `COMPLETED`, best final score, best grade, hints used, solved questions/wrong rounds and completion date. Clicking a completed card opens a detailed `CASE CLOSED` report consistent with the ending screen (killer, grade box, score, hint/deduction breakdown, solved/wrong-round detail, completion date, completions). Unfinished slots are darkened and show `LOCKED` or `NOT COMPLETED` with no invented score or grade; cases whose story is not released yet say `CASE FILE NOT YET RELEASED`. Cases completed before scoring existed show `LEGACY COMPLETION` and count for rank only.
+- **Scoring (per playthrough, total 100 = Hints 50 + Deduction 50):** `FinalScore = round(HintScore + DeductionScore)`.
+  - `HintScore = 50 * (1 - hintsUsed / totalHints)`; if the case has no hints configured, HintScore is a full 50. Only actual hint activations count: opening the hint menu or a locked hint costs nothing; `HintPanel` records a hint after `HintSelector.revealNext` succeeds. The count covers all hint tiers in the case (`hints/caseN.json`).
+  - `DeductionScore = 10 base + sum of question marks + 10 perfect bonus`; if the case has no required placements (no deduction board), DeductionScore is a full 50. For each board question with `n_q` required notes out of `N` total required notes, `allowedWrongRounds = max(3, n_q)`. A question solved with `wrongRounds <= allowedWrongRounds` earns `30 * n_q / N`; solved after more wrong rounds earns half that share (`15 * n_q / N`); never solved earns `0`. A wrong round is a complete submission after all required notes are placed that is judged incorrect; the successful submission does not count as wrong. The 10-mark perfect bonus is all-or-nothing and is only earned when every question is solved with zero wrong rounds.
+  - Grades: `S = 100 only`, `A = 90-99`, `B = 70-89`, `C = 50-69`, `D = 0-49`. `S` additionally requires zero hints and every question solved with zero wrong rounds.
 - **Replays:** the best grade/record per case is kept. A worse replay never overwrites the best score/grade/hint/first-attempt details or the original completion date; it only increases completion counters and resets the current consecutive-S streak. Achievements already unlocked stay unlocked.
 - **Seven achievements (fixed names, descriptions and conditions):**
 
 | Code / Badge | Title | Description | Condition | Locked progress |
 | --- | --- | --- | --- | --- |
 | `first_case_closed` | FIRST CASE CLOSED | Complete your first case | First distinct completed case | `x/1 cases completed` |
-| `flawless_logic` | FLAWLESS LOGIC | Prove your deduction skills | Complete one deduction board with zero wrong first placements | `x/1 flawless board` |
+| `flawless_logic` | FLAWLESS LOGIC | Prove your deduction skills | Complete one deduction board with zero wrong rounds | `x/1 flawless board` |
 | `no_hint_needed` | NO HINT NEEDED | Trust your own investigation | Complete one case with zero hints | `x/1 no-hint clear` |
-| `master_of_deduction` | MASTER OF DEDUCTION | Become an expert at connecting evidence | Five deduction boards with zero wrong first placements | `x/5 boards` |
+| `master_of_deduction` | MASTER OF DEDUCTION | Become an expert at connecting evidence | Five deduction boards with zero wrong rounds | `x/5 boards` |
 | `perfect_investigation` | PERFECT INVESTIGATION | Leave no room for doubt | S Grade in one case | `x/1 S Grade` |
 | `unbreakable_mind` | UNBREAKABLE MIND | Maintain perfect investigative performance | S Grade in three consecutive completed cases | `x/3 consecutive S Grades` |
 | `legendary_detective` | LEGENDARY DETECTIVE | Reach the highest level of investigative excellence | S Grade in all 12 cases | `x/12 S Grades` |
 
 - Deduction-board completion is tracked separately from case completion: Master of Deduction counts flawless boards, not completed cases, and a board unlock alone never counts a case toward rank.
 - Badge cards: unlocked badges are full color with a subtle gold highlight strip, `UNLOCKED` and their unlock date; locked badges are darkened/grayscale with `LOCKED`, their description and real measurable progress. All 7 cards are rendered in a 4 + 3 grid.
-- **Notifications:** a queued, non-blocking toast appears in the upper-right for each unlocked achievement (with badge art) and each promotion (with the new rank avatar and emblem). Board-completion unlocks notify immediately; case-completion toasts (promotion first, then achievements) are hosted by the ending screen.
+- **Notifications:** a queued, non-blocking toast appears for each unlocked achievement (with badge art) and each promotion (with the new rank avatar and emblem). Board-completion unlocks notify immediately in the upper-right; case-completion toasts (promotion first, then achievements) are hosted by the ending screen, where the paper slips alternate between the left and right edges (first from the left, then the right) with a short slide-in and slide-out. The slips sit at the top edge, clear of the dossier's title.
 - **Original assets (all PNG, original retro 16-bit pixel art, transparent backgrounds on badges):**
   - Folder: `src/main/resources/assets/achievement/`
   - `ranks/rookie_avatar.png`, `ranks/detective_avatar.png`, `ranks/senior_detective_avatar.png`, `ranks/sergeant_avatar.png` - **96x96**
@@ -99,7 +99,18 @@ On the very first start the game asks for your detective name once (saved in the
 - Case 1 uses `src/main/resources/video/Case 1 final intro [3DA95E2].mp4` (52.8 s, with its own audio). It plays after Start > disclaimer at 0.5x speed with a Skip button, and has no subtitle overlay (the on-screen text is part of the video itself).
   It plays only when a case 1 run starts fresh (Start / New game / Play again); **Continue** goes straight into the game.
 - Without the file the animated intro is used. The BJ opening skips with a click; the Case 1 video has a Skip button.
+- Case 1 gameplay uses the seamless 40-second dark ambient loop in `src/main/resources/audio/case1_ambient.wav` (low drone with softened high-frequency hiss), started as soon as the intro video ends so there is no silent gap. The original `ambient.wav` remains for the opening intro and other non-Case-1 screens.
+- Three moments have their own original looping tracks (44.1 kHz / 16-bit stereo WAV, seamless loop point, `Audio.trackGain` trims the loudness):
+  - **Detective Board** - `audio/deduction_board.wav` (32 s, D minor, 90 BPM): ticking clock, soft bass pulse, celesta arpeggio and a curious piano motif. It starts when the board opens in any case and hands back to the room's track (`case1_ambient` / `train_rain`) when the board is solved or closed with Back.
+  - **Kaung Khant Kyaw's confession** - `audio/kaung_confession.wav` (36 s, D minor, 80 BPM): low drone, heartbeat, dark strings and a somber piano line that rises with the confession. It plays during the `k_board` dialogue wherever it is triggered, then returns to the room ambience; when the confession leads straight into the ending, the ending theme takes over instead.
+  - **Case Closed** - `audio/case_closed.wav` (36 s, C major, 80 BPM): warm, resolved strings and piano with chimes and soft swells. It plays on the ending dossier and is replaced by the office `menu_theme` on Return to Office.
+- The Case Closed ending is a case-file dossier resting on a dark detective-office desk: a leather folder and manila sheet behind an aged paper report, a taped killer photograph, the case title, score and grade box, the detective's final words in a scrollable column, a burgundy `CASE CLOSED` stamp and a dark leather-and-gold Return to Office button. The killer photo, name, alias, final words and case title come from the case manifest (`story/cases.json`), falling back to the story `ending` text when absent.
 - After adding or replacing a file: Maven > Reload project, then Run (IntelliJ must rebuild `target/classes`).
+
+## Room transitions
+- Walking through a door or the left-edge exit in either case plays a short door creak, fades the room to black, swaps the room behind the veil, shows the destination name (localized `my`/`en`/`ja` from each scene's `titles` in `story/case1.json` / `story/case2.json`, falling back to the plain `title`), then fades into the new room and runs its entry dialogue/scares with input restored.
+- Input, HUD buttons and keyboard shortcuts are blocked while a transition is playing; extra requests are queued, never overlapped. Same-room refreshes (`goto` back to the same scene, e.g. Phyo's locker photo) and the elevator's own door/ride animation do not use the black fade.
+- A save resumed from Continue fades into the saved room with its location name and no door sound. Background music keeps playing across rooms when the track is unchanged.
 
 ## Window icon
 - The window/taskbar icon is `src/main/resources/img/icon.png` (512x512 master).
@@ -111,10 +122,12 @@ On the very first start the game asks for your detective name once (saved in the
 - Story, dialogue (`[speaker, my, en, ja, mood]`), clues, items: edit `story/case1.json` directly.
   `tools/build_story_OLD_do_not_run.py` is the old generator. Do NOT run it, it would overwrite your edited JSON.
 - Adding a future case: add its manifest entry with `available: true`, its `/story/<id>.json` and its `/hints/<id>.json`; no UI code needs editing for the case to appear.
+- Expression variants: an optional fifth dialogue field `mood` swaps the speaker's stage sprite to `chars/<id>_<mood>.png` and dialogue portrait to `chars/face_<id>_<mood>.png` when those files exist; otherwise the base sprite/portrait is shown. Case 1 ships transparent mood sprites/faces for Nang, Hein, Kaung, Headmaster, Jue, Aye and Thet.
 
 ## Check the story without JavaFX
 `src/test/java/game/engine/SelfTest.java` validates every reference in the story and plays the whole case headless.
 `HintSystemTest.java` checks every hint/selector rule, `Case2Test.java` plays Case 2 headless, and
+`SelfTest`/`Case2Test` also check that every room change uses the transition hook once (and in-room refreshes do not) and that every scene has `my`/`en`/`ja` location titles.
 `ProgressionSystemTest.java` checks the fresh v5 save schema, saved completions, sequential case unlocks,
 legacy v3 migration (including legacy career backfill) and backup checks.
 `CareerSystemTest.java` checks the career/achievement rules headless: new player Rookie, First Case Closed,
@@ -139,6 +152,7 @@ Compile the tests first with the Maven binary (or IntelliJ): `mvn -DskipTests te
 - The JavaFX screens could not be run where this project was prepared. If IntelliJ shows an error, send it.
 `Fx.loadFonts()` is switched off in `App.start` (as in your files).
 - Hotspot editor: F2 in game, H shows outlines.
+- Case 1 jumpscares: `flash`, `flicker`, `whisper`, `thunder_soft`, `face` (the jumpscare portrait in `chars/ghost_face.png`, drawn by `GameScreen.faceScare`), and `ghost:chars/<sprite>.png` (animated ghost lunge from `chars/ghost.gif`, played frame by frame by `GameScreen.ghostScare` with the `audio/ghost_scare.mp3` sound; falls back to the dark sprite silhouette if the GIF is missing).
 
 ## Case 2 - Night Express (Murder on the Orient Express style)
 - Story `story/case2.json`, hints `hints/case2.json`, board questions `ui/Case2Questions.java`, entry in `story/cases.json`.

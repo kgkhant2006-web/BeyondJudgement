@@ -79,7 +79,9 @@ public final class Case2Test {
         check(!r.drop(SelfTest.obj(story, "dining", "nilar"), "burned_letter"), "wrong item is refused");
 
         // the kimono
+        int trBefore = ui.transitions;
         check(r.leave() || true, "leave"); check("corridor".equals(st.scene), "dining -> corridor");
+        check(ui.transitions == trBefore + 1, "edge exit uses one room transition");
         SelfTest.click("corridor", "comp_door"); check(r.visible(SelfTest.obj(story, "room", "under_bed")) && !r.visible(SelfTest.obj(story, "room", "under_bed_locked")), "kimono spot open");
         SelfTest.click("room", "under_bed"); SelfTest.click("under_bed", "suitcase"); SelfTest.click("under_bed", "kimono");
         check(st.has("red_kimono") && note("kimono_note"), "kimono found"); st.back();

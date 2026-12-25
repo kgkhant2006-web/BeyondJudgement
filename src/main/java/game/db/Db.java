@@ -31,7 +31,7 @@ public final class Db {
     /** The one local profile. Kept as an id so a cloud/online version can add more profiles later. */
     public static final int PROFILE = 1;
     /** Bump when the tables change; saved in the file (PRAGMA user_version). */
-    public static final int SCHEMA_VERSION = 6;
+    public static final int SCHEMA_VERSION = 8;
 
     private static Path dir, file;
     private static boolean ready = false;
@@ -157,11 +157,13 @@ public final class Db {
     }
 
     /**
-     * Schema 2/3/4/5 -> 6: current tables are already created by schema.sql. Saved case completions live in
+     * Schema 2/3/4/5/6/7 -> 8: current tables are already created by schema.sql. Saved case completions live in
      * player_progress, so they are copied once into career_case_records as legacy (unscored) completions:
      * they still count toward the detective's rank, but never invent a score or grade. Obsolete tables in
-     * older save files are left untouched and ignored. Schema 6 adds the profile avatar column; the ALTER
-     * is guarded because a fresh save already got it from schema.sql. Only the schema version marker is updated.
+     * older save files are left untouched and ignored. Schema 6 adds the profile avatar column. Schema 7
+     * adds wrong-round/scoring-version columns to career_case_records with safe defaults for older saves.
+     * Schema 8 adds the profile age confirmation flag. The ALTERs are guarded because a fresh save already
+     * got the columns from schema.sql. Only the schema version marker is updated by this method.
      */
     private static void migrate(Connection c) throws SQLException {
         int v = userVersion(c);
@@ -187,6 +189,20 @@ public final class Db {
             if (v < 6 && !hasColumn(c, "profile", "avatar")) {
                 st.executeUpdate("ALTER TABLE profile ADD COLUMN avatar TEXT NOT NULL DEFAULT ''");
             }
+            if (v < 7) {
+                addColumnIfMissing(st, c, "career_case_records", "solved_questions",
+                        "INTEGER NOT NULL DEFAULT 0");
+                addColumnIfMissing(st, c, "career_case_records", "total_questions",
+                        "INTEGER NOT NULL DEFAULT 0");
+                addColumnIfMissing(st, c, "career_case_records", "wrong_rounds",
+                        "INTEGER NOT NULL DEFAULT 0");
+                addColumnIfMissing(st, c, "career_case_records", "scoring_version",
+                        "INTEGER NOT NULL DEFAULT 1");
+            }
+            if (v < 8) {
+                addColumnIfMissing(st, c, "profile", "age_confirmed",
+                        "INTEGER NOT NULL DEFAULT 0");
+            }
             st.executeUpdate("PRAGMA user_version = " + SCHEMA_VERSION);
             c.commit();
         } catch (SQLException ex) {
@@ -198,10 +214,17 @@ public final class Db {
     }
 
     private static boolean hasColumn(Connection c, String table, String column) throws SQLException {
-        try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery("PRAGMA table_info(" + table + ")")) {
+        try (Statement cst = c.createStatement(); ResultSet rs = cst.executeQuery("PRAGMA table_info(" + table + ")")) {
             while (rs.next()) if (column.equalsIgnoreCase(rs.getString("name"))) return true;
         }
         return false;
+    }
+
+    private static void addColumnIfMissing(Statement st, Connection c, String table, String column,
+                                           String definition) throws SQLException {
+        if (!hasColumn(c, table, column)) {
+            st.executeUpdate("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
+        }
     }
 
     // ------------------------------------------------------------------ catalog

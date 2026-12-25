@@ -12,6 +12,7 @@ import java.util.function.IntConsumer;
  * Run:  java -cp target/classes:target/test-classes:<gson.jar> game.engine.SelfTest
  */
 public final class SelfTest {
+    static boolean nonBlank(String s) { return s != null && !s.isBlank(); }
     static int errors = 0;
     static void check(boolean ok, String msg) { if (!ok) { errors++; System.out.println("  FAIL: " + msg); } }
 
@@ -21,6 +22,10 @@ public final class SelfTest {
         for (Story.Scene sc : s.scenes.values()) {
             seenImgs.add(sc.bg);
             acts(s, sc.onEnter, sc.id); acts(s, sc.onFirstEnter, sc.id);
+            check(sc.titles != null && nonBlank(sc.titles.my) && nonBlank(sc.titles.en) && nonBlank(sc.titles.ja),
+                    "localized location titles (my/en/ja) missing for scene " + sc.id);
+            for (String lang : new String[]{"my", "en", "ja"})
+                check(nonBlank(sc.titleFor(lang)), "blank " + lang + " location title for scene " + sc.id);
             for (Story.Obj o : sc.objects) {
                 if (o.img != null) seenImgs.add(o.img);
                 acts(s, o.click, sc.id + "/" + o.id);
@@ -70,6 +75,13 @@ public final class SelfTest {
         final Deque<Integer> menuPicks = new ArrayDeque<>(), choicePicks = new ArrayDeque<>();
         final List<String> log = new ArrayList<>();
         boolean ended; String scene;
+        /** Room-to-room changes routed through Ui.transition (the same hook GameScreen animates). */
+        int transitions;
+        @Override public void transition(Runnable swap, Runnable after) {
+            transitions++;
+            swap.run();
+            if (after != null) after.run();
+        }
         public void dialogue(List<Line> lines, Runnable done) { for (Line l : lines) log.add(l.speaker + ": " + l.text.get("en")); done.run(); }
         public void menu(Story.Menu m, List<Story.Option> vis, IntConsumer picked) {
             int p = menuPicks.isEmpty() ? -1 : menuPicks.poll();
@@ -84,7 +96,10 @@ public final class SelfTest {
         public void ending() { ended = true; }
         public void refresh() { }
         public void sfx(String n) { }
-        public void elevator(int from, int to, String title, Runnable mid, Runnable done) { mid.run(); done.run(); }
+        public void elevator(int from, int to, String title, Runnable mid, Runnable done) {
+            transitions++;                    // the elevator has its own door/ride animation instead of the fade
+            mid.run(); done.run();
+        }
         public void scare(String kind, Runnable done) { done.run(); }
     }
 
@@ -98,7 +113,12 @@ public final class SelfTest {
         check(scene.equals(st.scene), "expected to be in " + scene + " but in " + st.scene);
         Story.Obj o = obj(story, scene, id);
         check(r.visible(o), scene + "/" + id + " should be visible");
+        int before = ui.transitions;
         r.click(o); check(!r.busy() || ui.ended, "runner stuck after click " + scene + "/" + id);
+        if (!scene.equals(st.scene))
+            check(ui.transitions == before + 1, "room change must use one transition: " + scene + " -> " + st.scene);
+        else
+            check(ui.transitions == before, "in-room action must not fade/transition: " + scene + "/" + id);
     }
     static void drop(String scene, String id, String item) {
         check(scene.equals(st.scene), "expected to be in " + scene + " but in " + st.scene);
@@ -186,6 +206,15 @@ public final class SelfTest {
         // save / load round trip
         GameState copy = GameState.fromJson(st.toJson());
         check(copy.flags.equals(st.flags) && copy.inventory.equals(st.inventory) && copy.notes.equals(st.notes) && copy.history.equals(st.history), "save/load round trip");
+        // resuming a save fades into the saved room through the same transition hook, without replaying entry actions
+        TestUi resumeUi = new TestUi();
+        Runner resumeRunner = new Runner(story, GameState.fromJson(st.toJson()), resumeUi);
+        int resumeBefore = resumeUi.transitions;
+        resumeRunner.resume();
+        check(resumeUi.transitions == resumeBefore + 1 && st.scene.equals(resumeUi.scene),
+                "resume must fade into the saved room (" + st.scene + " vs " + resumeUi.scene + ")");
+        Story.Scene plain = new Story.Scene(); plain.title = "Plain";
+        check("Plain".equals(plain.titleFor("my")) && "Plain".equals(plain.titleFor("ja")), "scene title falls back when no localized titles exist");
         // review must not be ready too early
         GameState fresh = new GameState(); check(!new Runner(story, fresh, new TestUi()).reviewReady(), "review not ready on a new game");
         System.out.println(errors == 0 ? "ALL CHECKS PASSED (" + ui.log.size() + " log lines)" : errors + " CHECK(S) FAILED");

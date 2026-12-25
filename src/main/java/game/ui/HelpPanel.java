@@ -2,39 +2,43 @@ package game.ui;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontPosture;
-import javafx.scene.text.FontWeight;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Rectangle;
 
 /**
- * HELP - one simple page opened from the "?" button in the office.
- * Three columns on a single parchment page: BASICS, GAME MENU and KEYS &amp; MOUSE.
- * Everything a player needs at a glance; the columns only scroll if a system font runs large.
+ * HELP - one vertically scrollable parchment guide.
+ * Each topic is a large, readable slide-card with a small explanatory graphic.
  */
 public final class HelpPanel {
     private HelpPanel() {}
 
     private static final String PARCHMENT = "#f6e6c3";
+    private static final String PAPER_SOFT = "#efe0bc";
     private static final String INK = "#1d1a14";
     private static final String INK_SOFT = "#3b3426";
     private static final String RED = "#a02020";
     private static final String RULE = "#b9a06a";
-    private static final String MUTED = "#8a7b50";
+    private static final String MUTED = "#7a6a4a";
     private static final String KEY_CHIP = "#2b2316";
     private static final String MOUSE_CHIP = "#7a1f24";
 
-    private static final double PANEL_W = 1160, PANEL_H = 700;
-    private static final double PAD = 28, TOP = 68, CARD_H = 570, GAP = 18;
-    private static final double COL_BASICS = 342, COL_MENU = 356, COL_INPUT = 370;
-    private static final double KEY_W = 108;
+    private static final double PANEL_W = 1180, PANEL_H = 700;
+    private static final double PAD = 26;
+    private static final double SCROLL_Y = 68, SCROLL_W = PANEL_W - PAD * 2, SCROLL_H = 552;
+    private static final double KEY_W = 190;
 
     public static Pane create(Runnable onClose) {
         Pane box = new Pane();
@@ -50,8 +54,8 @@ public final class HelpPanel {
         title.setLayoutX(PAD);
         title.setLayoutY(13);
 
-        Label sub = new Label("QUICK GUIDE");
-        sub.setFont(Fx.ui(FontWeight.BOLD, 14));
+        Label sub = new Label("QUICK GUIDE  ·  SCROLL DOWN FOR MORE TOPICS");
+        sub.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 14));
         sub.setTextFill(Color.web("#a89a76"));
         sub.setLayoutX(132);
         sub.setLayoutY(31);
@@ -64,125 +68,45 @@ public final class HelpPanel {
         x.setLayoutY(12);
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
 
-        double x2 = PAD + COL_BASICS + GAP;
-        double x3 = x2 + COL_MENU + GAP;
-        Pane basics = card(PAD, TOP, COL_BASICS, CARD_H, basicsContent(COL_BASICS - 36));
-        Pane menu = card(x2, TOP, COL_MENU, CARD_H, menuContent(COL_MENU - 36));
-        Pane input = card(x3, TOP, COL_INPUT, CARD_H, inputContent(COL_INPUT - 36));
+        VBox content = new VBox(16);
+        content.setFillWidth(true);
+        content.setPadding(new Insets(0, 6, 12, 0));
+        content.getChildren().addAll(
+                scrollBanner(),
+                stepSlide("1", "SEARCH THE SCENE",
+                        "Click objects, people and doors to search a room. Hover shows what they are. "
+                                + "Some spots only open after you find the right clue first.\n\n"
+                                + "Press H to highlight everything you can click. Backspace leaves the room when you are free to go.",
+                        "ui/howto_1.png"),
+                stepSlide("2", "COLLECT & QUESTION",
+                        "Collected items appear in the bar at the top. Click an item to inspect it, or drag it onto "
+                                + "a person, object or another item to use it.\n\n"
+                                + "Click people to talk and ask every question. Press Space or Enter to continue dialogue; "
+                                + "the Back arrow returns to the previous line.",
+                        "ui/howto_2.png"),
+                stepSlide("3", "NOTEBOOK & HINTS",
+                        "Press N for your Notebook: every clue, statement and note is saved there. Compare what people "
+                                + "said and read the details again.\n\n"
+                                + "When all key clues are found, click REVIEW to start the case deduction. "
+                                + "Stuck? Press G for progressive hints. Hints lower your score.",
+                        "ui/howto_3.png"),
+                stepSlide("4", "DETECTIVE BOARD",
+                        "Drag notes into every slot to answer the current question. When every slot is filled, click "
+                                + "PRESENT DEDUCTION. One complete presentation counts as one attempt.\n\n"
+                                + "If a presentation is wrong, supported notes stay on the board and unsupported notes "
+                                + "move to Ruled out for this question. Fill the empty slots and present again.\n\n"
+                                + "Click a placed note or Undo to take it back. Order does not matter.",
+                        "ui/howto_4.png"),
+                stepSlide("5", "CLOSE THE CASE",
+                        "Solve all four board questions to reveal the truth, your score and your grade. "
+                                + "You can replay a case to improve your best record and unlock achievements.\n\n"
+                                + "An S grade needs zero hints and every question correct on its first presentation.",
+                        null, gradeArt()),
 
-        Label escHint = new Label("Esc  close this page");
-        escHint.setFont(Fx.ui(13));
-        escHint.setTextFill(Color.web(MUTED));
-        escHint.setLayoutX(PAD);
-        escHint.setLayoutY(665);
-
-        Button back = new Button("Back");
-        back.getStyleClass().addAll("btn", "btn-red");
-        back.setFocusTraversable(false);
-        Cursors.handButton(back);
-        back.setPrefWidth(180);
-        back.setLayoutX(PANEL_W - PAD - 180);
-        back.setLayoutY(648);
-        back.setOnAction(e -> { App.sfx("click"); onClose.run(); });
-
-        box.getChildren().addAll(title, sub, x, basics, menu, input, escHint, back);
-        return box;
-    }
-
-    // ------------------------------------------------------------------ column contents
-
-    /** Column 1: the whole game in five short steps. */
-    private static VBox basicsContent(double w) {
-        VBox page = page();
-        page.getChildren().addAll(header("BASICS"), rule());
-        page.getChildren().add(intro("You are a detective: search each scene, gather evidence, "
-                + "question suspects and prove the truth.", w));
-        addStep(page, "1  SEARCH THE SCENE",
-                "Click objects, people and doors. Hover shows what they are. Some need a clue first.", w);
-        addStep(page, "2  COLLECT & QUESTION",
-                "Items go to the top bar. Click one to inspect it, or drag it onto a person, object or "
-                        + "another item to use it. Click people to talk.", w);
-        addStep(page, "3  CHECK YOUR NOTEBOOK",
-                "Press N for clues, evidence and notes. When all key clues are found, click REVIEW.", w);
-        addStep(page, "4  PROVE YOUR DEDUCTION",
-                "On the Detective Board, drag notes into the slots to answer each question. Fill all "
-                        + "slots to check; click a placed note or Undo to take it back.", w);
-        addStep(page, "5  CLOSE THE CASE",
-                "Solve every question to see the killer, your score and grade. Replays can improve your "
-                        + "best record.", w);
-        addTip(page, "Hints lower your score. An S grade needs zero hints and all first tries correct.", w);
-        return page;
-    }
-
-    /** Column 2: every menu and what it does. */
-    private static VBox menuContent(double w) {
-        VBox page = page();
-        page.getChildren().addAll(header("GAME MENU"), rule());
-        page.getChildren().add(intro("The office is your main menu.", w));
-
-        page.getChildren().add(sub("OFFICE MENU"));
-        addEntry(page, "START", "Open the case files and play.", w);
-        addEntry(page, "ACHIEVEMENT", "Rank, case records & badges.", w);
-        addEntry(page, "SETTINGS", "Display, audio, language, saves.", w);
-        addEntry(page, "EXIT", "Leave the game.", w);
-        addEntry(page, "?", "Help - bottom-right corner.", w);
-        addEntry(page, "ID SLIP", "Your profile - top-right corner.", w);
-
-        page.getChildren().add(sub("CASE FILES"));
-        page.getChildren().add(para("Click a folder to see the case and choose an action.", w));
-        page.getChildren().add(para("States: OPEN = ready · CLOSED = finished · LOCKED = next rank.", w));
-        page.getChildren().add(para("Three cases open per rank: 1-3 Rookie · 4-6 Detective · "
-                + "7-9 Senior · 10-12 Sergeant.", w));
-        page.getChildren().add(para("Continue · New game · Start / Play again · Close", w));
-
-        page.getChildren().add(sub("IN-GAME MENU"));
-        page.getChildren().add(para("Top-right: Hints (G) · Notebook (N) · Menu (Esc).", w));
-        page.getChildren().add(para("Pause menu (Esc): Resume · Restart Case · Settings · Main Menu · "
-                + "Quit Game.", w));
-
-        page.getChildren().add(sub("RANKS"));
-        page.getChildren().add(para("Rookie 0-2 · Detective 3-5 · Senior Detective 6-8 · Sergeant 9-12 "
-                + "closed cases.", w));
-        return page;
-    }
-
-    /** Column 3: keyboard keys and mouse bindings. */
-    private static VBox inputContent(double w) {
-        VBox page = page();
-        page.getChildren().addAll(header("KEYS & MOUSE"), rule());
-
-        page.getChildren().add(sub("KEYBOARD"));
-        addRow(page, "H", "Show / hide clickable spots", w, KEY_CHIP);
-        addRow(page, "N", "Notebook", w, KEY_CHIP);
-        addRow(page, "G", "Hints", w, KEY_CHIP);
-        addRow(page, "Space / Enter", "Continue dialogue · skip intro · close close-up", w, KEY_CHIP);
-        addRow(page, "← / Backspace", "Previous dialogue line", w, KEY_CHIP);
-        addRow(page, "Backspace", "Leave the room (when free)", w, KEY_CHIP);
-        addRow(page, "Esc", "Pause menu · close panel · go back", w, KEY_CHIP);
-        addRow(page, "F11", "Fullscreen", w, KEY_CHIP);
-
-        page.getChildren().add(sub("MOUSE"));
-        addRow(page, "Click", "Objects, people, doors, buttons", w, MOUSE_CHIP);
-        addRow(page, "Hover", "Name tag and highlight", w, MOUSE_CHIP);
-        addRow(page, "Drag item", "Use it on a person, object or item", w, MOUSE_CHIP);
-        addRow(page, "Item", "Click to inspect it from the top bar", w, MOUSE_CHIP);
-        addRow(page, "Dialogue", "Click continues · ◀ Back = previous line", w, MOUSE_CHIP);
-        addRow(page, "Board", "Drag notes to slots; click to remove", w, MOUSE_CHIP);
-        addRow(page, "Puzzle", "Follow the on-screen steps and buttons", w, MOUSE_CHIP);
-        addRow(page, "Edge", "Hover left edge, click ◀ Leave", w, MOUSE_CHIP);
-        return page;
-    }
-
-    // ------------------------------------------------------------------ layout helpers
-
-    private static Pane card(double x, double y, double w, double h, VBox content) {
-        Pane card = new Pane();
-        card.setLayoutX(x);
-        card.setLayoutY(y);
-        card.setPrefSize(w, h);
-        card.setMinSize(w, h);
-        card.setMaxSize(w, h);
-        card.setStyle(paperStyle());
+                menuSlide(),
+                inGameSlide(),
+                keyboardSlide(),
+                mouseSlide());
 
         ScrollPane scroll = new ScrollPane(content);
         scroll.getStyleClass().add("help-scroll");
@@ -190,148 +114,477 @@ public final class HelpPanel {
         scroll.setPannable(false);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        scroll.setPrefSize(w, h);
-        scroll.setMinSize(w, h);
-        scroll.setMaxSize(w, h);
-        scroll.setLayoutX(0);
-        scroll.setLayoutY(0);
-        card.getChildren().add(scroll);
-        return card;
+        scroll.setPrefSize(SCROLL_W, SCROLL_H);
+        scroll.setMinSize(SCROLL_W, SCROLL_H);
+        scroll.setMaxSize(SCROLL_W, SCROLL_H);
+        scroll.setLayoutX(PAD);
+        scroll.setLayoutY(SCROLL_Y);
+
+        Label escHint = new Label("Esc  close this page   ·   Mouse wheel or scroll bar to move down");
+        escHint.setFont(Fx.ui(13));
+        escHint.setTextFill(Color.web("#a89a76"));
+        escHint.setLayoutX(PAD);
+        escHint.setLayoutY(662);
+
+        Button back = new Button("Back");
+        back.getStyleClass().addAll("btn", "btn-red");
+        back.setFocusTraversable(false);
+        Cursors.handButton(back);
+        back.setPrefWidth(180);
+        back.setLayoutX(PANEL_W - PAD - 180);
+        back.setLayoutY(642);
+        back.setOnAction(e -> { App.sfx("click"); onClose.run(); });
+
+        box.getChildren().addAll(title, sub, x, scroll, escHint, back);
+        return box;
     }
 
-    private static VBox page() {
-        VBox page = new VBox();
-        page.setFillWidth(true);
-        page.setPadding(new Insets(12, 18, 12, 18));
-        page.setSpacing(0);
-        return page;
-    }
+    // ------------------------------------------------------------------ slides
 
-    private static Label header(String text) {
-        Label l = new Label(text);
-        l.setFont(Fx.ui(FontWeight.BOLD, 21));
-        l.setTextFill(Color.web(RED));
-        return l;
-    }
-
-    private static Region rule() {
-        Region r = new Region();
-        r.setPrefHeight(2);
-        r.setMinHeight(2);
-        r.setMaxHeight(2);
-        r.setMaxWidth(Double.MAX_VALUE);
-        r.setStyle("-fx-background-color: " + RULE + ";");
-        VBox.setMargin(r, new Insets(3, 0, 7, 0));
-        return r;
-    }
-
-    private static Label intro(String text, double w) {
-        Label l = new Label(text);
-        l.setFont(Font.font(Fx.uiFamily(), FontPosture.ITALIC, 13.2));
-        l.setTextFill(Color.web("#4a3f2c"));
-        l.setWrapText(true);
-        l.setLineSpacing(2);
-        l.setPrefWidth(w);
-        l.setMaxWidth(w);
-        VBox.setMargin(l, new Insets(0, 0, 5, 0));
-        return l;
-    }
-
-    private static Label sub(String text) {
-        Label l = new Label(text);
-        l.setFont(Fx.ui(FontWeight.BOLD, 11.5));
-        l.setTextFill(Color.web(MUTED));
-        VBox.setMargin(l, new Insets(5, 0, 2, 0));
-        return l;
-    }
-
-    private static Label para(String text, double w) {
-        Label l = new Label(text);
-        l.setFont(Fx.ui(13));
-        l.setTextFill(Color.web(INK_SOFT));
-        l.setWrapText(true);
-        l.setLineSpacing(1.5);
-        l.setPrefWidth(w);
-        l.setMaxWidth(w);
+    private static Label scrollBanner() {
+        Label l = new Label("QUICK GUIDE  ·  SCROLL DOWN TO SEE EVERY TOPIC");
+        l.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 16));
+        l.setTextFill(Color.web("#a89a76"));
+        l.setPadding(new Insets(4, 10, 4, 10));
         VBox.setMargin(l, new Insets(0, 0, 2, 0));
         return l;
     }
 
-    private static void addStep(VBox page, String title, String body, double w) {
-        Label h = new Label(title);
-        h.setFont(Fx.ui(FontWeight.BOLD, 13.5));
-        h.setTextFill(Color.web(INK));
-        VBox.setMargin(h, new Insets(4, 0, 0, 0));
-        Label b = new Label(body);
-        b.setFont(Fx.ui(13));
-        b.setTextFill(Color.web(INK_SOFT));
-        b.setWrapText(true);
-        b.setLineSpacing(1.5);
-        b.setPrefWidth(w);
-        b.setMaxWidth(w);
-        VBox.setMargin(b, new Insets(1, 0, 2, 0));
-        page.getChildren().addAll(h, b);
+    private static VBox stepSlide(String badge, String title, String body, String imagePath) {
+        return stepSlide(badge, title, body, imagePath, null);
     }
 
-    private static void addEntry(VBox page, String name, String desc, double w) {
-        Label n = new Label(name);
-        n.setFont(Fx.ui(FontWeight.BOLD, 12.5));
-        n.setTextFill(Color.web(INK));
-        n.setMinWidth(100);
-        n.setPrefWidth(100);
-        double dw = w - 100 - 8;
-        Label d = new Label(desc);
-        d.setFont(Fx.ui(13));
-        d.setTextFill(Color.web(INK_SOFT));
-        d.setWrapText(true);
-        d.setPrefWidth(dw);
-        d.setMaxWidth(dw);
-        HBox row = new HBox(8, n, d);
+    private static VBox stepSlide(String badge, String title, String body, String imagePath, Node customArt) {
+        VBox text = new VBox(10, slideHeader(badge, title), paragraph(body, 18.5, 700));
+        text.setMinWidth(0);
+        HBox.setHgrow(text, Priority.ALWAYS);
+        Node art = customArt != null ? customArt : imageArt(imagePath);
+        HBox row = new HBox(24, text, art);
+        row.setAlignment(Pos.CENTER_LEFT);
+        return card(row);
+    }
+
+    private static VBox menuSlide() {
+        VBox body = new VBox(3);
+        body.getChildren().add(paragraph("The office is your main menu.", 18, 680));
+
+        body.getChildren().add(sub("OFFICE MENU"));
+        body.getChildren().add(entry("START", "Open the case files and play."));
+        body.getChildren().add(entry("ACHIEVEMENT", "Rank, case records and badges."));
+        body.getChildren().add(entry("SETTINGS", "Display, audio, language and saves."));
+        body.getChildren().add(entry("EXIT", "Leave the game."));
+        body.getChildren().add(entry("?", "Help - bottom-right corner of the office."));
+        body.getChildren().add(entry("ID SLIP", "Your detective profile - top-right corner."));
+
+        body.getChildren().add(sub("CASE FILES"));
+        body.getChildren().add(paragraph("Click a folder to see that case and choose an action: Continue · New game · Start / Play again · Close.", 17.5, 680));
+        body.getChildren().add(paragraph("States: OPEN = ready · CLOSED = finished · LOCKED = needs the next rank.", 17.5, 680));
+        body.getChildren().add(paragraph("Three cases open per rank: 1-3 Rookie · 4-6 Detective · 7-9 Senior · 10-12 Sergeant.", 17.5, 680));
+
+        return infoSlide("MENU", "OFFICE MENU & CASE FILES", body, officeArt());
+    }
+
+    private static VBox inGameSlide() {
+        VBox body = new VBox(4);
+        body.getChildren().add(sub("IN-GAME MENU"));
+        body.getChildren().add(paragraph("Top-right buttons: Hints (G) · Notebook (N) · Menu (Esc).", 18, 660));
+        body.getChildren().add(paragraph("Pause menu (Esc): Resume · Restart Case · Settings · Main Menu · Quit Game.", 18, 660));
+
+        body.getChildren().add(sub("RANKS"));
+        body.getChildren().add(paragraph("Your rank grows as you close more cases:", 18, 660));
+        body.getChildren().add(rankLine("Rookie", "0-2 closed cases"));
+        body.getChildren().add(rankLine("Detective", "3-5 closed cases"));
+        body.getChildren().add(rankLine("Senior Detective", "6-8 closed cases"));
+        body.getChildren().add(rankLine("Sergeant", "9-12 closed cases - highest rank"));
+
+        return infoSlide("INFO", "IN-GAME MENU & RANKS", body, rankArt());
+    }
+
+    private static VBox keyboardSlide() {
+        VBox body = new VBox(6);
+        body.getChildren().add(sub("KEYBOARD"));
+        addRow(body, "H", "Show / hide clickable spots", KEY_CHIP);
+        addRow(body, "N", "Notebook", KEY_CHIP);
+        addRow(body, "G", "Hints", KEY_CHIP);
+        addRow(body, "Space / Enter", "Continue dialogue · skip intro · close close-up", KEY_CHIP);
+        addRow(body, "← / Backspace", "Previous dialogue line", KEY_CHIP);
+        addRow(body, "Backspace", "Leave the room (when free)", KEY_CHIP);
+        addRow(body, "Esc", "Pause menu · close panel · go back", KEY_CHIP);
+        addRow(body, "F11", "Fullscreen", KEY_CHIP);
+        return infoSlide("KEYS", "KEYBOARD", body, keyboardArt());
+    }
+
+    private static VBox mouseSlide() {
+        VBox body = new VBox(6);
+        body.getChildren().add(sub("MOUSE"));
+        addRow(body, "Click", "Objects, people, doors, buttons", MOUSE_CHIP);
+        addRow(body, "Hover", "Name tag and highlight", MOUSE_CHIP);
+        addRow(body, "Drag item", "Use it on a person, object or item", MOUSE_CHIP);
+        addRow(body, "Item", "Click to inspect it from the top bar", MOUSE_CHIP);
+        addRow(body, "Dialogue", "Click continues · ◀ Back = previous line", MOUSE_CHIP);
+        addRow(body, "Board", "Drag notes to slots; Present Deduction; click to remove", MOUSE_CHIP);
+        addRow(body, "Puzzle", "Follow the on-screen steps and buttons", MOUSE_CHIP);
+        addRow(body, "Edge", "Hover the left edge, then click ◀ Leave", MOUSE_CHIP);
+        return infoSlide("MOUSE", "MOUSE CONTROLS", body, mouseArt());
+    }
+
+    // ------------------------------------------------------------------ slide building blocks
+
+    private static VBox infoSlide(String badge, String title, Node body, Node art) {
+        VBox text = new VBox(10, slideHeader(badge, title), body);
+        text.setMinWidth(0);
+        HBox.setHgrow(text, Priority.ALWAYS);
+        HBox row = new HBox(24, text, art);
         row.setAlignment(Pos.TOP_LEFT);
-        VBox.setMargin(row, new Insets(0, 0, 1, 0));
-        page.getChildren().add(row);
+        return card(row);
     }
 
-    private static void addRow(VBox page, String chip, String desc, double w, String chipColor) {
+    private static VBox card(Node content) {
+        VBox card = new VBox(content);
+        card.setPadding(new Insets(22, 26, 22, 26));
+        card.setMaxWidth(Double.MAX_VALUE);
+        card.setStyle("-fx-background-color: " + PARCHMENT + "; -fx-border-color: #2a1f16; "
+                + "-fx-border-width: 3; -fx-background-radius: 10; -fx-border-radius: 10; "
+                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0.2, 3, 4);");
+        return card;
+    }
+
+    private static HBox slideHeader(String badge, String title) {
+        Label b = new Label(badge);
+        b.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, badge.length() > 1 ? 14 : 18));
+        b.setTextFill(Color.web("#fff4d8"));
+        b.setAlignment(Pos.CENTER);
+        b.setPadding(new Insets(6, 12, 6, 12));
+        b.setMinWidth(Region.USE_PREF_SIZE);
+        b.setStyle("-fx-background-color: " + RED + "; -fx-background-radius: 18; -fx-border-radius: 18; "
+                + "-fx-border-color: #6e1414; -fx-border-width: 1;");
+
+        Label t = new Label(title);
+        t.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 26));
+        t.setTextFill(Color.web(INK));
+        t.setWrapText(true);
+        HBox.setHgrow(t, Priority.ALWAYS);
+
+        HBox row = new HBox(12, b, t);
+        row.setAlignment(Pos.CENTER_LEFT);
+        return row;
+    }
+
+    private static Label sub(String text) {
+        Label l = new Label(text);
+        l.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 14.5));
+        l.setTextFill(Color.web(MUTED));
+        VBox.setMargin(l, new Insets(10, 0, 2, 0));
+        return l;
+    }
+
+    private static Label paragraph(String text, double size, double width) {
+        Label l = new Label(text);
+        l.setFont(Fx.ui(size));
+        l.setTextFill(Color.web(INK_SOFT));
+        l.setWrapText(true);
+        l.setLineSpacing(3.2);
+        l.setPrefWidth(width);
+        l.setMaxWidth(width);
+        l.setMinHeight(Region.USE_PREF_SIZE);
+        return l;
+    }
+
+    private static HBox entry(String name, String desc) {
+        Label n = new Label(name);
+        n.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 16));
+        n.setTextFill(Color.web(INK));
+        n.setMinWidth(134);
+        n.setPrefWidth(134);
+        Label d = paragraph(desc, 17.5, 530);
+        HBox row = new HBox(10, n, d);
+        row.setAlignment(Pos.TOP_LEFT);
+        VBox.setMargin(row, new Insets(0, 0, 2, 0));
+        return row;
+    }
+
+    private static HBox rankLine(String rank, String desc) {
+        Label n = new Label(rank);
+        n.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 17));
+        n.setTextFill(Color.web(RED));
+        n.setMinWidth(164);
+        n.setPrefWidth(164);
+        Label d = new Label(desc);
+        d.setFont(Fx.ui(17));
+        d.setTextFill(Color.web(INK_SOFT));
+        HBox row = new HBox(8, n, d);
+        row.setAlignment(Pos.CENTER_LEFT);
+        VBox.setMargin(row, new Insets(0, 0, 1, 0));
+        return row;
+    }
+
+    private static void addRow(VBox page, String chip, String desc, String chipColor) {
         Label k = new Label(chip);
-        k.setFont(Fx.ui(FontWeight.BOLD, 11));
+        k.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 15));
         k.setTextFill(Color.web("#f6e6c3"));
         k.setAlignment(Pos.CENTER);
         k.setMinWidth(KEY_W);
         k.setPrefWidth(KEY_W);
         k.setMaxWidth(KEY_W);
-        k.setStyle("-fx-background-color: " + chipColor + "; -fx-background-radius: 4; -fx-border-radius: 4; "
-                + "-fx-border-color: #1a130b; -fx-border-width: 1; -fx-padding: 3 4 3 4;");
-        double dw = w - KEY_W - 8;
-        Label d = new Label(desc);
-        d.setFont(Fx.ui(13));
-        d.setTextFill(Color.web(INK_SOFT));
-        d.setWrapText(true);
-        d.setPrefWidth(dw);
-        d.setMaxWidth(dw);
-        HBox row = new HBox(8, k, d);
-        row.setAlignment(Pos.TOP_LEFT);
+        k.setPadding(new Insets(5, 6, 5, 6));
+        k.setStyle("-fx-background-color: " + chipColor + "; -fx-background-radius: 5; -fx-border-radius: 5; "
+                + "-fx-border-color: #1a130b; -fx-border-width: 1;");
+        Label d = paragraph(desc, 17.5, 500);
+        HBox row = new HBox(12, k, d);
+        row.setAlignment(Pos.CENTER_LEFT);
         VBox.setMargin(row, new Insets(0, 0, 1, 0));
         page.getChildren().add(row);
     }
 
-    private static void addTip(VBox page, String text, double w) {
-        Label tip = new Label(text);
-        tip.setFont(Fx.ui(12.3));
-        tip.setTextFill(Color.web("#5c4a24"));
-        tip.setWrapText(true);
-        tip.setPrefWidth(w);
-        tip.setMaxWidth(w);
-        tip.setPadding(new Insets(7, 10, 7, 10));
-        tip.setStyle("-fx-background-color: #efe0bc; -fx-background-radius: 5; -fx-border-radius: 5; "
-                + "-fx-border-color: #c9b07a; -fx-border-width: 1;");
-        VBox.setMargin(tip, new Insets(6, 0, 0, 0));
-        page.getChildren().add(tip);
+    private static StackPane imageArt(String path) {
+        ImageView pic = new ImageView(Fx.img(path));
+        pic.setFitWidth(270);
+        pic.setPreserveRatio(true);
+        pic.setSmooth(false);
+
+        StackPane frame = new StackPane(pic);
+        frame.setPadding(new Insets(6));
+        frame.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        frame.setStyle("-fx-background-color: " + PAPER_SOFT + "; -fx-border-color: #2a1f16; "
+                + "-fx-border-width: 2; -fx-background-radius: 6; -fx-border-radius: 6;");
+        return frame;
     }
 
-    private static String paperStyle() {
-        return "-fx-background-color: " + PARCHMENT + "; -fx-border-color: #2a1f16; -fx-border-width: 3; "
-                + "-fx-background-radius: 8; -fx-border-radius: 8; "
-                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0.2, 3, 4);";
+    // ------------------------------------------------------------------ small explanatory graphics
+
+    private static Pane gradeArt() {
+        Pane art = new Pane();
+        art.setPrefSize(270, 183);
+        art.setMinSize(270, 183);
+        art.setMaxSize(270, 183);
+        art.setStyle("-fx-background-color: " + PAPER_SOFT + "; -fx-border-color: #2a1f16; "
+                + "-fx-border-width: 2; -fx-background-radius: 6; -fx-border-radius: 6;");
+
+        Circle stamp = new Circle(78, 88, 40);
+        stamp.setFill(Color.web("#a02020", 0.08));
+        stamp.setStroke(Color.web(RED));
+        stamp.setStrokeWidth(4);
+
+        Label grade = new Label("S");
+        grade.setFont(Fx.serif(48));
+        grade.setTextFill(Color.web(RED));
+        grade.setAlignment(Pos.CENTER);
+        grade.setPrefWidth(60);
+        grade.setLayoutX(48);
+        grade.setLayoutY(50);
+
+        Label closed = new Label("CASE CLOSED");
+        closed.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 17));
+        closed.setTextFill(Color.web(INK));
+        closed.setLayoutX(132);
+        closed.setLayoutY(46);
+
+        Label score = new Label("Score 100 · Grade S");
+        score.setFont(Fx.ui(14));
+        score.setTextFill(Color.web(INK_SOFT));
+        score.setLayoutX(132);
+        score.setLayoutY(74);
+
+        Label note = new Label("No hints · all first tries correct");
+        note.setFont(Fx.ui(12.5));
+        note.setTextFill(Color.web(RED));
+        note.setLayoutX(132);
+        note.setLayoutY(100);
+        note.setMaxWidth(126);
+        note.setWrapText(true);
+
+        Label replay = new Label("Replay to improve your best record");
+        replay.setFont(Fx.ui(12.5));
+        replay.setTextFill(Color.web(INK_SOFT));
+        replay.setLayoutX(20);
+        replay.setLayoutY(146);
+        art.getChildren().addAll(stamp, grade, closed, score, note, replay);
+        return art;
+    }
+
+    private static VBox officeArt() {
+        VBox art = new VBox(8);
+        art.setAlignment(Pos.TOP_CENTER);
+        art.setPadding(new Insets(14));
+        art.setPrefSize(270, 310);
+        art.setMinSize(270, 310);
+        art.setMaxSize(270, 310);
+        art.setStyle("-fx-background-color: #2b2316; -fx-border-color: #4a3d2c; -fx-border-width: 1; "
+                + "-fx-background-radius: 10; -fx-border-radius: 10;");
+
+        Label heading = new Label("OFFICE MENU");
+        heading.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 14));
+        heading.setTextFill(Color.web("#ffd166"));
+        art.getChildren().addAll(heading,
+                mockMenuRow("START", true),
+                mockMenuRow("ACHIEVEMENT", false),
+                mockMenuRow("SETTINGS", false),
+                mockMenuRow("EXIT", false));
+
+        Label note = new Label("? Help = bottom-right\nID slip = top-right\nCase folders = START");
+        note.setFont(Fx.ui(13));
+        note.setTextFill(Color.web("#d9c9a3"));
+        note.setWrapText(true);
+        note.setMaxWidth(225);
+        art.getChildren().add(note);
+        return art;
+    }
+
+    private static Label mockMenuRow(String text, boolean active) {
+        Label l = new Label(text);
+        l.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 15));
+        l.setTextFill(Color.web(active ? "#fff6d8" : INK));
+        l.setAlignment(Pos.CENTER_LEFT);
+        l.setMinWidth(228);
+        l.setPrefWidth(228);
+        l.setPadding(new Insets(6, 14, 6, 14));
+        l.setStyle("-fx-background-color: " + (active ? "#8e1b1b" : "#f1e8cc") + "; "
+                + "-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #c9bb93; -fx-border-width: 1;");
+        return l;
+    }
+
+    private static VBox rankArt() {
+        VBox art = new VBox(8);
+        art.setAlignment(Pos.TOP_LEFT);
+        art.setPadding(new Insets(16));
+        art.setPrefSize(270, 230);
+        art.setMinSize(270, 230);
+        art.setMaxSize(270, 230);
+        art.setStyle("-fx-background-color: " + PAPER_SOFT + "; -fx-border-color: #b9a06a; "
+                + "-fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;");
+
+        Label heading = new Label("RANKS · CLOSED CASES");
+        heading.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 13));
+        heading.setTextFill(Color.web(MUTED));
+        art.getChildren().add(heading);
+
+        String[][] ranks = {
+                {"0-2", "ROOKIE", "18%"},
+                {"3-5", "DETECTIVE", "38%"},
+                {"6-8", "SENIOR", "58%"},
+                {"9-12", "SERGEANT", "78%"}
+        };
+        for (String[] rank : ranks) {
+            Label cases = new Label(rank[0]);
+            cases.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 13));
+            cases.setTextFill(Color.web(RED));
+            cases.setMinWidth(44);
+            Label name = new Label(rank[1]);
+            name.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 14));
+            name.setTextFill(Color.web(INK));
+            name.setMinWidth(82);
+            Region bar = new Region();
+            bar.setPrefSize(90, 12);
+            bar.setMinSize(90, 12);
+            bar.setMaxSize(90, 12);
+            bar.setStyle("-fx-background-color: " + RED + "; -fx-background-radius: 6; -fx-opacity: " + rank[2] + ";");
+            HBox row = new HBox(8, cases, name, bar);
+            row.setAlignment(Pos.CENTER_LEFT);
+            art.getChildren().add(row);
+        }
+        return art;
+    }
+
+    private static VBox keyboardArt() {
+        VBox art = new VBox(8);
+        art.setAlignment(Pos.TOP_CENTER);
+        art.setPadding(new Insets(14));
+        art.setPrefSize(270, 230);
+        art.setMinSize(270, 230);
+        art.setMaxSize(270, 230);
+        art.setStyle("-fx-background-color: #2b2316; -fx-border-color: #4a3d2c; -fx-border-width: 1; "
+                + "-fx-background-radius: 10; -fx-border-radius: 10;");
+
+        Label heading = new Label("KEYBOARD");
+        heading.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 14));
+        heading.setTextFill(Color.web("#ffd166"));
+        art.getChildren().addAll(heading,
+                new HBox(6, mockKey("H"), mockKey("N"), mockKey("G"), mockKey("Esc")),
+                new HBox(6, mockKey("←"), mockKey("Space"), mockKey("Enter")),
+                new HBox(6, mockKey("Backspace"), mockKey("F11")));
+        for (Node n : art.getChildren()) {
+            if (n instanceof HBox row) row.setAlignment(Pos.CENTER);
+        }
+        Label note = new Label("Space / Enter = continue\nEsc = pause or close");
+        note.setFont(Fx.ui(13));
+        note.setTextFill(Color.web("#d9c9a3"));
+        note.setWrapText(true);
+        note.setMaxWidth(210);
+        art.getChildren().add(note);
+        return art;
+    }
+
+    private static Label mockKey(String text) {
+        Label k = new Label(text);
+        k.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 13));
+        k.setTextFill(Color.web("#1d1a14"));
+        k.setPadding(new Insets(4, 8, 4, 8));
+        k.setStyle("-fx-background-color: #f1e8cc; -fx-background-radius: 4; -fx-border-radius: 4; "
+                + "-fx-border-color: #b9a06a; -fx-border-width: 1;");
+        return k;
+    }
+
+    private static Pane mouseArt() {
+        Pane art = new Pane();
+        art.setPrefSize(270, 210);
+        art.setMinSize(270, 210);
+        art.setMaxSize(270, 210);
+        art.setStyle("-fx-background-color: #2b2316; -fx-border-color: #4a3d2c; -fx-border-width: 1; "
+                + "-fx-background-radius: 10; -fx-border-radius: 10;");
+
+        Rectangle body = new Rectangle(100, 18, 70, 124);
+        body.setArcWidth(64);
+        body.setArcHeight(78);
+        body.setFill(Color.web("#f1e8cc"));
+        body.setStroke(Color.web("#1a130b"));
+        body.setStrokeWidth(3);
+
+        Line split = new Line(100, 62, 170, 62);
+        split.setStroke(Color.web("#1a130b"));
+        split.setStrokeWidth(2);
+
+        Line middle = new Line(135, 62, 135, 142);
+        middle.setStroke(Color.web("#1a130b"));
+        middle.setStrokeWidth(2);
+
+        Rectangle wheel = new Rectangle(131, 31, 8, 22);
+        wheel.setArcWidth(8);
+        wheel.setArcHeight(8);
+        wheel.setFill(Color.web(MOUSE_CHIP));
+        wheel.setStroke(Color.web("#1a130b"));
+        wheel.setStrokeWidth(1);
+
+        Label click = new Label("CLICK");
+        click.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 13));
+        click.setTextFill(Color.web("#ffd166"));
+        click.setPrefWidth(78);
+        click.setAlignment(Pos.CENTER_RIGHT);
+        click.setLayoutX(10);
+        click.setLayoutY(76);
+
+        Label hover = new Label("HOVER");
+        hover.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 13));
+        hover.setTextFill(Color.web("#ffd166"));
+        hover.setLayoutX(182);
+        hover.setLayoutY(76);
+
+        Label drag = new Label("DRAG ITEMS");
+        drag.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 13));
+        drag.setTextFill(Color.web("#ffd166"));
+        drag.setPrefWidth(190);
+        drag.setAlignment(Pos.CENTER);
+        drag.setLayoutX(40);
+        drag.setLayoutY(164);
+
+        Label note = new Label("Hover shows the name tag");
+        note.setFont(Fx.ui(12.5));
+        note.setTextFill(Color.web("#d9c9a3"));
+        note.setPrefWidth(230);
+        note.setAlignment(Pos.CENTER);
+        note.setLayoutX(20);
+        note.setLayoutY(184);
+
+        art.getChildren().addAll(body, split, middle, wheel, click, hover, drag, note);
+        return art;
     }
 }

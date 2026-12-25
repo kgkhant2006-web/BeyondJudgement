@@ -8,6 +8,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
@@ -111,35 +112,35 @@ public final class SettingsPanel {
 
     /** Dark overlay + confirm card: export first, delete everything, or cancel. */
     private static void showWipeConfirm(Pane box) {
-        Pane shade = new Pane();
+        StackPane shade = new StackPane();
         shade.setPrefSize(1000, 560);
         shade.setMinSize(1000, 560);
         shade.setMaxSize(1000, 560);
         shade.setStyle("-fx-background-color: rgba(0,0,0,0.72);");
         shade.setOnMouseClicked(e -> e.consume());
 
-        Pane card = new Pane();
+        VBox card = new VBox(18);
         card.getStyleClass().add("panel");
-        card.setPrefSize(700, 320);
-        card.setMinSize(700, 320);
-        card.setMaxSize(700, 320);
-        card.setLayoutX(150);
-        card.setLayoutY(120);
+        card.setAlignment(Pos.TOP_LEFT);
+        card.setPadding(new Insets(26, 32, 26, 32));
+        card.setPrefWidth(700);
+        card.setMinWidth(700);
+        card.setMaxWidth(700);
+        card.setMaxHeight(Region.USE_PREF_SIZE);
 
         Label title = new Label("DELETE ALL PROGRESS?");
         title.setFont(Fx.serif(28));
         title.setTextFill(Color.web("#f1e8cc"));
-        title.setLayoutX(32);
-        title.setLayoutY(22);
+        title.setMinHeight(Region.USE_PREF_SIZE);
 
         Label body = Fx.label("Your detective, every solved case, your notebook, career records, ranks, badges "
                 + "and all automatic backups will be deleted, and the game will start again from the beginning.\n\n"
                 + "This cannot be undone. Export a backup first if you might want your progress back.",
                 17, Color.web("#d8c89a"));
         body.setWrapText(true);
+        body.setPrefWidth(636);
         body.setMaxWidth(636);
-        body.setLayoutX(32);
-        body.setLayoutY(78);
+        body.setMinHeight(Region.USE_PREF_SIZE);
 
         Button export = new Button("Export first");
         Button wipe = new Button("Delete everything");
@@ -151,13 +152,8 @@ public final class SettingsPanel {
         export.getStyleClass().add("btn");
         wipe.getStyleClass().addAll("btn", "btn-red");
         cancel.getStyleClass().add("btn");
-        export.setLayoutX(32);
-        export.setLayoutY(248);
-        wipe.setLayoutX(272);
-        wipe.setLayoutY(248);
+        export.setPrefWidth(175);
         wipe.setPrefWidth(240);
-        cancel.setLayoutX(528);
-        cancel.setLayoutY(248);
         cancel.setPrefWidth(140);
 
         export.setOnAction(e -> { App.sfx("click"); exportBackup(); });
@@ -174,7 +170,10 @@ public final class SettingsPanel {
             });
         });
 
-        card.getChildren().addAll(title, body, export, wipe, cancel);
+        HBox actions = new HBox(12, export, wipe, cancel);
+        actions.setAlignment(Pos.CENTER_RIGHT);
+
+        card.getChildren().addAll(title, body, actions);
         shade.getChildren().add(card);
         box.getChildren().add(shade);
     }
