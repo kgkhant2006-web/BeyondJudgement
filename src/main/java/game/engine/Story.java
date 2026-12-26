@@ -23,6 +23,18 @@ public final class Story {
     public Map<String, Menu> menus = new LinkedHashMap<>();
     public Map<String, Scene> scenes = new LinkedHashMap<>();
     public List<Act> reviewActs = new ArrayList<>();
+    /** Optional other endings: the first one whose condition is true replaces the manifest's closing words. */
+    public List<AltEnding> altEndings;
+
+    public AltEnding altEnding(GameState st) {
+        if (altEndings != null) for (AltEnding e : altEndings) if (st.eval(e.when)) return e;
+        return null;
+    }
+
+    public static final class AltEnding {
+        public String when, headline, finalWords;
+        public boolean unansweredBoardCounts;
+    }
 
     public static Story load(InputStream in) {
         Story s = new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), Story.class);

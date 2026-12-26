@@ -1,6 +1,7 @@
 package game.engine.progression;
 
 import game.content.CaseDefinition;
+import game.content.CaseRegistry;
 import game.engine.career.Rank;
 
 import java.util.Set;
@@ -37,10 +38,14 @@ public final class CaseUnlockSystem {
         int playerTier = playerTier(completedCodes);
 
         // 1. Rank check: all three cases of the current rank open together once that rank is reached.
-        if (caseTier > playerTier) {
+        if (caseTier > playerTier && !allReleasedEarlierCasesClosed(def, completedCodes)) {
             Rank required = Rank.values()[Math.min(caseTier, Rank.values().length - 1)];
             int completed = completedCodes == null ? 0 : completedCodes.size();
             int needed = Math.max(1, required.minCompleted - completed);
+            if (def.available) {
+                long open = releasedBefore(def).filter(c -> completedCodes == null || !completedCodes.contains(c.id)).count();
+                if (open > 0) needed = (int) Math.min(needed, open);
+            }
             return new UnlockState(false, true, false,
                     "Reach " + required.displayName + " rank (" + needed + " more closed "
                             + (needed == 1 ? "case" : "cases") + ") to unlock this file.");
@@ -51,6 +56,22 @@ public final class CaseUnlockSystem {
             return new UnlockState(false, false, true, "A new case is on its way. Stay tuned!");
         }
         return new UnlockState(true, false, false, "");
+    }
+
+    private static java.util.stream.Stream<CaseDefinition> releasedBefore(CaseDefinition def) {
+        return CaseRegistry.get().all().stream().filter(c -> c.available && c.number < def.number);
+    }
+
+    /**
+     * While some earlier case files are still unreleased, a released case cannot ask for more closed cases than
+     * can actually be closed: it opens once every released earlier case is closed. When the missing files are
+     * released, the normal rank rule applies again by itself.
+     */
+    private static boolean allReleasedEarlierCasesClosed(CaseDefinition def, Set<String> completedCodes) {
+        if (!def.available || completedCodes == null) return false;
+        java.util.List<CaseDefinition> earlier = releasedBefore(def).toList();
+        return earlier.size() < rankTier(def) * CASES_PER_RANK && !earlier.isEmpty()
+                && earlier.stream().allMatch(c -> completedCodes.contains(c.id));
     }
 
     public static boolean isUnlocked(CaseDefinition def, Set<String> completedCodes) {

@@ -87,7 +87,25 @@ public final class App extends Application {
         stage.show();
         fit.run();
         BG.execute(Db::init);                       // open (or create) the local save file while the intro plays
-        show(new IntroScreen(IntroScreen.GAME, App::enterGame));
+        String testCase = System.getProperty("bj.testCase");     // set only by a test launcher (Case4TestLauncher)
+        if (testCase != null) openTestCase(testCase);
+        else show(new IntroScreen(IntroScreen.GAME, App::enterGame));
+    }
+
+    /** Opens one case straight away, continuing the test save unless a new run was asked for. */
+    private static void openTestCase(String caseId) {
+        BG.execute(() -> {
+            if (Boolean.getBoolean("bj.testNew")) SaveStore.clear(Session.pid, caseId);
+            SaveStore.Progress saved = SaveStore.load(Session.pid, caseId);
+            Settings loaded = Settings.fromJson(SaveStore.getSettings(Session.pid));
+            Platform.runLater(() -> {
+                Session.settings = loaded;
+                applySettings();
+                game.engine.GameState st = saved.saveJson == null ? null : game.engine.GameState.fromJson(saved.saveJson);
+                boolean resume = st != null && !st.flags.contains("case_done");
+                show(new GameScreen(caseId, resume ? st : new game.engine.GameState(), resume));
+            });
+        });
     }
 
     public static void show(Screen s) {

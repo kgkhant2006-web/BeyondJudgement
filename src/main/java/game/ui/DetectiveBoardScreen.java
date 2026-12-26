@@ -107,7 +107,7 @@ public final class DetectiveBoardScreen extends Screen {
 
     public static List<BoardQuestion> questionList(){ return QuestionData.all(); }
     /** Questions of one case (case 1 = the original four; other cases bring their own list). */
-    public static List<BoardQuestion> questionList(String caseId){ return "case2".equals(caseId) ? Case2Questions.all() : QuestionData.all(); }
+    public static List<BoardQuestion> questionList(String caseId){ return "case2".equals(caseId) ? Case2Questions.all() : "case4".equals(caseId) ? Case4Questions.all() : QuestionData.all(); }
 
     public static String flagFor(BoardQuestion q){return FLAG_PREFIX + q.id;}
     public BoardQuestion currentQuestion(){return questions.get(Math.min(questionIndex,questions.size()-1));}

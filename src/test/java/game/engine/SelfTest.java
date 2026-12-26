@@ -183,9 +183,9 @@ public final class SelfTest {
         game.engine.progression.CaseUnlockSystem.UnlockState c3Fresh = game.engine.progression.CaseUnlockSystem.state(c3def, Set.of());
         check(!c3Fresh.locked() && c3Fresh.comingSoon() && !c3Fresh.open(), "case3 is coming soon on a fresh save (same Rookie rank)");
         check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked below Detective rank");
-        check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")), "case4 waits for Detective rank");
-        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2", "case3")).comingSoon(),
-                "case4 is coming soon once Detective rank is reached");
+        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")), "case4 opens once every released earlier case is closed");
+        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2", "case3")),
+                "case4 is open at Detective rank");
 
         // save / load round trip
         GameState copy = GameState.fromJson(st.toJson());

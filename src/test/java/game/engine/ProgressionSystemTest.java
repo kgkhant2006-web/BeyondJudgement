@@ -124,12 +124,12 @@ public final class ProgressionSystemTest {
         check(SaveStore.solvedCases(pid).containsAll(Set.of("case1", "case2")), "case1 and case2 completed");
         var c3State = CaseUnlockSystem.state(c3, SaveStore.solvedCases(pid));
         check(!c3State.locked() && c3State.comingSoon() && !c3State.open(), "case3 is coming soon once case2 is closed");
-        check(CaseUnlockSystem.state(c4, SaveStore.solvedCases(pid)).locked(), "case4 waits for Detective rank");
+        check(CaseUnlockSystem.isUnlocked(c4, SaveStore.solvedCases(pid)), "case4 opens once every released earlier case is closed");
 
         SaveStore.complete(pid, "case3", st.toJson());
         check(SaveStore.solvedCases(pid).size() == 3, "3 completed cases");
         var c4State = CaseUnlockSystem.state(c4, SaveStore.solvedCases(pid));
-        check(!c4State.locked() && c4State.comingSoon() && !c4State.open(), "case4 is coming soon once case3 is closed");
+        check(c4State.open() && !c4State.locked() && !c4State.comingSoon(), "case4 is open at Detective rank");
     }
 
     private static void legacyMigration() throws Exception {
@@ -180,7 +180,7 @@ public final class ProgressionSystemTest {
         check(game.engine.career.Rank.forCompleted(migratedCareer.size()) == game.engine.career.Rank.DETECTIVE,
                 "three legacy completed cases place the detective at Detective rank");
         check(CaseUnlockSystem.isUnlocked(CaseRegistry.get().byId("case1"), solved)
-                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case4"), solved).comingSoon(),
+                        && CaseUnlockSystem.isUnlocked(CaseRegistry.get().byId("case4"), solved),
                 "legacy completions still drive sequential unlocks");
     }
 

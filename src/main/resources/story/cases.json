@@ -35,9 +35,15 @@
     "id": "case4",
     "number": 4,
     "file": "/story/case4.json",
-    "title": "Classified File",
-    "description": "A new case is on its way.",
-    "available": false
+    "title": "The First Death",
+    "description": "Yangon, 2016. A man is found dead in his flat. Who came to see him?",
+    "available": true,
+    "finalWords": "Ko Aung Kyaw asked his old friend for the truth, and it cost him his life. Ko Zaw Lin answers for that death. U Ba Soe answers for hiding it.\nONE LIFE WAS LOST. THE TRUTH COULD NOT BE HIDDEN FOREVER.",
+    "endingHeadline": "THE TRUTH REVEALED",
+    "killerName": "Ko Zaw Lin",
+    "killerAsset": "chars/c4_face_zawlin.png",
+    "killerAlias": "HE CAUSED THE DEATH OF KO AUNG KYAW",
+    "killerTag": "RESPONSIBLE"
   },
   {
     "id": "case5",
@@ -103,4 +109,4 @@
     "description": "A new case is on its way.",
     "available": false
   }
-]
+]

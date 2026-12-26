@@ -1,0 +1,4999 @@
+{
+ "start": "c4_exterior",
+ "chars": {
+  "detective": {
+   "name": "Detective",
+   "sprite": "chars/detective.png",
+   "face": "chars/face_detective.png"
+  },
+  "police": {
+   "name": "Partner",
+   "sprite": "chars/police.png",
+   "face": "chars/face_police.png"
+  },
+  "than": {
+   "name": "Daw Than Than",
+   "sprite": "chars/c4_than.png",
+   "face": "chars/c4_face_than.png"
+  },
+  "minhtet": {
+   "name": "Ko Min Htet",
+   "sprite": "chars/c4_minhtet.png",
+   "face": "chars/c4_face_minhtet.png"
+  },
+  "basoe": {
+   "name": "U Ba Soe",
+   "sprite": "chars/c4_basoe.png",
+   "face": "chars/c4_face_basoe.png"
+  },
+  "zawlin": {
+   "name": "Ko Zaw Lin",
+   "sprite": "chars/c4_zawlin.png",
+   "face": "chars/c4_face_zawlin.png"
+  }
+ },
+ "items": {
+  "ev_letter": {
+   "name": {
+    "my": "လက်ရေးစာ",
+    "en": "Handwritten Letter",
+    "ja": ""
+   },
+   "img": "items/EV_01_Handwritten_Letter.png",
+   "desc": {
+    "my": "ဆိုင်စာရင်း၊ ပျောက်ဆုံးငွေနဲ့ တွေ့ဆုံရေးအကြောင်း မပို့ရသေးတဲ့စာ။",
+    "en": "An unsent letter about the shop books, 38 missing lakhs and a meeting.",
+    "ja": ""
+   }
+  },
+  "ev_watch": {
+   "name": {
+    "my": "ကွဲနေသော နာရီ",
+    "en": "Broken Watch",
+    "ja": ""
+   },
+   "img": "items/EV_02_Broken_Watch.png",
+   "desc": {
+    "my": "ဖန်ကွဲနေတယ်။ လက်တံတွေ ၉:၂၅ မှာ ရပ်နေတယ်။",
+    "en": "The glass is cracked. The hands stopped at 9:25.",
+    "ja": ""
+   }
+  },
+  "ev_key": {
+   "name": {
+    "my": "အခန်းအပိုသော့",
+    "en": "Apartment Key",
+    "ja": ""
+   },
+   "img": "items/EV_03_Apartment_Key.png",
+   "desc": {
+    "my": "'4B အပို - ရုံးခန်း' တံဆိပ်ပါတဲ့ အပိုသော့။",
+    "en": "A spare key with a paper tag: 4B SPARE - OFFICE.",
+    "ja": ""
+   }
+  },
+  "ev_photo": {
+   "name": {
+    "my": "ဓာတ်ပုံဟောင်း",
+    "en": "Old Photograph",
+    "ja": ""
+   },
+   "img": "items/EV_04_Old_Photograph.png",
+   "desc": {
+    "my": "ဆိုင်သစ်ရှေ့က လူနှစ်ယောက်။ 'ပထမဆုံးနေ့ - ၂၀၁၁'။",
+    "en": "Two men in front of a new shop. 'Our first day - 2011'.",
+    "ja": ""
+   }
+  },
+  "ev_cctv": {
+   "name": {
+    "my": "CCTV ဓာတ်ပုံ",
+    "en": "CCTV Photograph",
+    "ja": ""
+   },
+   "img": "items/EV_05_CCTV_Photograph.png",
+   "desc": {
+    "my": "၂၁:၁၂ အဝင်ဝကင်မရာ။ အနက်ရောင်အင်္ကျီနဲ့ လူ ဝင်လာတယ်။",
+    "en": "The entrance camera at 21:12. A man in a dark jacket comes in.",
+    "ja": ""
+   }
+  },
+  "ev_medical": {
+   "name": {
+    "my": "ဆေးစစ်ချက်",
+    "en": "Medical Report",
+    "ja": ""
+   },
+   "img": "items/EV_06_Medical_Report.png",
+   "desc": {
+    "my": "ခေါင်းဒဏ်ရာ။ ခန့်မှန်းသေချိန် ၉:၂၀ - ၉:၄၀။",
+    "en": "Head injury. Estimated time of death 9:20 - 9:40 PM.",
+    "ja": ""
+   }
+  },
+  "ev_receipt": {
+   "name": {
+    "my": "လက်ဖက်ရည်ဆိုင် ဘောက်ချာ",
+    "en": "Tea Shop Receipt",
+    "ja": ""
+   },
+   "img": "items/EV_07_Receipt.png",
+   "desc": {
+    "my": "ရွှေရင်လက်ဖက်ရည်ဆိုင်၊ ည ၈:၅၀၊ နှစ်ခွက်။",
+    "en": "Shwe Yin Tea Shop, 8:50 PM, two milk teas.",
+    "ja": ""
+   }
+  },
+  "ev_torn": {
+   "name": {
+    "my": "စုတ်ပြဲစာရွက်",
+    "en": "Torn Note",
+    "ja": ""
+   },
+   "img": "items/EV_08_Torn_Note.png",
+   "desc": {
+    "my": "'၉:၁၅ - မူရင်းစာရင်းစာအုပ် ယူခဲ့။ တစ်ယောက်တည်းလာ'။",
+    "en": "'9:15 - Bring the original ledger. Come alone.'",
+    "ja": ""
+   }
+  }
+ },
+ "notes": {
+  "c4_letter": {
+   "text": {
+    "my": "အောင်ကျော်ရဲ့စာ - ဆိုင်ငွေ သိန်း ၃၈ ပျောက်နေတယ်။ မူရင်းစာရင်းစာအုပ် မရရင် တနင်္လာနေ့ ရဲတိုင်မယ်။",
+    "en": "Aung Kyaw's letter: 38 lakhs are missing from the shop. He wanted the original ledger, or on Monday he would go to the police.",
+    "ja": ""
+   },
+   "src": "Desk"
+  },
+  "c4_watch": {
+   "text": {
+    "my": "စားပွဲဘေး ကြမ်းပြင်ပေါ်မှာ သူ့လက်ပတ်နာရီ ကွဲနေတယ်။ ၉:၂၅ မှာ ရပ်နေတယ်။",
+    "en": "His watch lay broken on the floor beside the desk. It stopped at 9:25.",
+    "ja": ""
+   },
+   "src": "Floor"
+  },
+  "c4_key": {
+   "text": {
+    "my": "'ရုံးခန်း' လို့ တံဆိပ်ကပ်ထားတဲ့ 4B အပိုသော့က သူ့အံဆွဲထဲမှာ ရှိနေတယ်။",
+    "en": "The building's spare key to 4B, tagged 'OFFICE', was inside his own drawer.",
+    "ja": ""
+   },
+   "src": "Drawer"
+  },
+  "c4_photo": {
+   "text": {
+    "my": "ဓာတ်ပုံဟောင်း - အောင်ကျော်နဲ့ လူတစ်ယောက် ဆိုင်ဖွင့်တဲ့နေ့။ 'ပထမဆုံးနေ့ - ၂၀၁၁'။",
+    "en": "An old photograph: Aung Kyaw and another man in front of a new shop. 'Our first day - 2011'.",
+    "ja": ""
+   },
+   "src": "Table"
+  },
+  "c4_window": {
+   "text": {
+    "my": "ပြတင်းပေါက်မှာ သံတိုင်တွေ အကောင်းတိုင်း။ အဲဒီကနေ ဘယ်သူမှ မဝင်ဘူး။",
+    "en": "The window is barred and the bars are whole. Nobody came in that way.",
+    "ja": ""
+   },
+   "src": "Window"
+  },
+  "c4_door": {
+   "text": {
+    "my": "တံခါးကို အတင်းဖွင့်ထားတာ မရှိဘူး။ သူကိုယ်တိုင်ဖွင့်ပေးတာ၊ ဒါမှမဟုတ် သော့ရှိသူ ဝင်တာ။",
+    "en": "The front door was not forced. Either he opened it himself, or someone had a key.",
+    "ja": ""
+   },
+   "src": "Door"
+  },
+  "c4_than": {
+   "text": {
+    "my": "ဒေါ်သန်းသန်းက 4C မှာ နေတယ်။ သူ့အခန်းနံရံက သေသူ့အခန်းနဲ့ ကပ်နေတယ်။",
+    "en": "Daw Than Than lives in 4C. Her wall touches his flat.",
+    "ja": ""
+   },
+   "src": "Daw Than Than"
+  },
+  "c4_heard": {
+   "text": {
+    "my": "4B ထဲမှာ ယောက်ျားနှစ်ယောက် ငွေနဲ့ 'စာအုပ်' အကြောင်း ရန်ဖြစ်တာ ဒေါ်သန်းသန်း ကြားတယ်။ အသံကို မခွဲနိုင်ဘူး။",
+    "en": "Daw Than Than heard two men arguing in 4B about money and 'the book'. She could not tell the voices.",
+    "ja": ""
+   },
+   "src": "Daw Than Than"
+  },
+  "c4_thud": {
+   "text": {
+    "my": "ရန်ပွဲက ၉ နာရီသတင်းပြီးနောက် ၉:၂၀ လောက်မှာ စတယ်။ မိနစ်အနည်းငယ်ကြာတော့ လေးလံတဲ့အရာ ပြုတ်ကျသံ၊ ပြီးတော့ တိတ်သွားတယ်။",
+    "en": "The quarrel began after the 9 o'clock news, about 9:20. A few minutes later, something heavy fell. Then silence.",
+    "ja": ""
+   },
+   "src": "Daw Than Than"
+  },
+  "c4_saw": {
+   "text": {
+    "my": "ခဏအကြာ အနက်ရောင်အင်္ကျီနဲ့ လူတစ်ယောက် စာအုပ်လို ပြားပြားအရာကိုင်ပြီး လှေကားက အမြန်ဆင်းသွားတာ မြင်တယ်။",
+    "en": "Soon after, she saw a man in a dark jacket hurry downstairs holding something flat, like a book.",
+    "ja": ""
+   },
+   "src": "Daw Than Than"
+  },
+  "c4_visitors": {
+   "text": {
+    "my": "သူ့ဆီ ဧည့်သည်လာခဲ တယ်။ ဆိုင်ဖွင့်ထားစဉ်က သပ်သပ်ရပ်ရပ် လူတစ်ယောက် လာတတ်တယ်။",
+    "en": "He rarely had visitors. When he had the shop, a well-dressed man used to come.",
+    "ja": ""
+   },
+   "src": "Daw Than Than"
+  },
+  "c4_friend": {
+   "text": {
+    "my": "ကိုမင်းထက်က ညကျောင်းကတည်းက ၁၂ နှစ်ကြာ သူငယ်ချင်း။",
+    "en": "Ko Min Htet was his friend for twelve years, since night classes.",
+    "ja": ""
+   },
+   "src": "Ko Min Htet"
+  },
+  "c4_finance": {
+   "text": {
+    "my": "အစုစပ်ဆိုင်ကနေ ငွေပျောက်တယ်။ မူရင်းစာရင်းစာအုပ်ကို အစုစပ်ဖက်က ကိုင်ထားတယ်။",
+    "en": "Money is missing from the shop he ran with a partner. The partner kept the original ledger.",
+    "ja": ""
+   },
+   "src": "Ko Min Htet"
+  },
+  "c4_photo_id": {
+   "text": {
+    "my": "ဓာတ်ပုံထဲကလူက ကိုဇော်လင်း။ အောင်ကျော်ရဲ့ အစုစပ်ဖက်ဟောင်း၊ ဆိုင်စာရင်းကိုင်။",
+    "en": "The man in the photograph is Ko Zaw Lin, his old business partner and the shop's bookkeeper.",
+    "ja": ""
+   },
+   "src": "Ko Min Htet"
+  },
+  "c4_quarrel": {
+   "text": {
+    "my": "၈:၅၀ မှာ လက်ဖက်ရည်ဆိုင်တွင် မင်းထက် သူနဲ့ စကားများတယ်။ ဇော်လင်းကို တစ်ယောက်တည်း မတွေ့ဖို့ တောင်းပန်ပြီး ထွက်သွားခဲ့တယ်။",
+    "en": "At 8:50 Min Htet argued with him at the tea shop: he wanted the matter settled quietly and begged him not to meet Zaw Lin alone. Then he walked out.",
+    "ja": ""
+   },
+   "src": "Ko Min Htet"
+  },
+  "c4_spare": {
+   "text": {
+    "my": "အပိုသော့အားလုံးကို ဦးဘစိုး ရုံးခန်းမှာ သိမ်းတယ်။ သူပဲ ထုတ်ပေးတယ်။",
+    "en": "U Ba Soe keeps every spare key in the office. Only he hands them out.",
+    "ja": ""
+   },
+   "src": "U Ba Soe"
+  },
+  "c4_keyreturned": {
+   "text": {
+    "my": "ညနေ ၆ နာရီမှာ အောင်ကျော် အပိုသော့ ပြန်ယူသွားတယ်။ 'ကျွန်တော့်တံခါးကို ကျွန်တော်ပဲ ဖွင့်မယ်'။ ဧည့်သည်ကို သူကိုယ်တိုင် ဖွင့်ပေးတာ။",
+    "en": "Aung Kyaw took his spare key back at 6 PM: 'Nobody opens my door but me.' So he let the visitor in himself.",
+    "ja": ""
+   },
+   "src": "U Ba Soe"
+  },
+  "c4_cctv": {
+   "text": {
+    "my": "အဝင်ဝကင်မရာ - ကိုဇော်လင်း ည ၉:၁၂ မှာ တိုက်ထဲ ဝင်လာတယ်။",
+    "en": "Entrance camera: Ko Zaw Lin entered the building at 9:12 PM.",
+    "ja": ""
+   },
+   "src": "CCTV"
+  },
+  "c4_paid": {
+   "text": {
+    "my": "ဇော်လင်းလာတာကို ဧည့်စာရင်းမှာ မရေးဖို့ ငွေ ၁ သိန်း ယူခဲ့ကြောင်း ဦးဘစိုး ဝန်ခံတယ်။ သူငယ်ချင်းဟောင်းနှစ်ယောက်ပဲ ထင်ခဲ့တယ်။",
+    "en": "U Ba Soe admits Zaw Lin paid him 100,000 kyat weeks ago to keep his visits out of the visitor book. He thought they were two old friends.",
+    "ja": ""
+   },
+   "src": "U Ba Soe"
+  },
+  "c4_deleted": {
+   "text": {
+    "my": "အလုပ်ပြုတ်မှာ ကြောက်လို့ ဇော်လင်း ပြန်ထွက်သွားတဲ့ ၉:၃၁ မှ ၉:၄၉ အထိ မှတ်တမ်းကို ဦးဘစိုး ဖျက်ခဲ့တယ်။",
+    "en": "Afraid for his job, U Ba Soe erased the footage from 9:31 to 9:49, which showed Zaw Lin leaving.",
+    "ja": ""
+   },
+   "src": "U Ba Soe"
+  },
+  "c4_receipt": {
+   "text": {
+    "my": "ည ၈:၅၀ လက်ဖက်ရည်ဆိုင်ဘောက်ချာ၊ နှစ်ခွက်။ အိမ်မပြန်ခင် တစ်ယောက်ယောက်နဲ့ ထိုင်ခဲ့တယ်။",
+    "en": "A tea-shop receipt from 8:50 PM, for two cups. Someone sat with him before he came home.",
+    "ja": ""
+   },
+   "src": "Waste Bin"
+  },
+  "c4_torn": {
+   "text": {
+    "my": "သူ့လက်ရေးနဲ့ စုတ်ပြဲနေတဲ့ မူကြမ်း - '၉:၁၅ - မူရင်းစာရင်းစာအုပ် ယူခဲ့။ တစ်ယောက်တည်းလာ'။ တွေ့ဆုံမှုကို သူ စီစဉ်တာ။",
+    "en": "A torn draft in his handwriting: '9:15 - Bring the original ledger. Come alone.' He arranged the meeting.",
+    "ja": ""
+   },
+   "src": "Deeper Drawer"
+  },
+  "c4_medical": {
+   "text": {
+    "my": "တွန်းခံရပြီး လဲကျလို့ ခေါင်းထိခိုက်တာ။ သေချိန် ၉:၂၀ မှ ၉:၄၀ ကြား။ အမြန်ကူညီခဲ့ရင် ပြောင်းလဲနိုင်ခဲ့တယ်။",
+    "en": "Head injury from a fall after being pushed. Death between 9:20 and 9:40 PM. Quick help might have mattered.",
+    "ja": ""
+   },
+   "src": "Medical Report"
+  },
+  "c4_timeline": {
+   "text": {
+    "my": "၈:၅၀ လက်ဖက်ရည်ဆိုင်၊ ၉:၁၂ ဇော်လင်းဝင်၊ ၉:၁၅ တွေ့ဆုံ၊ ၉:၂၀ ခန့် ရန်ပွဲ၊ ၉:၂၅ လဲကျ၊ ၉:၄၀ မတိုင်ခင် သေဆုံး။",
+    "en": "8:50 tea shop. 9:12 Zaw Lin enters. 9:15 meeting. About 9:20 quarrel. 9:25 the fall that broke the watch. Death by 9:40.",
+    "ja": ""
+   },
+   "src": "Timeline"
+  },
+  "c4_confession": {
+   "text": {
+    "my": "ကိုဇော်လင်း ဝန်ခံ - ရန်ဖြစ်ရင်း တွန်းလိုက်တယ်၊ စာရင်းစာအုပ်ယူပြီး အကူအညီမခေါ်ဘဲ ထွက်သွားတယ်။",
+    "en": "Ko Zaw Lin confessed: he pushed Aung Kyaw during the quarrel, took the ledger and left without calling for help.",
+    "ja": ""
+   },
+   "src": "Ko Zaw Lin"
+  }
+ },
+ "reviewNeeds": "c4_ch5 & !completed_final_puzzle",
+ "reviewActs": [
+  {
+   "do": "goto",
+   "scene": "c4_office"
+  },
+  {
+   "do": "if",
+   "cond": "c4_board_done",
+   "then": [
+    {
+     "do": "dialogue",
+     "id": "verdict_ask"
+    },
+    {
+     "do": "choice",
+     "choices": [
+      {
+       "label": {
+        "my": "ကိုဇော်လင်း။ ဦးဘစိုး ဖုံးကွယ်မှုက သီးခြားအပြစ်။",
+        "en": "Ko Zaw Lin. U Ba Soe's concealment is a separate wrong.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "dialogue",
+         "id": "true_end"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ကိုဇော်လင်းနဲ့ ဦးဘစိုး အညီအမျှ။",
+        "en": "Ko Zaw Lin and U Ba Soe, equally.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c4_incomplete"
+        },
+        {
+         "do": "dialogue",
+         "id": "incomplete_end"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "သူ့ကို ထားခဲ့တဲ့ ကိုမင်းထက်။",
+        "en": "Ko Min Htet, who left him alone.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "verdict_wrong"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "do": "choice",
+     "choices": [
+      {
+       "label": {
+        "my": "စုံထောက်သင်ပုန်းကို လုပ်မယ်",
+        "en": "Work on the Detective Board",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "puzzle",
+         "id": "detective_board",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c4_board_done"
+          },
+          {
+           "do": "dialogue",
+           "id": "board_after"
+          },
+          {
+           "do": "dialogue",
+           "id": "verdict_ask"
+          },
+          {
+           "do": "choice",
+           "choices": [
+            {
+             "label": {
+              "my": "ကိုဇော်လင်း။ ဦးဘစိုး ဖုံးကွယ်မှုက သီးခြားအပြစ်။",
+              "en": "Ko Zaw Lin. U Ba Soe's concealment is a separate wrong.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "dialogue",
+               "id": "true_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ကိုဇော်လင်းနဲ့ ဦးဘစိုး အညီအမျှ။",
+              "en": "Ko Zaw Lin and U Ba Soe, equally.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c4_incomplete"
+              },
+              {
+               "do": "dialogue",
+               "id": "incomplete_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "သူ့ကို ထားခဲ့တဲ့ ကိုမင်းထက်။",
+              "en": "Ko Min Htet, who left him alone.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "verdict_wrong"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ရှိသလောက်နဲ့ အမှုပိတ်မယ်",
+        "en": "Close the case now with what I have",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "close_warn"
+        },
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "ပိတ်မယ်။ (မပြည့်စုံသော အဆုံး)",
+            "en": "Close it. (Incomplete ending)",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c4_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "incomplete_end"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "နေဦး။ ဆက်လုပ်မယ်။",
+            "en": "Wait. Keep working.",
+            "ja": ""
+           },
+           "acts": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "မလုပ်သေးဘူး",
+        "en": "Not yet",
+        "ja": ""
+       },
+       "acts": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "my": "အသက်တစ်ချောင်း ဆုံးရှုံးခဲ့ပြီ။ အမှန်တရားကို ထာဝရ ဖုံးမထားနိုင်ခဲ့ဘူး။",
+  "en": "ONE LIFE WAS LOST. THE TRUTH COULD NOT BE HIDDEN FOREVER.",
+  "ja": ""
+ },
+ "guide": [
+  {
+   "text": {
+    "my": "တိုက်ထဲဝင်ပြီး 4B သို့ တက်ပါ။",
+    "en": "Go into the building and up to Flat 4B.",
+    "ja": ""
+   },
+   "done": "has:ev_letter"
+  },
+  {
+   "text": {
+    "my": "4B ကို ရှာပါ - စားပွဲ၊ ကြမ်းပြင်၊ အံဆွဲ၊ ထမင်းစားပွဲ၊ ပြတင်း၊ တံခါး။",
+    "en": "Search Flat 4B: desk, floor, drawer, table, window and door.",
+    "ja": ""
+   },
+   "done": "c4_ch2"
+  },
+  {
+   "text": {
+    "my": "သက်သေသုံးဦးကို မေးပါ။ သက်သေပစ္စည်း ဆွဲပြပါ။ CCTV စစ်ပါ။",
+    "en": "Question Daw Than Than, Ko Min Htet and U Ba Soe. Drag evidence onto them. Check the CCTV monitor.",
+    "ja": ""
+   },
+   "done": "c4_ch3"
+  },
+  {
+   "text": {
+    "my": "အမှိုက်ပုံးနဲ့ အောက်အံဆွဲ ရှာ၊ စခန်းက ဆေးစစ်ချက် ဖတ်၊ သင်ပုန်းသုံးပါ။",
+    "en": "Search the bin and the lower drawer, read the medical file at the station, then use the evidence board.",
+    "ja": ""
+   },
+   "done": "c4_ch4"
+  },
+  {
+   "text": {
+    "my": "စခန်းမှာ ဇော်လင်းကို သက်သေပြပြီး မေးခွန်းအားလုံး မေးပါ။",
+    "en": "At the station, show Ko Zaw Lin the evidence and ask every question.",
+    "ja": ""
+   },
+   "done": "c4_ch5"
+  },
+  {
+   "text": {
+    "my": "စခန်းက စုံထောက်သင်ပုန်းကို ပြီးအောင် လုပ်ပါ။",
+    "en": "Finish the Detective Board at the station.",
+    "ja": ""
+   },
+   "done": "completed_final_puzzle"
+  }
+ ],
+ "altEndings": [
+  {
+   "when": "c4_incomplete",
+   "headline": "THE MISSING TRUTH",
+   "unansweredBoardCounts": true,
+   "finalWords": "A suspect has been named. But the full order of that night, and why so much was hidden, were never made whole.\nTHE CASE IS CLOSED. BUT THE TRUTH REMAINS INCOMPLETE."
+  }
+ ],
+ "dialogues": {
+  "ch1_end": [
+   [
+    "police",
+    "ပထမအကြိမ်ရှာဖွေမှု ပြီးပါပြီ ဆရာ။ ငွေပျောက်တဲ့အကြောင်း စာ၊ ၉:၂၅ မှာ ရပ်နေတဲ့ နာရီ၊ ရုံးခန်းရဲ့ အပိုသော့နဲ့ ဓာတ်ပုံဟောင်း။",
+    "That is the whole first look, sir. A letter about missing money, a watch stopped at 9:25, the office's spare key, and an old photograph.",
+    ""
+   ],
+   [
+    "police",
+    "ပြတင်းသံတိုင်တွေ အကောင်း၊ တံခါးလည်း အတင်းဖွင့်မထားဘူး။",
+    "The window bars are whole and the door was not forced.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒါဆို သူ တစ်ယောက်ယောက်ကို တံခါးဖွင့်ပေးခဲ့တာ။ ဒီလိုနံရံတွေမှာ အသံကြားတတ်တယ်။ မေးကြည့်ကြစို့။",
+    "Then he opened the door to someone. People hear things through walls like these. Let's ask them.",
+    ""
+   ],
+   [
+    "police",
+    "အိမ်နီးချင်းက စင်္ကြံမှာ ရှိတယ်။ သူ့သူငယ်ချင်း အောက်ထပ် ရောက်လာပြီ၊ မန်နေဂျာက စားပွဲမှာ ရှိတယ်။",
+    "The neighbour is in the corridor. His friend has just arrived downstairs, and the manager is at his desk.",
+    ""
+   ]
+  ],
+  "ch2_end": [
+   [
+    "detective",
+    "ငွေနဲ့ စာအုပ်အကြောင်း ရန်ပွဲ။ ပြားပြားတစ်ခု ကိုင်ထားတဲ့ လူ။ ပြီးတော့ ၁၈ မိနစ်စာ ဖျက်ခဲ့တဲ့ မန်နေဂျာ။",
+    "A quarrel about money and a book. A man with something flat under his arm. And a manager who erased eighteen minutes.",
+    ""
+   ],
+   [
+    "police",
+    "ဇော်လင်းဆိုတာနဲ့ မလုံလောက်သေးဘူးလား ဆရာ။ ကင်မရာမှာ ပါနေပြီ။",
+    "Isn't Zaw Lin enough already, sir? We have him on camera.",
+    ""
+   ],
+   [
+    "detective",
+    "ကင်မရာက လူဝင်တာပဲ ပြတယ်။ ဘာလုပ်သလဲ မပြဘူး။ အခန်းကို ထပ်ရှာမယ် - အမှိုက်ပုံး၊ အောက်အံဆွဲတွေ။ ဆရာဝန်ရဲ့ အစီရင်ခံစာလည်း စခန်းက ကျွန်တော့်စားပွဲပေါ် ရောက်လောက်ပြီ။",
+    "A camera shows a man walking in. It does not show what he did. We search the flat again: the bin, the lower drawers. And the doctor's report should be on my desk at the station.",
+    ""
+   ],
+   [
+    "police",
+    "စခန်းက လမ်းထိပ်မှာပါ - တိုက်အပြင်ထွက်ရင် လမ်းကို တွေ့ပါလိမ့်မယ်။",
+    "The station is down the street - go out of the building and you will see the way.",
+    ""
+   ]
+  ],
+  "intro": [
+   [
+    "detective",
+    "ရန်ကုန်၊ ၂၀၁၆ ဇူလိုင်။ မွန်းလွဲကတည်းက မိုးရွာနေတယ်။",
+    "Yangon, July 2016. Rain since afternoon.",
+    ""
+   ],
+   [
+    "police",
+    "4B အခန်းပါ ဆရာ။ သေဆုံးသူက ကိုအောင်ကျော်၊ အသက် ၃၁။ ဆယ်နာရီမတိုင်ခင် အိမ်နီးချင်းက မန်နေဂျာကို အကြောင်းကြားတယ်။",
+    "Flat 4B, sir. The man is Ko Aung Kyaw, thirty-one. A neighbour called the manager a little before ten.",
+    ""
+   ],
+   [
+    "detective",
+    "ဘာဖြစ်တယ်လို့ ပြောကြလဲ။",
+    "And what do they say happened?",
+    ""
+   ],
+   [
+    "police",
+    "ချော်လဲတာ၊ စားပွဲနဲ့ ခေါင်းဆောင့်တာလို့ အားလုံးက ပြောနေကြတယ်။",
+    "A fall. He struck his head on the desk. That is what everyone is saying.",
+    ""
+   ],
+   [
+    "detective",
+    "ဖြစ်နိုင်တယ်။ လူဆိုတာ သူ့ဘာသာ လဲနိုင်တယ်။ ဒီတစ်ယောက်ကော ဟုတ်မဟုတ် ကြည့်ကြတာပေါ့။",
+    "Perhaps. A man can fall by himself. We will see whether this one did.",
+    ""
+   ]
+  ],
+  "basoe_intro": [
+   [
+    "basoe",
+    "ဆရာ၊ ကျွန်တော် ဦးဘစိုးပါ။ ဒီတိုက်ကို စီမံတာ ၂၂ နှစ် ရှိပါပြီ။",
+    "Sir. I am U Ba Soe. I manage this building, twenty-two years now.",
+    ""
+   ],
+   [
+    "basoe",
+    "သနားပါတယ်။ မသန်းသန်း လာခေါက်လို့ သွားကြည့်တော့ တံခါးက ပိတ်ထားပေမဲ့ သော့မခတ်ထားဘူး။ တွေ့တာနဲ့ ရဲကို ချက်ချင်းခေါ်လိုက်တယ်။",
+    "Poor boy. When Ma Than Than knocked, his door was closed but not locked. I saw him and I called the police at once.",
+    ""
+   ],
+   [
+    "detective",
+    "ကျေးဇူးပါ။ အနားမှာပဲ နေပါ။ အပေါ်ထပ်ကို အရင်ကြည့်မယ်။",
+    "Thank you. Please stay close. We will look upstairs first.",
+    ""
+   ],
+   [
+    "basoe",
+    "လေးထပ်၊ 4B ပါ။ လှေကားက ညာဘက်မှာပါ။",
+    "Fourth floor, 4B. The stairs are on the right.",
+    ""
+   ]
+  ],
+  "apt_intro": [
+   [
+    "police",
+    "အလောင်းကို အဝတ်အုပ်ထားပါတယ် ဆရာ။ ဆရာဝန် လာသွားပြီ။",
+    "We have covered him, sir. The doctor has been and gone.",
+    ""
+   ],
+   [
+    "detective",
+    "ကိုအောင်ကျော်... သင့်ပစ္စည်းတွေကို ဂရုစိုက်ကိုင်ပါ့မယ်။",
+    "Ko Aung Kyaw. We will be careful with your things.",
+    ""
+   ],
+   [
+    "detective",
+    "စားပွဲ၊ ကြမ်းပြင်၊ အံဆွဲ၊ ထမင်းစားပွဲ။ ပြီးရင် ပြတင်းနဲ့ တံခါး။",
+    "Desk, floor, drawer, table. Then the window and the door.",
+    ""
+   ]
+  ],
+  "office_intro": [
+   [
+    "police",
+    "အစီရင်ခံစာ စားပွဲပေါ်မှာ ရှိပါတယ် ဆရာ။ သင်ပုန်းလည်း ရှင်းထားပြီ။",
+    "Your report is on the desk, sir, and I have cleared the board.",
+    ""
+   ],
+   [
+    "detective",
+    "ကောင်းတယ်။ အချိန်တွေ သိပြီဆိုရင် ဒီမှာ စီကြမယ်။",
+    "Good. Once we know the times, we put them in order here.",
+    ""
+   ]
+  ],
+  "desk_again": [
+   [
+    "detective",
+    "စာကို ယူပြီးပြီ။ ကျန်တာ ငွေတောင်းလွှာနဲ့ ခဲတံတွေပဲ။",
+    "I have the letter. The rest is bills and pencils.",
+    ""
+   ]
+  ],
+  "desk_letter": [
+   [
+    "detective",
+    "ဖွင့်ထားတဲ့ မှတ်စုအောက်မှာ စာတစ်စောင်။ 'ကျွန်တော့်သူငယ်ချင်းဟောင်း...' မပို့ရသေးဘူး။",
+    "A letter under the open notebook. 'My old friend...' It was never sent.",
+    ""
+   ],
+   [
+    "detective",
+    "ပျောက်နေတဲ့ငွေ၊ ဆိုင်စာရင်း၊ မူရင်းစာအုပ်။ ဒီကိစ္စနဲ့ တစ်ယောက်ယောက်ကို တွေ့ဖို့ စီစဉ်ထားတာ။",
+    "Missing money, shop books, an original ledger. He meant to meet someone about it.",
+    ""
+   ]
+  ],
+  "floor_watch": [
+   [
+    "detective",
+    "သူ့လက်ပတ်နာရီ။ တစ်ခုခုနဲ့ ရိုက်မိပြီး ဖန်ကွဲသွားတယ်။ ၉:၂၅ မှာ ရပ်နေတယ်။",
+    "His wristwatch. The glass broke when it hit something, and it stopped at 9:25.",
+    ""
+   ],
+   [
+    "police",
+    "ဒါဆို အဲဒီအချိန်မှာ လဲတာပေါ့။",
+    "So that is when he fell?",
+    ""
+   ],
+   [
+    "detective",
+    "နာရီကတော့ အဲဒီလို ပြောတယ်။ နာရီ မှားနိုင်တယ်။ တခြားအချက်နဲ့ ကိုက်မကိုက် ကြည့်ရမယ်။",
+    "That is what the watch says. A watch can be wrong. We will see if anything agrees with it.",
+    ""
+   ]
+  ],
+  "drawer_again": [
+   [
+    "detective",
+    "အပေါ်အံဆွဲထဲမှာ ဘာမှ မရှိတော့ဘူး။",
+    "Nothing else in the top drawer.",
+    ""
+   ]
+  ],
+  "drawer_key": [
+   [
+    "detective",
+    "စက္ကူတံဆိပ်နဲ့ သော့ - '4B အပို - ရုံးခန်း'။",
+    "A key with a paper tag: '4B SPARE - OFFICE'.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒီတံခါးရဲ့ အပိုသော့က အောက်မှာ ချိတ်ထားရမှာ။ ဘာလို့ ဒီထဲ ရောက်နေတာလဲ။",
+    "A spare for this door should be hanging downstairs. Why is it in here?",
+    ""
+   ]
+  ],
+  "table_photo": [
+   [
+    "detective",
+    "ရေနွေးအိုးဘေးမှာ ဓာတ်ပုံတစ်ပုံ။ ဆိုင်ရှေ့က လူငယ်နှစ်ယောက်၊ ပခုံးဖက်ထားကြတယ်။",
+    "A photograph beside the teapot. Two young men in front of a shop, one arm around the other.",
+    ""
+   ],
+   [
+    "detective",
+    "တစ်ယောက်က အောင်ကျော်။ ကျန်တစ်ယောက်က ဘယ်သူလဲ။ ဖုန်မတက်ဘူး၊ မကြာခင်က ထုတ်ကြည့်ထားတာ။",
+    "One is Aung Kyaw. Who is the other? He took this out recently; there is no dust on it.",
+    ""
+   ]
+  ],
+  "window": [
+   [
+    "detective",
+    "တံခါးရွက်ဖွင့်ထားပြီး သံတိုင်တွေ ခိုင်တယ်။ တစ်ချောင်းမှ မကွေးဘူး။ ဘောင်မှာ မိုးရေပဲရှိတယ်၊ ရွှံ့မရှိဘူး။",
+    "Shutters open, iron bars set in the frame. None bent. Rain on the sill, no mud.",
+    ""
+   ]
+  ],
+  "door": [
+   [
+    "detective",
+    "သော့ခလောက်နဲ့ ဘောင် သန့်တယ်။ အတင်းဖွင့်ရာ၊ ခြစ်ရာ မရှိဘူး။",
+    "The lock and the frame are clean. Nothing forced, nothing scratched.",
+    ""
+   ]
+  ],
+  "bin_again": [
+   [
+    "detective",
+    "တစ်ရှူးအစိုပဲ ကျန်တယ်။",
+    "Only wet tissue left.",
+    ""
+   ]
+  ],
+  "bin_receipt": [
+   [
+    "detective",
+    "လုံးချေထားတဲ့ ဘောက်ချာ။ ရွှေရင်၊ ဒီည ၈:၅၀၊ လက်ဖက်ရည် နှစ်ခွက်။",
+    "A tea-shop receipt, crushed into a ball. Shwe Yin, 8:50 tonight. Two milk teas.",
+    ""
+   ],
+   [
+    "detective",
+    "တစ်ယောက်ယောက်နဲ့ ထိုင်ပြီးမှ အိမ်ပြန်တာ။ ဘယ်သူလဲ။",
+    "He sat with someone, then came home. Who?",
+    ""
+   ]
+  ],
+  "deep_again": [
+   [
+    "detective",
+    "အောက်အံဆွဲ ဗလာဖြစ်သွားပြီ။",
+    "The bottom drawer is empty now.",
+    ""
+   ]
+  ],
+  "deep_torn": [
+   [
+    "detective",
+    "အောက်အံဆွဲ နောက်ဘက်မှာ ညပ်နေတဲ့ စာရွက်တစ်ဝက်။",
+    "Behind the lower drawer, caught at the back - half a page, torn.",
+    ""
+   ],
+   [
+    "detective",
+    "'၉:၁၅ - မူရင်းစာရင်းစာအုပ် ယူခဲ့။ တစ်ယောက်တည်းလာ'။ သူ့လက်ရေး၊ ပို့ဖို့ ရေးကြည့်ထားတဲ့ မူကြမ်း။ တွေ့ဆုံမှုကို သူ စီစဉ်တာ။",
+    "'9:15 - Bring the original ledger. Come alone.' His handwriting, a draft of a message. He arranged it.",
+    ""
+   ]
+  ],
+  "p_ch1": [
+   [
+    "police",
+    "စားပွဲ၊ ဘေးကကြမ်းပြင်၊ အံဆွဲ၊ ထမင်းစားပွဲ - ပြတင်းနဲ့ တံခါးကိုလည်း မှတ်ပါ။",
+    "Desk, the floor beside it, the drawer, the table - and note the window and door.",
+    ""
+   ]
+  ],
+  "p_ch2": [
+   [
+    "police",
+    "ဒေါ်သန်းသန်း၊ ကိုမင်းထက်၊ ဦးဘစိုး။ တွေ့တာတွေ ဆွဲပြီး ပြကြည့်ပါ။ ကင်မရာရှိရင် မော်နီတာကို စစ်ပါ။",
+    "Daw Than Than, Ko Min Htet and U Ba Soe. Show them what we found; drag it onto them. And if the manager says there is a camera, check the monitor.",
+    ""
+   ]
+  ],
+  "p_ch3": [
+   [
+    "police",
+    "အပေါ်က အမှိုက်ပုံးနဲ့ အောက်အံဆွဲ၊ စခန်းက အစီရင်ခံစာ၊ ပြီးရင် သင်ပုန်း။",
+    "The bin and the lower drawers upstairs, the report on your desk at the station, then the board there.",
+    ""
+   ]
+  ],
+  "p_ch4": [
+   [
+    "police",
+    "ဇော်လင်း စခန်းမှာ စောင့်နေတယ်။ သက်သေတစ်ခုချင်း ပြပြီးမှ မေးပါ။",
+    "Zaw Lin is waiting at the station. Make him face the evidence one piece at a time, then ask.",
+    ""
+   ]
+  ],
+  "p_ch5": [
+   [
+    "police",
+    "သင်ပုန်း အဆင်သင့်ပါ ဆရာ။",
+    "The board is ready when you are, sir.",
+    ""
+   ]
+  ],
+  "p_drop_ev_letter": [
+   [
+    "police",
+    "ဒေါသထက် ဝမ်းနည်းနေပုံပါ ဆရာ။",
+    "He sounds more hurt than angry, sir.",
+    ""
+   ]
+  ],
+  "p_drop_ev_watch": [
+   [
+    "police",
+    "၉:၂၅ မှာ ရပ်တယ်။ ယုံဖို့ နောက်ထပ်အထောက်အထား လိုတယ်။",
+    "Stopped at 9:25. We need a second source before we believe it.",
+    ""
+   ]
+  ],
+  "p_drop_ev_key": [
+   [
+    "police",
+    "ရုံးခန်းကနေ ဘယ်လိုထွက်လာလဲ မန်နေဂျာ ရှင်းရမယ်။",
+    "The manager should explain how that left his office.",
+    ""
+   ]
+  ],
+  "p_drop_ev_photo": [
+   [
+    "police",
+    "သူ့သူငယ်ချင်းက ကျန်တစ်ယောက်ကို သိနိုင်တယ်။",
+    "His friend may know the other man.",
+    ""
+   ]
+  ],
+  "p_drop_ev_cctv": [
+   [
+    "police",
+    "ကင်မရာအရ ၉:၁၂။",
+    "9:12 by the camera. Three minutes early for a 9:15 meeting, if there was one.",
+    ""
+   ]
+  ],
+  "p_drop_ev_medical": [
+   [
+    "police",
+    "၉:၂၀ နဲ့ ၉:၄၀ ကြား။ နာရီအချိန်က အထဲမှာ ကျတယ်။",
+    "Between 9:20 and 9:40. The watch sits inside that.",
+    ""
+   ]
+  ],
+  "p_drop_ev_receipt": [
+   [
+    "police",
+    "နှစ်ခွက်။ ဆိုင်မှာ တစ်ယောက်တည်း မဟုတ်ဘူး။",
+    "Two cups. He was not alone at the tea shop.",
+    ""
+   ]
+  ],
+  "p_drop_ev_torn": [
+   [
+    "police",
+    "'တစ်ယောက်တည်းလာ'... ရောက်လာသူက အဲဒီအတိုင်း လုပ်ခဲ့တယ်။",
+    "'Come alone.' Whoever he wrote to did exactly that.",
+    ""
+   ]
+  ],
+  "t_hear": [
+   [
+    "than",
+    "ယောက်ျားနှစ်ယောက် အော်ကြတာ။ အစက တိုးတိုးပြောနေပြီး နောက်မှ ကျယ်လာတယ်။",
+    "Two men, shouting. Not at first - first low voices, then loud.",
+    ""
+   ],
+   [
+    "than",
+    "ပိုက်ဆံ၊ ပိုက်ဆံ။ ပြီးတော့ 'စာအုပ်'။ 'စာအုပ်ပေး' တဲ့။ ဘယ်သူ့အသံလဲ မခွဲနိုင်ဘူး။",
+    "Money, money. And 'the book'. 'Give me the book.' I could not tell which voice said it.",
+    ""
+   ]
+  ],
+  "t_when": [
+   [
+    "than",
+    "ကိုးနာရီသတင်း ပြီးသွားပြီ။ ပန်းကန်ဆေးနေတုန်း။ ကိုးနာရီနှစ်ဆယ်လောက် ဖြစ်မယ်။",
+    "The nine o'clock news had finished. I was washing the plates. Perhaps twenty past nine.",
+    ""
+   ],
+   [
+    "than",
+    "ငါးမိနစ်လောက်နေတော့ လေးလေးကြီး ပြုတ်ကျသံ။ ပန်းကန်ခွက်တွေ တုန်သွားတယ်။ ပြီးတော့ တိတ်သွားတယ်။",
+    "Five minutes after, something heavy fell. My cups shook. Then nothing. No more voices.",
+    ""
+   ],
+   [
+    "detective",
+    "တံခါး သွားခေါက်ခဲ့လား။",
+    "Did you knock?",
+    ""
+   ],
+   [
+    "than",
+    "အဲဒီတုန်းက မခေါက်ဘူး။ ယောက်ျားတွေ ငွေကိစ္စ၊ ငါနဲ့မဆိုင်ဘူးလို့ ထင်ခဲ့တာ။ ဒါကို ကျွန်မ တစ်သက် နောင်တရနေမှာပါ။",
+    "Not then. I thought, men and money, it is not my business. I will carry that.",
+    ""
+   ]
+  ],
+  "t_when_locked": [
+   [
+    "than",
+    "ဘာကိုလဲ ကွယ်။ ကျွန်မ ဘာကြားသလဲ အရင်မေးပါဦး။",
+    "When what, son? Ask me first what reached my ears.",
+    ""
+   ]
+  ],
+  "t_see": [
+   [
+    "than",
+    "တံခါးနည်းနည်း ဖွင့်ကြည့်တော့ လူတစ်ယောက် လှေကားက အမြန်ဆင်းနေတယ်။ အနက်ရောင်အင်္ကျီနဲ့။",
+    "I opened my door a little. A man was going down the stairs, fast. Dark jacket.",
+    ""
+   ],
+   [
+    "than",
+    "ဘေးမှာ စာအုပ်လို ပြားပြားတစ်ခု ကပ်ကိုင်ထားတယ်။ မျက်နှာ မမြင်လိုက်ဘူး။ မမြင်တဲ့လူနာမည် မပြောဘူး။",
+    "He held something flat against his side, like a book. I did not see his face. I will not say a name I did not see.",
+    ""
+   ],
+   [
+    "detective",
+    "အဲဒါ မှန်ပါတယ် ဒေါ်သန်းသန်း။",
+    "That is the right thing, Daw Than Than.",
+    ""
+   ]
+  ],
+  "t_see_locked": [
+   [
+    "than",
+    "မြင်တာလား။ ဘာကို ဘယ်အချိန် ကြားလဲ အရင် စဉ်းစားပါရစေ။",
+    "See? Let me think about what I heard, and when, first.",
+    ""
+   ]
+  ],
+  "t_visit": [
+   [
+    "than",
+    "လာခဲပါတယ်။ အေးဆေးတဲ့ကလေး။ ဆန်ချေးရင်တောင် အကုန်ပြန်ဆပ်တယ်။",
+    "Hardly anyone. A quiet boy. He paid me back every cup of rice he borrowed.",
+    ""
+   ],
+   [
+    "than",
+    "ဆိုင်ဖွင့်ထားတုန်းက သပ်သပ်ရပ်ရပ်လူ တစ်ယောက် လာပြီး ရယ်ကြမောကြတယ်။ ဒီနှစ်တော့ မတွေ့ဘူး။",
+    "When he had the shop, one well-dressed man used to come and they laughed. Not this year.",
+    ""
+   ]
+  ],
+  "t_intro": [
+   [
+    "than",
+    "ကျွန်မ သန်းသန်းပါ၊ 4C ကပါ။ နံရံချင်း ကပ်နေတာ။",
+    "I am Than Than, from 4C. Our walls touch.",
+    ""
+   ],
+   [
+    "than",
+    "ဒီည သူတို့ ရန်ဖြစ်တာ ကြားတယ်။ ဒါပေမဲ့ နံရံခြားထားတော့ ဘယ်သူလဲ မပြောနိုင်ဘူး။",
+    "I heard them quarrel tonight. But through a wall... I could not say who it was.",
+    ""
+   ],
+   [
+    "detective",
+    "သေချာတာကိုပဲ ပြောပြပါ။",
+    "Tell me only what you are sure of.",
+    ""
+   ]
+  ],
+  "t_photo": [
+   [
+    "than",
+    "ဟုတ်တယ်၊ ဒါ သူပဲ။ ကျန်တစ်ယောက်က အရင်က လာပြီး ရယ်မောနေတဲ့သူ။ နာမည်တော့ မသိဘူး။",
+    "Aye, that is the boy. And the other is the one who used to come and laugh with him. His name I never knew.",
+    ""
+   ]
+  ],
+  "t_cctv": [
+   [
+    "than",
+    "အင်္ကျီက... လှေကားပေါ်ကလူနဲ့ တူနိုင်တယ်။ တူ 'နိုင်' တယ်။ မျက်နှာကိုတော့ မကျိန်ရဲဘူး။",
+    "The jacket... it could be the one on the stairs. Could be. I will not swear to a face.",
+    ""
+   ]
+  ],
+  "no_than": [
+   [
+    "than",
+    "အဲဒါတော့ မသိဘူး ကွယ်။ နံရံကနေ ကြားရတာပဲ သိတာ။",
+    "I don't know about that thing, son. I only know what came through my wall.",
+    ""
+   ]
+  ],
+  "m_rel": [
+   [
+    "minhtet",
+    "၁၂ နှစ်ပါ။ ညကျောင်းမှာ သိခဲ့တာ။ သူ့မှတ်စုတွေ ငှားပြီး ပြန်မတောင်းဘူး။",
+    "Twelve years. We met at night classes. He lent me his notes and never asked for them back.",
+    ""
+   ],
+   [
+    "minhtet",
+    "သူက ရိုးသားတယ်။ တစ်ခါတလေ ကိုယ့်အတွက် မကောင်းလောက်အောင် ရိုးသားတယ်။",
+    "He was the honest one. Sometimes too honest for his own good.",
+    ""
+   ]
+  ],
+  "m_money": [
+   [
+    "minhtet",
+    "ဆိုင်ကိစ္စပါ။ အစုစပ်ဖက်နဲ့ ဖုန်းဆက်စပ်ပစ္စည်း ရောင်းတာ။ စာရင်းက အဖက်ကိုင်တယ်။",
+    "The shop. He and a partner sold phone accessories. The partner did the accounts.",
+    ""
+   ],
+   [
+    "minhtet",
+    "ဒီနှစ် ငွေစာရင်း မကိုက်တော့ဘူး။ အောင်ကျော်မှာ မိတ္တူရှိပေမဲ့ မူရင်းစာအုပ်က အဖက်ဆီမှာ။",
+    "This year the money did not add up. Aung Kyaw kept a copy, but the original ledger stayed with the partner.",
+    ""
+   ]
+  ],
+  "m_argue_true": [
+   [
+    "minhtet",
+    "ဟုတ်ပါတယ်။ လက်ဖက်ရည်ဆိုင်မှာ။ ပြောပြီးပါပြီ - ကျွန်တော် ထထွက်သွားခဲ့တာ။ သူ ခေါ်နေတဲ့အသံ အမြဲကြားနေမိမယ်။",
+    "Yes. At the tea shop. I told you - I walked out. I will never stop hearing him call after me.",
+    ""
+   ]
+  ],
+  "m_argue_dodge": [
+   [
+    "minhtet",
+    "စကားများတာလား။ သူငယ်ချင်းဆိုတာ သဘောကွဲတတ်ပါတယ်။ အရေးမကြီးပါဘူး။",
+    "Argue? Friends disagree. It was nothing important.",
+    ""
+   ],
+   [
+    "detective",
+    "အဲဒါပြောတော့ မျက်နှာလွှဲသွားတယ်နော်။",
+    "You looked away when you said that.",
+    ""
+   ],
+   [
+    "minhtet",
+    "...မပြောချင်ဘူး။",
+    "...I don't want to talk about it.",
+    ""
+   ]
+  ],
+  "m_who_again": [
+   [
+    "minhtet",
+    "ကိုဇော်လင်း။ သူ့အဖက်။ စာရင်းကိုင်တဲ့သူ။",
+    "Ko Zaw Lin. His partner. The one with the books.",
+    ""
+   ]
+  ],
+  "m_show_me": [
+   [
+    "minhtet",
+    "ဘယ်ဓာတ်ပုံလဲ။ ပြပါဦး။",
+    "What photograph? Show it to me.",
+    ""
+   ],
+   [
+    "detective",
+    "(ဓာတ်ပုံကို သူ့အပေါ် ဆွဲချပြရမယ်။)",
+    "(I should drag the photograph from my evidence onto him.)",
+    ""
+   ]
+  ],
+  "m_photo_locked": [
+   [
+    "minhtet",
+    "မပြရသေးတဲ့ ဓာတ်ပုံကို မေးနေတာလား။",
+    "You are asking about a photograph you haven't shown me.",
+    ""
+   ]
+  ],
+  "m_zl": [
+   [
+    "minhtet",
+    "ပါးနပ်တယ်၊ စကားချောတယ်။ ကျွန်တော်တို့ထက် ကြီးတယ်။ အရင်းအများစု သူထည့်တာ၊ အဲဒါကို အမြဲ သတိပေးတယ်။",
+    "Clever, smooth. Older than us. He put in most of the capital, and he never let anyone forget it.",
+    ""
+   ],
+   [
+    "minhtet",
+    "စာရင်းမှားနေမှန်း သိတာတောင် အောင်ကျော်က သူ့ကို အစ်ကိုလို့ ခေါ်တုန်းပဲ။",
+    "Aung Kyaw called him elder brother. Even after the numbers went wrong.",
+    ""
+   ]
+  ],
+  "m_intro": [
+   [
+    "minhtet",
+    "ကြားကြားချင်း လာခဲ့တာ။ တကယ်လား။",
+    "I came as soon as I heard. Is it true?",
+    ""
+   ],
+   [
+    "detective",
+    "စိတ်မကောင်းပါဘူး။ သူနဲ့ ရင်းနှီးလား။",
+    "I'm sorry. You knew him well?",
+    ""
+   ],
+   [
+    "minhtet",
+    "သူငယ်ချင်းပါ။ စာရင်းကိစ္စ သိတယ်။ အဲဒါနဲ့ တစ်ယောက်ယောက်နဲ့ ပြဿနာရှိနေတယ်။",
+    "I was his friend. I know about the accounts. He had trouble with someone over them.",
+    ""
+   ]
+  ],
+  "m_photo": [
+   [
+    "minhtet",
+    "ဒါ သူတို့ ဆိုင်ဖွင့်တဲ့နေ့။ ကျွန်တော် ရိုက်ပေးတာ။",
+    "That's their opening day. I took it.",
+    ""
+   ],
+   [
+    "minhtet",
+    "ဘေးကလူက ကိုဇော်လင်း။ အဖက်ပါ။ စာရင်းကိုင်တယ် - မူရင်းစာအုပ် သူ့ဆီမှာ။",
+    "The man with him is Ko Zaw Lin. His partner. He keeps the books - the original ledger.",
+    ""
+   ]
+  ],
+  "m_receipt": [
+   [
+    "minhtet",
+    "ရွှေရင်... ရှစ်နာရီငါးဆယ်။",
+    "Shwe Yin... eight fifty.",
+    ""
+   ],
+   [
+    "minhtet",
+    "ကျွန်တော်ပါ။ ရန်ဖြစ်ခဲ့လို့ မပြောခဲ့တာ။ အဲဒီဆိုင်မှာ ကျွန်တော့်ငွေလည်း ပါတယ်။",
+    "That was me. I did not tell you because we fought. I have money in that shop too.",
+    ""
+   ],
+   [
+    "minhtet",
+    "အေးအေးဆေးဆေး ရှင်းပါ၊ ရဲမတိုင်ပါနဲ့လို့ ပြောတယ်။ ဇော်လင်းကိုလည်း တစ်ယောက်တည်း မတွေ့ပါနဲ့လို့။ အစ်ကိုနဲ့ စကားပြောတာ ဘာဖြစ်လဲတဲ့။ ကျွန်တော် လက်ဖက်ရည်ဖိုး ချပြီး ထွက်သွားခဲ့တယ်။",
+    "I told him: settle it quietly, no police. And don't meet Zaw Lin alone. He said a man can talk to his own brother. I threw my money for the tea on the table and left.",
+    ""
+   ],
+   [
+    "detective",
+    "ခင်ဗျား သတိပေးခဲ့တာပဲ။ ထိခိုက်စေတဲ့လက်က ခင်ဗျားလက် မဟုတ်ဘူး။",
+    "You warned him. The hand that hurt him was not yours.",
+    ""
+   ]
+  ],
+  "m_letter": [
+   [
+    "minhtet",
+    "သူ့လက်ရေးပါ။ 'ညီအစ်ကိုလို'... သူ အဲဒီလိုပဲ ပြောတတ်တယ်။",
+    "His writing. 'Like brothers.' That is exactly how he talked.",
+    ""
+   ]
+  ],
+  "m_torn": [
+   [
+    "minhtet",
+    "တစ်ယောက်တည်းလာ... တစ်ယောက်တည်း မနေပါနဲ့လို့ ကျွန်တော် ပြောခဲ့တယ်။ ပြောခဲ့တယ်။",
+    "Come alone... I told him not to be alone. I told him.",
+    ""
+   ]
+  ],
+  "no_minhtet": [
+   [
+    "minhtet",
+    "အဲဒါ ကျွန်တော် ဘာမှ မသိဘူး။ စိတ်မကောင်းပါဘူး။",
+    "That doesn't mean anything to me. Sorry.",
+    ""
+   ]
+  ],
+  "b_key": [
+   [
+    "basoe",
+    "ကျွန်တော်တစ်ယောက်ပဲ။ အပိုသော့အားလုံး အခန်းနံပါတ်တပ်ပြီး ရုံးခန်းမှာ ချိတ်ထားတယ်။ ကျွန်တော့်တာဝန်ပါ။",
+    "Only me. All spares hang in my office, tagged by flat. That is my responsibility.",
+    ""
+   ],
+   [
+    "detective",
+    "4B သော့ကော။",
+    "And the one for 4B?",
+    ""
+   ],
+   [
+    "basoe",
+    "ရှိ... ရှိရမှာပါ။ ဒီည မကြည့်မိသေးဘူး။",
+    "It... should be there. I have not looked tonight.",
+    ""
+   ]
+  ],
+  "b_key_back": [
+   [
+    "basoe",
+    "ညနေ ခြောက်နာရီပါ။ 'ဦးလေး၊ ကျွန်တော့်တံခါး ကျွန်တော်ပဲ ဖွင့်မယ်' တဲ့။ မပြုံးဘူး။",
+    "Six o'clock. 'Nobody opens my door but me, U Lay,' he said. He was not smiling.",
+    ""
+   ]
+  ],
+  "b_cctv": [
+   [
+    "basoe",
+    "အလုပ်လုပ်တာ တစ်လုံးပဲ၊ အဝင်ဝမှာ။ ကျွန်တော့်စားပွဲက မော်နီတာမှာ မှတ်တမ်းတင်တယ်။",
+    "One camera that works, at the entrance. It records to the monitor on my desk.",
+    ""
+   ],
+   [
+    "basoe",
+    "အပေါ်ထပ်ကဟာက ပြရုံပဲ။ ဝိုင်ယာ မနှစ်ကတည်းက ပြတ်နေတယ်။",
+    "The one upstairs is for show. The wire broke last year.",
+    ""
+   ]
+  ],
+  "b_visit_true": [
+   [
+    "basoe",
+    "လာပါတယ်။ ကိုဇော်လင်း။ သူ တက်သွားတာ ကျွန်တော် ကြည့်နေခဲ့တယ်။",
+    "Yes. Ko Zaw Lin. God forgive me, I watched him go up.",
+    ""
+   ]
+  ],
+  "b_visit_no": [
+   [
+    "basoe",
+    "ထူးခြားတဲ့သူ မရှိဘူး။ စားပွဲမှာ ထိုင်နေတာ။ ဧည့်စာရင်း ကြည့်ပါ - ခုနစ်နာရီနောက် နာမည်တစ်ခုမှ မရှိဘူး။",
+    "No one unusual. I was at my desk. Look at the visitor book - not one name after seven.",
+    ""
+   ]
+  ],
+  "b_hide": [
+   [
+    "detective",
+    "၉:၁၂ မှာ ကိုဇော်လင်း ခင်ဗျားစားပွဲရှေ့က ဖြတ်သွားတယ်။ ဧည့်စာရင်းက ဗလာ။ ဘာလို့လဲ။",
+    "Ko Zaw Lin walked past your desk at 9:12. Your visitor book is empty. Why?",
+    ""
+   ],
+   [
+    "basoe",
+    "...ရက်သတ္တပတ်အနည်းငယ်က ငွေတစ်သိန်း ပေးတယ်။ 'ကျွန်တော့်ကို စာရင်းမသွင်းနဲ့ ဦးလေး၊ သူငယ်ချင်းချင်း ကိစ္စပါ' တဲ့။",
+    "...Some weeks ago he gave me one hundred thousand. 'Don't write me down, U Lay. Business between friends.'",
+    ""
+   ],
+   [
+    "basoe",
+    "အရင်ကတည်းက သိတယ်။ ဆိုင် အတူဖွင့်ခဲ့ကြတာ။ စာကြောင်းတစ်ကြောင်း ချန်တာ ဘာဖြစ်မှာလဲလို့ ထင်ခဲ့တယ်။",
+    "I knew him from the old days. They opened that shop together. I thought, what harm is a blank line?",
+    ""
+   ]
+  ],
+  "b_hide_locked": [
+   [
+    "basoe",
+    "ဖုံးတယ်? ဘယ်ဧည့်သည်လဲ ဆရာ။ ဧည့်သည်ကို ပြပါ။",
+    "Hide? What visitor, sir? Show me a visitor.",
+    ""
+   ],
+   [
+    "detective",
+    "(တစ်ယောက်ယောက် ဝင်လာကြောင်း သက်သေ လိုတယ်။)",
+    "(I need proof that someone came in.)",
+    ""
+   ]
+  ],
+  "b_gap": [
+   [
+    "basoe",
+    "သူ ဆင်းလာတာ မြင်ပါတယ်။ အမြန်ပဲ၊ စာအုပ်တစ်အုပ် ညှပ်ထားတယ်။ ကျွန်တော့်ကို မကြည့်ဘူး။",
+    "I saw him come down. Fast, with a book under his arm. He did not look at me.",
+    ""
+   ],
+   [
+    "basoe",
+    "မသန်းသန်း လာခေါက်လို့ ကောင်လေးကို တွေ့တော့... အိတ်ထဲက ပိုက်ဆံကို သတိရတယ်။ ဖျက်လိုက်တယ်။ နေစရာနဲ့ အလုပ် မဆုံးချင်လို့ပါ။",
+    "When Ma Than Than knocked and I saw the boy... I thought of the money in my pocket. I erased it. I did not want to lose my room and my work.",
+    ""
+   ],
+   [
+    "detective",
+    "အဲဒါကို စာနဲ့ ထပ်ပြောရမယ်။",
+    "You will tell that again, on paper.",
+    ""
+   ]
+  ],
+  "b_first": [
+   [
+    "basoe",
+    "ထူးခြားတဲ့ ဧည့်သည် မတွေ့မိပါဘူး ဆရာ။ တစ်ယောက်မှ။",
+    "I noticed no unusual visitors, sir. None at all.",
+    ""
+   ],
+   [
+    "basoe",
+    "အပိုသော့တွေက ကျွန်တော့်တာဝန်ပါ။ အလေးအနက် ထားပါတယ်။",
+    "And the spare keys are my responsibility. I take it seriously.",
+    ""
+   ]
+  ],
+  "b_show_key": [
+   [
+    "detective",
+    "ဒါ သူ့အံဆွဲထဲမှာ တွေ့တာ။ ခင်ဗျားရဲ့ တံဆိပ်။",
+    "This was in his drawer. Your tag.",
+    ""
+   ],
+   [
+    "basoe",
+    "အော်... ဟုတ်ပါတယ်။ ညနေခြောက်နာရီ လာယူသွားတယ်။ 'ကျွန်တော့်တံခါး ကျွန်တော်ပဲ ဖွင့်မယ်' တဲ့။",
+    "Ah. Yes. He came for it at six this evening. 'Nobody opens my door but me,' he said.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒါဆို ဒီည ဧည့်သည်ကို သူကိုယ်တိုင် ဖွင့်ပေးတာပေါ့။",
+    "So tonight he let his visitor in with his own hand.",
+    ""
+   ]
+  ],
+  "b_cctv_again": [
+   [
+    "basoe",
+    "ပြောပြီးပါပြီ။ လက်မှတ်ထိုးပါ့မယ်။",
+    "I have told you. I will sign it.",
+    ""
+   ]
+  ],
+  "b_show_cctv": [
+   [
+    "basoe",
+    "...တွေ့သွားပြီပေါ့။",
+    "...You have seen it, then.",
+    ""
+   ],
+   [
+    "basoe",
+    "ရက်သတ္တပတ်အနည်းငယ်က ဧည့်စာရင်း မသွင်းဖို့ တစ်သိန်း ပေးခဲ့တယ်။ 'သူငယ်ချင်းဟောင်းချင်း ကိစ္စ' တဲ့။ ဒါပဲလို့ ထင်ခဲ့တယ်။",
+    "He paid me, weeks ago, one hundred thousand, to leave him out of the visitor book. 'Business between old friends.' I thought that was all it was.",
+    ""
+   ]
+  ],
+  "no_basoe": [
+   [
+    "basoe",
+    "အဲဒါနဲ့ ပတ်သက်ပြီး ဘာမှ မပြောတတ်ပါဘူး ဆရာ။",
+    "I can't tell you anything about that, sir.",
+    ""
+   ]
+  ],
+  "mon_again": [
+   [
+    "detective",
+    "၉:၁၂ ဝင်။ ၉:၃၁ ပြီးရင် ၉:၄၉ ကို ခုန်သွားတယ်။",
+    "9:12 in. After 9:31 the picture jumps to 9:49.",
+    ""
+   ]
+  ],
+  "mon_locked": [
+   [
+    "detective",
+    "မှိန်မှိန်ပုံ လေးကွက်။ မကိုင်ခင် ဘာမှတ်တမ်းတင်လဲ မန်နေဂျာကို မေးရမယ်။",
+    "Four dim pictures. I should ask the manager what this records before I touch it.",
+    ""
+   ]
+  ],
+  "mon_noname": [
+   [
+    "detective",
+    "၉:၁၂ မှာ လူတစ်ယောက် ဝင်လာတယ်။ မျက်နှာရှိပေမဲ့ နာမည်မရှိဘူး။ ဓာတ်ပုံဟောင်းထဲကလူကို သိသူ ရှာရမယ်။",
+    "A man comes in at 9:12. A face, but no name. Someone who knew Aung Kyaw may know the man in that old photograph.",
+    ""
+   ]
+  ],
+  "mon_found": [
+   [
+    "detective",
+    "ခုနစ်နာရီ... ရှစ်နာရီ... ဟော။ ၉:၁၂။ အနက်ရောင်အင်္ကျီ၊ မိုးထဲက ဝင်လာတယ်။",
+    "Seven o'clock... eight... There. 9:12. Dark jacket, coming in out of the rain.",
+    ""
+   ],
+   [
+    "police",
+    "ဓာတ်ပုံထဲကလူပါ။ ကိုဇော်လင်း။",
+    "That's the man in the photograph. Ko Zaw Lin.",
+    ""
+   ],
+   [
+    "detective",
+    "ပြီးတော့ ၉:၃၁ ကနေ ၉:၄၉ ကို ခုန်သွားတယ်။ ၁၈ မိနစ်စာ ဖယ်ထားတယ်။",
+    "And the picture jumps from 9:31 to 9:49. Someone removed eighteen minutes.",
+    ""
+   ]
+  ],
+  "med_again": [
+   [
+    "detective",
+    "၉:၂၀ မှ ၉:၄၀။ တွန်းတယ်၊ လဲတယ်၊ ကူညီနိုင်တဲ့ အချိန် ရှိခဲ့တယ်။",
+    "9:20 to 9:40. A push, a fall, and time in which help could have come.",
+    ""
+   ]
+  ],
+  "med_read": [
+   [
+    "detective",
+    "ဒေါက်တာနှင်းဝေ - တွန်းခံရပြီး မာကျောတဲ့အနားနဲ့ ရိုက်မိလို့ ခေါင်းဒဏ်ရာ။",
+    "Dr. Hnin Wai: an injury to the head, from a fall against a hard edge after being pushed.",
+    ""
+   ],
+   [
+    "detective",
+    "သေချိန် ၉:၂၀ မှ ၉:၄၀ ကြား။ မှတ်ချက် - အမြန်ကူညီရင် ပြောင်းလဲနိုင်တယ်။",
+    "Death between 9:20 and 9:40. And a note: quick help might have changed it.",
+    ""
+   ],
+   [
+    "police",
+    "တွန်းခံရပြီးမှ... ဒါဆို ရိုးရိုးလဲတာ မဟုတ်ဘူး။",
+    "After being pushed. Then it was not a simple fall.",
+    ""
+   ]
+  ],
+  "ch3_end": [
+   [
+    "detective",
+    "၈:၅၀ သူငယ်ချင်းနဲ့ လက်ဖက်ရည်။ ၉:၁၂ ဇော်လင်း ဝင်လာ။ ၉:၁၅ တွေ့။ ၉:၂၀ အသံကျယ်။ ၉:၂၅ လဲကျ။ အားလုံး ကိုက်တယ်။",
+    "8:50 tea with a friend. 9:12 Zaw Lin comes in. 9:15 they meet. 9:20 voices. 9:25 the fall. Everything agrees.",
+    ""
+   ],
+   [
+    "detective",
+    "ကိုဇော်လင်းကို ခေါ်ခဲ့ပါ။",
+    "Bring Ko Zaw Lin in.",
+    ""
+   ],
+   [
+    "police",
+    "လမ်းမှာ ရောက်နေပါပြီ ဆရာ။",
+    "He is already on the way, sir.",
+    ""
+   ]
+  ],
+  "true_end": [
+   [
+    "detective",
+    "နှစ်ယောက်လုံး ထိုင်ပါ။ ဖြစ်ခဲ့တာက ဒီလိုပါ။",
+    "Sit, both of you. This is what happened.",
+    ""
+   ],
+   [
+    "detective",
+    "အောင်ကျော် သိန်း ၃၈ ပျောက်တာ တွေ့တယ်။ အပိုသော့ ပြန်ယူပြီး ရေးတယ် - ၉:၁၅၊ မူရင်းစာအုပ်ယူခဲ့၊ တစ်ယောက်တည်းလာ။",
+    "Aung Kyaw found 38 lakhs missing. He took back his spare key and wrote: nine fifteen, bring the original ledger, come alone.",
+    ""
+   ],
+   [
+    "detective",
+    "၈:၅၀ မှာ သူငယ်ချင်းက မလုပ်ဖို့ တောင်းပန်တယ်။ ၉:၁၂ မှာ ခင်ဗျား ဝင်လာတယ်။ ၉:၁၅ မှာ သူကိုယ်တိုင် တံခါးဖွင့်ပေးတယ်။",
+    "At 8:50 a friend begged him not to. At 9:12 you came in. At 9:15 he opened his door to you himself.",
+    ""
+   ],
+   [
+    "detective",
+    "စာအုပ်အတွက် ရန်ဖြစ်ကြတယ်။ ၉:၂၅ မှာ ခင်ဗျား တွန်းလိုက်တယ်၊ နာရီ ရပ်သွားတယ်။ စာအုပ်ယူပြီး အသက်ရှင်နေသေးတဲ့သူကို ကြမ်းပေါ် ထားခဲ့တယ်။",
+    "You quarrelled over the book. At 9:25 you pushed him, and his watch stopped. You took the ledger and left a living man on the floor.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ဟုတ်ပါတယ်။ ကျွန်တော် လုပ်ခဲ့တာ။ အသက်ယူဖို့ သွားတာ မဟုတ်ဘူး။ ဒါပေမဲ့ ယူခဲ့မိပြီ။ တာဝန်ယူပါ့မယ်။",
+    "Yes. I did it. I did not go there to take his life. But I took it. I will answer for it.",
+    ""
+   ],
+   [
+    "basoe",
+    "သူ လာခဲ့တာ ကျွန်တော် ဖုံးခဲ့ပါတယ်။ ပိုက်ဆံယူပြီး ကင်မရာမှတ်တမ်း ဖျက်ခဲ့တယ်။ သိလျက်နဲ့ ဘာမှ မရေးခဲ့ဘူး။",
+    "And I hid that he came. I took his money, and I erased the camera. I wrote nothing, and I knew.",
+    ""
+   ],
+   [
+    "detective",
+    "ကွာခြားချက်ကို သိထားပါ။ ဇော်လင်းက သေဆုံးစေတယ်။ ဦးဘစိုးက အမှန်တရားကို ဖုံးတယ်။ နှစ်ခုလုံး တာဝန်ရှိပေမဲ့ တူညီတဲ့အပြစ် မဟုတ်ဘူး။",
+    "Hear the difference. Zaw Lin caused a death. U Ba Soe hid the truth about it. Both must be answered for, but they are not the same thing.",
+    ""
+   ],
+   [
+    "police",
+    "ပါဏာတိပါတာ... ပထမဆုံး သီလပါ ဆရာ။",
+    "Pānātipātā. The first precept, sir.",
+    ""
+   ],
+   [
+    "detective",
+    "ပထမဆုံး။ အသက်ကို ပြန်ပေးလို့ မရဘူး။ အနည်းဆုံးတော့ အမှန်တရားကို အတူ မြှုပ်မခံရဘူး။",
+    "The first. A life cannot be given back. The least we can do is not let the truth be buried with it.",
+    ""
+   ]
+  ],
+  "incomplete_end": [
+   [
+    "detective",
+    "ကိုဇော်လင်း သူလုပ်ခဲ့တာ ဝန်ခံပြီးပြီ။ ဖိုင် ပို့လိုက်ပါ။",
+    "Ko Zaw Lin has admitted what he did. Send the file.",
+    ""
+   ],
+   [
+    "police",
+    "ဆရာ... အချိန်တွေ၊ မန်နေဂျာ၊ ကင်မရာ ဘာလို့ ဖြတ်ထားလဲ။ အားလုံး ဘယ်လိုဆက်စပ်လဲ သေချာပြီလား။",
+    "Sir... the times, the manager, why the camera was cut. Are we sure how it all joins?",
+    ""
+   ],
+   [
+    "detective",
+    "အကုန်တော့ မဟုတ်ဘူး။ လူကို ရပြီ။ ညတစ်ည အပြည့်အစုံ မရဘူး။",
+    "Not all of it. We have the man. We do not have the whole night.",
+    ""
+   ],
+   [
+    "detective",
+    "ကျွန်တော်တို့ သက်သေမပြနိုင်တဲ့ နေရာတစ်ခုခုမှာ တစ်ယောက်ယောက်က အမှန်တရားတစ်စိတ်ကို ဆက်ဖုံးထားလိမ့်မယ်။",
+    "Somewhere in what we did not prove, someone will keep a part of the truth for himself.",
+    ""
+   ]
+  ],
+  "verdict_ask": [
+   [
+    "detective",
+    "အစီရင်ခံစာအတွက် နောက်ဆုံးတစ်ကြောင်း။ ကိုအောင်ကျော် သေဆုံးမှုအတွက် ဘယ်သူ တာဝန်ရှိလဲ။",
+    "One last line for the report. Who is responsible for Ko Aung Kyaw's death?",
+    ""
+   ]
+  ],
+  "verdict_wrong": [
+   [
+    "police",
+    "ရန်ဖြစ်ပြီး ထားခဲ့တာ ဝမ်းနည်းစရာပါ ဆရာ။ ဒါပေမဲ့ သေစေတဲ့အကြောင်း မဟုတ်ဘူး။",
+    "Leaving a friend after a quarrel is a sorrow, sir. It is not what killed him.",
+    ""
+   ],
+   [
+    "detective",
+    "မဟုတ်သေးဘူး။ ဘယ်သူ့လက်လဲ ပြန်ကြည့်ရမယ်။",
+    "No. Look again at whose hand it was.",
+    ""
+   ]
+  ],
+  "board_after": [
+   [
+    "detective",
+    "ခြောက်ခုလုံး ဆက်ပြီးပြီ။ အခု အစီရင်ခံစာ။",
+    "All six joined. Now the report.",
+    ""
+   ]
+  ],
+  "close_warn": [
+   [
+    "police",
+    "သင်ပုန်း မပြီးသေးဘူး ဆရာ။ ဒီအတိုင်း ပိတ်ရင် ကွက်လပ်တွေ ဖိုင်ထဲ ကျန်မယ်။",
+    "The board is not finished, sir. Close it like this and the gaps stay in the file.",
+    ""
+   ]
+  ],
+  "board_early": [
+   [
+    "detective",
+    "သင်ပုန်း ဗလာ။ စီစရာ မရှိသေးဘူး။",
+    "An empty board. I have nothing to put in order yet.",
+    ""
+   ]
+  ],
+  "board_missing": [
+   [
+    "detective",
+    "ညတစ်ညကို စီဖို့ အမှိုက်ပုံး၊ အောက်အံဆွဲ၊ ဆရာဝန်အစီရင်ခံစာ လိုတယ်။ မပြည့်စုံသေးဘူး။",
+    "To order the night I need the bin, the lower drawer and the doctor's report. Something is still missing.",
+    ""
+   ]
+  ],
+  "board_ch4": [
+   [
+    "detective",
+    "အချိန်တွေ စီပြီးပြီ။ အခု လူကိုယ်တိုင်။",
+    "The times are in order. Now the man himself.",
+    ""
+   ]
+  ],
+  "confess": [
+   [
+    "detective",
+    "ကင်မရာ ၉:၁၂။ သူ့စာ ၉:၁၅၊ စာအုပ်၊ တစ်ယောက်တည်း။ နာရီ ၉:၂၅။ ဆရာဝန် - တွန်းခံရ၊ ၉:၄၀ မတိုင်ခင် သေဆုံး။ ဧည့်သည် ခင်ဗျားတစ်ယောက်ပဲ။",
+    "Camera: 9:12. His note: 9:15, the ledger, alone. His watch: 9:25. The doctor: pushed, and dead by 9:40. You were the only visitor.",
+    ""
+   ],
+   [
+    "zawlin",
+    "...",
+    "...",
+    ""
+   ],
+   [
+    "zawlin",
+    "သူ့မှာ စာရင်းရှိတယ်။ 'အစ်ကို၊ မှန်မှန်ပဲ ပြောပါ' တဲ့။ အဲဒီတုန်းက မအော်သေးဘူး။",
+    "He had the numbers. He said, 'Elder brother, just tell me.' He wasn't even shouting then.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ပိုက်ဆံ ကျွန်တော် သုံးမိတာ။ ပြန်ထည့်မလို့ပါ။ တနင်္လာ ရဲတိုင်မယ်တဲ့။ ကျွန်တော် အော်တယ်။ သူက စာအုပ်ကို ဆွဲထားတယ်။",
+    "I had used the money. I meant to put it back. He said Monday, the police. I shouted. He held on to the ledger.",
+    ""
+   ],
+   [
+    "zawlin",
+    "တွန်းလိုက်တယ်။ ခေါင်းက စားပွဲနဲ့ ရိုက်မိတယ်။ သူ ကျွန်တော့်ကို ကြည့်နေတယ်... ကျွန်တော် စာအုပ်ကောက်ပြီး ထွက်လာခဲ့တယ်။",
+    "I pushed him. His head struck the desk. He looked at me... and I picked up the book and left.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ဘယ်သူ့ကိုမှ မခေါ်ခဲ့ဘူး။ သူ့ကို စွန့်ပစ်ခဲ့တယ်။ ကျွန်တော့်ညီလေးကို ကျွန်တော် သတ်ခဲ့တာ။",
+    "I did not call anyone. I washed my hands of him. I killed my little brother.",
+    ""
+   ],
+   [
+    "detective",
+    "သူ့သေဆုံးမှုအတွက် ခင်ဗျား တာဝန်ရှိတယ်။ မန်နေဂျာ ဖုံးတာက သူ့အပြစ်၊ ခင်ဗျားအပြစ်ကို မပေါ့စေဘူး။",
+    "You are responsible for his death. What the manager hid is his own fault, and it does not lighten yours.",
+    ""
+   ]
+  ],
+  "ch4_end": [
+   [
+    "police",
+    "လက်မှတ်ထိုးနေပြီ ဆရာ။ ဖိုင်ပိတ်ဖို့ မေးခွန်းခြောက်ခုကို သင်ပုန်းမှာ ဖြေရမယ်။",
+    "He is signing. Everything is on the board table, sir - six questions to close the file.",
+    ""
+   ]
+  ],
+  "z_q1": [
+   [
+    "zawlin",
+    "ကောင်းပြီ။ သွားပါတယ်။ သူက လာဖို့ စာပို့လို့။",
+    "All right. I went. He sent me a message to come.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ဆိုင်ကိစ္စ ပြောကြတယ်။ ဒါ ရာဇဝတ်မှု မဟုတ်ဘူး။",
+    "We talked about the shop. That is not a crime.",
+    ""
+   ]
+  ],
+  "z_q1_locked": [
+   [
+    "zawlin",
+    "သွားတယ်? တစ်ညလုံး အိမ်မှာပါ။",
+    "Visit? I was at home all evening.",
+    ""
+   ],
+   [
+    "detective",
+    "(သူ လာခဲ့ကြောင်း သက်သေ ပြရမယ်။)",
+    "(Show him proof that he came.)",
+    ""
+   ]
+  ],
+  "z_q2_photo": [
+   [
+    "zawlin",
+    "ကျွန်တော့်ကို အစ်ကိုတဲ့။ ကုန်စာရင်းလုပ်နည်း သင်ပေးခဲ့တာ။ စာမျက်နှာတိုင်း ယုံကြည်ခဲ့တယ်။",
+    "He called me elder brother. I taught him to keep stock. He trusted me with every page.",
+    ""
+   ]
+  ],
+  "z_q2": [
+   [
+    "zawlin",
+    "ဆိုင်တစ်ဆိုင် အတူလုပ်ဖူးတယ်။ အခုတော့ သိပ်မပြောဖြစ်ဘူး။",
+    "We had a shop once. Partners. Now we hardly speak.",
+    ""
+   ]
+  ],
+  "z_q3": [
+   [
+    "zawlin",
+    "ငွေပျောက်တယ်တဲ့။ ကျွန်တော် စာရင်းနှစ်မျိုး ရေးတယ်တဲ့။",
+    "He said money was missing. He said I had written two sets of figures.",
+    ""
+   ],
+   [
+    "zawlin",
+    "လုပ်ငန်းမှာ ကိုယ်သင်ပေးခဲ့သူက သူခိုးလို့ခေါ်ရင် ဘယ်သူ ကြိုက်မလဲ။",
+    "A man does not like to be called a thief by someone he raised in business.",
+    ""
+   ]
+  ],
+  "z_q3_locked": [
+   [
+    "zawlin",
+    "ရန်ဖြစ်တယ်လို့ ဘယ်သူပြောလဲ။ နံရံတွေက အသံမျိုးစုံ ထွက်တာပဲ။",
+    "Who says we argued? Walls make all sorts of noise.",
+    ""
+   ],
+   [
+    "detective",
+    "(တွေ့ဆုံမှု ဘာအတွက်လဲ ပြတဲ့အရာ လိုတယ်။)",
+    "(I need something that shows what the meeting was for.)",
+    ""
+   ]
+  ],
+  "z_q4": [
+   [
+    "zawlin",
+    "ယူသွားပါတယ်။ သူ တောင်းလို့။",
+    "I brought it. He asked me to.",
+    ""
+   ],
+   [
+    "detective",
+    "သူ့အခန်းထဲမှာ မရှိဘူး။",
+    "It is not in his flat.",
+    ""
+   ],
+   [
+    "zawlin",
+    "...ကျွန်တော့်စာအုပ်ပဲ။ အိမ်ပြန်ယူသွားတယ်။",
+    "...It is my book. I took it home with me.",
+    ""
+   ]
+  ],
+  "z_q4_locked": [
+   [
+    "zawlin",
+    "ဘာစာအုပ်လဲ။",
+    "What ledger?",
+    ""
+   ],
+   [
+    "detective",
+    "(ဘာလို့ ရန်ဖြစ်လဲ အရင် ဖော်ထုတ်ရမယ်။)",
+    "(First I should establish why they argued.)",
+    ""
+   ]
+  ],
+  "z_q5": [
+   [
+    "zawlin",
+    "ရက်ပိုင်းက အဘိုးကြီးကို နာမည်မသွင်းဖို့ ပိုက်ဆံပေးခဲ့တယ်။ အစုစပ်ချင်း ရန်ဖြစ်ရင် လူပြောများလို့။",
+    "I paid the old man to leave my name out weeks ago. People talk when partners quarrel.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒီညကော။",
+    "And tonight?",
+    ""
+   ],
+   [
+    "zawlin",
+    "ဒီည... ကြောက်သွားလို့ပါ။",
+    "Tonight I was afraid.",
+    ""
+   ]
+  ],
+  "z_q5_locked": [
+   [
+    "zawlin",
+    "မသွားတော့ ဖုံးစရာ မရှိဘူး။",
+    "There is nothing to hide, because there was no visit.",
+    ""
+   ]
+  ],
+  "z_q6": [
+   [
+    "zawlin",
+    "ပြန်လာခဲ့တယ်။ သူက... ထိုင်နေတုန်း။",
+    "I left. He was... he was sitting.",
+    ""
+   ],
+   [
+    "detective",
+    "နာရီ ၉:၂၅ မှာ ကွဲတယ်။ တွန်းခံရတာလို့ ဆရာဝန် ပြောတယ်။",
+    "His watch broke at 9:25. The doctor says he was pushed.",
+    ""
+   ],
+   [
+    "zawlin",
+    "...",
+    "...",
+    ""
+   ]
+  ],
+  "z_q6_locked": [
+   [
+    "zawlin",
+    "အိမ်ပြန်တယ်။ 'ပြီးနောက်' ဆိုတာ မရှိဘူး။",
+    "I went home. There is no 'after'.",
+    ""
+   ],
+   [
+    "detective",
+    "(ဘယ်အချိန်မှာ ဘာဖြစ်ခဲ့လဲ ပြရမယ်။)",
+    "(Show what happened to him, and when.)",
+    ""
+   ]
+  ],
+  "z_q6_locked2": [
+   [
+    "zawlin",
+    "နာရီကွဲတာက နာရီကွဲတာပဲ ရှိမယ်။",
+    "A broken watch proves a broken watch.",
+    ""
+   ],
+   [
+    "detective",
+    "(ဘယ်လိုလဲကျလဲ ဆေးစစ်ချက်က ပြောလိမ့်မယ်။)",
+    "(The doctor's report will say how he came to fall.)",
+    ""
+   ]
+  ],
+  "z_done": [
+   [
+    "zawlin",
+    "ပြောပြီးပါပြီ။ ထိုင်ပါရစေ။",
+    "I have said it. Let me sit.",
+    ""
+   ]
+  ],
+  "z_intro": [
+   [
+    "zawlin",
+    "အောင်ကျော် ဆုံးပြီ? ဆိုးလိုက်တာ။ မတွေ့တာ ရက်အတော်ကြာပြီ။",
+    "Aung Kyaw is dead? That is terrible. I had not seen him for weeks.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ခင်ဗျားတို့ကို ကူညီနိုင်တာ ဘာမှ မသိဘူး။",
+    "I don't know anything that can help you.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒါဆို မေးခွန်းအချို့ ဖြေရတာ စိတ်မရှိလောက်ဘူး။ ခင်မင်မှု၊ လာရောက်မှု၊ စာရင်း၊ ရန်ပွဲ၊ တွေ့ဆုံမှု။",
+    "Then you will not mind a few questions. About your friendship, your visit, the accounts, the quarrel, the meeting.",
+    ""
+   ]
+  ],
+  "z_letter": [
+   [
+    "zawlin",
+    "'သူငယ်ချင်းဟောင်း'... ဒါ ကျွန်တော့်ဆီ မပို့ဘူး။",
+    "'My old friend.' ...He never sent me this.",
+    ""
+   ],
+   [
+    "detective",
+    "မပြောနိုင်တာကို ရေးထားတာ။ သိန်း ၃၈။",
+    "He wrote what he could not say. Thirty-eight lakhs.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ဆိုင်စာရင်း အတက်အကျ ရှိတာပဲ။",
+    "Shop numbers go up and down.",
+    ""
+   ]
+  ],
+  "z_watch": [
+   [
+    "zawlin",
+    "သူ့အဖေ့ နာရီ။",
+    "His father's watch.",
+    ""
+   ],
+   [
+    "detective",
+    "တစ်ခုခုနဲ့ ရိုက်မိပြီး ၉:၂၅ မှာ ရပ်တယ်။ ၉:၂၅ မှာ ဘယ်မှာလဲ။",
+    "It stopped at 9:25, when it struck something. Where were you at 9:25?",
+    ""
+   ],
+   [
+    "zawlin",
+    "နာရီဆိုတာ ရပ်တတ်တာပဲ။",
+    "Watches stop.",
+    ""
+   ]
+  ],
+  "z_photo": [
+   [
+    "zawlin",
+    "...ဒါ ဘယ်က ရလာတာလဲ။",
+    "...Where did you find that?",
+    ""
+   ],
+   [
+    "detective",
+    "သူ့စားပွဲပေါ်မှာ။ သူ ကြည့်နေခဲ့တာ။",
+    "On his table. He was looking at it.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ငါးနှစ်။ ပထမလ ဆိုင်ကြမ်းပြင်မှာ အိပ်ခဲ့ကြတာ။",
+    "Five years. We slept on the shop floor the first month.",
+    ""
+   ]
+  ],
+  "z_cctv": [
+   [
+    "detective",
+    "အဝင်ဝကင်မရာ ၂၁:၁၂။ ခင်ဗျားအင်္ကျီနဲ့ တခြားလူလား။",
+    "Entrance camera. 21:12. Is this another man in your jacket?",
+    ""
+   ],
+   [
+    "zawlin",
+    "...မဟုတ်ပါဘူး။ ကျွန်တော်ပါ။",
+    "...No. It is me.",
+    ""
+   ]
+  ],
+  "z_med": [
+   [
+    "detective",
+    "ရိုးရိုးလဲတာ မဟုတ်ဘူး၊ တွန်းခံရတာ။ အကူအညီ ရခဲ့ရင် အသက်ရှင်နိုင်ခဲ့တယ်။",
+    "He did not simply fall. He was pushed. And help could have saved him.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ကယ်... နိုင်ခဲ့တယ်?",
+    "Could have... saved him?",
+    ""
+   ]
+  ],
+  "z_receipt": [
+   [
+    "zawlin",
+    "လက်ဖက်ရည်ဘောက်ချာ? ကျွန်တော် မသွားဘူး။",
+    "A tea receipt? I was not there.",
+    ""
+   ],
+   [
+    "detective",
+    "ဟုတ်တယ်။ သူငယ်ချင်းတစ်ယောက် ရှိတယ်၊ ခင်ဗျားကို တစ်ယောက်တည်း မတွေ့ဖို့ ပြောနေတာ။",
+    "No. A friend was, telling him not to see you alone.",
+    ""
+   ],
+   [
+    "zawlin",
+    "ဒါဆို သူငယ်ချင်းစကား နားထောင်သင့်တာပေါ့...",
+    "Then he should have listened to his friend.",
+    ""
+   ]
+  ],
+  "z_torn": [
+   [
+    "detective",
+    "'၉:၁၅ မူရင်းစာအုပ် ယူခဲ့၊ တစ်ယောက်တည်းလာ'။ လာခဲ့သလား။",
+    "'9:15. Bring the original ledger. Come alone.' Did you?",
+    ""
+   ],
+   [
+    "zawlin",
+    "...အဲဒီစာ ရခဲ့ပါတယ်။",
+    "...He sent me that. Yes.",
+    ""
+   ]
+  ],
+  "no_zawlin": [
+   [
+    "zawlin",
+    "သော့? သော့ကိစ္စ တိုက်မန်နေဂျာကို မေးပါ။",
+    "A key? Ask your building manager about keys.",
+    ""
+   ]
+  ],
+  "clock": [
+   [
+    "detective",
+    "ဆယ်နာရီဆယ်မိနစ်လောက်။ ကျွန်တော့်နာရီနဲ့ ကိုက်တယ်၊ ကင်မရာအချိန်ကို ဒါနဲ့ စစ်လို့ရတယ်။",
+    "About ten past ten. It agrees with my own watch, so the camera can be checked against it.",
+    ""
+   ]
+  ],
+  "vbook": [
+   [
+    "detective",
+    "နာမည်နဲ့ အချိန် သေသေချာချာ ရေးထားတယ်။ ဒီည နောက်ဆုံးက ၆:၄၀။ ပြီးတော့ ဘာမှ မရှိဘူး။",
+    "Names and times in a careful hand. The last entry tonight is at 6:40. Nothing after.",
+    ""
+   ]
+  ],
+  "corrcam": [
+   [
+    "detective",
+    "ကွင်းနောက်မှာ ကြိုးပြုတ်နေတယ်။ ဒီကင်မရာ ဘာမှ မမှတ်တမ်းတင်ဘူး။",
+    "Its cable hangs loose behind the bracket. This one records nothing.",
+    ""
+   ]
+  ],
+  "bed": [
+   [
+    "detective",
+    "အဝတ်ဖြူအုပ်ထားတယ်။ အသက် ၃၁။ ဘာပဲဖြစ်ဖြစ်၊ လွယ်လို့ဆိုပြီး 'မတော်တဆ' လို့ မထားခဲ့ရဘူး။",
+    "Covered with a sheet. Thirty-one years old. Whatever happened here, he should not be left as 'an accident' because that is easy.",
+    ""
+   ]
+  ],
+  "lower_stuck": [
+   [
+    "detective",
+    "အောက်အံဆွဲ ကြပ်နေတယ်။ စာရွက်တွေ ရှိနိုင်တယ် - ဘာရှာရမလဲ သိမှ ပြန်လာမယ်။",
+    "The bottom drawer sticks. Papers, perhaps - I will come back when I know what to look for.",
+    ""
+   ]
+  ],
+  "bin_early": [
+   [
+    "detective",
+    "တစ်ရှူးနဲ့ စက္ကူစတွေ။ အခုတော့ အသုံးမဝင်သေးဘူး။",
+    "Tissue and paper. Nothing I can use yet.",
+    ""
+   ]
+  ]
+ },
+ "menus": {
+  "than": {
+   "title": {
+    "my": "ဒေါ်သန်းသန်း",
+    "en": "Daw Than Than",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ဘာကြားခဲ့သလဲ",
+      "en": "What did you hear?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_hear"
+      },
+      {
+       "do": "note",
+       "id": "c4_heard"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘယ်အချိန် ကြားတာလဲ",
+      "en": "When did you hear it?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_when"
+      },
+      {
+       "do": "note",
+       "id": "c4_thud"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has_note:c4_heard"
+    },
+    {
+     "label": {
+      "my": "ဘယ်အချိန် ကြားတာလဲ",
+      "en": "When did you hear it?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_when_locked"
+      }
+     ],
+     "when": "!has_note:c4_heard"
+    },
+    {
+     "label": {
+      "my": "တစ်ယောက်ယောက် မြင်ခဲ့လား",
+      "en": "Did you see anyone?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_see"
+      },
+      {
+       "do": "note",
+       "id": "c4_saw"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has_note:c4_thud"
+    },
+    {
+     "label": {
+      "my": "တစ်ယောက်ယောက် မြင်ခဲ့လား",
+      "en": "Did you see anyone?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_see_locked"
+      }
+     ],
+     "when": "!has_note:c4_thud"
+    },
+    {
+     "label": {
+      "my": "သူ့ဆီ ဧည့်သည် လာတတ်လား",
+      "en": "Did the victim have visitors?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_visit"
+      },
+      {
+       "do": "note",
+       "id": "c4_visitors"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "minhtet": {
+   "title": {
+    "my": "ကိုမင်းထက်",
+    "en": "Ko Min Htet",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "သင်နဲ့ ဘယ်လိုပတ်သက်လဲ",
+      "en": "What was your relationship?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_rel"
+      },
+      {
+       "do": "note",
+       "id": "c4_friend"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘယ်လို ငွေပြဿနာလဲ",
+      "en": "What financial problem?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_money"
+      },
+      {
+       "do": "note",
+       "id": "c4_finance"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "သူနဲ့ စကားများဖူးလား",
+      "en": "Did you argue with him?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c4_quarrel",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "m_argue_true"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "m_argue_dodge"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဒီဓာတ်ပုံကို မှတ်မိလား",
+      "en": "Do you recognise this photograph?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c4_photo_id",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "m_who_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "m_show_me"
+        }
+       ]
+      }
+     ],
+     "when": "has:ev_photo"
+    },
+    {
+     "label": {
+      "my": "ဒီဓာတ်ပုံကို မှတ်မိလား",
+      "en": "Do you recognise this photograph?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_photo_locked"
+      }
+     ],
+     "when": "!has:ev_photo"
+    },
+    {
+     "label": {
+      "my": "ကိုဇော်လင်းအကြောင်း ပြောပြပါ",
+      "en": "Tell me about Ko Zaw Lin.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_zl"
+      }
+     ],
+     "when": "has_note:c4_photo_id"
+    }
+   ]
+  },
+  "basoe": {
+   "title": {
+    "my": "ဦးဘစိုး (မန်နေဂျာ)",
+    "en": "U Ba Soe (Manager)",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "အပိုသော့ ဘယ်သူ ကိုင်နိုင်လဲ",
+      "en": "Who has access to the spare key?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "b_key"
+      },
+      {
+       "do": "note",
+       "id": "c4_spare"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "သော့ကို ဘယ်တုန်းက ပြန်ယူသွားလဲ",
+      "en": "When did he take the key back?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "b_key_back"
+      }
+     ],
+     "when": "has_note:c4_keyreturned"
+    },
+    {
+     "label": {
+      "my": "CCTV ရှိလား",
+      "en": "Is there CCTV?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "b_cctv"
+      },
+      {
+       "do": "flag",
+       "set": "c4_cctv_told"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "အဲဒီည ဧည့်သည် လာသေးလား",
+      "en": "Did anyone visit that night?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c4_paid",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "b_visit_true"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "b_visit_no"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဧည့်သည်အကြောင်း ဘာလို့ ဖုံးထားတာလဲ",
+      "en": "Why did you hide the visitor information?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "b_hide"
+      },
+      {
+       "do": "note",
+       "id": "c4_paid"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has_note:c4_cctv"
+    },
+    {
+     "label": {
+      "my": "ဧည့်သည်အကြောင်း ဘာလို့ ဖုံးထားတာလဲ",
+      "en": "Why did you hide the visitor information?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "b_hide_locked"
+      }
+     ],
+     "when": "!has_note:c4_cctv"
+    },
+    {
+     "label": {
+      "my": "မှတ်တမ်းက ၉:၃၁ ကနေ ၉:၄၉ ကို ဘာလို့ ခုန်နေတာလဲ",
+      "en": "The recording jumps from 9:31 to 9:49. Why?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "b_gap"
+      },
+      {
+       "do": "note",
+       "id": "c4_deleted"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+          "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has_note:c4_paid & c4_gap_seen"
+    }
+   ]
+  },
+  "zawlin": {
+   "title": {
+    "my": "ကိုဇော်လင်း",
+    "en": "Ko Zaw Lin",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "သူ့ဆီ ဘာလို့ သွားတာလဲ",
+      "en": "Why did you visit him?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q1"
+      },
+      {
+       "do": "flag",
+       "set": "c4_zq1"
+      }
+     ],
+     "when": "c4_zl_cctv"
+    },
+    {
+     "label": {
+      "my": "သူ့ဆီ ဘာလို့ သွားတာလဲ",
+      "en": "Why did you visit him?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q1_locked"
+      }
+     ],
+     "when": "!c4_zl_cctv"
+    },
+    {
+     "label": {
+      "my": "သူနဲ့ ဘယ်လိုပတ်သက်လဲ",
+      "en": "What was your relationship?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "c4_zl_photo",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "z_q2_photo"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "z_q2"
+        }
+       ]
+      },
+      {
+       "do": "flag",
+       "set": "c4_zq2"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘာလို့ ရန်ဖြစ်တာလဲ",
+      "en": "Why did you argue?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q3"
+      },
+      {
+       "do": "flag",
+       "set": "c4_zq3"
+      }
+     ],
+     "when": "c4_zl_torn"
+    },
+    {
+     "label": {
+      "my": "ဘာလို့ ရန်ဖြစ်တာလဲ",
+      "en": "Why did you argue?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q3_locked"
+      }
+     ],
+     "when": "!c4_zl_torn"
+    },
+    {
+     "label": {
+      "my": "မူရင်းစာရင်းစာအုပ် ဘယ်ရောက်သွားလဲ",
+      "en": "What happened to the original ledger?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q4"
+      },
+      {
+       "do": "flag",
+       "set": "c4_zq4"
+      }
+     ],
+     "when": "c4_zl_torn & c4_zq3"
+    },
+    {
+     "label": {
+      "my": "မူရင်းစာရင်းစာအုပ် ဘယ်ရောက်သွားလဲ",
+      "en": "What happened to the original ledger?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q4_locked"
+      }
+     ],
+     "when": "!c4_zq3"
+    },
+    {
+     "label": {
+      "my": "လာခဲ့တာ ဘာလို့ ဖုံးတာလဲ",
+      "en": "Why did you hide your visit?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q5"
+      },
+      {
+       "do": "flag",
+       "set": "c4_zq5"
+      }
+     ],
+     "when": "c4_zq1"
+    },
+    {
+     "label": {
+      "my": "လာခဲ့တာ ဘာလို့ ဖုံးတာလဲ",
+      "en": "Why did you hide your visit?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q5_locked"
+      }
+     ],
+     "when": "!c4_zq1"
+    },
+    {
+     "label": {
+      "my": "တွေ့ပြီးနောက် ဘာဖြစ်လဲ",
+      "en": "What happened after the meeting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q6"
+      },
+      {
+       "do": "flag",
+       "set": "c4_zq6"
+      }
+     ],
+     "when": "c4_zl_watch & c4_zl_med & c4_zq1"
+    },
+    {
+     "label": {
+      "my": "တွေ့ပြီးနောက် ဘာဖြစ်လဲ",
+      "en": "What happened after the meeting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q6_locked"
+      }
+     ],
+     "when": "!c4_zl_watch"
+    },
+    {
+     "label": {
+      "my": "တွေ့ပြီးနောက် ဘာဖြစ်လဲ",
+      "en": "What happened after the meeting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_q6_locked2"
+      }
+     ],
+     "when": "c4_zl_watch & !c4_zl_med"
+    },
+    {
+     "label": {
+      "my": "တစ်ညလုံးကို ချပြမယ်",
+      "en": "Lay out the whole night.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "confess"
+      },
+      {
+       "do": "note",
+       "id": "c4_confession"
+      },
+      {
+       "do": "flag",
+       "set": "c4_confessed"
+      },
+      {
+       "do": "flag",
+       "set": "c4_ch5"
+      },
+      {
+       "do": "dialogue",
+       "id": "ch4_end"
+      },
+      {
+       "do": "toast",
+       "text": {
+        "my": "အခန်း ၀၅ - စုံထောက်သင်ပုန်း",
+        "en": "CHAPTER 05 - THE DETECTIVE BOARD",
+        "ja": ""
+       }
+      }
+     ],
+     "when": "c4_zl_watch & c4_zl_med & c4_zq1 & c4_zq3 & c4_zq4 & c4_zq6 & !c4_confessed"
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "c4_exterior": {
+   "bg": "img/BG_01_Apartment_Exterior.png",
+   "music": "c4_rain",
+   "title": "Apartment Block - Outside",
+   "onFirstEnter": [
+    {
+     "do": "sfx",
+     "id": "thunder"
+    },
+    {
+     "do": "dialogue",
+     "id": "intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "to_entrance",
+     "x": 42.5,
+     "y": 59,
+     "w": 15,
+     "h": 31,
+     "label": {
+      "my": "တိုက်အဝင်ဝ",
+      "en": "Building Entrance",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "c4_entrance"
+      }
+     ]
+    },
+    {
+     "id": "to_office",
+     "x": 0,
+     "y": 74,
+     "w": 16,
+     "h": 26,
+     "label": {
+      "my": "စခန်းသို့ (စုံစမ်းရေးခန်း)",
+      "en": "To the Station (Investigation Room)",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "c4_office"
+      }
+     ],
+     "when": "c4_ch3"
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/police.png",
+     "cx": 30,
+     "by": 98,
+     "size": 50,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_ch2",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch1"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch2 & !c4_ch3",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch2"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch3 & !c4_ch4",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch3"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch4 & !c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch4"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch5"
+        }
+       ]
+      }
+     ],
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_letter"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_watch"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_key"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_photo"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_cctv"
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_medical"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_receipt"
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_torn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c4_entrance": {
+   "bg": "img/BG_04_Building_Entrance.png",
+   "music": "ambient",
+   "title": "Building Entrance",
+   "exit": {
+    "scene": "c4_exterior",
+    "label": "Outside",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "basoe_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "stairs",
+     "x": 80,
+     "y": 30,
+     "w": 8,
+     "h": 47,
+     "label": {
+      "my": "4B သို့ လှေကား",
+      "en": "Stairs to Flat 4B",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "c4_corridor"
+      }
+     ]
+    },
+    {
+     "id": "monitor",
+     "x": 17.3,
+     "y": 51.5,
+     "w": 10,
+     "h": 14,
+     "label": {
+      "my": "CCTV မော်နီတာ",
+      "en": "CCTV Monitor",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_cctv",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "mon_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "!c4_cctv_told",
+         "then": [
+          {
+           "do": "dialogue",
+           "id": "mon_locked"
+          }
+         ],
+         "else": [
+          {
+           "do": "if",
+           "cond": "!has_note:c4_photo_id",
+           "then": [
+            {
+             "do": "dialogue",
+             "id": "mon_noname"
+            }
+           ],
+           "else": [
+            {
+             "do": "sfx",
+             "id": "click"
+            },
+            {
+             "do": "dialogue",
+             "id": "mon_found"
+            },
+            {
+             "do": "give",
+             "item": "ev_cctv"
+            },
+            {
+             "do": "note",
+             "id": "c4_cctv"
+            },
+            {
+             "do": "flag",
+             "set": "c4_gap_seen"
+            },
+            {
+             "do": "if",
+             "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+             "then": [
+              {
+               "do": "flag",
+               "set": "c4_ch3"
+              },
+              {
+               "do": "dialogue",
+               "id": "ch2_end"
+              },
+              {
+               "do": "toast",
+               "text": {
+                "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+                "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+                "ja": ""
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clock",
+     "x": 37.5,
+     "y": 27,
+     "w": 5.5,
+     "h": 10,
+     "label": {
+      "my": "နံရံနာရီ",
+      "en": "Lobby Clock",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "clock"
+      }
+     ]
+    },
+    {
+     "id": "visitorbook",
+     "x": 30.5,
+     "y": 61.5,
+     "w": 8.5,
+     "h": 5,
+     "label": {
+      "my": "ဧည့်စာရင်း",
+      "en": "Visitor Book",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "vbook"
+      }
+     ]
+    },
+    {
+     "id": "basoe",
+     "char": "basoe",
+     "img": "chars/c4_basoe.png",
+     "cx": 44,
+     "by": 97,
+     "size": 64,
+     "label": {
+      "my": "ဦးဘစိုး",
+      "en": "U Ba Soe",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_met_basoe",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_met_basoe"
+        },
+        {
+         "do": "dialogue",
+         "id": "b_first"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "basoe"
+      }
+     ],
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "no_basoe"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "no_basoe"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "b_show_key"
+       },
+       {
+        "do": "note",
+        "id": "c4_keyreturned"
+       },
+       {
+        "do": "if",
+        "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+        "then": [
+         {
+          "do": "flag",
+          "set": "c4_ch3"
+         },
+         {
+          "do": "dialogue",
+          "id": "ch2_end"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+           "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+           "ja": ""
+          }
+         }
+        ]
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "no_basoe"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "if",
+        "cond": "has_note:c4_paid",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "b_cctv_again"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "b_show_cctv"
+         },
+         {
+          "do": "note",
+          "id": "c4_paid"
+         },
+         {
+          "do": "if",
+          "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+          "then": [
+           {
+            "do": "flag",
+            "set": "c4_ch3"
+           },
+           {
+            "do": "dialogue",
+            "id": "ch2_end"
+           },
+           {
+            "do": "toast",
+            "text": {
+             "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+             "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+             "ja": ""
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "no_basoe"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "no_basoe"
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "no_basoe"
+       }
+      ]
+     }
+    },
+    {
+     "id": "minhtet",
+     "char": "minhtet",
+     "img": "chars/c4_minhtet.png",
+     "cx": 70,
+     "by": 96,
+     "size": 64,
+     "label": {
+      "my": "ကိုမင်းထက်",
+      "en": "Ko Min Htet",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_met_minhtet",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_met_minhtet"
+        },
+        {
+         "do": "dialogue",
+         "id": "m_intro"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "minhtet"
+      }
+     ],
+     "when": "c4_ch2",
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "m_letter"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "no_minhtet"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "no_minhtet"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "m_photo"
+       },
+       {
+        "do": "note",
+        "id": "c4_photo_id"
+       },
+       {
+        "do": "if",
+        "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+        "then": [
+         {
+          "do": "flag",
+          "set": "c4_ch3"
+         },
+         {
+          "do": "dialogue",
+          "id": "ch2_end"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+           "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+           "ja": ""
+          }
+         }
+        ]
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "no_minhtet"
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "no_minhtet"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "m_receipt"
+       },
+       {
+        "do": "note",
+        "id": "c4_quarrel"
+       },
+       {
+        "do": "if",
+        "cond": "!c4_ch3 & has_note:c4_heard & has_note:c4_thud & has_note:c4_saw & has_note:c4_finance & has_note:c4_photo_id & has_note:c4_keyreturned & has_note:c4_cctv & has_note:c4_paid & has_note:c4_deleted",
+        "then": [
+         {
+          "do": "flag",
+          "set": "c4_ch3"
+         },
+         {
+          "do": "dialogue",
+          "id": "ch2_end"
+         },
+         {
+          "do": "toast",
+          "text": {
+           "my": "အခန်း ၀၃ - ဖုံးကွယ်ထားသော အမှန်တရား",
+           "en": "CHAPTER 03 - THE HIDDEN TRUTH",
+           "ja": ""
+          }
+         }
+        ]
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "m_torn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c4_corridor": {
+   "bg": "img/BG_02_Apartment_Corridor.png",
+   "music": "ambient",
+   "title": "Fourth Floor Corridor",
+   "exit": {
+    "scene": "c4_entrance",
+    "label": "Downstairs",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "flat4b",
+     "x": 13.5,
+     "y": 13,
+     "w": 9.5,
+     "h": 80,
+     "label": {
+      "my": "4B အခန်း",
+      "en": "Flat 4B",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "c4_apartment"
+      }
+     ]
+    },
+    {
+     "id": "corrcam",
+     "x": 29,
+     "y": 19.5,
+     "w": 9,
+     "h": 11,
+     "label": {
+      "my": "စင်္ကြံကင်မရာ",
+      "en": "Corridor Camera",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "corrcam"
+      }
+     ]
+    },
+    {
+     "id": "than",
+     "char": "than",
+     "img": "chars/c4_than.png",
+     "cx": 67,
+     "by": 96,
+     "size": 62,
+     "label": {
+      "my": "ဒေါ်သန်းသန်း",
+      "en": "Daw Than Than",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_met_than",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_met_than"
+        },
+        {
+         "do": "dialogue",
+         "id": "t_intro"
+        },
+        {
+         "do": "note",
+         "id": "c4_than"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "than"
+      }
+     ],
+     "when": "c4_ch2",
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "no_than"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "no_than"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "no_than"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "t_photo"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "t_cctv"
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "no_than"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "no_than"
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "no_than"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c4_apartment": {
+   "bg": "img/BG_03_Victims_Apartment.png",
+   "music": "ambient",
+   "title": "Flat 4B",
+   "exit": {
+    "scene": "c4_corridor",
+    "label": "Corridor",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "apt_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "bed",
+     "x": 18.5,
+     "y": 58,
+     "w": 17,
+     "h": 19,
+     "label": {
+      "my": "ကိုအောင်ကျော်",
+      "en": "Ko Aung Kyaw",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "bed"
+      }
+     ]
+    },
+    {
+     "id": "door",
+     "x": 5.5,
+     "y": 17,
+     "w": 9.5,
+     "h": 68,
+     "label": {
+      "my": "အိမ်ရှေ့တံခါး",
+      "en": "Front Door",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "door"
+      },
+      {
+       "do": "note",
+       "id": "c4_door"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch2 & has:ev_letter & has:ev_watch & has:ev_key & has:ev_photo & has_note:c4_window & has_note:c4_door",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch2"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch1_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၂ - သက်သေများ",
+          "en": "CHAPTER 02 - THE WITNESSES",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "window",
+     "x": 59,
+     "y": 34,
+     "w": 17,
+     "h": 23,
+     "label": {
+      "my": "ပြတင်းပေါက်",
+      "en": "Window",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "window"
+      },
+      {
+       "do": "note",
+       "id": "c4_window"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch2 & has:ev_letter & has:ev_watch & has:ev_key & has:ev_photo & has_note:c4_window & has_note:c4_door",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch2"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch1_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၂ - သက်သေများ",
+          "en": "CHAPTER 02 - THE WITNESSES",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "x": 39.8,
+     "y": 54,
+     "w": 15.5,
+     "h": 8.5,
+     "label": {
+      "my": "စာရေးစားပွဲ",
+      "en": "Writing Desk",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_letter",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "desk_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "dialogue",
+         "id": "desk_letter"
+        },
+        {
+         "do": "give",
+         "item": "ev_letter"
+        },
+        {
+         "do": "note",
+         "id": "c4_letter"
+        },
+        {
+         "do": "if",
+         "cond": "!c4_ch2 & has:ev_letter & has:ev_watch & has:ev_key & has:ev_photo & has_note:c4_window & has_note:c4_door",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c4_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - သက်သေများ",
+            "en": "CHAPTER 02 - THE WITNESSES",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "drawer",
+     "x": 50.5,
+     "y": 62.8,
+     "w": 5,
+     "h": 3.8,
+     "label": {
+      "my": "အံဆွဲ",
+      "en": "Desk Drawer",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_key",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "drawer_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "dialogue",
+         "id": "drawer_key"
+        },
+        {
+         "do": "give",
+         "item": "ev_key"
+        },
+        {
+         "do": "note",
+         "id": "c4_key"
+        },
+        {
+         "do": "if",
+         "cond": "!c4_ch2 & has:ev_letter & has:ev_watch & has:ev_key & has:ev_photo & has_note:c4_window & has_note:c4_door",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c4_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - သက်သေများ",
+            "en": "CHAPTER 02 - THE WITNESSES",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lower_stuck",
+     "x": 50.5,
+     "y": 66.6,
+     "w": 5,
+     "h": 7,
+     "label": {
+      "my": "အောက်အံဆွဲများ",
+      "en": "Lower Drawers",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "lower_stuck"
+      }
+     ],
+     "when": "!c4_ch3"
+    },
+    {
+     "id": "lower",
+     "x": 50.5,
+     "y": 66.6,
+     "w": 5,
+     "h": 7,
+     "label": {
+      "my": "အနက်ဆုံး အံဆွဲ",
+      "en": "Deeper Desk Drawer",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_torn",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "deep_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "dialogue",
+         "id": "deep_torn"
+        },
+        {
+         "do": "give",
+         "item": "ev_torn"
+        },
+        {
+         "do": "note",
+         "id": "c4_torn"
+        }
+       ]
+      }
+     ],
+     "when": "c4_ch3"
+    },
+    {
+     "id": "bin_early",
+     "x": 55.2,
+     "y": 66.8,
+     "w": 3,
+     "h": 7,
+     "label": {
+      "my": "အမှိုက်ပုံး",
+      "en": "Waste Bin",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "bin_early"
+      }
+     ],
+     "when": "!c4_ch3"
+    },
+    {
+     "id": "bin",
+     "x": 55.2,
+     "y": 66.8,
+     "w": 3,
+     "h": 7,
+     "label": {
+      "my": "အမှိုက်ပုံး",
+      "en": "Waste Bin",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_receipt",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "bin_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "dialogue",
+         "id": "bin_receipt"
+        },
+        {
+         "do": "give",
+         "item": "ev_receipt"
+        },
+        {
+         "do": "note",
+         "id": "c4_receipt"
+        }
+       ]
+      }
+     ],
+     "when": "c4_ch3"
+    },
+    {
+     "id": "watch",
+     "img": "items/EV_02_Broken_Watch.png",
+     "cx": 45.5,
+     "by": 84,
+     "size": 6.5,
+     "label": {
+      "my": "စားပွဲဘေး ကြမ်းပြင်",
+      "en": "Floor by the Desk",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "click"
+      },
+      {
+       "do": "dialogue",
+       "id": "floor_watch"
+      },
+      {
+       "do": "give",
+       "item": "ev_watch"
+      },
+      {
+       "do": "note",
+       "id": "c4_watch"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch2 & has:ev_letter & has:ev_watch & has:ev_key & has:ev_photo & has_note:c4_window & has_note:c4_door",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch2"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch1_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၂ - သက်သေများ",
+          "en": "CHAPTER 02 - THE WITNESSES",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "!has:ev_watch"
+    },
+    {
+     "id": "photo",
+     "img": "items/EV_04_Old_Photograph.png",
+     "cx": 74,
+     "by": 65.5,
+     "size": 6.5,
+     "label": {
+      "my": "ထမင်းစားပွဲ",
+      "en": "Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "dialogue",
+       "id": "table_photo"
+      },
+      {
+       "do": "give",
+       "item": "ev_photo"
+      },
+      {
+       "do": "note",
+       "id": "c4_photo"
+      },
+      {
+       "do": "if",
+       "cond": "!c4_ch2 & has:ev_letter & has:ev_watch & has:ev_key & has:ev_photo & has_note:c4_window & has_note:c4_door",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c4_ch2"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch1_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၂ - သက်သေများ",
+          "en": "CHAPTER 02 - THE WITNESSES",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "!has:ev_photo"
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/police.png",
+     "cx": 86,
+     "by": 98,
+     "size": 60,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_ch2",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch1"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch2 & !c4_ch3",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch2"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch3 & !c4_ch4",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch3"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch4 & !c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch4"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch5"
+        }
+       ]
+      }
+     ],
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_letter"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_watch"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_key"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_photo"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_cctv"
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_medical"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_receipt"
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_torn"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c4_office": {
+   "bg": "img/BG_05_Investigation_Room.png",
+   "music": "ambient",
+   "title": "Investigation Room",
+   "exit": {
+    "scene": "c4_exterior",
+    "label": "Back to the building",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "office_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "medfile",
+     "x": 18.5,
+     "y": 59,
+     "w": 12,
+     "h": 7,
+     "label": {
+      "my": "ဆေးစစ်ချက်ဖိုင်",
+      "en": "Medical File",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_medical",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "med_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "dialogue",
+         "id": "med_read"
+        },
+        {
+         "do": "give",
+         "item": "ev_medical"
+        },
+        {
+         "do": "note",
+         "id": "c4_medical"
+        }
+       ]
+      }
+     ],
+     "when": "c4_ch3"
+    },
+    {
+     "id": "corkboard",
+     "x": 39.5,
+     "y": 31,
+     "w": 21.5,
+     "h": 25,
+     "label": {
+      "my": "သက်သေ သင်ပုန်း",
+      "en": "Evidence Board",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_ch3",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "board_early"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch3 & !c4_ch4",
+       "then": [
+        {
+         "do": "if",
+         "cond": "has:ev_receipt & has:ev_torn & has:ev_medical",
+         "then": [
+          {
+           "do": "puzzle",
+           "id": "timeline",
+           "then": [
+            {
+             "do": "note",
+             "id": "c4_timeline"
+            },
+            {
+             "do": "flag",
+             "set": "c4_ch4"
+            },
+            {
+             "do": "dialogue",
+             "id": "ch3_end"
+            },
+            {
+             "do": "toast",
+             "text": {
+              "my": "အခန်း ၀၄ - စစ်ဆေးမေးမြန်းခြင်း",
+              "en": "CHAPTER 04 - THE INTERROGATION",
+              "ja": ""
+             }
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "board_missing"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch4 & !c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "board_ch4"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch5",
+       "then": [
+        {
+         "do": "if",
+         "cond": "c4_board_done",
+         "then": [
+          {
+           "do": "dialogue",
+           "id": "verdict_ask"
+          },
+          {
+           "do": "choice",
+           "choices": [
+            {
+             "label": {
+              "my": "ကိုဇော်လင်း။ ဦးဘစိုး ဖုံးကွယ်မှုက သီးခြားအပြစ်။",
+              "en": "Ko Zaw Lin. U Ba Soe's concealment is a separate wrong.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "dialogue",
+               "id": "true_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ကိုဇော်လင်းနဲ့ ဦးဘစိုး အညီအမျှ။",
+              "en": "Ko Zaw Lin and U Ba Soe, equally.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c4_incomplete"
+              },
+              {
+               "do": "dialogue",
+               "id": "incomplete_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "သူ့ကို ထားခဲ့တဲ့ ကိုမင်းထက်။",
+              "en": "Ko Min Htet, who left him alone.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "verdict_wrong"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "choice",
+           "choices": [
+            {
+             "label": {
+              "my": "စုံထောက်သင်ပုန်းကို လုပ်မယ်",
+              "en": "Work on the Detective Board",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "puzzle",
+               "id": "detective_board",
+               "then": [
+                {
+                 "do": "flag",
+                 "set": "c4_board_done"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "board_after"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "verdict_ask"
+                },
+                {
+                 "do": "choice",
+                 "choices": [
+                  {
+                   "label": {
+                    "my": "ကိုဇော်လင်း။ ဦးဘစိုး ဖုံးကွယ်မှုက သီးခြားအပြစ်။",
+                    "en": "Ko Zaw Lin. U Ba Soe's concealment is a separate wrong.",
+                    "ja": ""
+                   },
+                   "acts": [
+                    {
+                     "do": "flag",
+                     "set": "completed_final_puzzle"
+                    },
+                    {
+                     "do": "dialogue",
+                     "id": "true_end"
+                    },
+                    {
+                     "do": "ending"
+                    }
+                   ]
+                  },
+                  {
+                   "label": {
+                    "my": "ကိုဇော်လင်းနဲ့ ဦးဘစိုး အညီအမျှ။",
+                    "en": "Ko Zaw Lin and U Ba Soe, equally.",
+                    "ja": ""
+                   },
+                   "acts": [
+                    {
+                     "do": "flag",
+                     "set": "completed_final_puzzle"
+                    },
+                    {
+                     "do": "flag",
+                     "set": "c4_incomplete"
+                    },
+                    {
+                     "do": "dialogue",
+                     "id": "incomplete_end"
+                    },
+                    {
+                     "do": "ending"
+                    }
+                   ]
+                  },
+                  {
+                   "label": {
+                    "my": "သူ့ကို ထားခဲ့တဲ့ ကိုမင်းထက်။",
+                    "en": "Ko Min Htet, who left him alone.",
+                    "ja": ""
+                   },
+                   "acts": [
+                    {
+                     "do": "dialogue",
+                     "id": "verdict_wrong"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ရှိသလောက်နဲ့ အမှုပိတ်မယ်",
+              "en": "Close the case now with what I have",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "close_warn"
+              },
+              {
+               "do": "choice",
+               "choices": [
+                {
+                 "label": {
+                  "my": "ပိတ်မယ်။ (မပြည့်စုံသော အဆုံး)",
+                  "en": "Close it. (Incomplete ending)",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c4_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "incomplete_end"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "နေဦး။ ဆက်လုပ်မယ်။",
+                  "en": "Wait. Keep working.",
+                  "ja": ""
+                 },
+                 "acts": []
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "မလုပ်သေးဘူး",
+              "en": "Not yet",
+              "ja": ""
+             },
+             "acts": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "zawlin",
+     "char": "zawlin",
+     "img": "chars/c4_zawlin.png",
+     "cx": 68,
+     "by": 96,
+     "size": 64,
+     "label": {
+      "my": "ကိုဇော်လင်း",
+      "en": "Ko Zaw Lin",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c4_confessed",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "z_done"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "!c4_met_zl",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c4_met_zl"
+          },
+          {
+           "do": "dialogue",
+           "id": "z_intro"
+          }
+         ]
+        },
+        {
+         "do": "menu",
+         "id": "zawlin"
+        }
+       ]
+      }
+     ],
+     "when": "c4_ch4",
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "z_letter"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_letter"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "z_watch"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_watch"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "no_zawlin"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "z_photo"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_photo"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "z_cctv"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_cctv"
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "z_med"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_med"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "z_receipt"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_receipt"
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "z_torn"
+       },
+       {
+        "do": "flag",
+        "set": "c4_zl_torn"
+       }
+      ]
+     }
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/police.png",
+     "cx": 89,
+     "by": 98,
+     "size": 58,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c4_ch2",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch1"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch2 & !c4_ch3",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch2"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch3 & !c4_ch4",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch3"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch4 & !c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch4"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c4_ch5",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_ch5"
+        }
+       ]
+      }
+     ],
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_letter"
+       }
+      ],
+      "ev_watch": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_watch"
+       }
+      ],
+      "ev_key": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_key"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_photo"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_cctv"
+       }
+      ],
+      "ev_medical": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_medical"
+       }
+      ],
+      "ev_receipt": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_receipt"
+       }
+      ],
+      "ev_torn": [
+       {
+        "do": "dialogue",
+        "id": "p_drop_ev_torn"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

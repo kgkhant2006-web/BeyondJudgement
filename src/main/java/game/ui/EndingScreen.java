@@ -52,7 +52,7 @@ public final class EndingScreen extends Screen {
         title.setTextFill(GOLD);
         title.setAlignment(Pos.CENTER);
 
-        String scoreLine = "THE KILLER HAS BEEN IDENTIFIED";
+        String scoreLine = def != null && def.endingHeadline != null ? def.endingHeadline : "THE KILLER HAS BEEN IDENTIFIED";
         if (outcome != null && outcome.score() != null) {
             int run = outcome.score().finalScore();
             scoreLine += "   |   SCORE " + run + "   |   GRADE " + outcome.score().grade().name();
@@ -101,7 +101,7 @@ public final class EndingScreen extends Screen {
             killerName.setWrapText(true);
             killerName.setMaxWidth(310);
 
-            Label killerTag = new Label("THE KILLER");
+            Label killerTag = new Label(def.killerTag != null ? def.killerTag : "THE KILLER");
             killerTag.setFont(Fx.serif(12));
             killerTag.setStyle("-fx-background-color: #451C20; -fx-text-fill: #E56B70; -fx-padding: 5 18 5 18; -fx-background-radius: 999; -fx-font-size: 12px; -fx-font-weight: bold;");
             killerTag.setTextFill(KILLER_TAG_TEXT);

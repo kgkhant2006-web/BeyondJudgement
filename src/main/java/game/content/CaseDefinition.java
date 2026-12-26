@@ -13,6 +13,19 @@ public final class CaseDefinition {
     public String killerAsset;
     public String killerAlias;
     public String finalWords;
+    /** Optional replacements for the ending screen's "THE KILLER HAS BEEN IDENTIFIED" line and "THE KILLER" tag. */
+    public String endingHeadline;
+    public String killerTag;
 
     public String label() { return String.format("CASE %03d", number); }
+
+    /** A copy with different closing text (the registry entry itself is never changed). */
+    public CaseDefinition withEnding(String headline, String words) {
+        CaseDefinition c = new CaseDefinition();
+        c.id = id; c.number = number; c.file = file; c.title = title; c.description = description; c.available = available;
+        c.killerName = killerName; c.killerAsset = killerAsset; c.killerAlias = killerAlias; c.killerTag = killerTag;
+        c.endingHeadline = headline == null ? endingHeadline : headline;
+        c.finalWords = words == null ? finalWords : words;
+        return c;
+    }
 }

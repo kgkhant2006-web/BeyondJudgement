@@ -961,6 +961,11 @@ public final class GameScreen extends Screen implements Ui {
         box.layout();
         box.setLayoutY(Math.max(40, (App.H - box.prefHeight(-1)) / 2 - 16));
         overlay.getChildren().addAll(shade, box);
+        // The height is only exact once the buttons are on the scene: a long list is moved up so "Goodbye" stays on screen.
+        box.applyCss();
+        box.layout();
+        double over = box.getLayoutY() + box.prefHeight(-1) - (App.H - 14);
+        if (over > 0) box.setLayoutY(Math.max(8, box.getLayoutY() - over));
         // No entrance animation on the question/answer boxes.
         updateHud();
     }
@@ -1065,6 +1070,7 @@ public final class GameScreen extends Screen implements Ui {
         Runnable onHintProgress = () -> { updateHud(); save(false); };
         if ("key".equals(id)) p = new KeyPuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("newspaper".equals(id)) p = new NewspaperPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("timeline".equals(id)) p = new TimelinePuzzle(finish, STORY, st, onHintProgress, caseId);
         else p = new LanguagePuzzle(finish, STORY, st, onHintProgress, caseId);   // former language puzzle restored
         holder[0] = p;
         overlay.getChildren().add(p);
@@ -1178,6 +1184,13 @@ public final class GameScreen extends Screen implements Ui {
     @Override public void ending() {
         if (ended) return;
         ended = true;
+        final Story.AltEnding alt = STORY.altEnding(st);
+        if (alt != null && alt.unansweredBoardCounts) {
+            // Closing without finishing the board: each open question counts as a missed deduction in the score.
+            for (var q : DetectiveBoardScreen.questionList(caseId))
+                if (!st.flags.contains(DetectiveBoardScreen.flagFor(q))) st.recordBoardAttempt(q.id, q.requiredNoteIds.size(), false);
+        }
+        final CaseDefinition shown = alt == null ? caseDef : caseDef.withEnding(alt.headline, alt.finalWords);
         final String json = st.toJson();
         final int pid = Session.pid;
         final List<String> items = new ArrayList<>(st.inventory), notes = new ArrayList<>(st.notes.keySet());
@@ -1187,14 +1200,14 @@ public final class GameScreen extends Screen implements Ui {
             SaveStore.clues(pid, caseId, items, notes);
             final game.engine.career.CareerService.CompletionOutcome outcome =
                     game.engine.career.CareerService.recordCaseCompletion(pid, caseId, breakdown);
-            Platform.runLater(() -> App.show(new EndingScreen(STORY.ending, caseDef, outcome)));
+            Platform.runLater(() -> App.show(new EndingScreen(STORY.ending, shown, outcome)));
         });
     }
 
     /** Records a completed Detective Board once per playthrough, unlocking board achievements immediately. */
     private void recordBoardCompletionIfNeeded() {
         if (st.boardCompletionRecorded) return;
-        final boolean flawless = game.engine.career.CareerService.isFlawlessBoard(st, DetectiveBoardScreen.questionList().size());
+        final boolean flawless = game.engine.career.CareerService.isFlawlessBoard(st, DetectiveBoardScreen.questionList(caseId).size());
         st.boardCompletionRecorded = true;
         save(false);                                      // persist the guard + first-attempt stats
         final int pid = Session.pid;
