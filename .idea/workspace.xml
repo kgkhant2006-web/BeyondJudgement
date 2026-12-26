@@ -5,90 +5,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="564c4da0-695c-4186-a2b8-9d2577dfa7a1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README_backup.md" beforeDir="false" afterPath="$PROJECT_DIR$/README_backup.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db/Beyond_Judgement_Database_Tables.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/db/Beyond_Judgement_Database_Tables.pdf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db/beyond_judgement.dbml" beforeDir="false" afterPath="$PROJECT_DIR$/db/beyond_judgement.dbml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db/beyond_judgement.sql" beforeDir="false" afterPath="$PROJECT_DIR$/db/beyond_judgement.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/Launcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/Launcher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/content/CaseDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/content/CaseDefinition.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/content/CaseRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/content/CaseRegistry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/db/Backup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/db/Backup.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/db/Db.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/db/Db.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/db/SaveStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/db/SaveStore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/GameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/GameState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/HintCatalog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/HintCatalog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/HintSelector.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/HintSelector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/HintTier.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/HintTier.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/ProgressiveHint.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/ProgressiveHint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Runner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Runner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Story.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Story.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Text.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Text.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Ui.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Ui.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/Achievement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/Achievement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerSnapshot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerSnapshot.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerStats.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerStats.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/CareerStore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/CaseRecord.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/CaseRecord.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/Grade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/Grade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/Rank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/Rank.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/ScoreBreakdown.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/ScoreBreakdown.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/career/ScoreCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/career/ScoreCalculator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/progression/CaseUnlockSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/progression/CaseUnlockSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AmbientDust.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AmbientDust.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Audio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Audio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AvatarCropper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AvatarCropper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CareerNotifications.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CareerNotifications.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Case1Subtitles.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Case1Subtitles.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Case2Questions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Case2Questions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Cursors.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Cursors.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/DetectiveBoardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/DetectiveBoardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/DisclaimerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/DisclaimerScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/EndingScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/EndingScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Fx.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Fx.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/HelpPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/HelpPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/HintPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/HintPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/HowToPlayPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/HowToPlayPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/IntroScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/IntroScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/KeyPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/KeyPuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/LanguagePuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/LanguagePuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Motion.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Motion.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/NewspaperPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/NewspaperPuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/NotebookPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/NotebookPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/PausePanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/PausePanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/PlayerAvatar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/PlayerAvatar.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Screen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Screen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Session.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Session.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Settings.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Settings.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/db/schema.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hints/case1.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/hints/case1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hints/case2.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/hints/case2.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/story/case1.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/story/case1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/story/case2.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/story/case2.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/Characters.zip" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/story/cases.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/story/cases.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/ui.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ui.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/CareerSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/CareerSystemTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/Case2Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/Case2Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/HintSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/HintSystemTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/ProgressionSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/ProgressionSystemTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/SelfTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/SelfTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/game/ui/CareerUiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/ui/CareerUiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tools/build_story_OLD_do_not_run.py" beforeDir="false" afterPath="$PROJECT_DIR$/tools/build_story_OLD_do_not_run.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/BeyondJudgement.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/beyound-judgement-1.0-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/progression/CaseUnlockSystem$UnlockState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/progression/CaseUnlockSystem$UnlockState.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/progression/CaseUnlockSystem.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/progression/CaseUnlockSystem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/story/cases.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/story/cases.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/CareerSystemTest$BoardOutcomeHolder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/CareerSystemTest$CareerDefinitionHolder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/CareerSystemTest$CareerStatsHolder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/CareerSystemTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/Case2Test.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/HintSystemTest$MapSnapshot.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/HintSystemTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/ProgressionSystemTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/SelfTest$TestUi.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/engine/SelfTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/ui/CareerUiTest$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/game/ui/CareerUiTest.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,6 +55,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Launcher.executor": "Run",
+    "Maven.beyound-judgement [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",

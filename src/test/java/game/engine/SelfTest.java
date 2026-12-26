@@ -182,10 +182,14 @@ public final class SelfTest {
         check(c2Open.open() && !c2Open.locked() && !c2Open.comingSoon(), "case2 is open without needing case1");
         game.engine.progression.CaseUnlockSystem.UnlockState c3Fresh = game.engine.progression.CaseUnlockSystem.state(c3def, Set.of());
         check(!c3Fresh.locked() && c3Fresh.comingSoon() && !c3Fresh.open(), "case3 is coming soon on a fresh save (same Rookie rank)");
-        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked below Detective rank");
-        check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")), "case4 waits for Detective rank");
-        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2", "case3")).comingSoon(),
-                "case4 is coming soon once Detective rank is reached");
+        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked on a fresh save");
+        check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1")), "case4 waits for both Rookie cases");
+        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")),
+                "case4 opens after case1 and case2; empty case3 counts as already closed");
+        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2")).open(),
+                "case4 is open once the playable Rookie cases are closed");
+        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2", "case3")),
+                "case4 stays open for an old save that also lists case3");
 
         // save / load round trip
         GameState copy = GameState.fromJson(st.toJson());

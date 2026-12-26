@@ -1,0 +1,186 @@
+[
+  {
+    "id": "c4_case",
+    "title": {
+      "my": "အခန်း (၀)",
+      "en": "Room Zero",
+      "ja": "ゼロ号室"
+    },
+    "scope": "case",
+    "scene": "",
+    "tiers": [
+      {
+        "text": {
+          "my": "အပြင်ကနေ မြင်ရတာနဲ့ အတွင်းက ပြောတာကို နှိုင်းကြည့်ပါ။",
+          "en": "Compare what you see outside with what you are told inside.",
+          "ja": "外から見えるものと、中で聞いた話を比べよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဖဲကြိုးကို ကျောင်းအုပ်ကြီးကို ပြပါ။",
+          "en": "Show the ribbon to the headmaster.",
+          "ja": "リボンを校長に見せよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မအေးကို မေးပြီး အခန်း (၀) အကြောင်း ရင်ဆိုင်မေးပါ။",
+          "en": "Question Ma Aye, then confront her about Room 0.",
+          "ja": "マ・アエに話を聞き、ゼロ号室を追及しよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c4_corridor",
+    "title": {
+      "my": "စင်္ကြံ",
+      "en": "The corridor",
+      "ja": "廊下"
+    },
+    "scope": "scene",
+    "scene": "corridor",
+    "tiers": [
+      {
+        "text": {
+          "my": "တံခါးတွေကို နှိပ်ပြီး အခန်းတွေ ရှာပါ။ ညာဘက်ပြတင်းနားကနေ ဝင်းထဲ ထွက်လို့ရတယ်။",
+          "en": "Click the doors to search the rooms. The yard is through the right side.",
+          "ja": "扉をクリックして部屋を調べよう。右端から校庭へ出られる。"
+        }
+      },
+      {
+        "text": {
+          "my": "စာသင်ခန်းမှာ ရှာပြီး မသက်ဆရာမကို ပြပါ။",
+          "en": "Search the classroom and show what you find to Ma Thet.",
+          "ja": "教室を調べ、見つけた物をマ・テッに見せよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "သော့ကို ဆီထည့်ပြီး အမှောင်ထဲက တံခါးပေါ် ဆွဲချပါ။",
+          "en": "Oil the key, then drag it onto the door in the dark.",
+          "ja": "鍵に油を差し、暗がりの扉にドラッグしよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c4_class",
+    "title": {
+      "my": "စာသင်ခန်း",
+      "en": "The classroom",
+      "ja": "教室"
+    },
+    "scope": "scene",
+    "scene": "classroom",
+    "tiers": [
+      {
+        "text": {
+          "my": "ခုံတွေပေါ်မှာ ကြည့်ပါ။",
+          "en": "Look on the desks.",
+          "ja": "机の上を見よう。"
+        }
+      },
+      {
+        "text": {
+          "my": "စာသင်ခန်းမှာ ရှာပြီး မသက်ဆရာမကို ပြပါ။",
+          "en": "Search the classroom and show what you find to Ma Thet.",
+          "ja": "教室を調べ、見つけた物をマ・テッに見せよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c4_yard",
+    "title": {
+      "my": "ကျောင်းဝင်း",
+      "en": "The yard",
+      "ja": "校庭"
+    },
+    "scope": "scene",
+    "scene": "yard",
+    "tiers": [
+      {
+        "text": {
+          "my": "ကျောင်းဝင်းက ပြတင်းပေါက်ကို ကြည့်ပါ။",
+          "en": "Look at the windows from the yard.",
+          "ja": "校庭から窓を調べよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဘယ်ဘက်အဆောင်က သံတိုင်ပြတင်းပေါက်ကို နှိပ်ပါ။",
+          "en": "Click the barred window on the left building.",
+          "ja": "左の建物の格子窓をクリックしよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c4_store",
+    "title": {
+      "my": "ပစ္စည်းခန်း",
+      "en": "The store room",
+      "ja": "倉庫"
+    },
+    "scope": "scene",
+    "scene": "storeroom",
+    "tiers": [
+      {
+        "text": {
+          "my": "ပစ္စည်းခန်းမှာ သဲလွန်စ ရှာပါ။",
+          "en": "Look for a clue in the store room.",
+          "ja": "倉庫で手がかりを探そう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ကြမ်းပြင်နဲ့ စားပွဲကို သေချာကြည့်ပါ။",
+          "en": "Check the floor and the table.",
+          "ja": "床と机をよく調べよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c4_staff",
+    "title": {
+      "my": "ရုံးခန်း",
+      "en": "The staff room",
+      "ja": "職員室"
+    },
+    "scope": "scene",
+    "scene": "staffroom",
+    "tiers": [
+      {
+        "text": {
+          "my": "ပစ္စည်းကို လူပေါ် ဆွဲချပြလို့ရတယ်။",
+          "en": "You can drag an item onto a person to show it.",
+          "ja": "アイテムは人にドラッグして見せられる。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဖဲကြိုးကို ကျောင်းအုပ်ကြီးကို ပြပါ။",
+          "en": "Show the ribbon to the headmaster.",
+          "ja": "リボンを校長に見せよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မအေးရဲ့ စားပွဲကို ရှာပါ။",
+          "en": "Search Ma Aye's desk.",
+          "ja": "マ・アエの机を調べよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "သော့နဲ့ ဆီဘူးကို တစ်ခုပေါ်တစ်ခု ဆွဲချပါ။",
+          "en": "Drag the oil can and the key onto each other.",
+          "ja": "油差しと鍵を重ねよう。"
+        }
+      }
+    ]
+  }
+]

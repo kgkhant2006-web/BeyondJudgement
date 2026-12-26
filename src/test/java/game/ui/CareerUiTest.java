@@ -407,9 +407,9 @@ public final class CareerUiTest {
                 Node card = findById(dash, "case-card-case" + i);
                 check(card != null && card.getOnMouseClicked() != null, "completed case" + i + " is clickable");
             }
-            check("LOCKED".equals(labelText(dash, "case-status-case4")), "case4 is LOCKED (story not available yet)");
-            check("LOCKED".equals(labelText(dash, "case-status-case5")), "case5 locked after 3 completed");
-            check(findById(dash, "case-card-case4").getOnMouseClicked() == null, "case4 not clickable");
+            check("NOT COMPLETED".equals(labelText(dash, "case-status-case4")), "case4 is open and NOT COMPLETED after three closed files");
+            check("LOCKED".equals(labelText(dash, "case-status-case5")), "case5 locked/coming soon after 3 completed");
+            check(findById(dash, "case-card-case4").getOnMouseClicked() == null, "unfinished case4 has no report handler");
             Node c1 = findById(dash, "case-card-case1");
             check(hasLabel(c1, "SCORE 100"), "case1 card shows SCORE 100");
             check(hasLabel(c1, "GRADE S"), "case1 card shows GRADE S");
@@ -420,7 +420,7 @@ public final class CareerUiTest {
             check(hasLabel(c2, "SCORE 100") && hasLabel(c2, "GRADE S"), "case2 card score/grade");
             check(hasLabel(c2, "DEDUCTION N/A") && hasLabel(c2, "FIRST TRY no board"), "case2 card records no board");
             Node c4 = findById(dash, "case-card-case4");
-            check(hasLabel(c4, "CASE FILE NOT YET RELEASED"), "case4 card truthfully says the story is not released yet");
+            check(hasLabel(c4, "NO SCORE RECORDED"), "unlocked unfinished case4 shows no score recorded");
             boolean invented = labels(c4).stream().anyMatch(l -> l.getText() != null && l.getText().contains("GRADE"));
             check(!invented, "case4 card has no invented grade");
             int completedCards = 0;

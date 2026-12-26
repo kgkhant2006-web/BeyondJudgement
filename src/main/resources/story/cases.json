@@ -36,9 +36,13 @@
     "id": "case4",
     "number": 4,
     "file": "/story/case4.json",
-    "title": "Classified File",
-    "description": "A new case is on its way.",
-    "available": false
+    "title": "Room Zero",
+    "description": "A seven-year-old girl vanished from an old school wing on a stormy evening. The doors are numbered one to four, but a light burns in a room that has no number.",
+    "available": true,
+    "killerName": "Ma Aye",
+    "killerAsset": "chars/c4_face_aye_2.png",
+    "killerAlias": "THE RECORDS CLERK",
+    "finalWords": "She pointed us to the gate while the child waited behind the wall.\nHnin Wai is home, and Room Zero is no longer a secret."
   },
   {
     "id": "case5",

@@ -124,12 +124,18 @@ public final class ProgressionSystemTest {
         check(SaveStore.solvedCases(pid).containsAll(Set.of("case1", "case2")), "case1 and case2 completed");
         var c3State = CaseUnlockSystem.state(c3, SaveStore.solvedCases(pid));
         check(!c3State.locked() && c3State.comingSoon() && !c3State.open(), "case3 is coming soon once case2 is closed");
-        check(CaseUnlockSystem.state(c4, SaveStore.solvedCases(pid)).locked(), "case4 waits for Detective rank");
-
-        SaveStore.complete(pid, "case3", st.toJson());
-        check(SaveStore.solvedCases(pid).size() == 3, "3 completed cases");
         var c4State = CaseUnlockSystem.state(c4, SaveStore.solvedCases(pid));
-        check(!c4State.locked() && c4State.comingSoon() && !c4State.open(), "case4 is coming soon once case3 is closed");
+        check(!c4State.locked() && c4State.open() && !c4State.comingSoon(),
+                "case4 opens after case1 and case2 (empty case3 counts as already closed)");
+        check(CaseUnlockSystem.effectiveCompleted(c4, SaveStore.solvedCases(pid)) == 3,
+                "empty case3 fills the Rookie gap for unlock tiers");
+        check(CaseUnlockSystem.state(CaseRegistry.get().byId("case5"), SaveStore.solvedCases(pid)).comingSoon(),
+                "unreleased case5 is coming soon once Detective tier is reached");
+
+        SaveStore.complete(pid, "case4", st.toJson());
+        check(SaveStore.solvedCases(pid).size() == 3, "case1, case2 and case4 completed");
+        var c5State = CaseUnlockSystem.state(CaseRegistry.get().byId("case5"), SaveStore.solvedCases(pid));
+        check(!c5State.locked() && c5State.comingSoon() && !c5State.open(), "case5 is coming soon after case4 is closed");
     }
 
     private static void legacyMigration() throws Exception {
@@ -180,8 +186,8 @@ public final class ProgressionSystemTest {
         check(game.engine.career.Rank.forCompleted(migratedCareer.size()) == game.engine.career.Rank.DETECTIVE,
                 "three legacy completed cases place the detective at Detective rank");
         check(CaseUnlockSystem.isUnlocked(CaseRegistry.get().byId("case1"), solved)
-                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case4"), solved).comingSoon(),
-                "legacy completions still drive sequential unlocks");
+                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case4"), solved).open(),
+                "legacy completions open case4 once the first rank tier is closed");
     }
 
     private static void backupChecks(Path export) throws Exception {

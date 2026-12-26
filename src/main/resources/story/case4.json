@@ -1,0 +1,1511 @@
+{
+  "start": "corridor",
+  "chars": {
+    "detective": {
+      "name": "Detective",
+      "sprite": "chars/c4_detective.png",
+      "face": "chars/c4_face_detective.png"
+    },
+    "aye": {
+      "name": "Ma Aye",
+      "sprite": "chars/c4_aye.png",
+      "face": "chars/c4_face_aye.png"
+    },
+    "headmaster": {
+      "name": "U Thein Zaw",
+      "sprite": "chars/c4_headmaster.png",
+      "face": "chars/c4_face_headmaster.png"
+    },
+    "police": {
+      "name": "Police Officer",
+      "sprite": "chars/c4_police.png",
+      "face": "chars/c4_face_police.png"
+    },
+    "kaung": {
+      "name": "Ko Kaung",
+      "sprite": "chars/c4_kaung.png",
+      "face": "chars/c4_face_kaung.png"
+    },
+    "thet": {
+      "name": "Ma Thet",
+      "sprite": "chars/c4_thet.png",
+      "face": "chars/c4_face_thet.png"
+    },
+    "hnin": {
+      "name": "Ma Hnin Wai",
+      "face": "chars/c4_face_hnin.png"
+    }
+  },
+  "items": {
+    "wooden_bird": {
+      "name": {
+        "my": "သစ်သားငှက်ရုပ်",
+        "en": "Wooden Bird",
+        "ja": "木の小鳥"
+      },
+      "img": "items/c4_bird.png",
+      "desc": {
+        "my": "ကလေးတစ်ယောက်ရဲ့ အရုပ်။ သူ့ကို သိတဲ့ ဆရာမကို ပြပါ။",
+        "en": "A child's toy. Show it to a teacher who knows her.",
+        "ja": "子供のおもちゃ。彼女を知る先生に見せよう。"
+      },
+      "usedOn": [
+        "thet"
+      ]
+    },
+    "torn_bow": {
+      "name": {
+        "my": "စုတ်နေတဲ့ ဖဲကြိုး",
+        "en": "Torn Ribbon",
+        "ja": "破れたリボン"
+      },
+      "img": "items/c4_bow.png",
+      "desc": {
+        "my": "နံရံအက်ကြောင်းမှာ ငြိနေတဲ့ ဖဲကြိုး။ ကျောင်းအုပ်ကြီးကို ပြပါ။",
+        "en": "It was caught on the back wall. Show it to the headmaster.",
+        "ja": "奥の壁に引っかかっていた。校長に見せよう。"
+      },
+      "usedOn": [
+        "headmaster"
+      ]
+    },
+    "old_blueprint": {
+      "name": {
+        "my": "၁၉၉၈ မြေပုံဟောင်း",
+        "en": "1998 Floor Plan",
+        "ja": "1998年の見取り図"
+      },
+      "img": "items/c4_blueprint.png",
+      "desc": {
+        "my": "စင်္ကြံအဆုံးမှာ အခန်း (၀) ဆိုတာ ရေးထားတယ်။",
+        "en": "It shows a Room 0 at the far end of the corridor.",
+        "ja": "廊下の突き当たりに「ゼロ号室」が描かれている。"
+      }
+    },
+    "rusty_key": {
+      "name": {
+        "my": "သံချေးတက်သော့",
+        "en": "Rusty Key",
+        "ja": "錆びた鍵"
+      },
+      "img": "items/c4_key.png",
+      "desc": {
+        "my": "သံချေးအရမ်းတက်နေတယ်။ တစ်ခုခုနဲ့ ချောအောင်လုပ်ရမယ်။",
+        "en": "Badly rusted. It needs something to loosen it.",
+        "ja": "ひどく錆びている。何かで滑りをよくしないと。"
+      },
+      "drops": {
+        "oil_can": [
+          {
+            "do": "sfx",
+            "id": "page"
+          },
+          {
+            "do": "remove",
+            "item": "rusty_key"
+          },
+          {
+            "do": "remove",
+            "item": "oil_can"
+          },
+          {
+            "do": "give",
+            "item": "oiled_key"
+          },
+          {
+            "do": "flag",
+            "set": "key_oiled"
+          }
+        ]
+      }
+    },
+    "oil_can": {
+      "name": {
+        "my": "ဆီဘူး",
+        "en": "Oil Can",
+        "ja": "油差し"
+      },
+      "img": "items/c4_oilcan.png",
+      "desc": {
+        "my": "သံချေးတက်တာတွေကို ဆီထည့်ဖို့။",
+        "en": "For oiling rusty metal.",
+        "ja": "錆びた金具に差す油。"
+      },
+      "drops": {
+        "rusty_key": [
+          {
+            "do": "sfx",
+            "id": "page"
+          },
+          {
+            "do": "remove",
+            "item": "rusty_key"
+          },
+          {
+            "do": "remove",
+            "item": "oil_can"
+          },
+          {
+            "do": "give",
+            "item": "oiled_key"
+          },
+          {
+            "do": "flag",
+            "set": "key_oiled"
+          }
+        ]
+      }
+    },
+    "oiled_key": {
+      "name": {
+        "my": "ဆီထည့်ပြီးသား သော့",
+        "en": "Oiled Key",
+        "ja": "油を差した鍵"
+      },
+      "img": "items/c4_key.png",
+      "desc": {
+        "my": "ချောချောမွေ့မွေ့ လှည့်လို့ရပြီ။",
+        "en": "Now it will turn.",
+        "ja": "これなら回る。"
+      }
+    }
+  },
+  "notes": {
+    "note_window": {
+      "src": "School Yard",
+      "text": {
+        "my": "ဝင်းဘက်မှာ သံတိုင်ပြတင်းပေါက်လေးတစ်ခုထဲက မီးရောင်မှိန်မှိန် ထွက်နေတယ်။ အဲဒီဘက်မှာ အခန်းနံပါတ် မရှိဘူး။",
+        "en": "A faint light shows in a small barred window. No numbered room is on that side.",
+        "ja": "鉄格子の小窓にかすかな明かり。その側に番号のある部屋はない。"
+      }
+    },
+    "note_bird": {
+      "src": "Ma Thet",
+      "text": {
+        "my": "ငှက်ရုပ်က နှင်းဝေရဲ့ ဟာ။ သူ စင်္ကြံအဆုံး အမှောင်ဘက်မှာ ပုန်းကစားတတ်တယ်။",
+        "en": "The bird is Hnin's. She likes to hide at the dark end of the corridor.",
+        "ja": "小鳥はニンの物。彼女は廊下の暗い突き当たりで隠れて遊ぶ。"
+      }
+    },
+    "note_bow": {
+      "src": "Store Room",
+      "text": {
+        "my": "နှင်းဝေရဲ့ ဖဲကြိုးက ပစ္စည်းခန်း နောက်နံရံမှာ ငြိနေတယ်။ အဲဒီနံရံနောက်မှာ အခန်းရှိနိုင်တယ်။",
+        "en": "Hnin's ribbon was caught on the store room's back wall. There may be a room behind it.",
+        "ja": "ニンのリボンが倉庫の奥の壁にあった。裏に部屋があるかもしれない。"
+      }
+    },
+    "note_room_gap": {
+      "src": "Headmaster",
+      "text": {
+        "my": "မနှစ်က အခန်း (၀) ကို ပိတ်ခဲ့တယ်။ ပိတ်ဖို့ စီစဉ်သူက မအေး။",
+        "en": "Room 0 was sealed last year. Ma Aye arranged it.",
+        "ja": "ゼロ号室は昨年閉鎖された。手配したのはアエ。"
+      }
+    },
+    "note_key": {
+      "src": "Staff Room",
+      "text": {
+        "my": "သော့ဟောင်းက မအေးရဲ့ စားပွဲအံဆွဲထဲမှာ ရှိနေတယ်။",
+        "en": "An old key was in Ma Aye's desk drawer.",
+        "ja": "古い鍵はマ・アエの机の引き出しにあった。"
+      }
+    },
+    "note_aye_alibi": {
+      "src": "Ma Aye",
+      "text": {
+        "my": "မအေးက ကလေး ကျောင်းဂိတ်ဘက် ပြေးသွားတယ်လို့ ပြောတယ်။ ဒါပေမဲ့ ဂိတ်မှာ ခြေရာမရှိဘူး။",
+        "en": "Aye says the child ran to the gate. But there are no footprints there.",
+        "ja": "アエは子供が門へ走ったと言う。だが足跡はない。"
+      }
+    }
+  },
+  "reviewNeeds": "has_note:note_window & has_note:note_bird & has_note:note_bow & has_note:note_room_gap & has_note:note_key & has_note:note_aye_alibi & door_open",
+  "ending": {
+    "my": "အခန်း (၀) ပွင့်သွားပြီ။ နှင်းဝေ ဘေးကင်းပြီ။",
+    "en": "Room Zero is open. Hnin Wai is safe.",
+    "ja": "ゼロ号室は開いた。ニン・ウェイは無事だ。"
+  },
+  "guide": [
+    {
+      "text": {
+        "my": "စာသင်ခန်းမှာ ရှာပြီး မသက်ဆရာမကို ပြပါ။",
+        "en": "Search the classroom and show what you find to Ma Thet.",
+        "ja": "教室を調べ、見つけた物をマ・テッに見せよう。"
+      },
+      "done": "has_note:note_bird"
+    },
+    {
+      "text": {
+        "my": "ကျောင်းဝင်းက ပြတင်းပေါက်ကို ကြည့်ပါ။",
+        "en": "Look at the windows from the yard.",
+        "ja": "校庭から窓を調べよう。"
+      },
+      "done": "has_note:note_window"
+    },
+    {
+      "text": {
+        "my": "ပစ္စည်းခန်းမှာ သဲလွန်စ ရှာပါ။",
+        "en": "Look for a clue in the store room.",
+        "ja": "倉庫で手がかりを探そう。"
+      },
+      "done": "has_note:note_bow"
+    },
+    {
+      "text": {
+        "my": "ဖဲကြိုးကို ကျောင်းအုပ်ကြီးကို ပြပါ။",
+        "en": "Show the ribbon to the headmaster.",
+        "ja": "リボンを校長に見せよう。"
+      },
+      "done": "has_note:note_room_gap"
+    },
+    {
+      "text": {
+        "my": "မအေးရဲ့ စားပွဲကို ရှာပါ။",
+        "en": "Search Ma Aye's desk.",
+        "ja": "マ・アエの机を調べよう。"
+      },
+      "done": "has_note:note_key"
+    },
+    {
+      "text": {
+        "my": "မအေးကို မေးပြီး အခန်း (၀) အကြောင်း ရင်ဆိုင်မေးပါ။",
+        "en": "Question Ma Aye, then confront her about Room 0.",
+        "ja": "マ・アエに話を聞き、ゼロ号室を追及しよう。"
+      },
+      "done": "aye_confessed"
+    },
+    {
+      "text": {
+        "my": "သော့ကို ဆီထည့်ပြီး အမှောင်ထဲက တံခါးပေါ် ဆွဲချပါ။",
+        "en": "Oil the key, then drag it onto the door in the dark.",
+        "ja": "鍵に油を差し、暗がりの扉にドラッグしよう。"
+      },
+      "done": "door_open"
+    },
+    {
+      "text": {
+        "my": "မှတ်စုစာအုပ်မှာ REVIEW ကို နှိပ်ပါ။",
+        "en": "Press REVIEW in the notebook.",
+        "ja": "ノートのREVIEWを押そう。"
+      },
+      "done": "case_done"
+    }
+  ],
+  "dialogues": {
+    "intro": [
+      [
+        "detective",
+        "မန္တလေး ညနေခင်း မိုးသက်လေပြင်းထဲမှာ ၇ နှစ်အရွယ် မနှင်းဝေ ပျောက်ဆုံးသွားတယ်... အဆောင်ဟောင်းက စပြီး ရှာမယ်။",
+        "In Mandalay's evening storm, seven-year-old Hnin Wai vanished. We start with the old wing.",
+        "マンダレーの夕立の中、7歳のニン・ウェイが消えた。旧棟から調べよう。"
+      ],
+      [
+        "police",
+        "ဂိတ်ကို စောင့်ကြည့်နေပါတယ် စုံထောက်။ ရွှံ့ထဲမှာ ခြေရာတစ်ခုမှ မရှိသေးဘူး။ ကျွန်တော် ဝင်းထဲမှာ ရှိနေပါမယ်။",
+        "We're watching the gate, Detective. Not one footprint in the mud. I'll be out in the yard.",
+        "門は見張っています。泥に足跡は一つもありません。私は校庭にいます。"
+      ]
+    ],
+    "police_q": [
+      [
+        "detective",
+        "ဂိတ်ဘက်မှာ ဘာတွေ့သေးလဲ။",
+        "Anything new at the gate?",
+        "門のほうに何か変化は？"
+      ],
+      [
+        "police",
+        "ဘာမှမရှိပါဘူး။ ကလေး ဝင်းထဲမှာပဲ ရှိနေဦးမယ်။",
+        "Nothing. She must still be inside the grounds.",
+        "何も。あの子はまだ敷地内にいるはずです。"
+      ]
+    ],
+    "police_win": [
+      [
+        "detective",
+        "ဒီဘက်မှာ ထူးခြားတာ တွေ့မိလား။",
+        "Seen anything odd on this side?",
+        "こちら側で変わったことは？"
+      ],
+      [
+        "police",
+        "ဘယ်ဘက်အဆောင်က သံတိုင်ပြတင်းပေါက်လေးကို ကြည့်ကြည့်ပါ။ အဲဒီမှာ အလင်းတစ်ခု မြင်လိုက်သလိုပဲ။",
+        "Look at the small barred window on the left building. I thought I saw a light there.",
+        "左の建物の鉄格子の小窓を見てください。明かりが見えた気がします。"
+      ]
+    ],
+    "windows": [
+      [
+        "detective",
+        "သံတိုင်ပြတင်းပေါက်ထဲက မီးရောင်မှိန်မှိန်... စင်္ကြံမှာ အခန်း (၁) ကနေ (၄) ပဲရှိတယ်။ ဒါဆို ဒါ ဘယ်အခန်းလဲ။",
+        "A faint light behind the bars... The corridor only has Rooms 1 to 4. So which room is this?",
+        "格子の奥にかすかな明かり…廊下には1号室から4号室しかない。ではこれはどの部屋だ？"
+      ]
+    ],
+    "locked4": [
+      [
+        "detective",
+        "အခန်း (၄) က သော့ခတ်ထားတယ်။ ဖုန်တွေ အထူကြီး၊ မကြာသေးခင်က ဘယ်သူမှ မဝင်ဘူး။",
+        "Room 4 is locked. The dust is thick; nobody has gone in lately.",
+        "4号室は鍵がかかっている。埃が厚く、最近誰も入っていない。"
+      ]
+    ],
+    "board": [
+      [
+        "detective",
+        "ကြေညာသင်ပုန်းမှာ အခန်းစာရင်း ရှိတယ်— (၁) စာသင်ခန်း၊ (၂) ရုံးခန်း၊ (၃) ပစ္စည်းခန်း၊ (၄) ပိတ်ထား။",
+        "The notice board lists the rooms: 1 Classroom, 2 Staff Room, 3 Store Room, 4 Closed.",
+        "掲示板の部屋一覧：1教室、2職員室、3倉庫、4閉鎖。"
+      ]
+    ],
+    "plan_wall": [
+      [
+        "detective",
+        "နံရံက မြေပုံအသစ်... ဒီထဲမှာ ထူးထူးခြားခြား ဘာမှ မပြဘူး။ အဟောင်းကို ကြည့်ရရင် ကောင်းမယ်။",
+        "A new floor plan on the wall. It shows nothing unusual. I'd like to see an older one.",
+        "壁の新しい見取り図。変わった点はない。古い図面が見たい。"
+      ]
+    ],
+    "thet_q": [
+      [
+        "detective",
+        "နှင်းဝေအကြောင်း ပြောပြပါဦး။",
+        "Tell me about Hnin Wai.",
+        "ニン・ウェイのことを教えてください。"
+      ],
+      [
+        "thet",
+        "ခြောက်နာရီ လေးဆယ့်ငါးလောက်မှာ အရုပ်လေး ပျောက်လို့ဆိုပြီး လိုက်ရှာနေတာ တွေ့လိုက်တယ်။",
+        "Around 6:45 I saw her searching. She said she had lost her toy.",
+        "6時45分ごろ、おもちゃをなくしたと言って探していました。"
+      ]
+    ],
+    "thet_bird": [
+      [
+        "thet",
+        "ဒါ နှင်းဝေရဲ့ ငှက်ရုပ်လေးပဲ! သူ ဘယ်သွားသွား ယူသွားတာ။",
+        "That's Hnin's little bird! She takes it everywhere.",
+        "それはニンちゃんの小鳥です！いつも持ち歩いています。"
+      ],
+      [
+        "thet",
+        "သူက စင်္ကြံအဆုံး အမှောင်ထဲက နံရံနားမှာ ပုန်းကစားတတ်တယ်။ အဲဒီနားက အပေါက်လေးကို “ငှက်သိုက်” လို့ ခေါ်တယ်။",
+        "She hides by the wall at the dark end. She calls a little gap there her \"bird's nest\".",
+        "廊下の暗い突き当たりの壁で隠れて遊びます。そこの小さな隙間を「鳥の巣」と呼んでいました。"
+      ]
+    ],
+    "kaung_q1": [
+      [
+        "detective",
+        "မီးပြတ်တဲ့အချိန်မှာ ခင်ဗျား ဘယ်မှာရှိနေလဲ။",
+        "Where were you when the power went out?",
+        "停電の時、どこにいた？"
+      ],
+      [
+        "kaung",
+        "ခြောက်နာရီ ငါးဆယ်လောက်မှာ ဒီမှာ ဖျူးစစ်နေတာပါ။ နောက်နံရံဘက်က တုန်းခနဲ အသံတစ်ခု ကြားလိုက်တယ်။",
+        "Around 6:50 I was here checking fuses. I heard a heavy clack from behind the back wall.",
+        "6時50分ごろここでヒューズを調べていて、奥の壁の向こうからガタンと音がしました。"
+      ],
+      [
+        "detective",
+        "တံခါးဂျက်ချသံလိုလား။",
+        "Like a latch dropping?",
+        "掛け金が落ちるような音か？"
+      ],
+      [
+        "kaung",
+        "ဟုတ်ကဲ့... အခုပြန်တွေးမှ အဲဒီအသံနဲ့ တူတယ်။",
+        "Yes... now that you say it, just like that.",
+        "ええ…言われてみれば、まさにそんな音でした。"
+      ]
+    ],
+    "kaung_q2": [
+      [
+        "detective",
+        "ကလေးကို မြင်လိုက်လား။",
+        "Did you see the child?",
+        "子供を見たか？"
+      ],
+      [
+        "kaung",
+        "မမြင်လိုက်ပါဘူး။ ဂိတ်ဘက် ပြေးသွားတယ်လို့ မအေးက ပြောလို့ ယုံလိုက်တာ။ သံချေးတက်တာ ရှိရင် စားပွဲပေါ်က ဆီဘူး သုံးလို့ရတယ်။",
+        "No. Ma Aye said she ran to the gate, so I believed it. If anything's rusted, use the oil can on the table.",
+        "見ていません。アエさんが門へ走ったと言うので信じました。錆びた物には机の油差しを使ってください。"
+      ]
+    ],
+    "hm_q1": [
+      [
+        "detective",
+        "ဆရာကြီး၊ အဆောင်ဟောင်းမှာ အခန်း ဘယ်နှခန်း ရှိပါသလဲ။",
+        "Headmaster, how many rooms are in the old wing?",
+        "校長先生、旧棟に部屋はいくつありますか？"
+      ],
+      [
+        "headmaster",
+        "(၁) ကနေ (၄) အထိ လေးခန်းပဲ။ ဒီထက် မပိုဘူး။",
+        "Four. Rooms 1 to 4. No more.",
+        "四つ。1号室から4号室まで。それだけです。"
+      ]
+    ],
+    "hm_map": [
+      [
+        "detective",
+        "ဒီဖဲကြိုးက ပစ္စည်းခန်း နောက်နံရံမှာ ငြိနေတာ။ အဲဒီနောက်မှာ ဘာရှိလဲ ဆရာကြီး။",
+        "This ribbon was caught on the store room's back wall. What's behind it, Headmaster?",
+        "このリボンは倉庫の奥の壁にありました。裏に何があるのです、校長？"
+      ],
+      [
+        "headmaster",
+        "... အခန်းတစ်ခန်း ရှိခဲ့ပါတယ်။ အန္တရာယ်ရှိလို့ မနှစ်က ကျွန်တော် ပိတ်ခိုင်းခဲ့တာ။ ကျောင်းဂုဏ်သိက္ခာအတွက် မပြောချင်ခဲ့ဘူး။",
+        "...There was a room. It was unsafe, so I ordered it sealed last year. I did not want it talked about.",
+        "…部屋がありました。危険なので昨年、私が閉鎖を命じました。噂にしたくなかったのです。"
+      ],
+      [
+        "headmaster",
+        "ဒီမှာ ၁၉၉၈ မြေပုံဟောင်း။ ပိတ်တဲ့အလုပ်ကို မအေး စီစဉ်ခဲ့တာပါ။",
+        "Here is the 1998 plan. Ma Aye arranged the sealing.",
+        "これが1998年の図面です。閉鎖の手配はアエがしました。"
+      ]
+    ],
+    "desk_no": [
+      [
+        "detective",
+        "မအေးရဲ့ စားပွဲ... အကြောင်းမရှိဘဲ ရှာလို့ မသင့်သေးဘူး။",
+        "Ma Aye's desk... I have no reason to search it yet.",
+        "マ・アエの机…まだ調べる理由がない。"
+      ]
+    ],
+    "desk_key": [
+      [
+        "detective",
+        "အခန်း (၀) ကို မအေး ပိတ်ခဲ့တာ... အံဆွဲထဲမှာ သံချေးတက်နေတဲ့ သော့ဟောင်းတစ်ချောင်း။",
+        "Aye sealed Room 0... and here in her drawer is an old rusty key.",
+        "ゼロ号室を閉じたのはアエ…引き出しに錆びた古い鍵がある。"
+      ]
+    ],
+    "aye_first": [
+      [
+        "aye",
+        "စုံထောက်ကြီး... ကလေးမလေးက ကျောင်းဂိတ်ဘက်ကို ပြေးထွက်သွားတာ ဖြစ်မှာပါ။ အဆောင်ဟောင်းထဲမှာ ဘာမှ မရှိပါဘူး။",
+        "Detective, the little girl must have run toward the gate. There's nothing in the old wing.",
+        "探偵さん、あの子は門の方へ走ったはずです。旧棟には何もありません。"
+      ],
+      [
+        "detective",
+        "သူ ထွက်သွားတာကို ကိုယ်တိုင် မြင်လိုက်တာလား။",
+        "Did you see her leave yourself?",
+        "自分の目で見たのか？"
+      ],
+      [
+        "aye",
+        "ဟို... မိုးကြီးနေလို့ သေချာ မမြင်ရပါဘူး။ ကျွန်မ ထင်တာပါ။",
+        "Well... the rain was heavy. I only think so.",
+        "その…雨が激しくて。そう思っただけです。"
+      ]
+    ],
+    "aye_confront": [
+      [
+        "detective",
+        "ဝင်းဘက်မှာ မီးလင်းနေတဲ့ ပြတင်းပေါက်၊ မြေပုံထဲက အခန်း (၀)၊ ပြီးတော့ ခင်ဗျားအံဆွဲထဲက ဒီသော့။ ရှင်းပြပါ မအေး။",
+        "A lit window in the yard, a Room 0 on the plan, and this key from your drawer. Explain, Aye.",
+        "校庭から見えた明かり、図面のゼロ号室、そしてあなたの引き出しの鍵。説明してください、アエ。"
+      ],
+      [
+        "aye",
+        "မဟုတ်ဘူး... အဲဒီအခန်းထဲက စာမေးပွဲနဲ့ ရန်ပုံငွေ မှတ်တမ်းတွေ ပေါ်သွားရင် ကျွန်မ ဒုက္ခရောက်လိမ့်မယ်။",
+        "No... if the exam and fund records in that room come out, I'll be ruined!",
+        "違う…あの部屋の試験と資金の記録が出たら、私は破滅してしまう！",
+        "2"
+      ],
+      [
+        "detective",
+        "ပိတ်ထားတဲ့အခန်းထဲကို ကလေးက ဘယ်လိုရောက်သွားတာလဲ။",
+        "Then how did a child get into a sealed room?",
+        "では、閉ざされた部屋にどうして子供が入れた？"
+      ],
+      [
+        "aye",
+        "အောက်ခြေက သစ်သားပြားတစ်ချပ် ချောင်နေတယ်... ကလေးတစ်ယောက်စာပဲ ဝင်လို့ရတယ်။ အထဲက အသံကြားတော့ ကြောက်ပြီး ကျွန်မ... အပြင်ကနေ တံခါးဂျက်ချ သော့ခတ်လိုက်မိတယ်။",
+        "A bottom board was loose, only a child could fit. When I heard someone inside, I panicked and... latched and locked the door from outside.",
+        "下の板が一枚ゆるんでいて、子供しか通れません。中で音がして、怖くなって…外から掛け金を下ろし、鍵をかけました。",
+        "2"
+      ],
+      [
+        "detective",
+        "ကလေးရှိနေမှန်း သိရဲ့နဲ့ ဂိတ်ဘက်ကို လမ်းလွှဲခဲ့တာပေါ့။",
+        "You knew she was in there, and you sent us to the gate.",
+        "中にいると知りながら、我々を門へ向かわせた。"
+      ],
+      [
+        "aye",
+        "ညဘက် လူရှင်းမှ ပြန်ဖွင့်ပေးမလို့ပါ... တောင်းပန်ပါတယ်။ တံခါးက စင်္ကြံအဆုံး အမှောင်ထဲက သစ်သားပြားတွေနောက်မှာပါ။",
+        "I meant to let her out at night... I'm sorry. The door is behind the boards at the dark end of the corridor.",
+        "夜に出すつもりでした…ごめんなさい。扉は廊下の突き当たりの板の裏です。",
+        "2"
+      ]
+    ],
+    "aye_after": [
+      [
+        "aye",
+        "ကျွန်မ မှားပါတယ်... ကလေးကို အရင် ထုတ်ပေးပါ။",
+        "I was wrong... please get her out first.",
+        "私が間違っていました…先にあの子を出してあげて。",
+        "2"
+      ]
+    ],
+    "door_look": [
+      [
+        "detective",
+        "အမှောင်ထဲက သစ်သားပြားတွေနောက်မှာ တံခါးရှိပုံရတယ်။ ဘာလဲဆိုတာ သေချာအောင် ပိတ်ခဲ့တဲ့သူကို အရင်မေးရမယ်။",
+        "There seems to be a door behind the boards in the dark. I should first confront whoever sealed it.",
+        "暗がりの板の裏に扉がありそうだ。まず閉ざした本人を問い詰めよう。"
+      ]
+    ],
+    "key_stuck": [
+      [
+        "detective",
+        "သော့က သံချေးတက်လွန်းလို့ မလှည့်ဘူး။ ဆီထည့်မှ ရမယ်။",
+        "The key is too rusty to turn. It needs oil.",
+        "錆びすぎて鍵が回らない。油が要る。"
+      ]
+    ],
+    "door_open": [
+      [
+        "detective",
+        "လှည့်သွားပြီ... နှင်းဝေ၊ တံခါးနားက ခွာနေဦးနော်။",
+        "It turns... Hnin Wai, stay back from the door.",
+        "回った…ニン・ウェイ、扉から離れていなさい。"
+      ]
+    ],
+    "finale": [
+      [
+        "detective",
+        "နှင်းဝေ... သမီးလေး ဘေးကင်းရဲ့လား။",
+        "Hnin Wai... are you safe, little one?",
+        "ニン・ウェイ…無事かい？"
+      ],
+      [
+        "hnin",
+        "ဦးလေးစုံထောက်... နှင်းဝေ ငှက်ရုပ်လေးကို လိုက်ရှာရင်း ဒီထဲ ဝင်မိသွားတာ၊ အပြင်ကနေ တံခါးပိတ်သွားတယ်။ မီးရောင်မြင်ရတော့ ဝမ်းသာလိုက်တာ။",
+        "Uncle Detective... I crawled in here looking for my bird, and the door shut from outside. I'm so glad to see your light!",
+        "探偵のおじさん…小鳥を探してここに入ったら、外から扉が閉まったの。光が見えてうれしい！"
+      ]
+    ],
+    "hnin_talk": [
+      [
+        "hnin",
+        "ငှက်လေး တွေ့ပြီလား ဦးလေး။",
+        "Did you find my bird, Uncle?",
+        "おじさん、小鳥さん見つかった？"
+      ],
+      [
+        "detective",
+        "တွေ့ပြီ။ မသက်ဆရာမဆီမှာ ဘေးကင်းနေတယ်။",
+        "I did. Teacher Thet is keeping it safe for you.",
+        "見つけたよ。テッ先生が大事に持っている。"
+      ]
+    ],
+    "review_ask": [
+      [
+        "detective",
+        "မှတ်စုတွေ ပြန်စစ်ကြည့်မယ်။ နှင်းဝေကို ဘယ်သူ သော့ခတ်ထားခဲ့တာလဲ၊ ဘာကြောင့်လဲ။",
+        "Let me review my notes. Who locked Hnin in, and why?",
+        "手帳を見直そう。ニンを閉じ込めたのは誰で、なぜだ？"
+      ]
+    ],
+    "review_wrong": [
+      [
+        "detective",
+        "မဟုတ်သေးဘူး... သက်သေတွေနဲ့ မကိုက်ဘူး။ ထပ်စဉ်းစားရမယ်။",
+        "No... that doesn't fit the evidence. Think again.",
+        "違う…証拠と合わない。もう一度考えよう。"
+      ]
+    ],
+    "wrapup": [
+      [
+        "police",
+        "မအေးကို ခေါ်ဆောင်သွားပါမယ်။ မှတ်တမ်းတွေလည်း သက်သေအဖြစ် သိမ်းပြီးပါပြီ။",
+        "We'll take Ma Aye with us. The records are secured as evidence.",
+        "アエさんは連行します。記録も証拠として押さえました。"
+      ],
+      [
+        "headmaster",
+        "အခန်းလေးခန်းပဲလို့ ကျွန်တော် ပြောခဲ့မိတယ်... ကျွန်တော် ဖုံးထားတဲ့ တံခါးက ကလေးတစ်ယောက်ကို ဆုံးရှုံးစေတော့မလို့။",
+        "I said there were four rooms... the door I hid nearly cost us a child.",
+        "部屋は四つだと言ってしまった…私が隠した扉で、子供を失うところでした。"
+      ],
+      [
+        "detective",
+        "အခန်းတွေကို ပိတ်လို့ရပေမဲ့ ပြတင်းပေါက်တွေက ဆက်ပြီး အမှန်ပြောနေတယ်။",
+        "You can seal a room, but its window keeps telling the truth.",
+        "部屋は塞げても、窓は真実を語り続ける。"
+      ]
+    ]
+  },
+  "menus": {
+    "police": {
+      "title": {
+        "my": "Police Officer",
+        "en": "Police Officer",
+        "ja": "Police Officer"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "ဂိတ်ဘက် အခြေအနေ",
+            "en": "What about the gate?",
+            "ja": "門の様子は？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "police_q"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "ဒီဘက်မှာ ထူးခြားတာ",
+            "en": "Anything odd here?",
+            "ja": "こちらで変わったことは？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "police_win"
+            }
+          ]
+        }
+      ]
+    },
+    "kaung": {
+      "title": {
+        "my": "Ko Kaung",
+        "en": "Ko Kaung",
+        "ja": "Ko Kaung"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "မီးပြတ်ချိန်",
+            "en": "The power cut",
+            "ja": "停電のこと"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "kaung_q1"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "ကလေးကို မြင်လိုက်လား",
+            "en": "Did you see the child?",
+            "ja": "子供を見たか？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "kaung_q2"
+            }
+          ]
+        }
+      ]
+    },
+    "headmaster": {
+      "title": {
+        "my": "U Thein Zaw",
+        "en": "U Thein Zaw",
+        "ja": "U Thein Zaw"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "အခန်း ဘယ်နှခန်းလဲ",
+            "en": "How many rooms?",
+            "ja": "部屋はいくつ？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "hm_q1"
+            }
+          ]
+        }
+      ]
+    },
+    "thet": {
+      "title": {
+        "my": "Ma Thet",
+        "en": "Ma Thet",
+        "ja": "Ma Thet"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "နှင်းဝေအကြောင်း",
+            "en": "About Hnin Wai",
+            "ja": "ニン・ウェイのこと"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "thet_q"
+            }
+          ]
+        }
+      ]
+    },
+    "aye": {
+      "title": {
+        "my": "Ma Aye",
+        "en": "Ma Aye",
+        "ja": "Ma Aye"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "ဘာဖြစ်ခဲ့တာလဲ",
+            "en": "What happened?",
+            "ja": "何があった？"
+          },
+          "acts": [
+            {
+              "do": "if",
+              "cond": "aye_confessed",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "aye_after"
+                }
+              ],
+              "else": [
+                {
+                  "do": "dialogue",
+                  "id": "aye_first"
+                },
+                {
+                  "do": "note",
+                  "id": "note_aye_alibi"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "အခန်း (၀) အကြောင်း ရင်ဆိုင်မေးမြန်းရန်",
+            "en": "Confront her about Room 0",
+            "ja": "ゼロ号室を追及する"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "aye_confront"
+            },
+            {
+              "do": "flag",
+              "set": "aye_confessed"
+            },
+            {
+              "do": "scare",
+              "id": "thunder"
+            }
+          ],
+          "when": "has_note:note_window & has_note:note_bird & has_note:note_bow & has_note:note_room_gap & has_note:note_key & has_note:note_aye_alibi & !aye_confessed"
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "corridor": {
+      "bg": "img/c4_corridor.jpg",
+      "title": "Old Wing Corridor",
+      "onFirstEnter": [
+        {
+          "do": "dialogue",
+          "id": "intro"
+        },
+        {
+          "do": "scare",
+          "id": "thunder"
+        }
+      ],
+      "objects": [
+        {
+          "id": "to_class",
+          "label": {
+            "my": "အခန်း (၁) စာသင်ခန်း",
+            "en": "Room 1: Classroom",
+            "ja": "1号室 教室"
+          },
+          "x": 10,
+          "y": 20,
+          "w": 15,
+          "h": 70,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "classroom"
+            }
+          ]
+        },
+        {
+          "id": "to_staff",
+          "label": {
+            "my": "အခန်း (၂) ရုံးခန်း",
+            "en": "Room 2: Staff Room",
+            "ja": "2号室 職員室"
+          },
+          "x": 51,
+          "y": 32,
+          "w": 8,
+          "h": 44,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "staffroom"
+            }
+          ]
+        },
+        {
+          "id": "to_store",
+          "label": {
+            "my": "အခန်း (၃) ပစ္စည်းခန်း",
+            "en": "Room 3: Store Room",
+            "ja": "3号室 倉庫"
+          },
+          "x": 63,
+          "y": 39,
+          "w": 7,
+          "h": 30,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "storeroom"
+            }
+          ]
+        },
+        {
+          "id": "room4",
+          "label": {
+            "my": "အခန်း (၄)",
+            "en": "Room 4",
+            "ja": "4号室"
+          },
+          "x": 74,
+          "y": 43,
+          "w": 5,
+          "h": 22,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "locked4"
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "label": {
+            "my": "ကြေညာသင်ပုန်း",
+            "en": "Notice Board",
+            "ja": "掲示板"
+          },
+          "x": 31,
+          "y": 27,
+          "w": 18,
+          "h": 34,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "board"
+            }
+          ]
+        },
+        {
+          "id": "to_yard",
+          "label": {
+            "my": "ကျောင်းဝင်း",
+            "en": "School Yard",
+            "ja": "校庭"
+          },
+          "x": 93,
+          "y": 20,
+          "w": 7,
+          "h": 52,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "yard"
+            }
+          ]
+        },
+        {
+          "id": "zero_door",
+          "label": {
+            "my": "အမှောင်ထဲက တံခါး",
+            "en": "Door in the Dark",
+            "ja": "暗がりの扉"
+          },
+          "x": 80,
+          "y": 42,
+          "w": 9,
+          "h": 24,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "door_look"
+            }
+          ],
+          "when": "has_note:note_room_gap & !door_open",
+          "drops": {
+            "rusty_key": [
+              {
+                "do": "if",
+                "cond": "aye_confessed",
+                "then": [
+                  {
+                    "do": "dialogue",
+                    "id": "key_stuck"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "dialogue",
+                    "id": "door_look"
+                  }
+                ]
+              }
+            ],
+            "oiled_key": [
+              {
+                "do": "if",
+                "cond": "aye_confessed",
+                "then": [
+                  {
+                    "do": "dialogue",
+                    "id": "door_open"
+                  },
+                  {
+                    "do": "sfx",
+                    "id": "creak"
+                  },
+                  {
+                    "do": "use",
+                    "item": "oiled_key"
+                  },
+                  {
+                    "do": "flag",
+                    "set": "door_open"
+                  },
+                  {
+                    "do": "goto",
+                    "scene": "room_zero"
+                  },
+                  {
+                    "do": "dialogue",
+                    "id": "finale"
+                  },
+                  {
+                    "do": "toast",
+                    "text": {
+                      "my": "မှတ်စုစာအုပ်ဖွင့်ပြီး REVIEW ကို နှိပ်ပါ။",
+                      "en": "Open the notebook and press REVIEW.",
+                      "ja": "ノートを開いてREVIEWを押そう。"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "dialogue",
+                    "id": "door_look"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "zero_open",
+          "label": {
+            "my": "အခန်း (၀)",
+            "en": "Room Zero",
+            "ja": "ゼロ号室"
+          },
+          "x": 80,
+          "y": 42,
+          "w": 9,
+          "h": 24,
+          "click": [
+            {
+              "do": "goto",
+              "scene": "room_zero"
+            }
+          ],
+          "when": "door_open"
+        }
+      ]
+    },
+    "classroom": {
+      "bg": "img/c4_classroom.jpg",
+      "title": "Classroom",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "plan",
+          "label": {
+            "my": "နံရံက မြေပုံ",
+            "en": "Wall Plan",
+            "ja": "壁の見取り図"
+          },
+          "x": 83,
+          "y": 30,
+          "w": 10,
+          "h": 24,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "plan_wall"
+            }
+          ]
+        },
+        {
+          "id": "thet",
+          "label": {
+            "my": "မသက်",
+            "en": "Ma Thet",
+            "ja": "マ・テッ"
+          },
+          "char": "thet",
+          "img": "chars/c4_thet.png",
+          "cx": 74,
+          "by": 97,
+          "size": 66,
+          "click": [
+            {
+              "do": "menu",
+              "id": "thet"
+            }
+          ],
+          "drops": {
+            "wooden_bird": [
+              {
+                "do": "dialogue",
+                "id": "thet_bird"
+              },
+              {
+                "do": "note",
+                "id": "note_bird"
+              },
+              {
+                "do": "shown",
+                "item": "wooden_bird"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wooden_bird",
+          "label": {
+            "my": "ငှက်ရုပ်",
+            "en": "Wooden Bird",
+            "ja": "木の小鳥"
+          },
+          "img": "items/c4_bird.png",
+          "cx": 42,
+          "by": 84,
+          "size": 12,
+          "when": "!took_bird",
+          "click": [
+            {
+              "do": "flag",
+              "set": "took_bird"
+            },
+            {
+              "do": "give",
+              "item": "wooden_bird"
+            }
+          ]
+        }
+      ]
+    },
+    "yard": {
+      "bg": "img/c4_yard.jpg",
+      "title": "School Yard",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "windows",
+          "label": {
+            "my": "သံတိုင်ပြတင်းပေါက်",
+            "en": "Barred Window",
+            "ja": "格子窓"
+          },
+          "x": 12,
+          "y": 48,
+          "w": 8,
+          "h": 18,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "windows"
+            },
+            {
+              "do": "note",
+              "id": "note_window"
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "label": {
+            "my": "ရဲအရာရှိ",
+            "en": "Police Officer",
+            "ja": "警察官"
+          },
+          "char": "police",
+          "img": "chars/c4_police.png",
+          "cx": 74,
+          "by": 97,
+          "size": 62,
+          "click": [
+            {
+              "do": "menu",
+              "id": "police"
+            }
+          ]
+        }
+      ]
+    },
+    "storeroom": {
+      "bg": "img/c4_storeroom.jpg",
+      "title": "Store Room",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "kaung",
+          "label": {
+            "my": "ကိုကောင်း",
+            "en": "Ko Kaung",
+            "ja": "コ・カウン"
+          },
+          "char": "kaung",
+          "img": "chars/c4_kaung.png",
+          "cx": 39,
+          "by": 97,
+          "size": 66,
+          "click": [
+            {
+              "do": "menu",
+              "id": "kaung"
+            }
+          ]
+        },
+        {
+          "id": "torn_bow",
+          "label": {
+            "my": "ဖဲကြိုး",
+            "en": "Ribbon",
+            "ja": "リボン"
+          },
+          "img": "items/c4_bow.png",
+          "cx": 60,
+          "by": 88,
+          "size": 11,
+          "when": "!took_bow",
+          "click": [
+            {
+              "do": "flag",
+              "set": "took_bow"
+            },
+            {
+              "do": "give",
+              "item": "torn_bow"
+            },
+            {
+              "do": "note",
+              "id": "note_bow"
+            }
+          ]
+        },
+        {
+          "id": "oil_can",
+          "label": {
+            "my": "ဆီဘူး",
+            "en": "Oil Can",
+            "ja": "油差し"
+          },
+          "img": "items/c4_oilcan.png",
+          "cx": 73,
+          "by": 72,
+          "size": 13,
+          "when": "!took_oil",
+          "click": [
+            {
+              "do": "flag",
+              "set": "took_oil"
+            },
+            {
+              "do": "give",
+              "item": "oil_can"
+            }
+          ]
+        }
+      ]
+    },
+    "staffroom": {
+      "bg": "img/c4_staffroom.jpg",
+      "title": "Staff Room",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "desk",
+          "label": {
+            "my": "မအေးရဲ့ စားပွဲ",
+            "en": "Ma Aye's Desk",
+            "ja": "アエの机"
+          },
+          "x": 30,
+          "y": 62,
+          "w": 16,
+          "h": 17,
+          "click": [
+            {
+              "do": "if",
+              "cond": "has_note:note_room_gap",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "desk_key"
+                },
+                {
+                  "do": "give",
+                  "item": "rusty_key"
+                },
+                {
+                  "do": "flag",
+                  "set": "took_key"
+                },
+                {
+                  "do": "note",
+                  "id": "note_key"
+                }
+              ],
+              "else": [
+                {
+                  "do": "dialogue",
+                  "id": "desk_no"
+                }
+              ]
+            }
+          ],
+          "when": "!took_key"
+        },
+        {
+          "id": "headmaster",
+          "label": {
+            "my": "ကျောင်းအုပ်ကြီး",
+            "en": "Headmaster",
+            "ja": "校長"
+          },
+          "char": "headmaster",
+          "img": "chars/c4_headmaster.png",
+          "cx": 16,
+          "by": 97,
+          "size": 70,
+          "click": [
+            {
+              "do": "menu",
+              "id": "headmaster"
+            }
+          ],
+          "drops": {
+            "torn_bow": [
+              {
+                "do": "dialogue",
+                "id": "hm_map"
+              },
+              {
+                "do": "give",
+                "item": "old_blueprint"
+              },
+              {
+                "do": "note",
+                "id": "note_room_gap"
+              },
+              {
+                "do": "shown",
+                "item": "torn_bow"
+              }
+            ]
+          }
+        },
+        {
+          "id": "aye",
+          "label": {
+            "my": "မအေး",
+            "en": "Ma Aye",
+            "ja": "マ・アエ"
+          },
+          "char": "aye",
+          "img": "chars/c4_aye.png",
+          "cx": 80,
+          "by": 97,
+          "size": 70,
+          "click": [
+            {
+              "do": "menu",
+              "id": "aye"
+            }
+          ],
+          "when": "!aye_confessed"
+        },
+        {
+          "id": "aye_scared",
+          "label": {
+            "my": "မအေး",
+            "en": "Ma Aye",
+            "ja": "マ・アエ"
+          },
+          "char": "aye",
+          "img": "chars/c4_aye_2.png",
+          "cx": 80,
+          "by": 97,
+          "size": 70,
+          "click": [
+            {
+              "do": "menu",
+              "id": "aye"
+            }
+          ],
+          "when": "aye_confessed"
+        }
+      ]
+    },
+    "room_zero": {
+      "bg": "img/c4_room_zero.jpg",
+      "title": "Room Zero",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "hnin",
+          "label": {
+            "my": "မနှင်းဝေ",
+            "en": "Hnin Wai",
+            "ja": "ニン・ウェイ"
+          },
+          "x": 45,
+          "y": 52,
+          "w": 9,
+          "h": 25,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "hnin_talk"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reviewActs": [
+    {
+      "do": "dialogue",
+      "id": "review_ask"
+    },
+    {
+      "do": "choice",
+      "choices": [
+        {
+          "label": {
+            "my": "ကျောင်းအုပ်ကြီး— အခန်းကို ဖုံးထားဖို့",
+            "en": "The headmaster, to hide the room",
+            "ja": "校長。部屋を隠すため"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "review_wrong"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "မအေး— မှတ်တမ်းတွေ မပေါ်အောင်",
+            "en": "Ma Aye, to protect her records",
+            "ja": "アエ。記録を守るため"
+          },
+          "acts": [
+            {
+              "do": "flag",
+              "set": "solved"
+            },
+            {
+              "do": "goto",
+              "scene": "corridor"
+            },
+            {
+              "do": "dialogue",
+              "id": "wrapup"
+            },
+            {
+              "do": "ending"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "ကိုကောင်း— မီးပြတ်တုန်း မတော်တဆ",
+            "en": "Ko Kaung, by accident in the power cut",
+            "ja": "カウン。停電中の事故"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "review_wrong"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
