@@ -2,7 +2,7 @@
  {
   "id": "c2_room",
   "title": {
-   "my": "Compartment 7",
+   "my": "အခန်း ၇",
    "en": "Compartment 7",
    "ja": "7号客室"
   },
@@ -11,16 +11,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Examine the body first, then the bedside table, the writing desk and the leather satchel by the bed.",
+     "my": "အရင်ဆုံး အလောင်းကို စစ်ဆေးပါ။ ပြီးရင် အိပ်ရာဘေးစားပွဲ၊ စာရေးစားပွဲနဲ့ အိပ်ရာဘေးက သားရေလက်ဆွဲအိတ်တို့ကို စစ်ဆေးပါ။",
      "en": "Examine the body first, then the bedside table, the writing desk and the leather satchel by the bed.",
      "ja": "まず遺体、次にナイトテーブル、書き物机、ベッド脇の革のカバンを調べよう。"
     }
    },
    {
     "text": {
-     "my": "Some places stay closed until you know more. Come back after you have talked to the passengers.",
+     "my": "အချက်အလက် ပိုမသိသေးခင်မှာ တချို့နေရာတွေက ပိတ်ထားတယ်။ ခရီးသည်တွေနဲ့ စကားပြောပြီးမှ ပြန်လာပါ။",
      "en": "Some places stay closed until you know more. Come back after you have talked to the passengers.",
-     "ja": "Some places stay closed until you know more. Come back after you have talked to the passengers."
+     "ja": "もっと知るまで閉ざされたままの場所がある。乗客に話を聞いてから戻ろう。"
     }
    }
   ]
@@ -28,7 +28,7 @@
  {
   "id": "c2_body",
   "title": {
-   "my": "The victim",
+   "my": "သေဆုံးသူ",
    "en": "The victim",
    "ja": "被害者"
   },
@@ -37,16 +37,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Look at the wounds and the watch. When did the victim really die?",
+     "my": "ဒဏ်ရာတွေနဲ့ နာရီကို ကြည့်ပါ။ သေဆုံးသူက တကယ်တော့ ဘယ်အချိန်က သေဆုံးခဲ့တာလဲ။",
      "en": "Look at the wounds and the watch. When did the victim really die?",
      "ja": "傷と腕時計を見よう。被害者は本当はいつ死んだ？"
     }
    },
    {
     "text": {
-     "my": "The watch stopped at a time that does not match the doctor's report. Take both notes.",
+     "my": "နာရီက ဆရာဝန်ရဲ့ အစီရင်ခံစာနဲ့ မကိုက်ညီတဲ့အချိန်မှာ ရပ်သွားတယ်။ မှတ်စုနှစ်ခုလုံးကို ယူပါ။",
      "en": "The watch stopped at a time that does not match the doctor's report. Take both notes.",
-     "ja": "The watch stopped at a time that does not match the doctor's report. Take both notes."
+     "ja": "腕時計は医師の報告と食い違う時刻で止まっている。両方のメモを取ろう。"
     }
    }
   ]
@@ -54,7 +54,7 @@
  {
   "id": "c2_bedside",
   "title": {
-   "my": "Bedside table",
+   "my": "အိပ်ရာဘေးစားပွဲ",
    "en": "Bedside table",
    "ja": "ナイトテーブル"
   },
@@ -63,16 +63,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Open the drawers and read everything you find.",
+     "my": "အံဆွဲတွေကို ဖွင့်ပြီး တွေ့ရှိသမျှကို အကုန်ဖတ်ပါ။",
      "en": "Open the drawers and read everything you find.",
-     "ja": "Open the drawers and read everything you find."
+     "ja": "引き出しを開けて、見つけたものをすべて読もう。"
     }
    },
    {
     "text": {
-     "my": "A threat letter and a stopped clock tell their own story.",
+     "my": "ခြိမ်းခြောက်စာတစ်စောင်နဲ့ ရပ်သွားတဲ့ နာရီတစ်လုံးက သူတို့အကြောင်း ပြောပြနေတယ်။",
      "en": "A threat letter and a stopped clock tell their own story.",
-     "ja": "A threat letter and a stopped clock tell their own story."
+     "ja": "脅迫状と止まった時計が、それぞれの物語を語っている。"
     }
    }
   ]
@@ -80,7 +80,7 @@
  {
   "id": "c2_desk",
   "title": {
-   "my": "Writing desk",
+   "my": "စာရေးစားပွဲ",
    "en": "Writing desk",
    "ja": "書き物机"
   },
@@ -89,16 +89,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Check the papers on the desk carefully.",
+     "my": "စားပွဲပေါ်က စာရွက်တွေကို သေချာစွာ စစ်ဆေးပါ။",
      "en": "Check the papers on the desk carefully.",
-     "ja": "Check the papers on the desk carefully."
+     "ja": "机の上の書類をよく確認しよう。"
     }
    },
    {
     "text": {
-     "my": "Look for a name that appears more than once.",
+     "my": "တစ်ကြိမ်ထက်ပိုပြီး ပေါ်နေတဲ့ နာမည်တစ်ခုကို ရှာပါ။",
      "en": "Look for a name that appears more than once.",
-     "ja": "Look for a name that appears more than once."
+     "ja": "二度以上出てくる名前を探そう。"
     }
    }
   ]
@@ -106,7 +106,7 @@
  {
   "id": "c2_under",
   "title": {
-   "my": "Under the bed",
+   "my": "အိပ်ရာအောက်",
    "en": "Under the bed",
    "ja": "ベッドの下"
   },
@@ -115,16 +115,16 @@
   "tiers": [
    {
     "text": {
-     "my": "The space under the bed opens when someone mentions a red kimono.",
+     "my": "အနီရောင်ကီမိုနိုအကြောင်း ပြောသူရှိမှ အိပ်ရာအောက်က နေရာပွင့်လာမယ်။",
      "en": "The space under the bed opens when someone mentions a red kimono.",
-     "ja": "The space under the bed opens when someone mentions a red kimono."
+     "ja": "赤い着物の話が出たとき、ベッドの下が開く。"
     }
    },
    {
     "text": {
-     "my": "Take the kimono and compare it with what the passengers say.",
+     "my": "ကီမိုနိုကို ယူပြီး ခရီးသည်တွေ ပြောတာနဲ့ နှိုင်းယှဉ်ကြည့်ပါ။",
      "en": "Take the kimono and compare it with what the passengers say.",
-     "ja": "Take the kimono and compare it with what the passengers say."
+     "ja": "着物を取って、乗客たちの証言と比べよう。"
     }
    }
   ]
@@ -132,7 +132,7 @@
  {
   "id": "c2_bag",
   "title": {
-   "my": "The leather satchel",
+   "my": "သားရေလက်ဆွဲအိတ်",
    "en": "The leather satchel",
    "ja": "革のカバン"
   },
@@ -141,23 +141,23 @@
   "tiers": [
    {
     "text": {
-     "my": "Open the satchel and take the newspaper clipping and the photo.",
+     "my": "လက်ဆွဲအိတ်ကို ဖွင့်ပြီး သတင်းစာဖြတ်စာနဲ့ ဓာတ်ပုံကို ယူပါ။",
      "en": "Open the satchel and take the newspaper clipping and the photo.",
      "ja": "カバンを開けて新聞の切り抜きと写真を取ろう。"
     }
    },
    {
     "text": {
-     "my": "Inspect the newspaper: tap the UNDERLINED words to collect them. The word bank holds exactly 9 words, the same as the blanks in the fact sentence.",
+     "my": "သတင်းစာကို စစ်ဆေးပါ- အောက်မျဉ်းသားထားတဲ့ စာလုံးတွေကို နှိပ်ပြီး စုဆောင်းပါ။ စာလုံးဘဏ်မှာ နေရာလွတ်အရေအတွက်အတိုင်း စကားလုံး ၉ လုံးပဲ ဆံ့ပါတယ်။",
      "en": "Inspect the newspaper: tap the UNDERLINED words to collect them. The word bank holds exactly 9 words, the same as the blanks in the fact sentence.",
      "ja": "新聞を調べて下線の言葉をタップして集めよう。単語バンクは文の空欄と同じ9語まで。"
     }
    },
    {
     "text": {
-     "my": "Some underlined words are decoys: look-alike numbers and verbs (seven/six, freed/free). Mya and Mya are two separate words. Drag each word into its blank, then press Check.",
+     "my": "အောက်မျဉ်းသားထားတဲ့ စာလုံးတချို့က ထောင်ချောက်တွေပါ- ဆင်တူတဲ့ ဂဏန်းတွေနဲ့ ကြိယာတွေ (seven/six, freed/free)။ Mya နဲ့ Mya ကတော့ သီးသန့်စာလုံးနှစ်လုံးပါ။ စာလုံးတစ်လုံးချင်းစီကို နေရာလွတ်ထဲ ဆွဲထည့်ပြီး Check ကို နှိပ်ပါ။",
      "en": "Some underlined words are decoys: look-alike numbers and verbs (seven/six, freed/free). Mya and Mya are two separate words. Drag each word into its blank, then press Check.",
-     "ja": "Some underlined words are decoys: look-alike numbers and verbs (seven/six, freed/free). Mya and Mya are two separate words. Drag each word into its blank, then press Check."
+     "ja": "下線の言葉には囮も混じっている。似た数字や動詞（seven/six、freed/free）に注意。Mya と Mya は別々の単語だ。各単語を空欄へドラッグし、Check を押そう。"
     }
    }
   ]
@@ -165,7 +165,7 @@
  {
   "id": "c2_corridor",
   "title": {
-   "my": "The corridor",
+   "my": "စင်္ကြံ",
    "en": "The corridor",
    "ja": "廊下"
   },
@@ -174,16 +174,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Tap the muddy footprints painted on the floor, then look at the rear door.",
+     "my": "ကြမ်းပြင်ပေါ်မှာ ရေးထားတဲ့ ရွှံ့ခြေရာတွေကို နှိပ်ပြီး နောက်တံခါးကို ကြည့်ပါ။",
      "en": "Tap the muddy footprints painted on the floor, then look at the rear door.",
-     "ja": "Tap the muddy footprints painted on the floor, then look at the rear door."
+     "ja": "床に描かれた泥の足跡をタップし、それから後部ドアを見よう。"
     }
    },
    {
     "text": {
-     "my": "The prints only come in. Nothing goes out.",
+     "my": "ခြေရာတွေက အထဲကိုပဲ ဝင်လာတယ်။ အပြင်ကို ထွက်သွားတာ မရှိဘူး။",
      "en": "The prints only come in. Nothing goes out.",
-     "ja": "The prints only come in. Nothing goes out."
+     "ja": "足跡は中へ入るだけ。外へ出たものはない。"
     }
    }
   ]
@@ -191,7 +191,7 @@
  {
   "id": "c2_outside",
   "title": {
-   "my": "Outside the train",
+   "my": "ရထားအပြင်",
    "en": "Outside the train",
    "ja": "列車の外"
   },
@@ -200,16 +200,16 @@
   "tiers": [
    {
     "text": {
-     "my": "Look at the ground and the landslide.",
+     "my": "မြေပြင်နဲ့ မြေပြိုမှုကို ကြည့်ပါ။",
      "en": "Look at the ground and the landslide.",
-     "ja": "Look at the ground and the landslide."
+     "ja": "地面と土砂崩れを見よう。"
     }
    },
    {
     "text": {
-     "my": "The snow and mud outside are untouched. Nobody left the train.",
+     "my": "အပြင်က နှင်းနဲ့ ရွှံ့တွေက မထိမကိုင်ရသေးဘူး။ ဘယ်သူမှ ရထားကနေ ဆင်းမသွားဘူး။",
      "en": "The snow and mud outside are untouched. Nobody left the train.",
-     "ja": "The snow and mud outside are untouched. Nobody left the train."
+     "ja": "外の雪と泥は手つかずだ。誰も列車から降りていない。"
     }
    }
   ]
@@ -217,7 +217,7 @@
  {
   "id": "c2_dining",
   "title": {
-   "my": "Dining car",
+   "my": "စားသောက်ခန်းတွဲ",
    "en": "Dining car",
    "ja": "食堂車"
   },
@@ -226,23 +226,23 @@
   "tiers": [
    {
     "text": {
-     "my": "Question each passenger. Ask again when you learn something new: some questions only appear after you show evidence to that passenger.",
-     "en": "Question each passenger. Ask again when you learn something new: some questions only appear after you show evidence to that passenger.",
+     "my": "ခရီးသည်တစ်ဦးချင်းစီကို မေးပါ။ အသစ်တစ်ခုခုသိလာရင် ပြန်မေးပါ- အချို့မေးခွန်းတွေက အထောက်အထားတွေ့မှ ပေါ်လာတယ်။",
+     "en": "Question each passenger. Ask again when you learn something new: some questions only appear after you find evidence.",
      "ja": "乗客全員に質問しよう。新しい手がかりが見つかったら、もう一度聞こう。"
     }
    },
    {
     "text": {
-     "my": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it.",
-     "en": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it.",
-     "ja": "Drag an item from the item bar onto a passenger to show it to them. It leaves the bar once everyone who knows something about it has seen it."
+     "my": "မှတ်စုစာအုပ်ထဲက ပစ္စည်းတစ်ခုကို ခရီးသည်တစ်ဦးပေါ်ကို ဆွဲချပြီး ပြပါ။",
+     "en": "Drag an item from your notebook onto a passenger to show it to them.",
+     "ja": "ノートの中のアイテムを乗客の上へドラッグして見せよう。"
     }
    },
    {
     "text": {
-     "my": "Daw Khin Hla, Thiri, Nilar, Min Thant, Soe Naing and Aung Myo each hide a link to the Armstrong case. When your notebook is complete, open it and press REVIEW.",
+     "my": "ဒေါ်ခင်လှ၊ သီရိ၊ နီလာ၊ မင်းသန့်၊ စိုးနိုင်နဲ့ အောင်မျိုးတို့ဆီမှာ အာမ်းစထရောင်းအမှုနဲ့ ဆက်စပ်တဲ့ အချက်တွေ ရှိတယ်။ သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားရင် ဖွင့်ပြီး REVIEW ကို နှိပ်ပါ။",
      "en": "Daw Khin Hla, Thiri, Nilar, Min Thant, Soe Naing and Aung Myo each hide a link to the Armstrong case. When your notebook is complete, open it and press REVIEW.",
-     "ja": "Daw Khin Hla, Thiri, Nilar, Min Thant, Soe Naing and Aung Myo each hide a link to the Armstrong case. When your notebook is complete, open it and press REVIEW."
+     "ja": "ドー・キンフラー、ティリ、ニラー、ミンタン、ソー・ナイン、アウン・ミョーはそれぞれアームストロング事件とのつながりを隠している。ノートが完成したら開いて REVIEW を押そう。"
     }
    }
   ]
@@ -250,7 +250,7 @@
  {
   "id": "c2_puzzle_newspaper",
   "title": {
-   "my": "Newspaper puzzle",
+   "my": "သတင်းစာပဟေဠိ",
    "en": "Newspaper puzzle",
    "ja": "新聞パズル"
   },
@@ -258,23 +258,23 @@
   "tiers": [
    {
     "text": {
-     "my": "Underlined words can be collected. You can collect only 9: choose carefully.",
+     "my": "အောက်မျဉ်းသားထားတဲ့ စာလုံးတွေကို စုဆောင်းနိုင်ပါတယ်။ ၉ လုံးပဲ စုဆောင်းနိုင်တာမို့ သေချာရွေးပါ။",
      "en": "Underlined words can be collected. You can collect only 9: choose carefully.",
      "ja": "下線の言葉だけ集められる。集められるのは9語まで。"
     }
    },
    {
     "text": {
-     "my": "The sentence says who did what to whom, and how old she was.",
+     "my": "စာကြောင်းထဲမှာ ဘယ်သူက ဘယ်သူ့ကို ဘာလုပ်ခဲ့သလဲ၊ သူမအသက်ဘယ်လောက်လဲဆိုတာ ပါတယ်။",
      "en": "The sentence says who did what to whom, and how old she was.",
-     "ja": "The sentence says who did what to whom, and how old she was."
+     "ja": "その文には、誰が誰に何をしたか、そして彼女の年齢が書かれている。"
     }
    },
    {
     "text": {
-     "my": "Kyaw Zin, kidnapped, Mya Mya Thein, six, court, free.",
+     "my": "ကျော်ဇင်၊ ပြန်ပေးဆွဲခံရ၊ မြမြသိန်း၊ ခြောက်၊ တရားရုံး၊ လွတ်လပ်",
      "en": "Kyaw Zin, kidnapped, Mya Mya Thein, six, court, free.",
-     "ja": "Kyaw Zin, kidnapped, Mya Mya Thein, six, court, free."
+     "ja": "キョー・ズィン、誘拐、ミャミャ・テイン、六、法廷、無罪"
     }
    }
   ]
@@ -282,7 +282,7 @@
  {
   "id": "c2_b1",
   "title": {
-   "my": "Q1 the watch",
+   "my": "မေးခွန်း ၁ - နာရီ",
    "en": "Q1 the watch",
    "ja": "Q1 腕時計"
   },
@@ -290,9 +290,9 @@
   "tiers": [
    {
     "text": {
-     "my": "Combine the time on the watch with the doctor's estimate.",
+     "my": "နာရီပြတဲ့အချိန်နဲ့ ဆရာဝန်ရဲ့ ခန့်မှန်းချက်ကို ပေါင်းစပ်ကြည့်ပါ။",
      "en": "Combine the time on the watch with the doctor's estimate.",
-     "ja": "Combine the time on the watch with the doctor's estimate."
+     "ja": "腕時計の時刻と医師の推定を組み合わせよう。"
     }
    }
   ]
@@ -300,7 +300,7 @@
  {
   "id": "c2_b2",
   "title": {
-   "my": "Q2 no intruder",
+   "my": "မေးခွန်း ၂ - ကျူးကျော်သူမရှိ",
    "en": "Q2 no intruder",
    "ja": "Q2 侵入者なし"
   },
@@ -308,9 +308,9 @@
   "tiers": [
    {
     "text": {
-     "my": "Think about the footprints and the untouched snow outside.",
+     "my": "ခြေရာတွေနဲ့ အပြင်က မထိမကိုင်ရသေးတဲ့ နှင်းတွေအကြောင်း စဉ်းစားပါ။",
      "en": "Think about the footprints and the untouched snow outside.",
-     "ja": "Think about the footprints and the untouched snow outside."
+     "ja": "足跡と、外の手つかずの雪について考えよう。"
     }
    }
   ]
@@ -318,7 +318,7 @@
  {
   "id": "c2_b3",
   "title": {
-   "my": "Q3 woman in red",
+   "my": "မေးခွန်း ၃ - အနီရောင်ဝတ်သူ",
    "en": "Q3 woman in red",
    "ja": "Q3 赤い服の女"
   },
@@ -326,9 +326,9 @@
   "tiers": [
    {
     "text": {
-     "my": "Which passenger owns the kimono and the handkerchief?",
+     "my": "ကီမိုနိုနဲ့ လက်ကိုင်ပဝါက ဘယ်ခရီးသည်ပိုင်တာလဲ။",
      "en": "Which passenger owns the kimono and the handkerchief?",
-     "ja": "Which passenger owns the kimono and the handkerchief?"
+     "ja": "着物とハンカチの持ち主はどの乗客か？"
     }
    }
   ]
@@ -336,7 +336,7 @@
  {
   "id": "c2_b4",
   "title": {
-   "my": "Q4 who killed",
+   "my": "မေးခွန်း ၄ - လူသတ်သမား",
    "en": "Q4 who killed",
    "ja": "Q4 犯人"
   },
@@ -344,9 +344,9 @@
   "tiers": [
    {
     "text": {
-     "my": "Everyone in the dining car is connected to the kidnapped child. Use the clipping.",
+     "my": "စားသောက်ခန်းတွဲက လူတိုင်းက ပြန်ပေးဆွဲခံရတဲ့ ကလေးနဲ့ ဆက်စပ်နေတယ်။ သတင်းစာဖြတ်စာကို အသုံးပြုပါ။",
      "en": "Everyone in the dining car is connected to the kidnapped child. Use the clipping.",
-     "ja": "Everyone in the dining car is connected to the kidnapped child. Use the clipping."
+     "ja": "食堂車の全員が誘拐された子供とつながっている。切り抜きを使おう。"
     }
    }
   ]

@@ -57,7 +57,9 @@ public final class CareerService {
         if (st == null || st.boardQuestionStats == null || st.boardQuestionStats.isEmpty()) return false;
         if (expectedQuestions > 0 && st.boardQuestionStats.size() < expectedQuestions) return false;
         for (GameState.BoardQuestionStat stat : st.boardQuestionStats.values()) {
-            if (stat == null || stat.requiredPlacements <= 0 || !stat.firstAttemptCorrect) return false;
+            if (stat == null || stat.requiredPlacements <= 0 || !stat.firstAttemptCorrect
+                    || stat.wrongRounds > 0) return false;
+            if (stat.scoringVersion >= 2 && !stat.solved) return false;
         }
         return true;
     }
@@ -110,6 +112,10 @@ public final class CareerService {
             record.correctFirstAttempts = score.correctFirstAttempts();
             record.totalRequiredPlacements = score.totalRequiredPlacements();
             record.deductionAccuracy = score.deductionAccuracy();
+            record.solvedQuestions = score.solvedQuestions();
+            record.totalQuestions = score.totalQuestions();
+            record.wrongRounds = score.wrongRounds();
+            record.scoringVersion = 2;
             record.legacyUnscored = false;
             record.updatedAt = stamp;
             if (record.completedAt == null || record.completedAt.isBlank()) record.completedAt = stamp;
@@ -123,16 +129,13 @@ public final class CareerService {
         CareerStats stats = CareerStore.loadStats(pid);
         stats.totalCompletions++;
         if (score.hintsUsed() == 0) stats.noHintClears++;
-        // The S streak follows first completions only: replaying a case must not reset it (the case still
-        // holds its best grade) and must not farm it either. A legacy unscored row counts as a first completion.
-        boolean firstScoredCompletion = existing == null || existing.legacyUnscored;
-        if (firstScoredCompletion) {
-            if (score.grade() == Grade.S) {
-                stats.currentSStreak++;
-                stats.bestSStreak = Math.max(stats.bestSStreak, stats.currentSStreak);
-            } else {
-                stats.currentSStreak = 0;
-            }
+        // Every completion updates the current S streak from its grade; replays follow the same rule
+        // (a worse replay breaks the current streak, an S replay continues it). The best streak is kept.
+        if (score.grade() == Grade.S) {
+            stats.currentSStreak++;
+            stats.bestSStreak = Math.max(stats.bestSStreak, stats.currentSStreak);
+        } else {
+            stats.currentSStreak = 0;
         }
         stats.updatedAt = stamp;
         CareerStore.saveStats(pid, stats);

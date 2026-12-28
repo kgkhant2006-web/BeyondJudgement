@@ -54,6 +54,18 @@ public final class SelfTest {
                 check(s.chars.containsKey(c), "usedOn character " + c + " for item " + e.getKey());
         }
         for (Story.Chr c : s.chars.values()) if (c.sprite != null) seenImgs.add(c.sprite);
+        if (s.puzzles != null) for (var pe : s.puzzles.entrySet()) {
+            Story.Puzzle p = pe.getValue();
+            check(p != null, "null puzzle " + pe.getKey());
+            if (p == null) continue;
+            if (p.left != null) seenImgs.add(p.left);
+            if (p.right != null) seenImgs.add(p.right);
+            if (p.cards != null) for (Story.Card c : p.cards) if (c != null && c.img != null) seenImgs.add(c.img);
+        }
+        if (s.altEndings != null) for (Story.AltEnding e : s.altEndings) {
+            check(e != null && nonBlank(e.when) && nonBlank(e.headline) && nonBlank(e.finalWords),
+                    "alternative ending missing condition/headline/final words");
+        }
         for (String p : seenImgs) check(SelfTest.class.getResource("/" + p) != null, "missing resource " + p);
         System.out.println("validated: " + s.scenes.size() + " scenes, " + s.dialogues.size() + " dialogues, " + seenImgs.size() + " images");
     }
@@ -72,7 +84,7 @@ public final class SelfTest {
                 case "if" -> { acts(s, a.then, where); acts(s, a.otherwise, where); }
                 case "puzzle" -> acts(s, a.then, where);
                 case "elevator" -> check(s.scenes.containsKey(a.scene), where + ": scene " + a.scene);
-                case "flag", "toast", "show", "sfx", "ending", "scare" -> { }
+                case "flag", "toast", "popup", "show", "sfx", "ending", "scare" -> { }
                 default -> check(false, where + ": unknown action " + a.op);
             }
         }
@@ -212,8 +224,16 @@ public final class SelfTest {
                 "case3 killer portrait resource exists");
         check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked below Detective rank");
         check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")), "case4 waits for Detective rank");
-        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2", "case3")).comingSoon(),
-                "case4 is coming soon once Detective rank is reached");
+        Set<String> detectiveRank = Set.of("case1", "case2", "case3");
+        for (String id : new String[]{"case4", "case5", "case6"}) {
+            game.content.CaseDefinition d = game.content.CaseRegistry.get().byId(id);
+            var us = game.engine.progression.CaseUnlockSystem.state(d, detectiveRank);
+            check(d != null && d.available && us.open() && !us.locked() && !us.comingSoon(),
+                    id + " is open (not coming soon) once Detective rank is reached");
+        }
+        game.content.CaseDefinition c7def = game.content.CaseRegistry.get().byId("case7");
+        check(c7def != null && game.engine.progression.CaseUnlockSystem.state(c7def, detectiveRank).locked(),
+                "case7 remains locked below Senior Detective rank");
 
         // save / load round trip
         GameState copy = GameState.fromJson(st.toJson());

@@ -1,0 +1,4495 @@
+{
+ "start": "c5_exterior",
+ "chars": {
+  "detective": {
+   "name": "Detective",
+   "sprite": "chars/detective.png",
+   "face": "chars/cx_face_detective.png"
+  },
+  "police": {
+   "name": "Partner",
+   "sprite": "chars/police.png",
+   "face": "chars/c4_face_partner.png"
+  },
+  "owner": {
+   "name": "Daw Mya Sandar",
+   "sprite": "chars/c5_owner.png",
+   "face": "chars/c5_face_owner.png"
+  },
+  "curator": {
+   "name": "Ko Thura",
+   "sprite": "chars/c5_curator.png",
+   "face": "chars/c5_face_curator.png"
+  },
+  "guard": {
+   "name": "U Tin Aung",
+   "sprite": "chars/c5_guard.png",
+   "face": "chars/c5_face_guard.png"
+  },
+  "restorer": {
+   "name": "U Hla Myint",
+   "sprite": "chars/c5_restorer.png",
+   "face": "chars/c5_face_restorer.png"
+  },
+  "collector": {
+   "name": "U Kyaw Zin",
+   "sprite": "chars/c5_collector.png",
+   "face": "chars/c5_face_collector.png"
+  }
+ },
+ "items": {
+  "ev_frame": {
+   "name": {
+    "my": "ဘောင်ဗလာ",
+    "en": "Empty Frame",
+    "ja": ""
+   },
+   "img": "items/C5_EV_01_Empty_Frame.png",
+   "desc": {
+    "my": "ကလစ်ဖွင့်ထား။ ချည်စမရှိ - ဖြတ်တာမဟုတ်၊ ထုတ်ယူတာ။",
+    "en": "Turn-buttons open. No threads: lifted out, not cut.",
+    "ja": ""
+   },
+   "usedOn": [
+    "owner",
+    "restorer"
+   ]
+  },
+  "ev_seal": {
+   "name": {
+    "my": "ကျိုးနေသော တံဆိပ်",
+    "en": "Broken Seal",
+    "ja": ""
+   },
+   "img": "items/C5_EV_02_Broken_Seal.png",
+   "desc": {
+    "my": "ည ၅ နာရီ ခတ်ထားသော အာမခံ တံဆိပ် ၀၄၁၈။",
+    "en": "Insurer's paper seal No. 0418, put on at 5 PM.",
+    "ja": ""
+   },
+   "usedOn": [
+    "guard",
+    "curator",
+    "restorer"
+   ]
+  },
+  "ev_register": {
+   "name": {
+    "my": "မှတ်ပုံတင်စာအုပ်",
+    "en": "Visitor Register",
+    "ja": ""
+   },
+   "img": "items/C5_EV_03_Visitor_Register.png",
+   "desc": {
+    "my": "သောကြာ စာမျက်နှာ။ ကိုသူရ ၈:၀၀ ထွက်ဟု ရေးထား။",
+    "en": "Friday's page. Ko Thura's line says out at 8:00.",
+    "ja": ""
+   },
+   "usedOn": [
+    "guard"
+   ]
+  },
+  "ev_cctv": {
+   "name": {
+    "my": "CCTV ဓာတ်ပုံ",
+    "en": "CCTV Photo",
+    "ja": ""
+   },
+   "img": "items/C5_EV_04_CCTV_Photo.png",
+   "desc": {
+    "my": "ည ၈:၄၂ ရှေ့တံခါးမှ ထွက်နေသော ကိုသူရ။",
+    "en": "8:42 PM, Ko Thura at the front door, leaving.",
+    "ja": ""
+   },
+   "usedOn": [
+    "guard",
+    "collector",
+    "curator"
+   ]
+  },
+  "ev_inventory": {
+   "name": {
+    "my": "ပစ္စည်းစာရင်း",
+    "en": "Inventory Record",
+    "ja": ""
+   },
+   "img": "items/C5_EV_05_Inventory_Record.png",
+   "desc": {
+    "my": "ည ၈:၂၅ သူရ လက်ရေးနဲ့ ထည့်ထားသော F7 စာကြောင်း။",
+    "en": "A new F7 line, added 8:25 PM in Thura's writing.",
+    "ja": ""
+   },
+   "usedOn": [
+    "curator",
+    "restorer"
+   ]
+  },
+  "ev_repair": {
+   "name": {
+    "my": "ပြုပြင်ခ ပြေစာ",
+    "en": "Repair Receipt",
+    "ja": ""
+   },
+   "img": "items/C5_EV_06_Repair_Receipt.png",
+   "desc": {
+    "my": "ကူးဆွဲကား ၃၀ x ၄၀။ အစောင့် လက်မှတ်ထိုး။",
+    "en": "One student copy, 30 x 40 cm. Signed by the guard.",
+    "ja": ""
+   },
+   "usedOn": [
+    "restorer"
+   ]
+  },
+  "ev_letter": {
+   "name": {
+    "my": "လျှို့ဝှက်စာ",
+    "en": "Secret Letter",
+    "ja": ""
+   },
+   "img": "items/C5_EV_07_Secret_Letter.png",
+   "desc": {
+    "my": "သိန်း ၄၅၀၊ တနင်္လာနေ့ ပို့ရန်။ K။",
+    "en": "450 lakhs; send it on Monday. Signed K.",
+    "ja": ""
+   },
+   "usedOn": [
+    "owner",
+    "collector",
+    "curator"
+   ]
+  },
+  "ev_cert": {
+   "name": {
+    "my": "ပန်းချီ လက်မှတ်",
+    "en": "Artwork Certificate",
+    "ja": ""
+   },
+   "img": "items/C5_EV_08_Artwork_Certificate.png",
+   "desc": {
+    "my": "ဒေါ်ခင်နွယ် ပိုင်ဆိုင်။ ငှားထားခြင်းသာ။",
+    "en": "Property of Daw Khin Nwe. Lent, not given.",
+    "ja": ""
+   },
+   "usedOn": [
+    "owner",
+    "collector"
+   ]
+  }
+ },
+ "notes": {
+  "c5_frame": {
+   "text": {
+    "my": "အလယ်ဘောင် ဗလာ။ ကလစ်တွေ ဖွင့်ထားပြီး ချည်စ မကျန် - ကင်ဗတ်ကို ဘောင်ခံနဲ့တကွ ထုတ်ယူထားတယ်။",
+    "en": "The central frame is empty. The turn-buttons are turned open and no threads are left behind: the canvas was lifted out on its stretcher, not cut.",
+    "ja": ""
+   },
+   "src": "Central frame"
+  },
+  "c5_sealfound": {
+   "text": {
+    "my": "ကြိုးတန်းအောက်မှာ နံပါတ် ၀၄၁၈ စက္ကူတံဆိပ် အပိုင်းအစ တွေ့တယ်။",
+    "en": "A torn paper seal, No. 0418, lay under the rope barrier.",
+    "ja": ""
+   },
+   "src": "Floor"
+  },
+  "c5_regsheet": {
+   "text": {
+    "my": "မှတ်ပုံတင်စာအုပ် - ပြုပြင်သူ ၇:၃၅၊ စုဆောင်းသူ ၆:၄၀၊ ပိုင်ရှင် ၇:၀၀၊ ကိုသူရ ၈:၀၀ ထွက်။ ကိုယ့်စာကြောင်းကိုယ် ရေးရတယ်။",
+    "en": "The register: restorer out 7:35, collector 6:40, owner 7:00, Ko Thura 8:00. Each person writes their own line.",
+    "ja": ""
+   },
+   "src": "Reception desk"
+  },
+  "c5_value": {
+   "text": {
+    "my": "'ညနေခင်းစေတီ' က ဦးလူတင်ရဲ့ နောက်ဆုံး ပန်းချီကားကြီး (၁၉၅၈)။ သိန်းရာချီ တန်တယ်။",
+    "en": "'The Evening Pagoda' is the last large painting by U Lu Tin (1958). A buyer would pay hundreds of lakhs.",
+    "ja": ""
+   },
+   "src": "Daw Mya Sandar"
+  },
+  "c5_keys": {
+   "text": {
+    "my": "ဝင်ထွက်ပေါက် ရှေ့တံခါး တစ်ခုတည်း။ ပြတင်းတွေ သံတိုင်ကာ။ ညနေ ၅ နာရီမှာ ဘောင်ကို တံဆိပ်ခတ်တယ်။",
+    "en": "There is one way in and out, the front door. Windows are barred. At 5 PM the frame was sealed for the insurer.",
+    "ja": ""
+   },
+   "src": "Daw Mya Sandar"
+  },
+  "c5_owner_claim": {
+   "text": {
+    "my": "ဒေါ်မြစန္ဒာက ပန်းချီကားဟာ ပြခန်းပိုင်ဖြစ်တယ်လို့ ဆိုတယ်။",
+    "en": "Daw Mya Sandar says the painting belongs to her gallery.",
+    "ja": ""
+   },
+   "src": "Daw Mya Sandar"
+  },
+  "c5_round8": {
+   "text": {
+    "my": "အစောင့်ရဲ့ ၈ နာရီ လှည့်ကင်း - ပန်းချီကား နံရံမှာ၊ တံဆိပ် အကောင်းအတိုင်း။",
+    "en": "The guard's 8:00 round: painting on the wall, seal whole.",
+    "ja": ""
+   },
+   "src": "U Tin Aung"
+  },
+  "c5_cctv_all": {
+   "text": {
+    "my": "တံခါးကင်မရာ - ၇:၃၅ ပြုပြင်သူ အထုပ်ငယ်နဲ့ ထွက်၊ ၈:၁၀ အစောင့်ထွက်၊ ၈:၄၀ ပြန်၊ ၈:၄၂ ကိုသူရ လက်ဗလာနဲ့ ထွက်။",
+    "en": "Door camera: 7:35 the restorer leaves with a small parcel; 8:10 the guard leaves; 8:40 he returns; 8:42 Ko Thura leaves, empty-handed. Nobody comes in after 6 PM except the guard.",
+    "ja": ""
+   },
+   "src": "Front door camera"
+  },
+  "c5_guard_absent": {
+   "text": {
+    "my": "ဦးတင်အောင် ဇနီးဆီ ဆေးပို့ဖို့ ၈:၁၀ မှ ၈:၄၀ အထိ တံခါးက ထွက်သွားခဲ့တယ်။",
+    "en": "U Tin Aung left the door from 8:10 to 8:40 to take medicine to his wife.",
+    "ja": ""
+   },
+   "src": "U Tin Aung"
+  },
+  "c5_visit": {
+   "text": {
+    "my": "ဦးကျော်ဇင် ၆ နာရီမှာ ပန်းချီနဲ့ စာရွက်စာတမ်း လာကြည့်ပြီး ၆:၄၀ မှာ ပြန်တယ်။",
+    "en": "U Kyaw Zin came at 6:00 to see the painting and its papers, and left at 6:40.",
+    "ja": ""
+   },
+   "src": "U Kyaw Zin"
+  },
+  "c5_statement": {
+   "text": {
+    "my": "ကိုသူရက ၈ နာရီမှာ ပြန်ခဲ့တယ်၊ စာအုပ်မှာ ရှိတယ်လို့ ဆိုတယ်။",
+    "en": "Ko Thura states he left at eight, as the register shows.",
+    "ja": ""
+   },
+   "src": "Ko Thura"
+  },
+  "c5_handles": {
+   "text": {
+    "my": "ပန်းချီချိတ်ခြင်း၊ ရွှေ့ခြင်း၊ စာရင်းသွင်းခြင်းကို ပြခန်းမှူးတစ်ဦးတည်း လုပ်တယ်။",
+    "en": "Only the curator hangs, moves and lists the pictures.",
+    "ja": ""
+   },
+   "src": "Ko Thura"
+  },
+  "c5_theory": {
+   "text": {
+    "my": "ပြုပြင်သူရဲ့ အထုပ်ထဲ ပါသွားတာလို့ ကိုသူရ ယူဆတယ်။",
+    "en": "Ko Thura suggests the painting left in the restorer's parcel.",
+    "ja": ""
+   },
+   "src": "Ko Thura"
+  },
+  "c5_condition": {
+   "text": {
+    "my": "ကင်ဗတ် ၆၀ x ၉၀ စင်တီမီတာ၊ သစ်ဘောင်ခံပေါ်မှာ။ လိပ်ရင်၊ ခေါက်ရင် ဆေးသား ကွဲမယ်။",
+    "en": "The canvas is 60 x 90 cm on a wooden stretcher. It cannot be rolled or folded without cracking.",
+    "ja": ""
+   },
+   "src": "U Hla Myint"
+  },
+  "c5_parcel": {
+   "text": {
+    "my": "၇:၃၅ အထုပ်က ကျောင်းသားကူးဆွဲကား ဖြစ်တယ်လို့ ဦးလှမြင့် ဆိုတယ်။",
+    "en": "U Hla Myint says his 7:35 parcel was a student's copy for re-lining.",
+    "ja": ""
+   },
+   "src": "U Hla Myint"
+  },
+  "c5_turnbuttons": {
+   "text": {
+    "my": "တံဆိပ်ခွဲ၊ ကလစ် ၈ ခု လှည့်၊ ဘောင်ခံကို မ - သိသူအတွက် နှစ်မိနစ်။",
+    "en": "To take it out you slit the seal, turn eight buttons and lift the stretcher: two minutes for someone who knows.",
+    "ja": ""
+   },
+   "src": "U Hla Myint"
+  },
+  "c5_seal_cut": {
+   "text": {
+    "my": "တံဆိပ်ကို ဓားနဲ့ ညီညီ ခွဲထားတယ်။ ကြိုပြင်ဆင်ထားသူ။",
+    "en": "The seal was slit cleanly with a blade. Whoever did it came prepared.",
+    "ja": ""
+   },
+   "src": "U Hla Myint"
+  },
+  "c5_receipt": {
+   "text": {
+    "my": "အစောင့်လက်မှတ်ပါ ပြေစာ - ကူးဆွဲကား ၃၀ x ၄၀။ ပန်းချီကားအတွက် အထုပ်က သေးလွန်းတယ်။",
+    "en": "A receipt signed by the guard: one student copy, 30 x 40 cm. The parcel was too small for the painting.",
+    "ja": ""
+   },
+   "src": "Storage table"
+  },
+  "c5_record7": {
+   "text": {
+    "my": "စာရင်းမှာ ကိုသူရ လက်ရေးနဲ့ ည ၈:၂၅ တွင် 'F7 အဖုံးအုပ်ဘောင်ကြီး၊ တနင်္လာ ပြုပြင်ရေးကား' ဟု ထည့်ထားတယ်။",
+    "en": "The inventory has a new line in Ko Thura's writing, 8:25 PM: 'F7, large, covered, repair van Monday'. He says he left at 8:00.",
+    "ja": ""
+   },
+   "src": "Filing cabinet"
+  },
+  "c5_timeline": {
+   "text": {
+    "my": "အစဉ် - ၅:၀၀ တံဆိပ်၊ ၆:၄၀ စုဆောင်းသူပြန်၊ ၇:၃၅ အထုပ်ငယ်ထွက်၊ ၈:၀၀ ရှိသေး၊ ၈:၂၅ F7 ရေး၊ ၈:၄၂ သူရထွက်။",
+    "en": "In order: 5:00 sealed, 6:40 collector gone, 7:35 small parcel gone, 8:00 painting still there, 8:25 F7 written in, 8:42 curator leaves.",
+    "ja": ""
+   },
+   "src": "Timeline"
+  },
+  "c5_found": {
+   "text": {
+    "my": "ပန်းချီကား သိုလှောင်ခန်းထဲ F7 ဆိုသော အဖုံးအောက်မှာ ရှိနေတယ်။ အဆောက်အအုံက မထွက်ဘူး။",
+    "en": "The painting is in the storage room, under the sheet listed as frame F7. It never left the building.",
+    "ja": ""
+   },
+   "src": "Storage room"
+  },
+  "c5_letter": {
+   "text": {
+    "my": "ပြခန်းမှူး အံဆွဲထဲက စာ - သိန်း ၄၅၀၊ တနင်္လာနေ့ ပြုပြင်မည့်ဘောင်များနဲ့ ပို့ပါ။ K လက်မှတ်။",
+    "en": "A letter in the curator's drawer: 450 lakhs, send it on Monday with the frames for repair. Signed K.",
+    "ja": ""
+   },
+   "src": "Office drawer"
+  },
+  "c5_cert": {
+   "text": {
+    "my": "လက်မှတ် - ပန်းချီကားဟာ ပန်းချီဆရာ့သမီး ဒေါ်ခင်နွယ် ပိုင်။ ငှားထားတာ၊ ပေးထားတာ မဟုတ်။",
+    "en": "The certificate: the painting belongs to the painter's daughter, Daw Khin Nwe. It was lent, not given.",
+    "ja": ""
+   },
+   "src": "Office chest"
+  },
+  "c5_owner_secret": {
+   "text": {
+    "my": "ပြခန်းကို ကယ်ဖို့ ငှားထားတဲ့ကားကို ရောင်းဖို့ ရည်ရွယ်ခဲ့ကြောင်း ဒေါ်မြစန္ဒာ ဝန်ခံတယ်။ သီးခြားအမှား။",
+    "en": "Daw Mya Sandar admits she meant to sell the borrowed painting to save the gallery. A wrong of its own, but she did not move it.",
+    "ja": ""
+   },
+   "src": "Daw Mya Sandar"
+  },
+  "c5_thura_offer": {
+   "text": {
+    "my": "လွန်ခဲ့သော ၃ ပတ်က ကိုသူရက အကြွေးရှိတယ်ဆိုပြီး ကားကို ဦးကျော်ဇင်ဆီ ကမ်းလှမ်းခဲ့တယ်။ ငြင်းခဲ့တယ်။",
+    "en": "Three weeks ago Ko Thura offered U Kyaw Zin the painting for cash, saying he had debts. Kyaw Zin refused.",
+    "ja": ""
+   },
+   "src": "U Kyaw Zin"
+  },
+  "c5_register_blank": {
+   "text": {
+    "my": "၈:၁၀ မှာ အစောင့် ထီးယူစဉ် ကိုသူရ 'ထွက်' နေရာ ဗလာပဲ။ ၈:၀၀ ကို နောက်မှ ရေးတာ။",
+    "en": "At 8:10 the guard took his umbrella from the desk: Ko Thura's 'out' space was still empty. The 8:00 was written later.",
+    "ja": ""
+   },
+   "src": "U Tin Aung"
+  },
+  "c5_no_repair": {
+   "text": {
+    "my": "ပြခန်းရဲ့ တစ်ဦးတည်းသော ပြုပြင်သူကို တနင်္လာနေ့ ဘောင်ယူဖို့ မည်သူမျှ မပြောဖူးဘူး။",
+    "en": "U Hla Myint, the gallery's only restorer, was never asked to take any frame on Monday.",
+    "ja": ""
+   },
+   "src": "U Hla Myint"
+  }
+ },
+ "reviewNeeds": "c5_ch5 & !completed_final_puzzle",
+ "evidenceDoneWhen": "c5_ch5",
+ "reviewActs": [
+  {
+   "do": "goto",
+   "scene": "c5_station"
+  },
+  {
+   "do": "if",
+   "cond": "c5_board_done",
+   "then": [
+    {
+     "do": "dialogue",
+     "id": "verdict_ask"
+    },
+    {
+     "do": "choice",
+     "choices": [
+      {
+       "label": {
+        "my": "ပြခန်းမှူး ကိုသူရ။",
+        "en": "Ko Thura, the curator.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "dialogue",
+         "id": "true_end"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ပြုပြင်သူ ဆရာ ဦးလှမြင့်။",
+        "en": "Saya U Hla Myint, the restorer.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "v_re"
+        },
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c5_incomplete"
+        },
+        {
+         "do": "dialogue",
+         "id": "incomplete_end"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ပိုင်ရှင် ဒေါ်မြစန္ဒာ။",
+        "en": "Daw Mya Sandar, the owner.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "v_ow"
+        },
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c5_incomplete"
+        },
+        {
+         "do": "dialogue",
+         "id": "incomplete_end"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "စုဆောင်းသူ ဦးကျော်ဇင်။",
+        "en": "U Kyaw Zin, the collector.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "v_co"
+        },
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c5_incomplete"
+        },
+        {
+         "do": "dialogue",
+         "id": "incomplete_end"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "do": "choice",
+     "choices": [
+      {
+       "label": {
+        "my": "စုံထောက်သင်ပုန်းကို လုပ်မယ်",
+        "en": "Work on the Detective Board",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "puzzle",
+         "id": "detective_board",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c5_board_done"
+          },
+          {
+           "do": "dialogue",
+           "id": "board_after"
+          },
+          {
+           "do": "dialogue",
+           "id": "verdict_ask"
+          },
+          {
+           "do": "choice",
+           "choices": [
+            {
+             "label": {
+              "my": "ပြခန်းမှူး ကိုသူရ။",
+              "en": "Ko Thura, the curator.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "dialogue",
+               "id": "true_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ပြုပြင်သူ ဆရာ ဦးလှမြင့်။",
+              "en": "Saya U Hla Myint, the restorer.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "v_re"
+              },
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c5_incomplete"
+              },
+              {
+               "do": "dialogue",
+               "id": "incomplete_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ပိုင်ရှင် ဒေါ်မြစန္ဒာ။",
+              "en": "Daw Mya Sandar, the owner.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "v_ow"
+              },
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c5_incomplete"
+              },
+              {
+               "do": "dialogue",
+               "id": "incomplete_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "စုဆောင်းသူ ဦးကျော်ဇင်။",
+              "en": "U Kyaw Zin, the collector.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "v_co"
+              },
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c5_incomplete"
+              },
+              {
+               "do": "dialogue",
+               "id": "incomplete_end"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ရှိသလောက်နဲ့ အမှုပိတ်မယ်",
+        "en": "Close the case now with what I have",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "close_warn"
+        },
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "ပိတ်မယ်။ (မပြည့်စုံသော အဆုံး)",
+            "en": "Close it. (Incomplete ending)",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c5_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "incomplete_end"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "မလုပ်သေးဘူး။",
+            "en": "Not yet.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "c5_waited"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "မလုပ်သေးဘူး",
+        "en": "Not yet",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "c5_waited"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "my": "မပေးသောအရာသည် ကျွန်ုပ်တို့ ယူပိုင်ခွင့် မရှိ။",
+  "en": "WHAT IS NOT GIVEN IS NOT OURS TO TAKE.",
+  "ja": ""
+ },
+ "guide": [
+  {
+   "text": {
+    "my": "ပိုင်ရှင်နဲ့တွေ့ပြီး ဘောင်၊ ကြမ်းပြင်၊ စားပွဲ ရှာပါ။",
+    "en": "Meet the owner outside, then search the frame, the floor and the reception desk.",
+    "ja": ""
+   },
+   "done": "c5_ch2"
+  },
+  {
+   "text": {
+    "my": "လူ ၅ ယောက်ကို မေး၊ သက်သေ ဆွဲပြပါ။",
+    "en": "Question all five people and show them evidence by dragging it onto them.",
+    "ja": ""
+   },
+   "done": "c5_ch3"
+  },
+  {
+   "text": {
+    "my": "သိုလှောင်ခန်းနဲ့ ရုံးခန်း ရှာ၊ အချိန်စဉ်စီ၊ အဖုံးဘောင် စစ်၊ အံဆွဲနဲ့ သေတ္တာ။",
+    "en": "Search storage and the office, order the evening, check the covered frame, then the drawer and chest.",
+    "ja": ""
+   },
+   "done": "c5_ch4"
+  },
+  {
+   "text": {
+    "my": "စာရွက်အသစ်တွေနဲ့ ပြန်မေးပြီး ကိုသူရကို ရင်ဆိုင်ပါ။",
+    "en": "Go back to everyone with the new papers, then confront Ko Thura.",
+    "ja": ""
+   },
+   "done": "c5_ch5"
+  },
+  {
+   "text": {
+    "my": "စခန်းက သင်ပုန်းကို ပြီးအောင် လုပ်ပါ။",
+    "en": "Finish the Detective Board at the station.",
+    "ja": ""
+   },
+   "done": "completed_final_puzzle"
+  }
+ ],
+ "altEndings": [
+  {
+   "when": "c5_incomplete",
+   "headline": "HALF THE TRUTH",
+   "unansweredBoardCounts": true,
+   "finalWords": "The painting was recovered. But the hand that moved it, and the lie that covered it, were never proved.\nTHE PICTURE CAME BACK. THE TRUTH DID NOT."
+  }
+ ],
+ "dialogues": {
+  "ch1_end": [
+   [
+    "detective",
+    "တံဆိပ်၊ စာအုပ်၊ ဘောင်ဗလာ။ ဒီအကြောင်း ပြောနိုင်သူ ငါးယောက် ရှိတယ်။",
+    "A seal, a register, an empty frame. Five people could tell us about them.",
+    "封印、記帳簿、空の額縁。それについて話せる人間が五人いる。"
+   ],
+   [
+    "police",
+    "ပိုင်ရှင်၊ အစောင့်၊ စုဆောင်းသူက ခန်းမထဲမှာ။ ပြခန်းမှူးနဲ့ ပြုပြင်သူက ညာဘက် ရုံးခန်းမှာ။",
+    "The owner, the guard and the collector are here in the hall. The curator and the restorer are in the office, on the right.",
+    "オーナー、警備員、収集家はこのホールに。学芸員と修復師は右の事務室です。"
+   ]
+  ],
+  "ch2_end": [
+   [
+    "detective",
+    "တံခါးတစ်ပေါက်၊ ကင်မရာတစ်လုံး။ ခြောက်နာရီနောက် ဘယ်သူမှ မဝင်၊ အကြီးကြီး ဘာမှ မထွက်ဘူး။",
+    "One door, one camera. After six nobody comes in, and nobody carries out anything large.",
+    "扉は一つ、カメラは一台。六時以降は誰も入らず、大きな物は何も持ち出されていない。",
+    "think"
+   ],
+   [
+    "police",
+    "ဒါဆို ဘယ်လိုထွက်သွားလဲ ဆရာ။",
+    "Then how did it leave, sir?",
+    "では、どうやって出て行ったんです？"
+   ],
+   [
+    "detective",
+    "ထွက်မထွက် အရင်မေး။ သိုလှောင်ခန်း - ရုံးခန်းတံခါးက သွားရမယ်။",
+    "Ask first whether it left. Storage room: through the office door.",
+    "まず、本当に出て行ったのかを問うんだ。保管室へ。事務室の扉の先だ。",
+    "think"
+   ]
+  ],
+  "ch3_end": [
+   [
+    "detective",
+    "ကားကို အဖုံးအောက်မှာပဲ ထားပါ။ တွေ့ကြောင်း ဘယ်သူ့ကိုမှ မပြောနဲ့။ တစ်ယောက်က သူ့လျှို့ဝှက်ချက် မပေါ်သေးဘူးလို့ ထင်နေတယ်။",
+    "The painting stays under its sheet, and nobody hears that we found it. One man believes it is still his secret.",
+    "絵は布の下に残しておく。見つけたことは誰にも言わない。まだ自分だけの秘密だと思っている男がいる。"
+   ],
+   [
+    "detective",
+    "အခု စာရွက်တွေ ကိုင်ပြီး ပြန်မေးကြမယ်။",
+    "Now we go back to them, with paper in our hands.",
+    "では紙を手に、もう一度彼らのところへ行こう。"
+   ]
+  ],
+  "o_value": [
+   [
+    "owner",
+    "၁၉၅၈ မှာ ဦးလူတင် ဆွဲတာ၊ လက်မကောင်းခင် နောက်ဆုံးကားကြီး။ ကွယ်လွန်သူ ခင်ပွန်း ဒီမှာ ချိတ်ခဲ့တယ်။",
+    "U Lu Tin painted it in 1958, the last large work before his hands failed. My late husband hung it here.",
+    "一九五八年にウー・ル・ティンが描いた、手が利かなくなる前の最後の大作です。亡き夫がここに掛けました。"
+   ],
+   [
+    "owner",
+    "မနက်ဖြန် ဧည့်သည် ၄၀ လာမယ်။ တချို့က သိန်းရာချီ ပေးမယ်။",
+    "Tomorrow forty guests come to see it. Some would pay hundreds of lakhs.",
+    "明日は四十人のお客様が見にいらっしゃいます。何百万、何千万チャットでも払う方もいるでしょう。"
+   ]
+  ],
+  "o_keys": [
+   [
+    "owner",
+    "ရှေ့တံခါး တစ်ပေါက်တည်း။ ပြတင်းအားလုံး သံတိုင်။ ၅ နာရီမှာ အာမခံသမားရှေ့ ဘောင်ကို နံပါတ်ပါ တံဆိပ်ခတ်တယ်။",
+    "One front door. Every window is barred. At five the insurer's man watched us put a numbered seal on the frame.",
+    "正面の扉は一つ。窓には全部格子があります。五時に保険会社の方の立ち会いで、額に番号入りの封印を貼りました。"
+   ]
+  ],
+  "o_owner": [
+   [
+    "owner",
+    "ပြခန်းပိုင်ပါ။ မဟုတ်ရင် ဒီမှာ ဘာလို့ ရှိမလဲ။",
+    "It belongs to this gallery. What else would it be doing here?",
+    "この画廊の物です。他の理由でここにあると？",
+    "nervous"
+   ],
+   [
+    "detective",
+    "မပိုင်တဲ့အိမ်မှာလည်း ကားတစ်ချပ် ချိတ်ထားနိုင်ပါတယ်။",
+    "A picture can hang in a house that does not own it.",
+    "持ち主でない家に絵が掛かることもある。",
+    "think"
+   ]
+  ],
+  "o_nocert": [
+   [
+    "owner",
+    "ဒီလိုပြောမယ်ဆိုရင် ပြပါဦး။",
+    "Show it to me if you mean to say such a thing.",
+    "そこまでおっしゃるなら、証拠を見せてください。",
+    "angry"
+   ]
+  ],
+  "o_knew": [
+   [
+    "owner",
+    "ကျွန်မ ၇ နာရီ ပြန်တယ်။ ဒီမနက် ၈ နာရီ နံရံကြည့်မှ သိတယ်။",
+    "I left at seven. I learned at eight this morning, when I saw the wall.",
+    "私は七時に帰りました。知ったのは今朝八時、壁を見た時です。"
+   ]
+  ],
+  "g_cam2": [
+   [
+    "guard",
+    "ပုံတွေ ရပြီပါ ဆရာ။ ကင်မရာမှာ ဒါအကုန်ပဲ။",
+    "You have the pictures, sir. That is all the camera holds.",
+    "写真はお渡ししました。カメラに残っているのはそれで全部です。"
+   ]
+  ],
+  "g_cam": [
+   [
+    "guard",
+    "ရှေ့တံခါးအပေါ်မှာ ဆရာ။ လှုပ်ရှားမှ ရိုက်တယ်။ မနေ့ညက ပုံတွေ ထုတ်ထားပါတယ်။",
+    "Over the front door, sir. It wakes when someone moves. I have printed last evening for you.",
+    "正面の扉の上です。何か動くと作動します。昨夜の分を印刷しておきました。"
+   ],
+   [
+    "guard",
+    "၇:၃၅ ပြုပြင်သူ အဘိုး အထုပ်နဲ့။ ၈:၄၂ ကိုသူရ လက်ဗလာနဲ့ ပြန်။",
+    "Seven thirty-five, the old restorer with a parcel. Eight forty-two, Ko Thura going home with nothing in his hands.",
+    "七時三十五分、年配の修復師が包みを持って。八時四十二分、コ・トゥーラが手ぶらで帰っていきます。"
+   ]
+  ],
+  "g_round": [
+   [
+    "guard",
+    "၈ နာရီ လှည့်ကင်းမှာ။ နံရံပေါ်မှာ၊ တံဆိပ်လည်း အကောင်း။ မီးနဲ့ ထိုးကြည့်ခဲ့တယ်။",
+    "My eight o'clock round. On the wall, and the seal whole. I shone my torch on it.",
+    "八時の見回りです。壁に掛かっていて、封印も無事でした。懐中電灯で照らしました。"
+   ]
+  ],
+  "g_left2": [
+   [
+    "guard",
+    "၈:၁၀ မှ ၈:၄၀ ပါ ဆရာ။ ပြောပြီးပါပြီ။",
+    "Ten past eight to twenty to nine, sir. I have said it.",
+    "八時十分から八時四十分まで。もう申し上げました。",
+    "nervous"
+   ]
+  ],
+  "g_left": [
+   [
+    "guard",
+    "မထွက်ပါဘူး ဆရာ။ အစောင့်ဆိုတာ တံခါးက မခွာရဘူး။",
+    "No, sir. A guard does not leave the door.",
+    "いいえ。警備員は扉を離れません。",
+    "nervous"
+   ],
+   [
+    "detective",
+    "ကင်မရာရှိရင် ခင်ဗျားစကားကို ထောက်ခံမှာပေါ့။",
+    "If there is a camera, it will agree with you.",
+    "カメラがあれば、あなたの言葉を裏付けてくれるでしょう。"
+   ]
+  ],
+  "g_parcel": [
+   [
+    "guard",
+    "လက်တစ်ဖက်ကြား ညှပ်လို့ရတဲ့ အထုပ်ပြား။ သူ့ပြေစာကို လက်မှတ်ထိုးပြီး သိုလှောင်ခန်း စားပွဲပေါ် ထားခဲ့တယ်။",
+    "A flat parcel under one arm. I signed his slip and left it on the work table in storage.",
+    "脇に平たい包みでした。伝票に署名して、保管室の作業台に置きました。"
+   ]
+  ],
+  "g_blank2": [
+   [
+    "guard",
+    "ဗလာပါ ဆရာ။ သေချာပါတယ်။",
+    "Empty, sir. I am sure of it.",
+    "空欄でした。間違いありません。",
+    "nervous"
+   ]
+  ],
+  "g_blank": [
+   [
+    "guard",
+    "ကျွန်တော့်ထီးက စာအုပ်ဘေးမှာ။ ၈:၁၀ ထီးယူတော့ ကိုသူရ 'ထွက်' ကွက် ဗလာပဲ။",
+    "My umbrella hangs by the register. At ten past eight I took it, and the space under 'out' for Ko Thura was empty.",
+    "私の傘は記帳簿の横に掛けてあるんです。八時十分に取った時、コ・トゥーラの「退出」欄は空でした。",
+    "nervous"
+   ],
+   [
+    "police",
+    "ဒါပေမဲ့ ၈ နာရီလို့ ရေးထားတယ်။",
+    "But it says eight o'clock.",
+    "でも、八時と書いてありますよ。"
+   ],
+   [
+    "detective",
+    "ဒါဆို ၈ နာရီဆိုတာ ၈:၁၀ နောက်မှ ရေးတာ။",
+    "Then eight o'clock was written after ten past.",
+    "なら「八時」は八時十分より後に書かれたんだ。"
+   ]
+  ],
+  "k_visit": [
+   [
+    "collector",
+    "သူများထက်အရင် ကြည့်ချင်၊ စာရွက်စာတမ်း စစ်ချင်လို့ ၆ နာရီ လာတယ်။ စာရွက် နောက်မှဆိုလို့ ၆:၄၀ ပြန်ခဲ့တယ်။",
+    "To look before the others, and to see the papers. Six o'clock. The old lady said the papers could wait, so I left at twenty to seven.",
+    "他の客より先に見て、書類を確かめるためです。六時に。奥様が書類は後でいいと言うので、六時四十分に帰りました。"
+   ]
+  ],
+  "k_want": [
+   [
+    "collector",
+    "အရမ်းလိုချင်တယ်။ စာရွက်မှန်မှ။ စာရွက်မပါတဲ့ကားက ဘောင်တပ်ထားတဲ့ ပြဿနာပဲ။",
+    "Very much. With clean papers. A picture without them is only trouble with a frame on it.",
+    "ぜひとも。ただし書類が揃っていれば。書類のない絵は、額に入った厄介事です。"
+   ]
+  ],
+  "k_offer2": [
+   [
+    "collector",
+    "ကိုသူရ။ ၃ ပတ်က။ ငြင်းခဲ့တယ်။",
+    "Ko Thura. Three weeks ago. I refused.",
+    "コ・トゥーラです。三週間前に。断りました。"
+   ]
+  ],
+  "k_offer": [
+   [
+    "collector",
+    "သတိရှိသူက အကြောင်းမရှိဘဲ မစွပ်စွဲဘူး။ အကြောင်းတစ်ခု ယူလာပါ။",
+    "A careful man does not accuse without reason. Bring me one.",
+    "慎重な人間は理由なく他人を疑いません。理由を持ってきてください。"
+   ]
+  ],
+  "t_left": [
+   [
+    "curator",
+    "၈ နာရီ။ စာအုပ်ထဲမှာ ကျွန်တော့်လက်ရေးနဲ့ ရှိပါတယ်။",
+    "Eight o'clock. It is in the register, in my own writing.",
+    "八時です。記帳簿に私の字で書いてあります。"
+   ]
+  ],
+  "t_handles": [
+   [
+    "curator",
+    "ကျွန်တော်ပါ။ ချိတ်၊ ရွှေ့၊ စာရင်းသွင်း အကုန် ကျွန်တော်ပဲ။",
+    "I do. I hang them, move them and enter them in the inventory. Nobody else.",
+    "扱います。掛けるのも、動かすのも、目録に記すのも私です。他の誰でもありません。"
+   ]
+  ],
+  "t_theory": [
+   [
+    "curator",
+    "မပြောချင်ပေမဲ့ အဘိုး အထုပ်နဲ့ ထွက်သွားတယ်။ အဲဒီကားကို အလွန်အမင်း ချစ်တာ။",
+    "I do not like to say it. The old man left with a parcel. He loves that picture more than is wise.",
+    "言いたくはありませんが、あの老人は包みを持って出ました。あの絵への愛着は度を越しています。",
+    "nervous"
+   ]
+  ],
+  "final_confront": [
+   [
+    "detective",
+    "၈ နာရီ အစောင့် ကားကို မြင်တယ်။ ၈:၁၀ သူထွက်တော့ ခင်ဗျားစာကြောင်း ဗလာပဲ။",
+    "At eight the guard saw the painting. At ten past he went out, and your line in the register was still empty.",
+    "八時、警備員は絵を見た。八時十分に彼は外へ出た。その時、あなたの欄はまだ空だった。",
+    "think"
+   ],
+   [
+    "detective",
+    "ခင်ဗျား တစ်ယောက်တည်း။ တံဆိပ်ခွဲ၊ ကလစ် ၈ ခုလှည့်၊ ကင်ဗတ်ကို သိုလှောင်ခန်းထိ ခြေ ၂၀ သယ်တယ်။",
+    "You were alone. You slit the seal, turned eight buttons, and carried the canvas twenty paces to storage.",
+    "あなたは一人だった。封印を切り、留め具を八つ回し、画布を二十歩先の保管室へ運んだ。",
+    "think"
+   ],
+   [
+    "detective",
+    "၈:၂၅ မှာ ဘောင်ဗလာဟု စာရင်းသွင်းတယ်။ ပြီး စာအုပ်မှာ '၈ နာရီ' ရေးပြီး လက်ဗလာနဲ့ ထွက်တယ်။",
+    "At eight twenty-five you wrote it down as an empty frame. Then you wrote 'eight o'clock' in the register and walked out with nothing.",
+    "八時二十五分に空の額として記録した。それから記帳簿に「八時」と書き、手ぶらで出て行った。"
+   ],
+   [
+    "curator",
+    "ဇာတ်လမ်းပါ။ အဘိုးနဲ့ ပါသွားတာ၊ ဒါမှမဟုတ် စုဆောင်းသူဆီ။ ဒီမှာ ရှာမတွေ့ပါဘူး။",
+    "A story. It left with the old man, or through that collector. You will not find it here.",
+    "作り話です。老人が持ち出したか、あの収集家でしょう。ここで見つかるはずがない。",
+    "angry"
+   ],
+   [
+    "detective",
+    "ခင်ဗျားရဲ့ အဖုံးအောက်မှာ တွေ့ပြီးပြီ ကိုသူရ။",
+    "We found it under your sheet, Ko Thura.",
+    "あなたの布の下で見つけましたよ、コ・トゥーラ。"
+   ],
+   [
+    "curator",
+    "...သူမလည်း ရောင်းတော့မှာ။ သူ့ပစ္စည်းလည်း မဟုတ်ဘူး။",
+    "...She was going to sell it. It was not hers either.",
+    "……あの人は売るつもりだった。あの人の物でもないのに。",
+    "sad"
+   ],
+   [
+    "detective",
+    "ဒါဆို မပေးသော ပစ္စည်းကို လှမ်းသူ နှစ်ယောက်။ ယူသွားသူက တစ်ယောက်။",
+    "Then there were two people reaching for what was not given. Only one of them took it.",
+    "なら、与えられていない物に手を伸ばした者が二人いた。実際に取ったのは一人だけだ。",
+    "think"
+   ]
+  ],
+  "ch4_end": [
+   [
+    "police",
+    "အစီရင်ခံစာပါ ဆရာ။ စခန်းမှာ စုစည်းကြမယ်။ အပြင်လမ်းအတိုင်း သွားရမယ်။",
+    "The report, sir. We can put it together at the station. The way there is down the road outside.",
+    "報告書ですね。署でまとめられます。道は外の通りの先です。"
+   ]
+  ],
+  "r_cond": [
+   [
+    "restorer",
+    "သန့်ရှင်းရေး လုပ်တာ။ ၆၀ x ၉၀၊ သစ်ဘောင်ခံ၊ ဆေးသား ဟောင်း။ လိပ်ရင် ရွက်ခြောက်လို ကွဲမယ်။",
+    "Cleaned it. Sixty by ninety, on a wooden stretcher, old paint. Roll it or fold it and it cracks like a dry leaf.",
+    "手入れはしました。縦九十、横六十、木枠張りの古い絵具です。巻いたり折ったりすれば枯れ葉のように割れます。"
+   ]
+  ],
+  "r_parcel": [
+   [
+    "restorer",
+    "အထည်ခံအသစ် လိုတဲ့ ကျောင်းသားကူးဆွဲကား။ သေးသေးလေး။ အစောင့် လက်မှတ်ထိုးတယ်။",
+    "A student's copy that needs a new lining. A small thing. The guard signed for it.",
+    "裏打ちの張り替えが必要な習作です。小さな物です。警備員が署名してくれました。"
+   ]
+  ],
+  "r_buttons": [
+   [
+    "restorer",
+    "တံဆိပ်ခွဲ၊ နောက်က ကလစ် ၈ ခုလှည့်၊ ဘောင်ခံ မယူ။ နေရာသိရင် ၂ မိနစ်။",
+    "Slit the seal, turn eight buttons at the back, lift the stretcher. Two minutes, if you know where they are.",
+    "封印を切り、裏の留め具を八つ回し、木枠を持ち上げる。場所を知っていれば二分です。"
+   ]
+  ],
+  "r_family": [
+   [
+    "restorer",
+    "ဦးလူတင်က ကျွန်တော့်ကို စုတ်တံကိုင် သင်ပေးသူ။ သမီး ဒေါ်ခင်နွယ် ဗဟန်းမှာ ရှိတယ်။ လက်မှတ်ကို တောင်းကြည့်ပါ။",
+    "U Lu Tin taught me to hold a brush. His daughter, Daw Khin Nwe, lives in Bahan. Ask to see the certificate.",
+    "ウー・ル・ティンは私に筆の持ち方を教えてくれた人です。娘のドー・キン・ヌエはバハンに住んでいます。証明書を見せてもらいなさい。"
+   ]
+  ],
+  "o_cert2": [
+   [
+    "owner",
+    "ပြောပြီးပါပြီ။ ရှက်ပါတယ်။",
+    "I have told you. I am ashamed of it.",
+    "申し上げた通りです。恥ずかしく思っています。",
+    "sad"
+   ]
+  ],
+  "o_cert": [
+   [
+    "owner",
+    "...ဟုတ်ပါတယ်။ ခင်နွယ်ပိုင်။ ပြခန်း ဘဏ်ကြွေး ရှိနေပြီး ကျော်ဇင်မှာ ငွေရှိတယ်။ နောက်မှ ရှင်းပြမယ်လို့ တွေးမိတာ။",
+    "...Yes. It is Khin Nwe's. The gallery owes the bank, and Kyaw Zin has money. I thought I could explain it to her afterwards.",
+    "……はい。キン・ヌエの物です。画廊は銀行に借金があり、チョー・ジンにはお金がある。後で彼女に説明できると思ったのです。",
+    "sad"
+   ],
+   [
+    "detective",
+    "ငှားထားတာက ပေးထားတာ မဟုတ်ပါဘူး ဒေါ်မြ။",
+    "Borrowed is not given, Daw Mya.",
+    "借りた物は、与えられた物ではありませんよ、ドー・ミャ。"
+   ],
+   [
+    "owner",
+    "အခု သိပါပြီ။ ဒါပေမဲ့ နံရံက မဖြုတ်ခဲ့ပါဘူး။",
+    "I know it now. But I did not take it off that wall.",
+    "今なら分かります。でも、壁から外したのは私ではありません。",
+    "sad"
+   ]
+  ],
+  "o_frame": [
+   [
+    "owner",
+    "အနှစ် ၂၀ ဒီမှာ ချိတ်ခဲ့တာ။ ကြာကြာ မကြည့်ခိုင်းပါနဲ့။",
+    "Twenty years it hung there. Do not ask me to look for long.",
+    "二十年、あそこに掛かっていました。長く見ていろと言わないでください。",
+    "sad"
+   ]
+  ],
+  "o_letter": [
+   [
+    "owner",
+    "K? K ဆိုသူနဲ့ မဆက်ဆံဘူး။ ကျွန်မ ကားလည်း မချိတ်ဘူး၊ သူရ ချိတ်တာ။",
+    "K? I deal with no K. And I hang no pictures; Thura does.",
+    "K？　Kという人とは取引していません。それに絵を掛けるのは私ではなく、トゥーラです。",
+    "surprised"
+   ]
+  ],
+  "g_cctv2": [
+   [
+    "guard",
+    "အမှန်ကို ပြောပြီးပါပြီ။",
+    "I have told you the truth of it now.",
+    "今度こそ本当のことを申し上げました。",
+    "sad"
+   ]
+  ],
+  "g_cctv": [
+   [
+    "detective",
+    "၈:၁၀ မှာ အစောင့်တစ်ယောက် ထွက်တယ်။ ၈:၄၀ မှာ ပြန်ဝင်တယ်။",
+    "Ten past eight, a guard walks out. Twenty to nine, he walks in.",
+    "八時十分に警備員が出て行き、八時四十分に戻っている。",
+    "think"
+   ],
+   [
+    "guard",
+    "ဇနီးရဲ့ ဆေးပါ ဆရာ။ မသောက်ရင် မရဘူး။ အလုပ်ပြုတ်မှာစိုးလို့ မမှတ်ခဲ့ဘူး။",
+    "My wife's medicine, sir. She cannot go without it. I did not write it down because I would lose this work.",
+    "妻の薬です。切らすわけにはいきません。仕事を失うと思って書きませんでした。",
+    "sad"
+   ]
+  ],
+  "g_seal": [
+   [
+    "guard",
+    "ဒါပါပဲ။ ၈ နာရီမှာ အကောင်းအတိုင်း၊ ကျိန်ပြောရဲတယ်။",
+    "That is the one. Whole at eight o'clock, I swear it.",
+    "それです。八時には無事でした。誓います。",
+    "nervous"
+   ]
+  ],
+  "g_reg": [
+   [
+    "guard",
+    "ကိုယ့်စာကြောင်း ကိုယ်ရေးကြတာ။ ကျွန်တော်က ကြည့်ရုံပဲ။",
+    "Everyone writes their own line. I only watch that they do.",
+    "皆さん自分の欄は自分で書きます。私はそれを見ているだけです。"
+   ]
+  ],
+  "k_letter2": [
+   [
+    "collector",
+    "ကျွန်တော့်အဖြေ ရပြီးသားပါ။",
+    "You have my answer already.",
+    "返事はもう申し上げました。"
+   ]
+  ],
+  "k_letter": [
+   [
+    "police",
+    "K တဲ့။ ကျော်ဇင်လား ဆရာ။",
+    "Signed K. Kyaw Zin, sir?",
+    "「K」の署名です。チョー・ジンさんですか。"
+   ],
+   [
+    "collector",
+    "ပြခန်းမှူးဆီ စာရေးရင် ကိုယ့်အက္ခရာနဲ့ မထိုးဘူး။ ဒါပေမဲ့ ဒါက အကြောင်းပဲ။ ၃ ပတ်က ကိုသူရက ဒီကားကို ငွေသားနဲ့ ကမ်းလှမ်းတယ်။ အကြွေးရှိတယ်တဲ့။",
+    "If I wrote to curators, I would not sign with my own letter. But this is a reason. Three weeks ago Ko Thura offered me that picture, for cash. He said he had debts.",
+    "学芸員に手紙を書くなら、自分の頭文字は使いません。ですが、これは理由になる。三週間前、コ・トゥーラがあの絵を現金で売ると持ちかけてきた。借金があると言っていました。"
+   ],
+   [
+    "collector",
+    "ငြင်းခဲ့တယ်။ မငြင်းမယ့် ဝယ်သူ ရှာတွေ့သွားပုံရတယ်။",
+    "I refused. I suppose he found a buyer who would not.",
+    "断りました。断らない買い手を見つけたのでしょうな。"
+   ]
+  ],
+  "k_cert": [
+   [
+    "collector",
+    "ဒါကြောင့် စာရွက် နောက်မှဆိုတာကိုး။ ခိုးပစ္စည်း ဝယ်မိတော့မလို့။",
+    "So that is why the papers could wait. I came close to buying a stolen name.",
+    "だから書類は後でいい、と。盗品の名画を買うところでした。",
+    "surprised"
+   ]
+  ],
+  "k_cctv": [
+   [
+    "collector",
+    "အဲဒီအချိန် လူ ၆ ယောက်နဲ့ ညစာစားနေတယ်။ အားလုံးကို မေးနိုင်တယ်။",
+    "At that hour I was at dinner with six people. You may ask all six.",
+    "その時間は六人で夕食中でした。六人全員に聞いて構いません。"
+   ]
+  ],
+  "t_cctv": [
+   [
+    "detective",
+    "၈ နာရီ ပြန်တယ်ဆို။ ကင်မရာက ၈:၄၂ မှာ ထွက်တာ ပြတယ်။",
+    "You left at eight. The camera has you leaving at eight forty-two.",
+    "あなたは八時に帰ったと言った。カメラには八時四十二分に出る姿がある。"
+   ],
+   [
+    "curator",
+    "ရုံးခန်းထဲမှာပါ။ ပြန်မယ့်အချိန်ကို ရေးမိတာ။ လက်ထဲလည်း ဘာမှမပါဘူး မြင်တယ်နော်။",
+    "I was in the office. I wrote the time I meant to go. And you see my hands: empty.",
+    "事務室にいました。帰るつもりの時刻を書いたのです。それに、ご覧の通り手ぶらです。",
+    "nervous"
+   ]
+  ],
+  "t_cctv_early": [
+   [
+    "curator",
+    "ပင်ပန်းရင် အချိန်မှားရေးမိတာပဲ။ ပုံထဲမှာ လက်ဗလာပါ။",
+    "A tired man writes the wrong time. My hands are empty in that picture.",
+    "疲れた人間は時刻を書き間違えます。その写真の私は手ぶらですよ。",
+    "nervous"
+   ]
+  ],
+  "t_inv": [
+   [
+    "detective",
+    "F7၊ ၈:၂၅ မှာ ထည့်၊ တနင်္လာ ပြုပြင်ရေးကားအတွက်။",
+    "Frame seven, added at eight twenty-five, for Monday's repair van.",
+    "七番の額。八時二十五分に追加。月曜の修理車向け。",
+    "think"
+   ],
+   [
+    "curator",
+    "သာမန် စာရင်းပါ။ ထောင့်လျော့နေတဲ့ ဘောင်ဟောင်း။",
+    "Housekeeping. An old frame with a loose corner.",
+    "雑務です。角の緩んだ古い額ですよ。",
+    "nervous"
+   ]
+  ],
+  "t_inv_early": [
+   [
+    "curator",
+    "ကျွန်တော့်စာရင်းပါ။ သေချာ မှတ်ပါတယ်။",
+    "My inventory. I keep it carefully.",
+    "私の目録です。丁寧につけています。"
+   ]
+  ],
+  "t_letter": [
+   [
+    "detective",
+    "ခင်ဗျားအံဆွဲထဲက။ 'ပန်းချီချိတ်သူသို့' တဲ့။",
+    "Found in your drawer. 'To the man who hangs the pictures.'",
+    "あなたの引き出しにあった。「絵を掛ける人へ」。"
+   ],
+   [
+    "curator",
+    "အံဆွဲထဲ စာရွက် ဘယ်သူမဆို ထည့်နိုင်တယ်။",
+    "Anyone can put a paper in a drawer.",
+    "引き出しに紙を入れるくらい、誰にでもできる。",
+    "nervous"
+   ]
+  ],
+  "t_letter_early": [
+   [
+    "curator",
+    "စာရွက်ပါ။ နေ့တိုင်း တွေ့ပါတယ်။",
+    "Paper. I see a lot of it.",
+    "紙ですか。仕事柄、いくらでも見ますよ。"
+   ]
+  ],
+  "t_seal": [
+   [
+    "curator",
+    "ကျိုးနေတာပေါ့။ ချိုးသူကို မေးပါ။",
+    "Broken. Obviously. Ask whoever broke it.",
+    "破れていますね。見れば分かる。破った人に聞いてください。",
+    "angry"
+   ]
+  ],
+  "r_seal2": [
+   [
+    "restorer",
+    "ဓားနဲ့။ ပြောပြီးပြီ။",
+    "A blade. As I said.",
+    "刃物だ。言った通りです。"
+   ]
+  ],
+  "r_seal": [
+   [
+    "restorer",
+    "အနားကို ကြည့်။ ပေတံလို ဖြောင့်တယ်။ ဓားရာ၊ ဆွဲဆုတ်တာ မဟုတ်ဘူး။",
+    "Look at the edge. Straight as a ruler. That is a blade, not a clumsy hand tearing.",
+    "切り口を見なさい。定規のように真っすぐだ。刃物です。不器用な手で破ったのではない。"
+   ]
+  ],
+  "r_inv2": [
+   [
+    "restorer",
+    "F7 မရှိ၊ ကားလည်း မရှိ။",
+    "No frame seven. No van.",
+    "七番の額などない。修理車もない。"
+   ]
+  ],
+  "r_inv": [
+   [
+    "restorer",
+    "ပြုပြင်ရေး? ဒီပြခန်းအတွက် ပြုပြင်သူ ကျွန်တော်တစ်ယောက်တည်း။ တနင်္လာနေ့ ဘောင်ယူဖို့ ဘယ်သူမှ မပြောဘူး။",
+    "Repair? I am the only man who repairs for this gallery. Nobody has asked me for any frame on Monday.",
+    "修理？　この画廊で修理をするのは私だけです。月曜の額の話など誰からも聞いていません。"
+   ]
+  ],
+  "r_inv_early": [
+   [
+    "restorer",
+    "ကိုသူရ စာရင်း။ ကျွန်တော် မဖတ်ဘူး။",
+    "Ko Thura's sheets. I do not read them.",
+    "コ・トゥーラの書類ですか。私は読みません。"
+   ]
+  ],
+  "r_frame": [
+   [
+    "restorer",
+    "ချည်စမရှိ၊ သစ်သားမှာ ဓားရာမရှိ။ ညင်ညင်သာသာ ကိုင်တာ။ တန်ဖိုးသိသူပဲ။",
+    "No threads, no cuts in the wood. Whoever did it was gentle with her. That is someone who knows what she is worth.",
+    "糸一本、木の傷一つない。やった者は彼女を丁寧に扱った。値打ちを知る人間だ。",
+    "sad"
+   ]
+  ],
+  "r_repair": [
+   [
+    "restorer",
+    "၃၀ x ၄၀။ အဲဒီထဲ ထည့်ချင်လည်း မဝင်ဘူး။",
+    "Thirty by forty. You could not fit her into that if you tried.",
+    "縦四十、横三十。どうやっても彼女は入りません。"
+   ]
+  ],
+  "intro": [
+   [
+    "detective",
+    "ရန်ကုန်။ စနေနေ့ မနက် ၉ နာရီ၊ ဒါပေမဲ့ လမ်းက မနေ့ညလိုပဲ။",
+    "Yangon. Saturday, nine in the morning, though this street still looks like last night.",
+    "ヤンゴン。土曜の朝九時。この通りはまだ昨夜のようだ。"
+   ],
+   [
+    "police",
+    "ပုဂ္ဂလိက ပြခန်းပါ ဆရာ။ ကားတစ်ချပ် ပျောက်ပြီး ဒီည ပြပွဲ ရှိတယ်။",
+    "A private gallery, sir. A picture is gone, and there is an exhibition tonight.",
+    "個人の画廊です。絵が一枚消えていて、今夜は展覧会があります。"
+   ],
+   [
+    "detective",
+    "လူမသေဘူး။ ကောင်းပြီ။ တစ်ခုခု အယူခံရတယ်။ ဘာကို၊ ဘယ်သူက ကြည့်ကြစို့။",
+    "No one is dead. Good. Something was taken. Let us see what, and by whom.",
+    "死人はいない。それは何よりだ。何かが盗まれた。何を、誰が盗ったのか見に行こう。"
+   ]
+  ],
+  "door_wait": [
+   [
+    "police",
+    "လမ်းဘေးက အမျိုးသမီး စောင့်နေပါတယ် ဆရာ။",
+    "The lady on the pavement is waiting for us, sir.",
+    "歩道のご婦人が、我々を待っています。"
+   ]
+  ],
+  "banner": [
+   [
+    "detective",
+    "'Art Gallery'။ ဒီည သီးသန့်ပြပွဲ၊ ပြစရာ ကားတစ်ချပ် မရှိတော့ဘူး။",
+    "'Art Gallery'. Tonight's private view, and one picture they cannot show.",
+    "「アート・ギャラリー」。今夜の内覧会、そして見せられない絵が一枚。"
+   ]
+  ],
+  "plaque": [
+   [
+    "detective",
+    "'၁၉၉၆ တည်ထောင်။ ပြသထားသော လက်ရာများကို ယုံကြည်အပ်နှံထားသည်။' အပ်နှံထားတာ။ အားလုံး ပိုင်တာ မဟုတ်ဘူး။",
+    "'Founded 1996. Works shown here are held in trust.' In trust. Not every one of them is owned.",
+    "「創立一九九六年。展示作品は信託により保管」。信託。すべてが所有物というわけではない。"
+   ]
+  ],
+  "o_wait": [
+   [
+    "owner",
+    "အထဲဝင်ပါ။ အလယ်နံရံ။",
+    "Please, go in. The central wall.",
+    "どうぞ中へ。正面の壁です。"
+   ]
+  ],
+  "o_meet": [
+   [
+    "owner",
+    "စုံထောက်လား။ ကျွန်မ မြစန္ဒာ၊ ပြခန်းပိုင်ရှင်။ 'ညနေခင်းစေတီ' ဘောင်ထဲက ပျောက်သွားပြီ။",
+    "Detective? I am Mya Sandar. This is my gallery. 'The Evening Pagoda' is gone from its frame.",
+    "刑事さんですか。ミャ・サンダーと申します。この画廊の者です。「夕暮れのパゴダ」が額から消えました。"
+   ],
+   [
+    "owner",
+    "မနေ့က ရှိသူအားလုံးကို ပြန်ခေါ်ထားတယ်။ အထဲမှာပါ။",
+    "I have asked everyone who was here yesterday to come back. They are inside.",
+    "昨日ここにいた方全員に、戻っていただきました。中におります。"
+   ],
+   [
+    "detective",
+    "ဒါဆို ကြည့်မပြီးမချင်း ဘယ်သူမှ ဘာမှ မသယ်ရဘူး။",
+    "Then nobody leaves with anything until we have looked.",
+    "では、調べ終わるまで誰も何も持ち出さないでください。"
+   ]
+  ],
+  "p_out": [
+   [
+    "police",
+    "တံခါးကင်မရာက ဒီလှေကားကို တည့်တည့် ကြည့်နေတယ် ဆရာ။",
+    "The door camera looks straight down at these steps, sir.",
+    "扉のカメラは、この階段を真下に映しています。"
+   ]
+  ],
+  "hall_intro": [
+   [
+    "police",
+    "အလယ်နံရံပါ ဆရာ။ တခြားကားတွေ မထိထားဘူး။",
+    "Central wall, sir. The other pictures have not been touched.",
+    "正面の壁です。他の絵には手がつけられていません。"
+   ],
+   [
+    "detective",
+    "ကား ၆ ချပ်ကို ကျော်သွားတဲ့သူက ဘယ်ဟာလိုချင်လဲ သိတယ်။ ဘောင်၊ ကြမ်းပြင်၊ လက်မှတ်ထိုးတဲ့ စားပွဲ။",
+    "A thief who walks past six pictures knew which one he wanted. Frame, floor, and the desk where people sign.",
+    "六枚の絵を素通りする泥棒は、どれを狙うか知っていた。額、床、そして記帳の机だ。",
+    "think"
+   ]
+  ],
+  "frame_again": [
+   [
+    "detective",
+    "နောက်ခံပဲ ကျန်တယ်။ ဂရုတစိုက် ထုတ်သွားတာ။",
+    "Bare backing. It was taken out with care.",
+    "裏板がむき出しだ。丁寧に取り外されている。"
+   ]
+  ],
+  "frame_first": [
+   [
+    "detective",
+    "နောက်က ကလစ်တွေ ဖွင့်ထား။ ချည်စ၊ သစ်စ မရှိ။ ကင်ဗတ် တစ်ချပ်လုံး ထွက်သွားတယ်။",
+    "The buttons at the back are turned open. No threads, no splinters. The canvas came out whole.",
+    "裏の留め具が開いている。糸も木くずもない。画布はそのまま抜き取られた。",
+    "think"
+   ]
+  ],
+  "seal_again": [
+   [
+    "detective",
+    "ဒီမှာ နောက်ထပ် ဘာမှမရှိ။",
+    "Nothing else down here.",
+    "下にはもう何もない。"
+   ]
+  ],
+  "seal_first": [
+   [
+    "detective",
+    "နံပါတ်ပါ စက္ကူတံဆိပ် နှစ်ပိုင်း။ ၀၄၁၈။",
+    "A numbered paper seal, parted in two. 0418.",
+    "番号入りの紙の封印が二つに分かれている。〇四一八。"
+   ]
+  ],
+  "rope": [
+   [
+    "detective",
+    "တိုင်နှစ်ခု တည့်တည့်၊ ကြိုးချိတ်ထားဆဲ။ အေးဆေးစွာ ပတ်ဝင်သွားတာ။",
+    "Both posts stand square and the rope is hooked. Whoever it was stepped round, calmly.",
+    "支柱は二本ともまっすぐで、縄も掛かったままだ。誰であれ、落ち着いて避けて通った。"
+   ]
+  ],
+  "desk_again": [
+   [
+    "detective",
+    "စာအုပ် ယူပြီးပြီ။",
+    "I have the register.",
+    "記帳簿は確認した。"
+   ]
+  ],
+  "desk_first": [
+   [
+    "detective",
+    "မှတ်ပုံတင်စာအုပ်။ ဝင်ထွက်သူတိုင်း ကိုယ်တိုင် ရေးရတယ်။",
+    "The register. Each visitor and each worker writes their own line, in and out.",
+    "記帳簿だ。客も職員も、出入りを自分で書き込む。"
+   ]
+  ],
+  "office_wait": [
+   [
+    "detective",
+    "ရုံးခန်း နောက်မှ။ ကားထွက်သွားတဲ့ နံရံ အရင်။",
+    "The office can wait. First the wall the picture left.",
+    "事務室は後だ。まず絵の消えた壁を見る。"
+   ]
+  ],
+  "g_intro": [
+   [
+    "guard",
+    "ညစောင့် ဦးတင်အောင်ပါ ဆရာ။ ဒီတံခါးမှာ ၉ နှစ်။",
+    "U Tin Aung, night guard, sir. Nine years on that door.",
+    "夜警のウー・ティン・アウンです。あの扉を九年守っています。"
+   ]
+  ],
+  "o_intro": [
+   [
+    "owner",
+    "လိုတာ မေးပါ။ ဧည့်သည်တွေ ၆ နာရီ ရောက်မယ်။",
+    "Ask me what you need. The guests arrive at six.",
+    "何でも聞いてください。お客様は六時にお見えになります。"
+   ]
+  ],
+  "k_intro": [
+   [
+    "collector",
+    "ကျော်ဇင်ပါ။ ကားဝယ်သူ။ မေးမယ်ဆိုရင် - ခိုးသူ မဟုတ်ဘူး။",
+    "Kyaw Zin. I buy pictures. I do not take them, in case you were going to ask.",
+    "チョー・ジンです。絵は買います。盗みはしませんよ、聞かれる前に言っておきますが。"
+   ]
+  ],
+  "p_h1": [
+   [
+    "police",
+    "ဘောင်၊ ကြမ်းပြင်၊ စားပွဲပါ ဆရာ။ ကျွန်တော် ဘာမှ မထိဘူး။",
+    "Frame, floor, desk, sir. I will not touch a thing.",
+    "額、床、机です。私は何にも触りません。"
+   ]
+  ],
+  "p_h2": [
+   [
+    "police",
+    "ပစ္စည်းကို လူပေါ် ဆွဲပြလိုက်ရင် ဖြေရတော့မယ်။",
+    "Drag a thing onto a person and they have to answer for it.",
+    "物を引きずって相手に見せれば、答えないわけにはいきません。"
+   ]
+  ],
+  "tl_done": [
+   [
+    "detective",
+    "ညနေအစဉ် စီပြီးပြီ။",
+    "The evening is in order.",
+    "昨夜の流れが整った。"
+   ]
+  ],
+  "tl_solved": [
+   [
+    "detective",
+    "၈ နာရီ နံရံပေါ်မှာ။ ၈:၂၅ မှာ တစ်ယောက်ယောက် အဖုံးအုပ်ဘောင်ကို စာရင်းသွင်းနေတယ်။",
+    "At eight it was on the wall. At eight twenty-five someone was writing a covered frame into the list.",
+    "八時には壁にあった。八時二十五分には、誰かが布をかけた額を目録に書き加えていた。",
+    "think"
+   ],
+   [
+    "detective",
+    "သိုလှောင်ခန်းက အဖုံးအုပ်ဘောင်။ မမခင် သေချာအောင် လုပ်မယ်။",
+    "The covered frame in storage. Let us be sure of it before we lift anything.",
+    "保管室の布をかけた額だ。持ち上げる前に、裏付けを固めよう。"
+   ]
+  ],
+  "papers_early": [
+   [
+    "detective",
+    "အပိုင်းအစ စုံမှ ဒီစားပွဲပေါ် စီကြည့်မယ်။",
+    "A clean desk to lay the evening out on, once I have more of its pieces.",
+    "昨夜を並べるにはいい机だ。もう少し材料が揃ってからにしよう。"
+   ]
+  ],
+  "drawer_again": [
+   [
+    "detective",
+    "ပြေစာနဲ့ သားရေကွင်းပဲ ကျန်တယ်။",
+    "Receipts and rubber bands now.",
+    "今は領収書と輪ゴムだけだ。"
+   ]
+  ],
+  "drawer_letter": [
+   [
+    "detective",
+    "ပြခန်းမှူး အံဆွဲ။ ပြေစာစာအုပ်အောက်မှာ စာ - သိန်း ၄၅၀၊ တနင်္လာ၊ ပြုပြင်ဘောင်တွေနဲ့။",
+    "The curator's drawer. A letter under the receipt book: 450 lakhs, on Monday, with the repair frames.",
+    "学芸員の引き出し。領収書の束の下に手紙がある。四百五十万、月曜、修理の額と一緒に。"
+   ]
+  ],
+  "drawer_early": [
+   [
+    "police",
+    "ကိုသူရ အံဆွဲပါ ဆရာ။ ရှာဖို့ အကြောင်း မရှိသေးဘူး။",
+    "Ko Thura's drawer, sir. We have no reason to search it yet.",
+    "コ・トゥーラの引き出しです。まだ調べる理由がありません。"
+   ]
+  ],
+  "cab_again": [
+   [
+    "detective",
+    "ကျန်တာ ကတ်တလောက်ဟောင်းတွေ။",
+    "The rest are old catalogues.",
+    "残りは古い図録だ。"
+   ]
+  ],
+  "cab_inv": [
+   [
+    "detective",
+    "ပစ္စည်းစာရင်း။ F5၊ F6 ဗလာ။ F7 အကြီး၊ အဖုံးအုပ် - ၈:၂၅ မှာ မင်ပြာနဲ့ ထည့်ပြီး 'သူရ' လက်မှတ်။",
+    "The inventory. Frames five and six, empty. And frame seven, large, covered, added in blue at eight twenty-five and signed 'Thura'.",
+    "目録だ。五番と六番の額は空。そして七番、大型、布掛け。八時二十五分に青いインクで追加、署名は「トゥーラ」。"
+   ]
+  ],
+  "cab_early": [
+   [
+    "detective",
+    "မှတ်တမ်း အံဆွဲတွေ။ ဘာရှာရမှန်း မသိသေး။",
+    "Drawers of records. I do not yet know what I would be looking for.",
+    "記録の引き出しか。何を探すのか、まだ分からない。"
+   ]
+  ],
+  "chest_again": [
+   [
+    "detective",
+    "အခု ဗလာ။",
+    "Empty now.",
+    "もう空だ。"
+   ]
+  ],
+  "chest_open": [
+   [
+    "police",
+    "ဒေါ်မြဆီက သော့ တောင်းလာပါပြီ ဆရာ။ မပေးချင်ဘူး။",
+    "I asked Daw Mya for the key, sir. She did not want to give it.",
+    "ドー・ミャに鍵をお願いしました。渡したがりませんでしたが。"
+   ],
+   [
+    "detective",
+    "လက်မှတ်။ 'ဒေါ်ခင်နွယ် ပိုင်ဆိုင်သည်။ ပြခန်းသို့ ငှားထားသည်။'",
+    "The certificate. 'Property of Daw Khin Nwe. Lent to the gallery.'",
+    "証明書だ。「ドー・キン・ヌエ所有。画廊に貸与」。"
+   ]
+  ],
+  "chest_early": [
+   [
+    "police",
+    "သော့ခတ်ထားတယ် ဆရာ။ သော့က ဒေါ်မြဆီမှာ။",
+    "Locked, sir. Daw Mya keeps the key.",
+    "鍵がかかっています。鍵はドー・ミャがお持ちです。"
+   ]
+  ],
+  "storage_wait": [
+   [
+    "detective",
+    "အားလုံးကို မေးပြီးမှ သိုလှောင်ခန်း။",
+    "Storage can wait until I have heard everyone.",
+    "保管室は全員の話を聞いてからだ。"
+   ]
+  ],
+  "t_intro": [
+   [
+    "curator",
+    "ပြခန်းမှူး သူရပါ။ အဲဒီကားကို ကိုယ်တိုင်ချိတ်ခဲ့တာ။ ပြန်တွေ့ပါစေ။",
+    "Thura, curator. I hung that picture myself. I hope you find it.",
+    "学芸員のトゥーラです。あの絵は私が掛けました。見つかるといいのですが。"
+   ]
+  ],
+  "r_intro": [
+   [
+    "restorer",
+    "လှမြင့်ပါ။ သူများ ပစ်ထားတာကို ပြင်သူပါ။",
+    "Hla Myint. I mend what other people neglect.",
+    "フラ・ミンです。人がほったらかした物を直しています。"
+   ]
+  ],
+  "storage_intro": [
+   [
+    "police",
+    "အဖုံးတွေ၊ သေတ္တာတွေပါ ဆရာ။ လှည်းတစ်စီးတောင် ဝှက်လို့ရတယ်။",
+    "Sheets and crates, sir. A man could hide a cart in here.",
+    "布と木箱だらけです。荷車でも隠せそうです。"
+   ],
+   [
+    "detective",
+    "အလုပ်စားပွဲ အရင်။ ပြီးရင် ပြခန်းစာရင်းထဲ ဒီအခန်းမှာ ဘာရှိလဲ။",
+    "The work table first. Then whatever the gallery's own list says is in this room.",
+    "まず作業台。次に、画廊の目録がこの部屋にあると言っている物だ。"
+   ]
+  ],
+  "table_again": [
+   [
+    "detective",
+    "ကော်ဖော်စပ်နည်းနဲ့ သဲစက္ကူပဲ။",
+    "Sandpaper and notes on glue.",
+    "紙やすりと糊のメモだ。"
+   ]
+  ],
+  "table_first": [
+   [
+    "detective",
+    "ပြုပြင်သူ ပြေစာ၊ ၇:၃၀ မှာ အစောင့် လက်မှတ်။ ကူးဆွဲကား ၃၀ x ၄၀။",
+    "The restorer's slip, signed by the guard at half past seven. One student copy, thirty by forty.",
+    "修復師の伝票だ。七時半に警備員の署名。習作一点、縦四十、横三十。"
+   ]
+  ],
+  "roll": [
+   [
+    "police",
+    "လိပ်ထားတဲ့ ကင်ဗတ် ဆရာ! ...ဗလာ။ အောက်ခံအထည်ပဲ။",
+    "A rolled canvas, sir! ...Blank. Lining cloth.",
+    "巻いた画布です！　……白紙でした。裏打ち用の布です。",
+    "surprised"
+   ],
+   [
+    "detective",
+    "ကျွန်တော်တို့ကားကလည်း လိပ်လို့ မရဘူး။",
+    "And ours could not be rolled.",
+    "そして我々の探す絵は、巻けない。"
+   ]
+  ],
+  "shelf": [
+   [
+    "detective",
+    "ဆေးရည်၊ ဆေးမှုန့်၊ ဘူးငယ်။ ကားတစ်ဝက်လောက်တောင် ကြီးတာ မရှိ။",
+    "Solvents, pigments, small boxes. Nothing here is half the size of the painting.",
+    "溶剤、顔料、小箱。絵の半分の大きさの物もない。"
+   ]
+  ],
+  "ladder": [
+   [
+    "detective",
+    "အဆင့်တိုင်း ဖုန်။ အမြင့်သေတ္တာတွေဆီ ဘယ်သူမှ မတက်ထားဘူး။",
+    "Dust on every step. No one has climbed to the high crates.",
+    "どの段にも埃が積もっている。高い箱まで登った者はいない。"
+   ]
+  ],
+  "cov_again": [
+   [
+    "detective",
+    "အမှုမပိတ်မချင်း ဒီအတိုင်း အုပ်ထားမယ်။",
+    "She stays there, covered, until the case is closed.",
+    "事件が終わるまで、彼女は布をかけたままここにいてもらう。"
+   ]
+  ],
+  "found": [
+   [
+    "detective",
+    "အဖုံးကို မလိုက်ပါ။ ညင်ညင်လေး။",
+    "Lift it. Gently.",
+    "持ち上げて。そっと。"
+   ],
+   [
+    "police",
+    "ဆရာ... ညနေခင်း စေတီ။ ဒီမှာပဲ။ ဘယ်မှ မထွက်ဘူး!",
+    "Sir... a pagoda at evening. It is here. It never left!",
+    "あ……夕暮れのパゴダです。ここにあった。出て行っていなかったんです！",
+    "surprised"
+   ],
+   [
+    "detective",
+    "ဘောင်ဗလာဟု စာရင်းသွင်း၊ တနင်္လာနေ့ လူရှေ့မှာ ဝှက်မထုတ်ဘဲ မောင်းထုတ်မယ်ပေါ့။",
+    "Listed as an empty frame, to be driven out on Monday in front of everyone.",
+    "空の額として記録し、月曜に皆の前で運び出すつもりだった。",
+    "think"
+   ]
+  ],
+  "after_found": [
+   [
+    "detective",
+    "ဒီစာကြောင်း ဘယ်သူရေး၊ ဘာကြောင့်။ သူ့အံဆွဲနဲ့ ရုံးခန်းက ကားစာရွက်ကို ကြည့်မယ်။",
+    "Who wrote that line, and why? His drawer, and the painting's papers in the office.",
+    "誰がなぜあの一行を書いたのか。彼の引き出しと、事務室にある絵の書類だ。",
+    "confused"
+   ]
+  ],
+  "cov_early": [
+   [
+    "police",
+    "သိုထားတဲ့ ဘောင်တွေပါ ဆရာ။ အကြောင်းမရှိဘဲ အကုန်လှန်လို့ မကောင်းဘူး။",
+    "Just stored frames, sir, under sheets. We cannot pull at everything without a reason.",
+    "布をかけた在庫の額です。理由もなく全部めくるわけにはいきません。"
+   ]
+  ],
+  "true_end": [
+   [
+    "detective",
+    "ကားကို ပြခန်းပြင် ဘယ်တော့မှ မသယ်ခဲ့ဘူး။ ဒါက လှည့်ကွက်။",
+    "The picture was never carried out of the gallery. That was the trick.",
+    "絵は画廊の外へ一歩も出ていなかった。それが仕掛けだった。"
+   ],
+   [
+    "detective",
+    "အစောင့်မရှိချိန် ကိုသူရ ဖြုတ်၊ ဘောင်ဗလာဟု စာရင်းသွင်း၊ နာမည်ဘေးမှာ '၈ နာရီ' ရေးခဲ့တယ်။",
+    "Ko Thura took it down while the guard was away, listed it as an empty frame, and put 'eight o'clock' beside his name.",
+    "コ・トゥーラは警備員の不在中に絵を外し、空の額として記録し、自分の名の横に「八時」と書いた。"
+   ],
+   [
+    "detective",
+    "တနင်္လာနေ့ အားလုံး မရှာတော့မှ ပြုပြင်ရေးကားနဲ့ ထွက်မယ်။ ဈေး ၄၅၀ သိန်းနဲ့ ပေးစရာ အကြွေး။",
+    "On Monday it would have left in the repair van, after we had all stopped looking. He had a price of 450 lakhs and debts to pay.",
+    "月曜には、皆が探すのをやめた後で修理車に乗って出て行くはずだった。値は四百五十万、返すべき借金もあった。"
+   ],
+   [
+    "owner",
+    "ခင်နွယ်ကို ကိုယ်တိုင်ပြောမယ်။ ကျွန်မ ရည်ရွယ်ခဲ့တာအပါ အကုန်။",
+    "I will tell Khin Nwe myself. All of it, including what I meant to do.",
+    "キン・ヌエには私から話します。私がしようとしたことも含めて、すべて。",
+    "sad"
+   ],
+   [
+    "detective",
+    "ကောင်းပါပြီ။ ငှားသူဆီ ပြန်ရောက်ရမယ်။",
+    "Good. It goes back to the one who lent it.",
+    "よろしい。貸してくれた人の元へ返るのです。"
+   ]
+  ],
+  "incomplete_end": [
+   [
+    "detective",
+    "ဖိုင်ပိတ်ပါ။ ကား နံရံပေါ် ပြန်ရောက်ပြီ။",
+    "Close the file. The picture goes back on its wall.",
+    "事件を閉じてくれ。絵は壁に戻る。"
+   ],
+   [
+    "police",
+    "ဒါပေမဲ့ ဆရာ၊ ဘယ်သူ၊ ဘယ်လို၊ ဘာကြောင့်ကို တစ်ပြိုင်တည်း မပြနိုင်ရင်...",
+    "But sir, if the report cannot show who, and how, and why together...",
+    "しかし、誰が、どうやって、なぜ、を揃えて示せなければ……"
+   ],
+   [
+    "detective",
+    "တစ်ခါ လှမ်းဖူးသူက နောက်တစ်ခါ လှမ်းနိုင်သေးတယ်။",
+    "Then a man who reached for it once is free to reach again.",
+    "一度手を伸ばした者は、また自由に手を伸ばすだろう。",
+    "think"
+   ]
+  ],
+  "verdict_ask": [
+   [
+    "detective",
+    "အစီရင်ခံစာအတွက် တစ်ကြောင်း။ 'ညနေခင်းစေတီ' ကို ဘယ်သူ ယူခဲ့သလဲ။",
+    "One line for the report. Who took 'The Evening Pagoda'?",
+    "報告書の一行だ。「夕暮れのパゴダ」を盗ったのは誰か。"
+   ]
+  ],
+  "v_re": [
+   [
+    "police",
+    "အဘိုးရဲ့ အထုပ်က ၃၀ x ၄၀ ပါ ဆရာ။",
+    "The old man's parcel was thirty by forty, sir.",
+    "老人の包みは縦四十、横三十でした。"
+   ]
+  ],
+  "v_ow": [
+   [
+    "police",
+    "သူမ အမှားကြံပေမဲ့ ၇ နာရီ ပြန်သွားတယ်။",
+    "She planned a wrong, sir, but she went home at seven.",
+    "彼女は過ちを企てましたが、七時には帰っています。"
+   ]
+  ],
+  "v_co": [
+   [
+    "police",
+    "၆:၄၀ ပြန်ပြီး ပြန်မလာဘူး ဆရာ။",
+    "He left at six forty and never came back, sir.",
+    "彼は六時四十分に帰り、戻っていません。"
+   ]
+  ],
+  "board_after": [
+   [
+    "detective",
+    "ခြောက်ခုလုံး ဆက်ပြီ။ အခု အစီရင်ခံစာ။",
+    "All six joined. Now the report.",
+    "六つすべてがつながった。次は報告書だ。"
+   ]
+  ],
+  "close_warn": [
+   [
+    "police",
+    "သင်ပုန်း မပြီးသေးဘူး ဆရာ။ ကွက်လပ်တွေ ဖိုင်ထဲ ကျန်မယ်။",
+    "The board is not finished, sir. Close it like this and the gaps stay in the file.",
+    "ボードがまだ終わっていません。このまま閉じると、書類に穴が残ります。"
+   ]
+  ],
+  "station_intro": [
+   [
+    "detective",
+    "အားလုံး သင်ပုန်းပေါ် အစဉ်လိုက်။ ဘယ်သူ၊ ဘယ်လို၊ ဘယ်အချိန်၊ ဘာကြောင့်။",
+    "Everything on the board, in order. Who, how, when, why.",
+    "すべてを順にボードへ。誰が、どうやって、いつ、なぜ。"
+   ]
+  ],
+  "p_st": [
+   [
+    "police",
+    "မေးခွန်း ၆ ခုပါ ဆရာ။ အဖြေတွေ မှတ်စုထဲမှာ ရှိပြီးသား။",
+    "Six questions, sir. The notebook has every answer in it.",
+    "問いは六つです。答えはすべて手帳にあります。"
+   ]
+  ]
+ },
+ "menus": {
+  "owner": {
+   "title": {
+    "my": "ဒေါ်မြစန္ဒာ",
+    "en": "Daw Mya Sandar",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ပန်းချီကားအကြောင်း ပြောပြပါ။",
+      "en": "Tell me about the painting.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "o_value"
+      },
+      {
+       "do": "note",
+       "id": "c5_value"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘောင်ကို ဘယ်လို ကာကွယ်ထားလဲ။",
+      "en": "How is the frame protected?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "o_keys"
+      },
+      {
+       "do": "note",
+       "id": "c5_keys"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ပန်းချီကားကို ဘယ်သူ ပိုင်လဲ။",
+      "en": "Who owns the painting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "o_owner"
+      },
+      {
+       "do": "note",
+       "id": "c5_owner_claim"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "လက်မှတ်မှာ ပိုင်ရှင်က တခြားသူပါ။",
+      "en": "Your certificate names another owner.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "o_nocert"
+      }
+     ],
+     "when": "c5_ch4 & !c5_owner_told"
+    },
+    {
+     "label": {
+      "my": "ဘောင်ထဲက ထွက်သွားမှန်း သိခဲ့လား။",
+      "en": "Did you know it had left the frame?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "o_knew"
+      }
+     ]
+    }
+   ]
+  },
+  "guard": {
+   "title": {
+    "my": "ဦးတင်အောင်",
+    "en": "U Tin Aung",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ကင်မရာ ရှိလား။",
+      "en": "Is there a camera?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has:ev_cctv",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "g_cam2"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "g_cam"
+        },
+        {
+         "do": "give",
+         "item": "ev_cctv"
+        },
+        {
+         "do": "note",
+         "id": "c5_cctv_all"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ကားကို နောက်ဆုံး ဘယ်အချိန် မြင်လဲ။",
+      "en": "When did you last see the painting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "g_round"
+      },
+      {
+       "do": "note",
+       "id": "c5_round8"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "တံခါးက ထွက်ခဲ့သေးလား။",
+      "en": "Did you leave your post?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c5_guard_absent",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "g_left2"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "g_left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ပြုပြင်သူ ဘာသယ်သွားလဲ။",
+      "en": "What did the restorer carry out?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "g_parcel"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ထွက်ခါနီး ကိုသူရ စာကြောင်း ရေးပြီးသားလား။",
+      "en": "Was Ko Thura's line written when you left?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c5_register_blank",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "g_blank2"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "g_blank"
+        },
+        {
+         "do": "note",
+         "id": "c5_register_blank"
+        }
+       ]
+      }
+     ],
+     "when": "c5_ch4"
+    }
+   ]
+  },
+  "collector": {
+   "title": {
+    "my": "ဦးကျော်ဇင်",
+    "en": "U Kyaw Zin",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "သောကြာနေ့ ဘာလို့ လာလဲ။",
+      "en": "Why did you come on Friday?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "k_visit"
+      },
+      {
+       "do": "note",
+       "id": "c5_visit"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ကားကို လိုချင်လား။",
+      "en": "Do you want the painting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "k_want"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ရောင်းမယ်လို့ ကမ်းလှမ်းသူ ရှိလား။",
+      "en": "Has anyone offered to sell it to you?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c5_thura_offer",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "k_offer2"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "k_offer"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "curator": {
+   "title": {
+    "my": "ကိုသူရ",
+    "en": "Ko Thura",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "သောကြာနေ့ ဘယ်အချိန် ပြန်လဲ။",
+      "en": "When did you leave on Friday?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_left"
+      },
+      {
+       "do": "note",
+       "id": "c5_statement"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ကားတွေကို ဘယ်သူ ကိုင်လဲ။",
+      "en": "Who handles the pictures?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_handles"
+      },
+      {
+       "do": "note",
+       "id": "c5_handles"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘာဖြစ်တယ်လို့ ထင်လဲ။",
+      "en": "What do you think happened?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_theory"
+      },
+      {
+       "do": "note",
+       "id": "c5_theory"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ညနေတစ်ခုလုံးကို ပြန်ချပြမယ်။",
+      "en": "Lay out the whole evening.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "scare",
+       "id": "flicker"
+      },
+      {
+       "do": "dialogue",
+       "id": "final_confront"
+      },
+      {
+       "do": "flag",
+       "set": "c5_ch5"
+      },
+      {
+       "do": "dialogue",
+       "id": "ch4_end"
+      },
+      {
+       "do": "toast",
+       "text": {
+        "my": "အခန်း ၀၅ - နောက်ဆုံး ကောက်ချက်",
+        "en": "CHAPTER 05 - THE FINAL DEDUCTION",
+        "ja": ""
+       }
+      }
+     ],
+     "when": "c5_t_cctv & c5_t_inv & c5_t_letter & has_note:c5_thura_offer & has_note:c5_register_blank & has_note:c5_no_repair & !c5_ch5"
+    }
+   ]
+  },
+  "restorer": {
+   "title": {
+    "my": "ဆရာ ဦးလှမြင့်",
+    "en": "Saya U Hla Myint",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ကားကို ဘာလုပ်ခဲ့လဲ။",
+      "en": "What did you do to the painting?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "r_cond"
+      },
+      {
+       "do": "note",
+       "id": "c5_condition"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "၇:၃၅ မှာ ဘာသယ်သွားလဲ။",
+      "en": "What did you carry out at 7:35?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "r_parcel"
+      },
+      {
+       "do": "note",
+       "id": "c5_parcel"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘယ်လို ထုတ်ယူမလဲ။",
+      "en": "How would someone take it out?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "r_buttons"
+      },
+      {
+       "do": "note",
+       "id": "c5_turnbuttons"
+      },
+      {
+       "do": "if",
+       "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+          "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ပန်းချီဆရာ့ မိသားစုကို သိလား။",
+      "en": "Do you know the painter's family?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "r_family"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "c5_exterior": {
+   "bg": "img/C5_BG_01_Gallery_Exterior.png",
+   "music": "ambient",
+   "title": "Gallery Exterior",
+   "onFirstEnter": [
+    {
+     "do": "scare",
+     "id": "thunder_soft"
+    },
+    {
+     "do": "dialogue",
+     "id": "intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "door",
+     "x": 44.5,
+     "y": 53,
+     "w": 11.5,
+     "h": 26,
+     "label": {
+      "my": "ရှေ့တံခါး",
+      "en": "Front Door",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c5_met_owner",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "goto",
+         "scene": "c5_hall"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "door_wait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "banner",
+     "x": 65,
+     "y": 39,
+     "w": 6.5,
+     "h": 24,
+     "label": {
+      "my": "ပြပွဲ ကြော်ငြာ",
+      "en": "Exhibition Banner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "banner"
+      }
+     ]
+    },
+    {
+     "id": "plaque",
+     "x": 75,
+     "y": 70,
+     "w": 4,
+     "h": 6,
+     "label": {
+      "my": "ကြေးပြား",
+      "en": "Brass Plaque",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "plaque"
+      }
+     ]
+    },
+    {
+     "id": "to_station",
+     "x": 0,
+     "y": 80,
+     "w": 15,
+     "h": 20,
+     "label": {
+      "my": "စခန်းသို့",
+      "en": "To the Station (Investigation Room)",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "c5_station"
+      }
+     ],
+     "when": "c5_ch5"
+    },
+    {
+     "id": "owner",
+     "char": "owner",
+     "img": "chars/lit/c5_exterior_owner.png",
+     "cx": 37,
+     "by": 97,
+     "size": 45,
+     "label": {
+      "my": "ဒေါ်မြစန္ဒာ",
+      "en": "Daw Mya Sandar",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c5_met_owner",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "o_wait"
+        }
+       ],
+       "else": [
+        {
+         "do": "flag",
+         "set": "c5_met_owner"
+        },
+        {
+         "do": "dialogue",
+         "id": "o_meet"
+        }
+       ]
+      }
+     ],
+     "when": "!c5_ch2"
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/lit/c5_exterior_police.png",
+     "cx": 23,
+     "by": 98.5,
+     "size": 46,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "p_out"
+      }
+     ]
+    }
+   ],
+   "weather": "fireflies"
+  },
+  "c5_hall": {
+   "bg": "img/c5_hall_sr.jpg",
+   "music": "ambient",
+   "title": "Main Exhibition Hall",
+   "exit": {
+    "scene": "c5_exterior",
+    "label": "Outside",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "hall_intro"
+    },
+    {
+     "do": "toast",
+     "text": {
+      "my": "အခန်း ၀၁ - ပျောက်ဆုံးသော လက်ရာ",
+      "en": "CHAPTER 01 - THE MISSING MASTERPIECE",
+      "ja": ""
+     }
+    }
+   ],
+   "objects": [
+    {
+     "id": "frame",
+     "x": 41.7,
+     "y": 34,
+     "w": 17,
+     "h": 22,
+     "label": {
+      "my": "ဘောင်ဗလာ",
+      "en": "The Empty Frame",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_frame",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "frame_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "frame_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_frame"
+        },
+        {
+         "do": "note",
+         "id": "c5_frame"
+        },
+        {
+         "do": "if",
+         "cond": "!c5_ch2 & has:ev_frame & has:ev_seal & has:ev_register",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c5_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - ပြခန်းနောက်ကွယ်က လူများ",
+            "en": "CHAPTER 02 - PEOPLE BEHIND THE GALLERY",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seal",
+     "x": 54,
+     "y": 75,
+     "w": 6,
+     "h": 8,
+     "label": {
+      "my": "စက္ကူစ",
+      "en": "Scrap of Paper",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_seal",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "seal_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "seal_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_seal"
+        },
+        {
+         "do": "note",
+         "id": "c5_sealfound"
+        },
+        {
+         "do": "if",
+         "cond": "!c5_ch2 & has:ev_frame & has:ev_seal & has:ev_register",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c5_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - ပြခန်းနောက်ကွယ်က လူများ",
+            "en": "CHAPTER 02 - PEOPLE BEHIND THE GALLERY",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "when": "!has:ev_seal"
+    },
+    {
+     "id": "rope",
+     "x": 41,
+     "y": 61,
+     "w": 13,
+     "h": 11,
+     "label": {
+      "my": "ကြိုးတန်း",
+      "en": "Rope Barrier",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "rope"
+      }
+     ]
+    },
+    {
+     "id": "desk",
+     "x": 78,
+     "y": 63,
+     "w": 20,
+     "h": 15,
+     "label": {
+      "my": "ဧည့်ခံစားပွဲ",
+      "en": "Reception Desk",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_register",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "desk_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "desk_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_register"
+        },
+        {
+         "do": "note",
+         "id": "c5_regsheet"
+        },
+        {
+         "do": "if",
+         "cond": "!c5_ch2 & has:ev_frame & has:ev_seal & has:ev_register",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c5_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - ပြခန်းနောက်ကွယ်က လူများ",
+            "en": "CHAPTER 02 - PEOPLE BEHIND THE GALLERY",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "to_office",
+     "x": 91,
+     "y": 27,
+     "w": 9,
+     "h": 34,
+     "label": {
+      "my": "ရုံးခန်းသို့",
+      "en": "To the Office",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c5_ch2",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "goto",
+         "scene": "c5_office"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "office_wait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "guard",
+     "char": "guard",
+     "img": "chars/lit/c5_hall_guard.png",
+     "cx": 13,
+     "by": 97,
+     "size": 54,
+     "label": {
+      "my": "ဦးတင်အောင်",
+      "en": "U Tin Aung",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c5_met_guard",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_met_guard"
+        },
+        {
+         "do": "dialogue",
+         "id": "g_intro"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "guard"
+      }
+     ],
+     "when": "c5_ch2",
+     "drops": {
+      "ev_cctv": [
+       {
+        "do": "if",
+        "cond": "has_note:c5_guard_absent",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "g_cctv2"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "g_cctv"
+         },
+         {
+          "do": "note",
+          "id": "c5_guard_absent"
+         },
+         {
+          "do": "if",
+          "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+          "then": [
+           {
+            "do": "flag",
+            "set": "c5_ch3"
+           },
+           {
+            "do": "dialogue",
+            "id": "ch2_end"
+           },
+           {
+            "do": "toast",
+            "text": {
+             "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+             "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+             "ja": ""
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "do": "shown",
+        "item": "ev_cctv"
+       }
+      ],
+      "ev_seal": [
+       {
+        "do": "dialogue",
+        "id": "g_seal"
+       },
+       {
+        "do": "shown",
+        "item": "ev_seal"
+       }
+      ],
+      "ev_register": [
+       {
+        "do": "dialogue",
+        "id": "g_reg"
+       },
+       {
+        "do": "shown",
+        "item": "ev_register"
+       }
+      ]
+     }
+    },
+    {
+     "id": "owner",
+     "char": "owner",
+     "img": "chars/lit/c5_hall_owner.png",
+     "cx": 29,
+     "by": 92,
+     "size": 48,
+     "label": {
+      "my": "ဒေါ်မြစန္ဒာ",
+      "en": "Daw Mya Sandar",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c5_met_ow2",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_met_ow2"
+        },
+        {
+         "do": "dialogue",
+         "id": "o_intro"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "owner"
+      }
+     ],
+     "when": "c5_ch2",
+     "drops": {
+      "ev_cert": [
+       {
+        "do": "if",
+        "cond": "c5_owner_told",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "o_cert2"
+         }
+        ],
+        "else": [
+         {
+          "do": "flag",
+          "set": "c5_owner_told"
+         },
+         {
+          "do": "dialogue",
+          "id": "o_cert"
+         },
+         {
+          "do": "note",
+          "id": "c5_owner_secret"
+         }
+        ]
+       },
+       {
+        "do": "shown",
+        "item": "ev_cert"
+       }
+      ],
+      "ev_frame": [
+       {
+        "do": "dialogue",
+        "id": "o_frame"
+       },
+       {
+        "do": "shown",
+        "item": "ev_frame"
+       }
+      ],
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "o_letter"
+       },
+       {
+        "do": "shown",
+        "item": "ev_letter"
+       }
+      ]
+     }
+    },
+    {
+     "id": "collector",
+     "char": "collector",
+     "img": "chars/lit/c5_hall_collector.png",
+     "cx": 65,
+     "by": 93,
+     "size": 51,
+     "label": {
+      "my": "ဦးကျော်ဇင်",
+      "en": "U Kyaw Zin",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c5_met_co",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_met_co"
+        },
+        {
+         "do": "dialogue",
+         "id": "k_intro"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "collector"
+      }
+     ],
+     "when": "c5_ch2",
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "if",
+        "cond": "has_note:c5_thura_offer",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "k_letter2"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "k_letter"
+         },
+         {
+          "do": "note",
+          "id": "c5_thura_offer"
+         }
+        ]
+       },
+       {
+        "do": "shown",
+        "item": "ev_letter"
+       }
+      ],
+      "ev_cert": [
+       {
+        "do": "dialogue",
+        "id": "k_cert"
+       },
+       {
+        "do": "shown",
+        "item": "ev_cert"
+       }
+      ],
+      "ev_cctv": [
+       {
+        "do": "dialogue",
+        "id": "k_cctv"
+       },
+       {
+        "do": "shown",
+        "item": "ev_cctv"
+       }
+      ]
+     }
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/lit/c5_hall_police.png",
+     "cx": 73.5,
+     "by": 99,
+     "size": 56,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c5_ch2",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "p_h1"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "p_h2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bgs": [
+    {
+     "when": "has:ev_seal & has:ev_register",
+     "bg": "img/c5_hall_none.jpg"
+    },
+    {
+     "when": "has:ev_seal",
+     "bg": "img/c5_hall_r.jpg"
+    },
+    {
+     "when": "has:ev_register",
+     "bg": "img/c5_hall_s.jpg"
+    }
+   ]
+  },
+  "c5_office": {
+   "bg": "img/C5_BG_03_Gallery_Office.png",
+   "music": "ambient",
+   "title": "Gallery Office",
+   "exit": {
+    "scene": "c5_hall",
+    "label": "Exhibition Hall",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "papers",
+     "x": 43,
+     "y": 59,
+     "w": 24,
+     "h": 6,
+     "label": {
+      "my": "စားပွဲပေါ်က စာရွက်များ",
+      "en": "Desk Papers",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c5_timeline",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "tl_done"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "c5_ch3 & has:ev_inventory & has:ev_repair",
+         "then": [
+          {
+           "do": "puzzle",
+           "id": "timeline",
+           "then": [
+            {
+             "do": "note",
+             "id": "c5_timeline"
+            },
+            {
+             "do": "dialogue",
+             "id": "tl_solved"
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "papers_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "drawer",
+     "x": 37,
+     "y": 67,
+     "w": 13,
+     "h": 15,
+     "label": {
+      "my": "စားပွဲအံဆွဲ",
+      "en": "Desk Drawer",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_letter",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "drawer_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "has_note:c5_found",
+         "then": [
+          {
+           "do": "sfx",
+           "id": "page"
+          },
+          {
+           "do": "dialogue",
+           "id": "drawer_letter"
+          },
+          {
+           "do": "give",
+           "item": "ev_letter"
+          },
+          {
+           "do": "note",
+           "id": "c5_letter"
+          },
+          {
+           "do": "if",
+           "cond": "c5_ch3 & !c5_ch4 & has_note:c5_found & has:ev_letter & has:ev_cert",
+           "then": [
+            {
+             "do": "flag",
+             "set": "c5_ch4"
+            },
+            {
+             "do": "dialogue",
+             "id": "ch3_end"
+            },
+            {
+             "do": "toast",
+             "text": {
+              "my": "အခန်း ၀၄ - မမှန်သော ဇာတ်လမ်း",
+              "en": "CHAPTER 04 - THE FALSE STORY",
+              "ja": ""
+             }
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "drawer_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cabinet",
+     "x": 70.5,
+     "y": 36,
+     "w": 13,
+     "h": 42,
+     "label": {
+      "my": "ဖိုင်ဗီရို",
+      "en": "Filing Cabinet",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_inventory",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cab_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "c5_ch3",
+         "then": [
+          {
+           "do": "sfx",
+           "id": "page"
+          },
+          {
+           "do": "dialogue",
+           "id": "cab_inv"
+          },
+          {
+           "do": "give",
+           "item": "ev_inventory"
+          },
+          {
+           "do": "note",
+           "id": "c5_record7"
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "cab_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chest",
+     "x": 76,
+     "y": 28.5,
+     "w": 6.5,
+     "h": 7.5,
+     "label": {
+      "my": "သေတ္တာငယ်",
+      "en": "Small Chest",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_cert",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "chest_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "has_note:c5_found",
+         "then": [
+          {
+           "do": "sfx",
+           "id": "click"
+          },
+          {
+           "do": "dialogue",
+           "id": "chest_open"
+          },
+          {
+           "do": "give",
+           "item": "ev_cert"
+          },
+          {
+           "do": "note",
+           "id": "c5_cert"
+          },
+          {
+           "do": "if",
+           "cond": "c5_ch3 & !c5_ch4 & has_note:c5_found & has:ev_letter & has:ev_cert",
+           "then": [
+            {
+             "do": "flag",
+             "set": "c5_ch4"
+            },
+            {
+             "do": "dialogue",
+             "id": "ch3_end"
+            },
+            {
+             "do": "toast",
+             "text": {
+              "my": "အခန်း ၀၄ - မမှန်သော ဇာတ်လမ်း",
+              "en": "CHAPTER 04 - THE FALSE STORY",
+              "ja": ""
+             }
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "chest_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "to_storage",
+     "x": 94,
+     "y": 19,
+     "w": 6,
+     "h": 60,
+     "label": {
+      "my": "သိုလှောင်ခန်းသို့",
+      "en": "To the Storage Room",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c5_ch3",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "goto",
+         "scene": "c5_storage"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "storage_wait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "curator",
+     "char": "curator",
+     "img": "chars/lit/c5_office_curator.png",
+     "cx": 27,
+     "by": 96,
+     "size": 58,
+     "label": {
+      "my": "ကိုသူရ",
+      "en": "Ko Thura",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c5_met_cu",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_met_cu"
+        },
+        {
+         "do": "dialogue",
+         "id": "t_intro"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "curator"
+      }
+     ],
+     "drops": {
+      "ev_cctv": [
+       {
+        "do": "if",
+        "cond": "c5_ch4",
+        "then": [
+         {
+          "do": "flag",
+          "set": "c5_t_cctv"
+         },
+         {
+          "do": "dialogue",
+          "id": "t_cctv"
+         },
+         {
+          "do": "shown",
+          "item": "ev_cctv"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "t_cctv_early"
+         }
+        ]
+       }
+      ],
+      "ev_inventory": [
+       {
+        "do": "if",
+        "cond": "c5_ch4",
+        "then": [
+         {
+          "do": "flag",
+          "set": "c5_t_inv"
+         },
+         {
+          "do": "dialogue",
+          "id": "t_inv"
+         },
+         {
+          "do": "shown",
+          "item": "ev_inventory"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "t_inv_early"
+         }
+        ]
+       }
+      ],
+      "ev_letter": [
+       {
+        "do": "if",
+        "cond": "c5_ch4",
+        "then": [
+         {
+          "do": "flag",
+          "set": "c5_t_letter"
+         },
+         {
+          "do": "dialogue",
+          "id": "t_letter"
+         },
+         {
+          "do": "shown",
+          "item": "ev_letter"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "t_letter_early"
+         }
+        ]
+       }
+      ],
+      "ev_seal": [
+       {
+        "do": "dialogue",
+        "id": "t_seal"
+       },
+       {
+        "do": "shown",
+        "item": "ev_seal"
+       }
+      ]
+     }
+    },
+    {
+     "id": "restorer",
+     "char": "restorer",
+     "img": "chars/lit/c5_office_restorer.png",
+     "cx": 12,
+     "by": 99,
+     "size": 58,
+     "label": {
+      "my": "ဆရာ ဦးလှမြင့်",
+      "en": "Saya U Hla Myint",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c5_met_re",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c5_met_re"
+        },
+        {
+         "do": "dialogue",
+         "id": "r_intro"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "restorer"
+      }
+     ],
+     "drops": {
+      "ev_seal": [
+       {
+        "do": "if",
+        "cond": "has_note:c5_seal_cut",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "r_seal2"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "r_seal"
+         },
+         {
+          "do": "note",
+          "id": "c5_seal_cut"
+         },
+         {
+          "do": "if",
+          "cond": "c5_ch2 & !c5_ch3 & has_note:c5_value & has_note:c5_keys & has_note:c5_round8 & has_note:c5_guard_absent & has_note:c5_visit & has_note:c5_statement & has_note:c5_parcel & has_note:c5_turnbuttons & has_note:c5_seal_cut",
+          "then": [
+           {
+            "do": "flag",
+            "set": "c5_ch3"
+           },
+           {
+            "do": "dialogue",
+            "id": "ch2_end"
+           },
+           {
+            "do": "toast",
+            "text": {
+             "my": "အခန်း ၀၃ - ဘာကို ယူသွားသလဲ",
+             "en": "CHAPTER 03 - WHAT WAS TAKEN?",
+             "ja": ""
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "do": "shown",
+        "item": "ev_seal"
+       }
+      ],
+      "ev_inventory": [
+       {
+        "do": "if",
+        "cond": "c5_ch4",
+        "then": [
+         {
+          "do": "if",
+          "cond": "has_note:c5_no_repair",
+          "then": [
+           {
+            "do": "dialogue",
+            "id": "r_inv2"
+           }
+          ],
+          "else": [
+           {
+            "do": "dialogue",
+            "id": "r_inv"
+           },
+           {
+            "do": "note",
+            "id": "c5_no_repair"
+           }
+          ]
+         },
+         {
+          "do": "shown",
+          "item": "ev_inventory"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "r_inv_early"
+         }
+        ]
+       }
+      ],
+      "ev_frame": [
+       {
+        "do": "dialogue",
+        "id": "r_frame"
+       },
+       {
+        "do": "shown",
+        "item": "ev_frame"
+       }
+      ],
+      "ev_repair": [
+       {
+        "do": "dialogue",
+        "id": "r_repair"
+       },
+       {
+        "do": "shown",
+        "item": "ev_repair"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c5_storage": {
+   "bg": "img/C5_BG_04_Storage_Room.png",
+   "music": "ambient",
+   "title": "Storage Room",
+   "exit": {
+    "scene": "c5_office",
+    "label": "Office",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "scare",
+     "id": "flicker"
+    },
+    {
+     "do": "dialogue",
+     "id": "storage_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "table",
+     "x": 44,
+     "y": 62,
+     "w": 13,
+     "h": 6,
+     "label": {
+      "my": "စားပွဲပေါ်က စာရွက်",
+      "en": "Papers on the Work Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_repair",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "table_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "table_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_repair"
+        },
+        {
+         "do": "note",
+         "id": "c5_receipt"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "roll",
+     "x": 58,
+     "y": 60.5,
+     "w": 7,
+     "h": 5,
+     "label": {
+      "my": "လိပ်ထားသော အထည်",
+      "en": "Rolled Cloth",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "roll"
+      }
+     ]
+    },
+    {
+     "id": "shelf",
+     "x": 20,
+     "y": 30,
+     "w": 20,
+     "h": 28,
+     "label": {
+      "my": "စင်",
+      "en": "Shelves",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "shelf"
+      }
+     ]
+    },
+    {
+     "id": "ladder",
+     "x": 77,
+     "y": 56,
+     "w": 11,
+     "h": 26,
+     "label": {
+      "my": "လှေကားခုံ",
+      "en": "Step Ladder",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "ladder"
+      }
+     ]
+    },
+    {
+     "id": "covered",
+     "x": 44,
+     "y": 31,
+     "w": 20,
+     "h": 29,
+     "label": {
+      "my": "အဖုံးအုပ် ဘောင်ကြီး",
+      "en": "Large Covered Frame",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c5_found",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cov_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "has_note:c5_timeline",
+         "then": [
+          {
+           "do": "puzzle",
+           "id": "c5_method",
+           "then": [
+            {
+             "do": "sfx",
+             "id": "evidence"
+            },
+            {
+             "do": "scare",
+             "id": "thunder"
+            },
+            {
+             "do": "dialogue",
+             "id": "found"
+            },
+            {
+             "do": "note",
+             "id": "c5_found"
+            },
+            {
+             "do": "dialogue",
+             "id": "after_found"
+            },
+            {
+             "do": "if",
+             "cond": "c5_ch3 & !c5_ch4 & has_note:c5_found & has:ev_letter & has:ev_cert",
+             "then": [
+              {
+               "do": "flag",
+               "set": "c5_ch4"
+              },
+              {
+               "do": "dialogue",
+               "id": "ch3_end"
+              },
+              {
+               "do": "toast",
+               "text": {
+                "my": "အခန်း ၀၄ - မမှန်သော ဇာတ်လမ်း",
+                "en": "CHAPTER 04 - THE FALSE STORY",
+                "ja": ""
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "cov_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "c5_station": {
+   "bg": "img/BG_05_Investigation_Room.png",
+   "music": "ambient",
+   "title": "Investigation Room",
+   "exit": {
+    "scene": "c5_exterior",
+    "label": "Back to the gallery",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "station_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "corkboard",
+     "x": 39.5,
+     "y": 31,
+     "w": 21.5,
+     "h": 25,
+     "label": {
+      "my": "သက်သေ သင်ပုန်း",
+      "en": "Evidence Board",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c5_board_done",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "verdict_ask"
+        },
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "ပြခန်းမှူး ကိုသူရ။",
+            "en": "Ko Thura, the curator.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "dialogue",
+             "id": "true_end"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ပြုပြင်သူ ဆရာ ဦးလှမြင့်။",
+            "en": "Saya U Hla Myint, the restorer.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "dialogue",
+             "id": "v_re"
+            },
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c5_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "incomplete_end"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ပိုင်ရှင် ဒေါ်မြစန္ဒာ။",
+            "en": "Daw Mya Sandar, the owner.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "dialogue",
+             "id": "v_ow"
+            },
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c5_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "incomplete_end"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "စုဆောင်းသူ ဦးကျော်ဇင်။",
+            "en": "U Kyaw Zin, the collector.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "dialogue",
+             "id": "v_co"
+            },
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c5_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "incomplete_end"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "စုံထောက်သင်ပုန်းကို လုပ်မယ်",
+            "en": "Work on the Detective Board",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "puzzle",
+             "id": "detective_board",
+             "then": [
+              {
+               "do": "flag",
+               "set": "c5_board_done"
+              },
+              {
+               "do": "dialogue",
+               "id": "board_after"
+              },
+              {
+               "do": "dialogue",
+               "id": "verdict_ask"
+              },
+              {
+               "do": "choice",
+               "choices": [
+                {
+                 "label": {
+                  "my": "ပြခန်းမှူး ကိုသူရ။",
+                  "en": "Ko Thura, the curator.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "true_end"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "ပြုပြင်သူ ဆရာ ဦးလှမြင့်။",
+                  "en": "Saya U Hla Myint, the restorer.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "dialogue",
+                   "id": "v_re"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c5_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "incomplete_end"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "ပိုင်ရှင် ဒေါ်မြစန္ဒာ။",
+                  "en": "Daw Mya Sandar, the owner.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "dialogue",
+                   "id": "v_ow"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c5_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "incomplete_end"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "စုဆောင်းသူ ဦးကျော်ဇင်။",
+                  "en": "U Kyaw Zin, the collector.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "dialogue",
+                   "id": "v_co"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c5_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "incomplete_end"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ရှိသလောက်နဲ့ အမှုပိတ်မယ်",
+            "en": "Close the case now with what I have",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "dialogue",
+             "id": "close_warn"
+            },
+            {
+             "do": "choice",
+             "choices": [
+              {
+               "label": {
+                "my": "ပိတ်မယ်။ (မပြည့်စုံသော အဆုံး)",
+                "en": "Close it. (Incomplete ending)",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "completed_final_puzzle"
+                },
+                {
+                 "do": "flag",
+                 "set": "c5_incomplete"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "incomplete_end"
+                },
+                {
+                 "do": "ending"
+                }
+               ]
+              },
+              {
+               "label": {
+                "my": "မလုပ်သေးဘူး။",
+                "en": "Not yet.",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "c5_waited"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "မလုပ်သေးဘူး",
+            "en": "Not yet",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "c5_waited"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/lit/c5_station_police.png",
+     "cx": 79,
+     "by": 98,
+     "size": 62,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "p_st"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

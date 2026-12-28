@@ -31,7 +31,7 @@ public final class Runner {
     public void resume() {
         if (st.scene == null || !story.scenes.containsKey(st.scene)) { st.history.clear(); st.scene = null; startNewGame(); return; }
         Story.Scene sc = story.scenes.get(st.scene);
-        ui.transition(() -> { returnUnfinishedEvidence(); ui.sceneChanged(sc); }, () -> { });
+        ui.transition(() -> { returnUnfinishedEvidence(); retireFinishedEvidence(); ui.sceneChanged(sc); }, () -> { });
     }
 
     /** A save from an older version may have used up evidence that still has someone to be shown to. */
@@ -40,6 +40,12 @@ public final class Runner {
             Story.Item it = story.items.get(id);
             return it != null && it.usedOn != null && !shownToAll(id, it);
         });
+    }
+
+    /** Once the story says the chapter's evidence is complete, file what is left out of the item bar. */
+    private boolean retireFinishedEvidence() {
+        String when = story.evidenceDoneWhen;
+        return when != null && !when.isBlank() && st.eval(when) && st.used.addAll(st.inventory);
     }
 
     private boolean shownToAll(String item, Story.Item it) {
@@ -139,7 +145,13 @@ public final class Runner {
 
     private void runTop(List<Story.Act> acts, String charId) {
         busy = true;
-        run(acts, charId, () -> { busy = false; ui.refresh(); });
+        run(acts, charId, () -> {
+            busy = false;
+            if (retireFinishedEvidence()) {
+                ui.toast(L("ကျန်သက်သေခံပစ္စည်းများကို မှတ်စုစာအုပ်တွင် သိမ်းပြီးပါပြီ", "Remaining evidence filed in the notebook", "残りの証拠はノートに整理しました"));
+            }
+            ui.refresh();
+        });
     }
 
     // ---------------------------------------------------------------- the interpreter
@@ -215,6 +227,7 @@ public final class Runner {
                 next.run();
             }
             case "toast" -> { ui.toast(a.text == null ? "" : a.text.get(lang())); next.run(); }
+            case "popup" -> ui.popup(a.heading == null ? "" : a.heading.get(lang()), a.text == null ? "" : a.text.get(lang()), next);
             case "show" -> ui.show(a.img, next);
             case "if" -> run(st.eval(a.cond) ? a.then : a.otherwise, who, next);
             case "sfx" -> { ui.sfx(a.id); next.run(); }

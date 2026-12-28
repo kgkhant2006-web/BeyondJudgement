@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS profile (
     profile_id    INTEGER PRIMARY KEY,
     name          TEXT NOT NULL DEFAULT '',
     settings_json TEXT,
-    avatar        TEXT NOT NULL DEFAULT ''
+    avatar        TEXT NOT NULL DEFAULT '',
+    age_confirmed INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS cases (
@@ -76,6 +77,10 @@ CREATE TABLE IF NOT EXISTS career_case_records (
     completed_at              TEXT,
     updated_at                TEXT,
     legacy_unscored           INTEGER NOT NULL DEFAULT 0,
+    solved_questions          INTEGER NOT NULL DEFAULT 0,
+    total_questions           INTEGER NOT NULL DEFAULT 0,
+    wrong_rounds              INTEGER NOT NULL DEFAULT 0,
+    scoring_version           INTEGER NOT NULL DEFAULT 1,
     UNIQUE (profile_id, case_id),
     FOREIGN KEY (profile_id) REFERENCES profile(profile_id) ON DELETE CASCADE,
     FOREIGN KEY (case_id) REFERENCES cases(case_id) ON DELETE CASCADE

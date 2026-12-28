@@ -47,7 +47,7 @@ public final class CaseScreen extends Screen {
     private final AmbientDust dust;
 
     public CaseScreen() {
-        App.AUDIO.stopMusic();          // the case files are silent
+        App.AUDIO.playMusic("menu_theme");   // keep the menu theme playing over case selection
 
         ImageView bg = new ImageView(Fx.bg("img/detective_office.jpg"));
         bg.setFitWidth(App.W);
@@ -695,6 +695,7 @@ public final class CaseScreen extends Screen {
     }
 
     private void play(CaseDefinition def, boolean resume) {
+        App.AUDIO.stopMusic();          // leaving the menu: let the case video/game take over the audio
         final int pid = Session.pid;
         SaveStore.Progress progress = progressByCase.getOrDefault(def.id, new SaveStore.Progress());
         GameState loaded = resume ? GameState.tryFromJson(progress.saveJson) : null;

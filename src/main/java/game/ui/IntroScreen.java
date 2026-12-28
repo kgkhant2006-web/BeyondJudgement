@@ -52,7 +52,7 @@ public final class IntroScreen extends Screen {
         Cursors.hand(this);
         Rectangle black = new Rectangle(App.W, App.H, Color.BLACK);
         getChildren().add(black);
-        setOnMouseClicked(e -> { if (!requireSkipButton) finish(); });
+        setOnMouseClicked(e -> { if (!requireSkipButton) { App.sfx("click"); finish(); } });
 
         if (text == GAME) App.AUDIO.playMusic("ambient");
 
@@ -72,9 +72,13 @@ public final class IntroScreen extends Screen {
                     Cursors.arrow(this);
                 }
                 if (requireSkipButton) addSkipButton();   // only the case video needs it (a click does not skip that one); the BJ intro skips on click
-                player.setOnEndOfMedia(this::finish);
-                player.setOnError(this::finish);
-                player.play();
+                MediaPlayer p = player;
+                p.setOnEndOfMedia(this::finish);
+                p.setOnError(() -> {
+                    System.err.println("[Intro] video error: " + p.getError());
+                    finish();
+                });
+                p.play();
                 return;
             } catch (Throwable t) {
                 System.err.println("[Intro] video failed: " + t);
@@ -95,7 +99,7 @@ public final class IntroScreen extends Screen {
         Cursors.handButton(skip);
         // finish() is idempotent, so the screen-wide click handler firing too is harmless.
         skip.setOnAction(e -> { App.sfx("click"); finish(); e.consume(); });
-        // Top-right corner, above the video and subtitles.
+        // Top-right corner, above the video.
         skip.setLayoutX(App.W - 150);
         skip.setLayoutY(28);
         getChildren().add(skip);
@@ -190,7 +194,7 @@ public final class IntroScreen extends Screen {
 
     @Override public void key(KeyEvent e) {
         if (requireSkipButton) return; // case1_intro: only the Skip button skips
-        if (e.getCode() == KeyCode.SPACE || e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.ESCAPE) { finish(); e.consume(); }
+        if (e.getCode() == KeyCode.SPACE || e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.ESCAPE) { App.sfx("click"); finish(); e.consume(); }
     }
 
     @Override public void leave() { stop(); }

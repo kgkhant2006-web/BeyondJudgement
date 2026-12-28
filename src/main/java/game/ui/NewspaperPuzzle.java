@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
 /**
  * Case 2 clue puzzle (word collecting, like "Confidential Killings"): the underlined words of the old newspaper can be collected.
  * The word bank holds exactly as many words as the fact sentence has blanks (9), so the player has to decide which underlined
- * words are the real facts and which are look-alike decoys. Collected words are dragged into the blanks; tapping one in the bank returns it to the newspaper.
+ * words are the real facts and which are look-alike decoys. Collected words are dragged (or tapped) into the blanks.
  * Only a correct sentence is written into the notebook. Edit ARTICLE / SENTENCE / ANSWERS to change the puzzle; "[word]" marks a collectable word.
  */
 public final class NewspaperPuzzle extends Pane {
@@ -111,8 +111,8 @@ public final class NewspaperPuzzle extends Pane {
         bankBox.setLayoutX(830); bankBox.setLayoutY(100); bankBox.setPrefSize(410, 380); bankBox.setMaxSize(410, 380);
         bankBox.setStyle("-fx-background-color: rgba(30,23,17,0.95); -fx-border-color: #4a3d2c; -fx-border-width: 2;");
         bankTitle.setFont(Fx.serif(22)); bankTitle.setTextFill(Color.web("#f1e8cc"));
-        Label bankHelp = new Label(L("စကားလုံးကို ဆွဲပြီး နေရာလွတ်ထဲ ထည့်ပါ။ နှိပ်ရင် သတင်းစာထဲ ပြန်ရောက်မယ်။",
-                "Drag a word into a blank. Tap a word to send it back to the newspaper.", "言葉は空欄にドラッグ。タップすると新聞に戻る。"));
+        Label bankHelp = new Label(L("စကားလုံးကို ဆွဲပြီး နေရာလွတ်ထဲ ထည့်ပါ (သို့) နှိပ်ပါ။ × နဲ့ ဖယ်ရှားနိုင်တယ်။",
+                "Drag a word into a blank (or tap it). Use × to throw a word away.", "言葉を空欄にドラッグ（またはタップ）。×で捨てられる。"));
         bankHelp.setFont(Fx.serif(14)); bankHelp.setTextFill(Color.web("#bdb4a0")); bankHelp.setWrapText(true); bankHelp.setMaxWidth(370);
         bankPane.setPrefWrapLength(370);
         bankBox.getChildren().addAll(bankTitle, bankHelp, bankPane);
@@ -194,10 +194,11 @@ public final class NewspaperPuzzle extends Pane {
         for (Chip c : bank) {
             if (c.slot >= 0) continue;     // already placed in a blank
             Label w = new Label(c.text); w.setFont(Fx.serif(20)); w.setTextFill(Color.web("#1d1a14"));
-            HBox chip = new HBox(w); chip.setAlignment(Pos.CENTER_LEFT); chip.setPadding(new Insets(4, 10, 4, 10)); chip.setCursor(Cursor.OPEN_HAND);
+            Label x = new Label("×"); x.setFont(Font.font("Arial", FontWeight.BOLD, 20)); x.setTextFill(Color.web("#7a1d1d")); x.setCursor(Cursor.HAND);
+            HBox chip = new HBox(8, w, x); chip.setAlignment(Pos.CENTER_LEFT); chip.setPadding(new Insets(4, 10, 4, 10)); chip.setCursor(Cursor.OPEN_HAND);
             chip.setStyle("-fx-background-color: #e8dcae; -fx-border-color: #6b5a30; -fx-background-radius: 4; -fx-border-radius: 4;");
-            // a tap sends the word back to the newspaper; only dragging puts it into a blank
-            chip.setOnMouseClicked(ev -> { if (ev.isStillSincePress() && !done) { App.sfx("page"); discard(c); } });
+            chip.setOnMouseClicked(ev -> { if (ev.isStillSincePress()) place(c); });
+            x.setOnMouseClicked(ev -> { ev.consume(); App.sfx("click"); discard(c); });
             chip.setOnDragDetected(ev -> {
                 if (done) return;
                 dragging = c;
@@ -251,6 +252,13 @@ public final class NewspaperPuzzle extends Pane {
     private void unplace(int i) {
         Chip c = filled[i]; if (c == null) return;
         c.slot = -1; filled[i] = null; refreshSlot(i); refreshBank();
+    }
+
+    /** Tap on a bank word: goes into the next empty blank. */
+    private void place(Chip c) {
+        if (done) return;
+        for (int i = 0; i < filled.length; i++) if (filled[i] == null) { putInSlot(c, i); return; }
+        App.sfx("error"); setStatus(L("နေရာလွတ်မရှိတော့ဘူး။ ဖြည့်ပြီးသား စကားလုံးကို နှိပ်ပြီး ပြန်ထုတ်ပါ။", "No blank left. Tap a filled blank to take its word back.", "空欄がない。入れた言葉をタップすると戻せる。"));
     }
 
     private void clearBlanks() {

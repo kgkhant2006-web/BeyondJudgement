@@ -171,7 +171,9 @@ public final class EndingScreen extends Screen {
         eyebrow.setLayoutX(40);
         eyebrow.setLayoutY(15);
 
-        Label title = ui(UiText.of("CASE CLOSED"), 42, STAMP, true);
+        String closedTitle = def != null && def.closedTitle != null && !def.closedTitle.isBlank()
+                ? def.closedTitle : UiText.of("CASE CLOSED");
+        Label title = ui(closedTitle, 42, STAMP, true);
         title.setLayoutX(38);
         title.setLayoutY(29);
 
@@ -183,7 +185,7 @@ public final class EndingScreen extends Screen {
         caseTitle.setLayoutX(PAPER_W - 40 - 430);
         caseTitle.setLayoutY(32);
 
-        Label caseSub = ui(UiText.of("THE KILLER HAS BEEN IDENTIFIED"), 10.5, INK_MUTED, true);
+        Label caseSub = ui(endingHeadline(def), 10.5, INK_MUTED, true);
         caseSub.setAlignment(Pos.CENTER_RIGHT);
         caseSub.setPrefWidth(430);
         caseSub.setLayoutX(PAPER_W - 40 - 430);
@@ -227,6 +229,11 @@ public final class EndingScreen extends Screen {
         paper.getChildren().add(back);
 
         return paper;
+    }
+
+    private static String endingHeadline(CaseDefinition def) {
+        return def != null && def.endingHeadline != null && !def.endingHeadline.isBlank()
+                ? def.endingHeadline : UiText.of("THE KILLER HAS BEEN IDENTIFIED");
     }
 
     private static boolean hasFullFramePhoto(CaseDefinition def) {
@@ -313,7 +320,7 @@ public final class EndingScreen extends Screen {
         killerName.setWrapText(true);
         killerName.setMaxWidth(300);
 
-        HBox tagRow = new HBox(killerTagLabel());
+        HBox tagRow = new HBox(killerTagLabel(def));
         tagRow.setAlignment(Pos.CENTER_LEFT);
 
         killerInfo.getChildren().addAll(killerName, tagRow);
@@ -374,8 +381,10 @@ public final class EndingScreen extends Screen {
         paper.getChildren().add(frame);
     }
 
-    private static Label killerTagLabel() {
-        Label killerTag = ui(UiText.of("THE KILLER"), 11, STAMP, true);
+    private static Label killerTagLabel(CaseDefinition def) {
+        String text = def != null && def.killerTag != null && !def.killerTag.isBlank()
+                ? def.killerTag : UiText.of("THE KILLER");
+        Label killerTag = ui(text, 11, STAMP, true);
         killerTag.setPadding(new Insets(3, 10, 3, 10));
         killerTag.setMaxWidth(Region.USE_PREF_SIZE);
         killerTag.setStyle("-fx-background-color: rgba(122,31,36,0.06); -fx-border-color: #7a1f24; " +
@@ -419,7 +428,7 @@ public final class EndingScreen extends Screen {
 
             paper.getChildren().addAll(scoreCap, scoreRow, note);
         } else {
-            Label noScore = ui(UiText.of("THE KILLER HAS BEEN IDENTIFIED"), 12, INK_MUTED, true);
+            Label noScore = ui(endingHeadline(def), 12, INK_MUTED, true);
             noScore.setLayoutX(COL_X);
             noScore.setLayoutY(120);
             paper.getChildren().add(noScore);
@@ -497,7 +506,7 @@ public final class EndingScreen extends Screen {
 
         HBox meta = new HBox(10);
         meta.setAlignment(Pos.CENTER_LEFT);
-        meta.getChildren().add(killerTagLabel());
+        meta.getChildren().add(killerTagLabel(def));
         String killerAlias = def.killerAlias(Fx.lang());
         if (killerAlias != null && !killerAlias.isBlank()) {
             Label alias = new Label(killerAlias);

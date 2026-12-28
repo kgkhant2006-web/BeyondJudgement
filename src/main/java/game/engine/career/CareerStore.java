@@ -48,7 +48,8 @@ public final class CareerStore {
              PreparedStatement ps = c.prepareStatement(
                      "SELECT c.code, r.best_score, r.grade, r.hint_score, r.deduction_score, r.hints_used, r.total_hints, " +
                      "r.correct_first_attempts, r.total_required_placements, r.deduction_accuracy, r.completions, " +
-                     "r.completed_at, r.updated_at, r.legacy_unscored " +
+                     "r.completed_at, r.updated_at, r.legacy_unscored, " +
+                     "r.solved_questions, r.total_questions, r.wrong_rounds, r.scoring_version " +
                      "FROM career_case_records r JOIN cases c ON c.case_id = r.case_id WHERE r.profile_id = ?")) {
             ps.setInt(1, pid);
             try (ResultSet rs = ps.executeQuery()) {
@@ -69,6 +70,11 @@ public final class CareerStore {
                     r.completedAt = rs.getString(12);
                     r.updatedAt = rs.getString(13);
                     r.legacyUnscored = rs.getInt(14) != 0;
+                    r.solvedQuestions = Math.max(0, rs.getInt(15));
+                    r.totalQuestions = Math.max(0, rs.getInt(16));
+                    r.wrongRounds = Math.max(0, rs.getInt(17));
+                    int version = rs.getInt(18);
+                    r.scoringVersion = version <= 0 ? 1 : version;
                     if (r.caseId != null && !r.caseId.isBlank()) out.put(r.caseId, r);
                 }
             }
@@ -106,13 +112,16 @@ public final class CareerStore {
             try (PreparedStatement ps = c.prepareStatement(
                     "INSERT INTO career_case_records(profile_id, case_id, best_score, grade, hint_score, deduction_score, " +
                     "hints_used, total_hints, correct_first_attempts, total_required_placements, deduction_accuracy, " +
-                    "completions, completed_at, updated_at, legacy_unscored) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) " +
+                    "completions, completed_at, updated_at, legacy_unscored, solved_questions, total_questions, " +
+                    "wrong_rounds, scoring_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) " +
                     "ON CONFLICT(profile_id, case_id) DO UPDATE SET best_score=excluded.best_score, grade=excluded.grade, " +
                     "hint_score=excluded.hint_score, deduction_score=excluded.deduction_score, hints_used=excluded.hints_used, " +
                     "total_hints=excluded.total_hints, correct_first_attempts=excluded.correct_first_attempts, " +
                     "total_required_placements=excluded.total_required_placements, deduction_accuracy=excluded.deduction_accuracy, " +
                     "completions=excluded.completions, completed_at=excluded.completed_at, updated_at=excluded.updated_at, " +
-                    "legacy_unscored=excluded.legacy_unscored")) {
+                    "legacy_unscored=excluded.legacy_unscored, solved_questions=excluded.solved_questions, " +
+                    "total_questions=excluded.total_questions, wrong_rounds=excluded.wrong_rounds, " +
+                    "scoring_version=excluded.scoring_version")) {
                 ps.setInt(1, pid);
                 ps.setInt(2, caseDbId);
                 if (r.legacyUnscored || r.bestScore < 0) ps.setNull(3, java.sql.Types.INTEGER); else ps.setInt(3, r.bestScore);
@@ -128,6 +137,10 @@ public final class CareerStore {
                 ps.setString(13, r.completedAt);
                 ps.setString(14, r.updatedAt);
                 ps.setInt(15, r.legacyUnscored ? 1 : 0);
+                ps.setInt(16, Math.max(0, r.solvedQuestions));
+                ps.setInt(17, Math.max(0, r.totalQuestions));
+                ps.setInt(18, Math.max(0, r.wrongRounds));
+                ps.setInt(19, r.scoringVersion <= 0 ? 1 : r.scoringVersion);
                 ps.executeUpdate();
             }
             mirror(fb -> fb.records.put(caseId, r.copy()));

@@ -131,8 +131,15 @@ public final class ProgressionSystemTest {
 
         SaveStore.complete(pid, "case3", st.toJson());
         check(SaveStore.solvedCases(pid).size() == 3, "3 completed cases");
-        var c4State = CaseUnlockSystem.state(c4, SaveStore.solvedCases(pid));
-        check(!c4State.locked() && c4State.comingSoon() && !c4State.open(), "case4 is coming soon once case3 is closed");
+        for (String id : new String[]{"case4", "case5", "case6"}) {
+            CaseDefinition d = CaseRegistry.get().byId(id);
+            check(d != null && d.available, id + " is registered and available");
+            var us = CaseUnlockSystem.state(d, SaveStore.solvedCases(pid));
+            check(us.open() && !us.locked() && !us.comingSoon(),
+                    id + " is open once case3 is closed (Detective rank)");
+        }
+        var c7State = CaseUnlockSystem.state(CaseRegistry.get().byId("case7"), SaveStore.solvedCases(pid));
+        check(c7State.locked() && !c7State.open(), "case7 still waits for Senior Detective rank");
     }
 
     private static void legacyMigration() throws Exception {
@@ -186,8 +193,11 @@ public final class ProgressionSystemTest {
         check(game.engine.career.Rank.forCompleted(migratedCareer.size()) == game.engine.career.Rank.DETECTIVE,
                 "three legacy completed cases place the detective at Detective rank");
         check(CaseUnlockSystem.isUnlocked(CaseRegistry.get().byId("case1"), solved)
-                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case4"), solved).comingSoon(),
-                "legacy completions still drive sequential unlocks");
+                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case4"), solved).open()
+                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case5"), solved).open()
+                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case6"), solved).open()
+                        && CaseUnlockSystem.state(CaseRegistry.get().byId("case7"), solved).locked(),
+                "legacy completions open the Detective-rank cases 4-6 and keep case7 locked");
     }
 
     private static void backupChecks(Path export) throws Exception {

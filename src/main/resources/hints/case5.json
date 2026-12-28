@@ -1,0 +1,283 @@
+[
+ {
+  "id": "c5_out",
+  "title": {
+   "my": "Outside",
+   "en": "Outside",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "လှေကားနားက အမျိုးသမီးနဲ့ပြောပြီး တံခါးဝင်ပါ။",
+     "en": "Speak to the woman by the steps, then use the front door.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၅ တွင် ဘယ်ဘက်အောက်မှ စခန်းသွားပါ။",
+     "en": "In chapter 5 the station is reached from the pavement at the bottom left.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c5_exterior"
+ },
+ {
+  "id": "c5_hallh",
+  "title": {
+   "my": "Exhibition hall",
+   "en": "Exhibition hall",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဘောင်၊ ကြိုးအောက်က စက္ကူစ၊ ဧည့်ခံစားပွဲ။",
+     "en": "The empty frame, the scrap under the rope, the reception desk.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အစောင့်ကို CCTV ပြပါ။ နောက် စာအုပ်အကြောင်းမေး၊ စုဆောင်းသူကို စာ ပြပါ။",
+     "en": "Show the guard the CCTV photo. Later ask him about the register, and show the collector the letter.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c5_hall"
+ },
+ {
+  "id": "c5_officeh",
+  "title": {
+   "my": "Office",
+   "en": "Office",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "နှစ်ယောက်လုံးကို အကုန်မေး။ ပြုပြင်သူကို တံဆိပ်ပြပါ။",
+     "en": "Ask both people every question. Show the restorer the seal.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၃ တွင် ဗီရိုနှင့် စားပွဲ၊ ကားတွေ့ပြီးမှ အံဆွဲနှင့် သေတ္တာ။ အခန်း ၄ တွင် ပြုပြင်သူကို စာရင်း၊ ပြခန်းမှူးကို ဓာတ်ပုံ၊ စာရင်း၊ စာ ပြပါ။",
+     "en": "Cabinet and desk papers in chapter 3; drawer and chest after the painting is found. In chapter 4 show the restorer the inventory and the curator the photo, inventory and letter.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c5_office"
+ },
+ {
+  "id": "c5_storeh",
+  "title": {
+   "my": "Storage",
+   "en": "Storage",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "အလုပ်စားပွဲပေါ်က စာရွက် ဖတ်ပါ။",
+     "en": "Read the papers on the work table.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "စာရင်းဖတ်၊ ရုံးစားပွဲမှာ အစဉ်စီ၊ ပြီးမှ အဖုံးဘောင်။",
+     "en": "Read the inventory, order the evening at the office desk, then examine the covered frame.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c5_storage"
+ },
+ {
+  "id": "c5_sth",
+  "title": {
+   "my": "Station",
+   "en": "Station",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "သက်သေသင်ပုန်းကို နှိပ်ပါ။",
+     "en": "Click the evidence board.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c5_station"
+ },
+ {
+  "id": "c5_pz_time",
+  "title": {
+   "my": "The evening",
+   "en": "The evening",
+   "ja": ""
+  },
+  "scope": "puzzle_timeline",
+  "tiers": [
+   {
+    "text": {
+     "my": "တံဆိပ်၊ စာအုပ်၊ ပြေစာ၊ ကင်မရာ အချိန်ကို သုံးပါ။",
+     "en": "Use the printed times: seal, register, receipt, camera.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "တံဆိပ်၊ စုဆောင်းသူ၊ ပြုပြင်သူ၊ လှည့်ကင်း၊ စာရင်း၊ ပြခန်းမှူး။",
+     "en": "Sealed, collector, restorer, guard's round, inventory line, curator.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_pz_method",
+  "title": {
+   "my": "The method",
+   "en": "The method",
+   "ja": ""
+  },
+  "scope": "puzzle_method",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဖွင့်ထားတဲ့ကလစ်၊ အထုပ်အရွယ်၊ ကင်မရာ စဉ်းစားပါ။",
+     "en": "Think of the open buttons, the size of the parcel and the camera.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "တံခါးမှ အကြီး မထွက်။ ဒါဆို စာရင်းအသစ်ပြောတဲ့ နေရာမှာ။",
+     "en": "Nothing large went through the only door. So it is where the new inventory line says.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_hq1",
+  "title": {
+   "my": "Who",
+   "en": "Who",
+   "ja": ""
+  },
+  "scope": "detective_board_c5_q1_who",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာရင်း ဘယ်သူ့တာဝန်၊ ဘာထည့်ခဲ့လဲ။",
+     "en": "Whose job is the list, and what did he add?",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_hq2",
+  "title": {
+   "my": "How",
+   "en": "How",
+   "ja": ""
+  },
+  "scope": "detective_board_c5_q2_how",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဘောင်ထဲက၊ တံဆိပ်၊ ရောက်ရာနေရာ။",
+     "en": "Out of the frame, through the seal, and where it went.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_hq3",
+  "title": {
+   "my": "Opportunity",
+   "en": "Opportunity",
+   "ja": ""
+  },
+  "scope": "detective_board_c5_q3_chance",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဘယ်သူမရှိ၊ ကင်မရာ ဘာမြင်။",
+     "en": "Who was away, and what the camera saw.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_hq4",
+  "title": {
+   "my": "When",
+   "en": "When",
+   "ja": ""
+  },
+  "scope": "detective_board_c5_q4_when",
+  "tiers": [
+   {
+    "text": {
+     "my": "နောက်ဆုံးမြင်ချိန်နဲ့ သင်စီထားသော အစဉ်။",
+     "en": "The last sure sighting and the order you built.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_hq5",
+  "title": {
+   "my": "Why",
+   "en": "Why",
+   "ja": ""
+  },
+  "scope": "detective_board_c5_q5_why",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာထဲက ဈေးနှင့် အရင်ကမ်းလှမ်းချက်။",
+     "en": "A price in writing, and an earlier offer.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5_hq6",
+  "title": {
+   "my": "The false story",
+   "en": "The false story",
+   "ja": ""
+  },
+  "scope": "detective_board_c5_q6_lie",
+  "tiers": [
+   {
+    "text": {
+     "my": "သူဆိုတာ၊ အစောင့်မြင်ခဲ့တဲ့ ဗလာကွက်၊ ကင်မရာ အချိန်။",
+     "en": "What he said, what the guard saw empty, what the camera timed.",
+     "ja": ""
+    }
+   }
+  ]
+ }
+]

@@ -4,6 +4,7 @@ import game.engine.career.Achievement;
 import game.engine.career.CareerService;
 import game.engine.career.Rank;
 import javafx.animation.FadeTransition;
+import javafx.animation.Interpolator;
 import javafx.animation.ParallelTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
@@ -29,14 +30,18 @@ import java.util.WeakHashMap;
 
 /**
  * Tasteful in-screen notifications for unlocked achievements and rank promotions.
- * Notifications queue one at a time in the upper-right corner and never block gameplay.
+ * Notifications queue one at a time and never block gameplay. On the case-closed screen
+ * the paper slips alternate sides, sliding in from the left edge and then the right edge.
  */
 public final class CareerNotifications {
     private CareerNotifications() {}
 
     private static final double PANEL_W = 470;
+    private static final double EDGE_GAP = 24;
+    private static final double SLIDE_OFFSET = PANEL_W + 60;
     private static final Map<Screen, Deque<Notice>> QUEUES = new WeakHashMap<>();
     private static final Map<Screen, Pane> ACTIVE = new WeakHashMap<>();
+    private static final Map<Screen, Boolean> NEXT_FROM_LEFT = new WeakHashMap<>();
 
     private record Notice(Achievement achievement, Rank previousRank, Rank newRank) {
         boolean promotion() { return newRank != null; }
@@ -73,6 +78,7 @@ public final class CareerNotifications {
         if (q == null || q.isEmpty()) {
             QUEUES.remove(host);
             ACTIVE.remove(host);
+            NEXT_FROM_LEFT.remove(host);
             return;
         }
         Notice notice = q.pollFirst();
@@ -80,10 +86,18 @@ public final class CareerNotifications {
         panel.setPrefWidth(PANEL_W);
         panel.setMaxWidth(PANEL_W);
         panel.setMinWidth(PANEL_W);
-        panel.setLayoutX(App.W - PANEL_W - 24);
-        panel.setLayoutY(24);
+
+        // On the ending dossier, alternate slips between the left and right edges.
+        // Elsewhere keep them upper-right so they never cover the in-game location HUD.
+        boolean splitSides = host instanceof EndingScreen;
+        boolean fromLeft = splitSides && NEXT_FROM_LEFT.getOrDefault(host, Boolean.TRUE);
+        if (splitSides) NEXT_FROM_LEFT.put(host, !fromLeft);
+
+        double hiddenDx = fromLeft ? -SLIDE_OFFSET : SLIDE_OFFSET;
+        panel.setLayoutX(fromLeft ? EDGE_GAP : App.W - PANEL_W - EDGE_GAP);
+        panel.setLayoutY(10);   // clear of the dossier headline on the ending sheet; still a top-corner slip elsewhere
         panel.setOpacity(0);
-        panel.setTranslateX(36);
+        panel.setTranslateX(hiddenDx);
 
         Pane layer = new Pane(panel);
         layer.setPrefSize(App.W, App.H);
@@ -94,23 +108,28 @@ public final class CareerNotifications {
         ACTIVE.put(host, layer);
         host.getChildren().add(layer);
 
-        FadeTransition fadeIn = new FadeTransition(Duration.millis(240), panel);
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(280), panel);
         fadeIn.setToValue(1);
-        TranslateTransition slide = new TranslateTransition(Duration.millis(240), panel);
-        slide.setToX(0);
-        ParallelTransition enter = new ParallelTransition(fadeIn, slide);
+        TranslateTransition slideIn = new TranslateTransition(Duration.millis(320), panel);
+        slideIn.setInterpolator(Interpolator.EASE_OUT);
+        slideIn.setToX(0);
+        ParallelTransition enter = new ParallelTransition(fadeIn, slideIn);
         enter.play();
 
         PauseTransition hold = new PauseTransition(Duration.seconds(notice.promotion() ? 5.2 : 4.4));
         hold.setOnFinished(e -> {
             FadeTransition fadeOut = new FadeTransition(Duration.millis(280), panel);
             fadeOut.setToValue(0);
-            fadeOut.setOnFinished(ev -> {
+            TranslateTransition slideOut = new TranslateTransition(Duration.millis(280), panel);
+            slideOut.setInterpolator(Interpolator.EASE_IN);
+            slideOut.setToX(hiddenDx);
+            ParallelTransition exit = new ParallelTransition(fadeOut, slideOut);
+            exit.setOnFinished(ev -> {
                 host.getChildren().remove(layer);
                 ACTIVE.remove(host);
                 showNext(host);
             });
-            fadeOut.play();
+            exit.play();
         });
         hold.play();
     }

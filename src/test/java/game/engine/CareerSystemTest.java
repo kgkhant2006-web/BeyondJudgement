@@ -719,7 +719,7 @@ public final class CareerSystemTest {
     private static void scenarioScoringEdgeCases() throws Exception {
         // No hints configured: totalHints == 0 => full hint score 50.
         GameState none = new GameState();
-        ScoreBreakdown plain = ScoreCalculator.score(none, "case4");
+        ScoreBreakdown plain = ScoreCalculator.score(none, "case12");
         check(plain.totalHints() == 0 && plain.hintScore() == 50.0, "no hints => full HintScore 50");
         check(plain.totalRequiredPlacements() == 0 && plain.deductionScore() == 50.0, "no board => full DeductionScore 50");
         check(plain.finalScore() == 100 && plain.grade() == Grade.S, "no-hint/no-board clean completion is 100 S");

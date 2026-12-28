@@ -15,6 +15,8 @@ public final class Story {
     public Map<String, Item> items = new LinkedHashMap<>();
     public Map<String, Note> notes = new LinkedHashMap<>();
     public String reviewNeeds = "";
+    /** When this condition becomes true, remaining evidence is filed away from the item bar. */
+    public String evidenceDoneWhen;
     public List<Text> review = new ArrayList<>();
     public Text ending;
     public List<Step> guide = new ArrayList<>();   // step-by-step hints (shown when Hints are on)
@@ -23,11 +25,60 @@ public final class Story {
     public Map<String, Menu> menus = new LinkedHashMap<>();
     public Map<String, Scene> scenes = new LinkedHashMap<>();
     public List<Act> reviewActs = new ArrayList<>();
+    /** Alternative (incomplete / wrong) endings; the first whose condition matches wins. */
+    public List<AltEnding> altEndings;
+    /** Extra puzzles defined by the story (spot-the-difference, multiple-choice comparisons...). */
+    public Map<String, Puzzle> puzzles;
 
     public static Story load(InputStream in) {
         Story s = new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), Story.class);
         for (Map.Entry<String, Scene> e : s.scenes.entrySet()) e.getValue().id = e.getKey();
         return s;
+    }
+
+    public AltEnding altEnding(GameState st) {
+        if (altEndings != null) {
+            for (AltEnding e : altEndings) if (st.eval(e.when)) return e;
+        }
+        return null;
+    }
+
+    public static final class Puzzle {
+        public String type;
+        public String hintScope;
+        public Text title, help, solved;
+        public List<Column> columns;
+        public String left, right;
+        public Text leftLabel, rightLabel;
+        public List<Spot> spots;
+        public List<Card> cards;
+        public int[] tray;
+        public Puzzle() {}
+    }
+
+    public static final class Column {
+        public Text head;
+        public List<Text> options;
+        public int answer;
+        public Column() {}
+    }
+
+    public static final class Spot {
+        public double x, y, w, h;
+        public Text label;
+        public Spot() {}
+    }
+
+    public static final class Card {
+        public String time, img;
+        public Text text;
+        public Card() {}
+    }
+
+    public static final class AltEnding {
+        public String when, headline, finalWords, id, type, title;
+        public boolean unansweredBoardCounts, hideCulprit;
+        public AltEnding() {}
     }
 
     public static final class BgRule { public String when, bg; }
@@ -64,7 +115,7 @@ public final class Story {
         @SerializedName("char") public String charId;
         public List<Act> then;
         @SerializedName("else") public List<Act> otherwise;
-        public Text text, heading;           // popup: heading + text
+        public Text text, heading;
         public List<Choice> choices;
         public List<String> img;
         public String title;                 // elevator: arrival title
@@ -85,12 +136,27 @@ public final class Story {
 
     public static final class Scene {
         public String id, bg, music, title;
+        /** Optional localized location names (my/en/ja); falls back to title when absent. */
+        public Text titles;
         public String[] banner;            // optional hint card shown at the top of the screen the whole time (title line, small line)
         public String fg;                  // optional picture drawn in front of the people (desk fronts, so seated students sit behind them)
         public boolean dim, noBack;
+        /** Optional ambient weather layer: rain, dust or fireflies. */
+        public String weather;
+        /** First entry cuts straight to the room (no fade or title card) so entry actions can hit at once. */
+        public boolean instantFirstEnter;
         public List<BgRule> bgs;           // first rule whose condition is true replaces bg
         public Exit exit;                  // door / left-edge way out (there is no Back button)
         public List<Act> onEnter, onFirstEnter;
         public List<Obj> objects = new ArrayList<>();
+
+        /** Location name in the chosen language, falling back to the plain title. */
+        public String titleFor(String lang) {
+            if (titles != null) {
+                String s = titles.get(lang);
+                if (s != null && !s.isBlank()) return s;
+            }
+            return title == null ? "" : title;
+        }
     }
 }

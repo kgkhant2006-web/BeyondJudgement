@@ -65,6 +65,7 @@ public final class GameScreen extends Screen implements Ui {
     private final Pane hud = new Pane();
     private final HBox invBar = new HBox(8);         // item bar: horizontal, top centre
     private final Pane edgeLayer = new Pane();       // left-edge "Leave" strip for rooms without a door
+    private final CaseWeather weather = new CaseWeather(App.W, App.H);
     private final Pane fxBase = new Pane();          // vignette + film grain
     private final Pane fxTop = new Pane();           // elevator + jump scares
     private final List<Animation> fxTimers = new ArrayList<>();
@@ -97,6 +98,7 @@ public final class GameScreen extends Screen implements Ui {
 
     private final List<Node> objNodes = new ArrayList<>();
     private final List<Story.Obj> objData = new ArrayList<>();
+    private final List<Timeline> idles = new ArrayList<>();
     private Node corridorShroud, corridorDoorway;
     private boolean hints;
     private boolean editor;
@@ -206,7 +208,7 @@ public final class GameScreen extends Screen implements Ui {
         transitionCard.getChildren().addAll(ruleTop, transitionTitle, ruleBottom);
         transitionLayer.getChildren().addAll(transitionVeil, transitionCard);
 
-        getChildren().addAll(bg, dim, objLayer, stage, fxBase, edgeLayer, hoverLabel, hud, invBar, editorLayer, dlgLayer, overlay, fxTop, dragLayer, toastLabel, transitionLayer);
+        getChildren().addAll(bg, dim, objLayer, weather, stage, fxBase, edgeLayer, hoverLabel, hud, invBar, editorLayer, dlgLayer, overlay, fxTop, dragLayer, toastLabel, transitionLayer);
         installEditor();
 
         clock = new Timeline(new KeyFrame(Duration.seconds(1), e -> tick()));
@@ -342,6 +344,7 @@ public final class GameScreen extends Screen implements Ui {
         zoomBg();
         buildEdge(sc);
         dim.setVisible(sc.dim);
+        weather.show(sc.weather);
         restoreSceneMusic(sc);
         rebuildObjects();
         refreshInventory();
@@ -486,7 +489,40 @@ public final class GameScreen extends Screen implements Ui {
 
     private Story.Scene scene() { return STORY.scenes.get(st.scene); }
 
+    private void stopIdles() {
+        for (Animation a : idles) a.stop();
+        idles.clear();
+    }
+
+    private void pauseIdles() {
+        for (Animation a : idles) a.stop();
+    }
+
+    private void startIdle(ImageView v, String path) {
+        List<Image> poses = new ArrayList<>();
+        for (int i = 1; i <= 3; i++) {
+            String p = path.replace(".png", "_Idle_0" + i + ".png");
+            if (Fx.exists(p)) poses.add(Fx.img(p));
+        }
+        if (poses.isEmpty()) return;
+        Image main = v.getImage();
+        List<Image> cycle = new ArrayList<>();
+        for (Image pose : poses) {
+            cycle.add(pose);
+            cycle.add(main);
+        }
+        int[] at = {0};
+        Timeline t = new Timeline(new KeyFrame(Duration.millis(900), e -> {
+            int n = at[0]++;
+            v.setImage(cycle.get(n % cycle.size()));
+        }));
+        t.setCycleCount(Timeline.INDEFINITE);
+        t.playFrom(Duration.millis(Math.floorMod(path.hashCode(), 800)));
+        idles.add(t);
+    }
+
     private void rebuildObjects() {
+        stopIdles();
         objLayer.getChildren().clear();
         objNodes.clear();
         objData.clear();
@@ -509,6 +545,10 @@ public final class GameScreen extends Screen implements Ui {
                     Cursors.arrow(n);
                 }
                 else if (done) n.setEffect(new ColorAdjust(0, -0.12, -0.3, 0));
+                if (!locked && n instanceof ImageView person) {
+                    String path = o.img != null ? o.img : (o.charId != null && STORY.chars.get(o.charId) != null ? STORY.chars.get(o.charId).sprite : null);
+                    if (path != null) startIdle(person, path);
+                }
             } else if (locked || done) {
                 shadeNode = shade(n, locked ? 0.5 : 0.3);   // picture with people in it: soft dark patch, only while the mouse is on the person
                 objLayer.getChildren().add(shadeNode);
@@ -1351,6 +1391,12 @@ public final class GameScreen extends Screen implements Ui {
         else if ("c3_ledger".equals(id)) p = new Case3LedgerPuzzle(finish);
         else if ("key".equals(id)) p = new KeyPuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("newspaper".equals(id)) p = new NewspaperPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("timeline".equals(id)) p = new TimelinePuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("c5_method".equals(id)) p = new MethodPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if (STORY.puzzles != null && STORY.puzzles.containsKey(id) && "spot".equals(STORY.puzzles.get(id).type))
+            p = new SpotPuzzle(finish, STORY, st, onHintProgress, caseId, id);
+        else if (STORY.puzzles != null && STORY.puzzles.containsKey(id) && "choices".equals(STORY.puzzles.get(id).type))
+            p = new ComparePuzzle(finish, STORY, st, onHintProgress, caseId, id);
         else if ("language".equals(id)) p = new LanguagePuzzle(finish, STORY, st, onHintProgress, caseId);
         else {
             // Unknown puzzle ids must never silently open an unrelated puzzle.
@@ -1367,6 +1413,35 @@ public final class GameScreen extends Screen implements Ui {
         p.setTranslateX(0);
         p.setTranslateY(0);
         puzzleOpen = true;
+        updateHud();
+    }
+
+    // ------------------------------------------------------------------ popup (closed with the button, a click, Enter or Esc)
+    @Override public void popup(String title, String text, Runnable done) {
+        closeOverlay();
+        hoverLabel.setVisible(false);
+        App.sfx("evidence");
+        String lang = Session.settings.lang;
+        Pane shade = new Pane();
+        shade.setPrefSize(App.W, App.H);
+        shade.setStyle("-fx-background-color: rgba(0,0,0,0.6);");
+        shade.setOnMouseClicked(e -> e.consume());
+        Label head = new Label(title);
+        head.setStyle("-fx-text-fill: #8e1b1b; -fx-font-size: 32px; -fx-font-weight: bold; " + Fx.cssFont(lang));
+        Label body = new Label(text);
+        body.setWrapText(true);
+        body.setMaxWidth(640);
+        body.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+        body.setStyle("-fx-text-fill: #1d1a14; -fx-font-size: 26px; " + Fx.cssFont(lang));
+        VBox card = new VBox(18, head, body, Fx.button(L(lang, "အိုကေ", "OK", "OK"), this::closeViewer));
+        card.setAlignment(Pos.CENTER);
+        card.setPadding(new javafx.geometry.Insets(26, 36, 26, 36));
+        card.setStyle(PANEL);
+        card.setPrefWidth(720);
+        card.setLayoutX((App.W - 720) / 2);
+        card.layoutBoundsProperty().addListener((o, a, b) -> card.setLayoutY((App.H - b.getHeight()) / 2));
+        overlay.getChildren().addAll(shade, card);
+        overlayClose = () -> { overlay.getChildren().clear(); overlayClose = null; updateHud(); done.run(); };
         updateHud();
     }
 
@@ -1444,10 +1519,28 @@ public final class GameScreen extends Screen implements Ui {
     @Override public void ending() {
         if (ended) return;
         ended = true;
+        Story.AltEnding alt = STORY.altEnding(st);
+        if (alt != null && alt.unansweredBoardCounts) {
+            for (DetectiveBoardScreen.BoardQuestion q : DetectiveBoardScreen.questionList(caseId)) {
+                if (!st.flags.contains(DetectiveBoardScreen.flagFor(q))) {
+                    st.recordBoardAttempt(q.id, q.requiredNoteIds.size(), false);
+                }
+            }
+        }
+        CaseDefinition shown = alt == null ? caseDef : caseDef.withEnding(alt.headline, alt.finalWords);
+        if (alt != null) {
+            if (alt.hideCulprit) shown.killerName = null;
+            shown.closedTitle = alt.title;
+        }
         final String json = st.toJson();
         final int pid = Session.pid;
         final List<String> items = new ArrayList<>(st.inventory), notes = new ArrayList<>(st.notes.keySet());
         final game.engine.career.ScoreBreakdown breakdown = game.engine.career.ScoreCalculator.score(st, caseId);
+        if (alt != null && "wrong".equals(alt.type)) {
+            App.runOnBgAndWait(() -> SaveStore.clear(pid, caseId));
+            App.show(new EndingScreen(STORY.ending, shown, null));
+            return;
+        }
         // Persist completion + clues + career record before leaving the case so closing the game cannot lose it.
         final game.engine.career.CareerService.CompletionOutcome[] outcome =
                 new game.engine.career.CareerService.CompletionOutcome[1];
@@ -1456,7 +1549,7 @@ public final class GameScreen extends Screen implements Ui {
             SaveStore.clues(pid, caseId, items, notes);
             outcome[0] = game.engine.career.CareerService.recordCaseCompletion(pid, caseId, breakdown);
         });
-        App.show(new EndingScreen(STORY.ending, caseDef, outcome[0]));
+        App.show(new EndingScreen(STORY.ending, shown, outcome[0]));
     }
 
     /** Records a completed Detective Board once per playthrough, unlocking board achievements immediately. */
@@ -1524,6 +1617,7 @@ public final class GameScreen extends Screen implements Ui {
 
     @Override public void leave() {
         if (!discardSave && !ended) save(true);          // flush progress on every exit (office, pause-exit, window close)
+        stopIdles();
         if (transitionAnim != null) { transitionAnim.stop(); transitionAnim = null; }
         transitionQueue.clear();
         transitioning = false;
