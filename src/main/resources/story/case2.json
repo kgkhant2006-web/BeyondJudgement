@@ -543,14 +543,6 @@
     "think"
    ]
   ],
-  "repeat": [
-   [
-    "@",
-    "သိသမျှ အားလုံး ပြောပြီးပါပြီ၊ စုံထောက်ကြီး။",
-    "I've told you everything I know, Detective.",
-    "知っていることはすべてお話ししました、刑事さん。"
-   ]
-  ],
   "bag_found": [
    [
     "detective",
@@ -1224,21 +1216,6 @@
     "それについては何も知りません、刑事さん。"
    ]
   ],
-  "not_yet": [
-   [
-    "detective",
-    "အချက်အလက်တွေ မပြည့်စုံသေးဘူး။ လူတိုင်းကို မေးပြီး အထောက်အထားတွေကို သူတို့ကို ပြရဦးမယ်။",
-    "I'm not ready yet. I still need to question everyone and show them my evidence.",
-    "まだ準備が整っていない。全員に質問し、証拠を見せる必要がある。",
-    "think"
-   ],
-   [
-    "detective",
-    "နာရီ၊ ခြေရာ၊ ကီမိုနို၊ ဒဏ်ရာ၊ ကလေးမလေး… အဲဒါတွေကို တွဲကြည့်နိုင်တဲ့အထိ ဆက်စုံစမ်းမယ်။",
-    "The watch, the prints, the kimono, the wounds, the little girl... I'll keep digging until they fit together.",
-    "時計、足跡、着物、傷、そして少女…それらが噛み合うまで調べ続けよう。"
-   ]
-  ],
   "board_intro": [
    [
     "detective",
@@ -1364,16 +1341,16 @@
  "menus": {
   "aungmyo": {
    "title": {
-    "my": "U Aung Myo (Conductor)",
+    "my": "ဦးအောင်မျိုး (ရထားမှူး)",
     "en": "U Aung Myo (Conductor)",
-    "ja": "U Aung Myo (Conductor)"
+    "ja": "ウー・アウンミョー（車掌）"
    },
    "options": [
     {
      "label": {
-      "my": "What happened tonight?",
+      "my": "ဒီညဘာဖြစ်ခဲ့သလဲ။",
       "en": "What happened tonight?",
-      "ja": "What happened tonight?"
+      "ja": "今夜、何が起きたんですか？"
      },
      "acts": [
       {
@@ -1403,9 +1380,9 @@
           {
            "do": "toast",
            "text": {
-            "my": "You have spoken to every passenger.",
+            "my": "ခရီးသည်အားလုံးနဲ့ စကားပြောပြီးပါပြီ။",
             "en": "You have spoken to every passenger.",
-            "ja": "You have spoken to every passenger."
+            "ja": "すべての乗客に話を聞きました。"
            }
           }
          ]
@@ -1416,9 +1393,9 @@
     },
     {
      "label": {
-      "my": "Where do the muddy prints lead?",
+      "my": "ရွှံ့ခြေရာတွေက ဘယ်ကိုဦးတည်နေသလဲ။",
       "en": "Where do the muddy prints lead?",
-      "ja": "Where do the muddy prints lead?"
+      "ja": "泥の足跡はどこへ続いている？"
      },
      "acts": [
       {
@@ -1430,19 +1407,16 @@
     },
     {
      "label": {
-      "my": "Nobody left the train. So why was the rear door open?",
+      "my": "ဘယ်သူမှ ရထားကနေ ဆင်းမသွားဘူး။ ဒါဆိုရင် နောက်တံခါးက ဘာကြောင့်ဖွင့်နေတာလဲ။",
       "en": "Nobody left the train. So why was the rear door open?",
-      "ja": "Nobody left the train. So why was the rear door open?"
+      "ja": "誰も列車から降りていない。なら、なぜ後部ドアが開いていたのか？"
      },
      "acts": [
       {
        "do": "dialogue",
        "id": "a_q3"
       },
-      {
-       "do": "flag",
-       "set": "pressed_conductor"
-      }
+      {"do": "if", "cond": "!pressed_conductor", "then": [{"do": "flag", "set": "pressed_conductor"}]}
      ],
      "when": "has_note:outside_untouched"
     }
@@ -1450,16 +1424,16 @@
   },
   "soenaing": {
    "title": {
-    "my": "Dr. Soe Naing",
+    "my": "ဒေါက်တာစိုးနိုင်",
     "en": "Dr. Soe Naing",
-    "ja": "Dr. Soe Naing"
+    "ja": "ソー・ナイン医師"
    },
    "options": [
     {
      "label": {
-      "my": "How long has he been dead?",
+      "my": "သူ ဘယ်လောက်ကြာပြီလဲ သေဆုံးခဲ့တာ။",
       "en": "How long has he been dead?",
-      "ja": "How long has he been dead?"
+      "ja": "彼はどれくらい前に亡くなったのですか？"
      },
      "acts": [
       {
@@ -1489,9 +1463,9 @@
           {
            "do": "toast",
            "text": {
-            "my": "You have spoken to every passenger.",
+            "my": "ခရီးသည်အားလုံးနဲ့ စကားပြောပြီးပါပြီ။",
             "en": "You have spoken to every passenger.",
-            "ja": "You have spoken to every passenger."
+            "ja": "すべての乗客に話を聞きました。"
            }
           }
          ]
@@ -1502,9 +1476,9 @@
     },
     {
      "label": {
-      "my": "Tell me about the wounds.",
+      "my": "ဒဏ်ရာတွေအကြောင်း ပြောပြပါ။",
       "en": "Tell me about the wounds.",
-      "ja": "Tell me about the wounds."
+      "ja": "傷について教えてください。"
      },
      "acts": [
       {
@@ -1526,9 +1500,9 @@
         {
          "do": "toast",
          "text": {
-          "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+          "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
           "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-          "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+          "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
          }
         }
        ]
@@ -1538,9 +1512,9 @@
     },
     {
      "label": {
-      "my": "The watch says 1:15. Are you sure about the time?",
+      "my": "နာရီက ၁ နာရီ ၁၅ မိနစ်ကို ပြနေတယ်။ အချိန်သေချာပါသလား။",
       "en": "The watch says 1:15. Are you sure about the time?",
-      "ja": "The watch says 1:15. Are you sure about the time?"
+      "ja": "時計は1時15分を指しています。本当にその時刻で間違いないですか？"
      },
      "acts": [
       {
@@ -1554,16 +1528,16 @@
   },
   "hla": {
    "title": {
-    "my": "Daw Khin Hla",
+    "my": "ဒေါ်ခင်လှ",
     "en": "Daw Khin Hla",
-    "ja": "Daw Khin Hla"
+    "ja": "ドー・キンフラー"
    },
    "options": [
     {
      "label": {
-      "my": "Did you see anything tonight?",
+      "my": "ဒီည ဘာမဆို မြင်ခဲ့သလား။",
       "en": "Did you see anything tonight?",
-      "ja": "Did you see anything tonight?"
+      "ja": "今夜、何か見ましたか？"
      },
      "acts": [
       {
@@ -1628,9 +1602,9 @@
           {
            "do": "toast",
            "text": {
-            "my": "You have spoken to every passenger.",
+            "my": "ခရီးသည်အားလုံးနဲ့ စကားပြောပြီးပါပြီ။",
             "en": "You have spoken to every passenger.",
-            "ja": "You have spoken to every passenger."
+            "ja": "すべての乗客に話を聞きました。"
            }
           }
          ]
@@ -1641,9 +1615,9 @@
     },
     {
      "label": {
-      "my": "The kimono was hidden under his bed. Who carried it?",
+      "my": "ကီမိုနိုကို သူ့အိပ်ရာအောက်မှာ ဝှက်ထားတာပါ။ ဘယ်သူ ယူလာခဲ့သလဲ။",
       "en": "The kimono was hidden under his bed. Who carried it?",
-      "ja": "The kimono was hidden under his bed. Who carried it?"
+      "ja": "着物は彼のベッドの下に隠されていました。誰が運んだのですか？"
      },
      "acts": [
       {
@@ -1655,9 +1629,9 @@
     },
     {
      "label": {
-      "my": "Why were you in his compartment?",
+      "my": "မင်း သူ့အခန်းထဲမှာ ဘာကြောင့်ရှိနေခဲ့တာလဲ။",
       "en": "Why were you in his compartment?",
-      "ja": "Why were you in his compartment?"
+      "ja": "なぜ彼の個室にいたのですか？"
      },
      "acts": [
       {
@@ -1671,16 +1645,16 @@
   },
   "thiri": {
    "title": {
-    "my": "Ma Thiri Win",
+    "my": "မသီရိဝင်း",
     "en": "Ma Thiri Win",
-    "ja": "Ma Thiri Win"
+    "ja": "マ・ティリウィン"
    },
    "options": [
     {
      "label": {
-      "my": "Where were you tonight?",
+      "my": "ဒီည မင်းဘယ်မှာရှိခဲ့တာလဲ။",
       "en": "Where were you tonight?",
-      "ja": "Where were you tonight?"
+      "ja": "今夜はどこにいましたか？"
      },
      "acts": [
       {
@@ -1710,9 +1684,9 @@
           {
            "do": "toast",
            "text": {
-            "my": "You have spoken to every passenger.",
+            "my": "ခရီးသည်အားလုံးနဲ့ စကားပြောပြီးပါပြီ။",
             "en": "You have spoken to every passenger.",
-            "ja": "You have spoken to every passenger."
+            "ja": "すべての乗客に話を聞きました。"
            }
           }
          ]
@@ -1723,9 +1697,9 @@
     },
     {
      "label": {
-      "my": "Daw Khin Hla saw a woman in red. Was it you?",
+      "my": "ဒေါ်ခင်လှက အနီရောင်ဝတ်တဲ့ မိန်းမတစ်ယောက်ကို မြင်ခဲ့တယ်။ အဲဒါ မင်းလား။",
       "en": "Daw Khin Hla saw a woman in red. Was it you?",
-      "ja": "Daw Khin Hla saw a woman in red. Was it you?"
+      "ja": "ドー・キンフラーは赤い服の女を見たと言っています。あなたですか？"
      },
      "acts": [
       {
@@ -1737,9 +1711,9 @@
     },
     {
      "label": {
-      "my": "Whose red kimono is this?",
+      "my": "ဒီအနီရောင်ကီမိုနိုက ဘယ်သူ့ဟာလဲ။",
       "en": "Whose red kimono is this?",
-      "ja": "Whose red kimono is this?"
+      "ja": "この赤い着物は誰のものですか？"
      },
      "acts": [
       {
@@ -1757,16 +1731,16 @@
   },
   "nilar": {
    "title": {
-    "my": "Daw Nilar Aye",
+    "my": "ဒေါ်နီလာအေး",
     "en": "Daw Nilar Aye",
-    "ja": "Daw Nilar Aye"
+    "ja": "ドー・ニラーエー"
    },
    "options": [
     {
      "label": {
-      "my": "Did you hear anything?",
+      "my": "တစ်ခုခု ကြားခဲ့သလား။",
       "en": "Did you hear anything?",
-      "ja": "Did you hear anything?"
+      "ja": "何か聞こえましたか？"
      },
      "acts": [
       {
@@ -1796,9 +1770,9 @@
           {
            "do": "toast",
            "text": {
-            "my": "You have spoken to every passenger.",
+            "my": "ခရီးသည်အားလုံးနဲ့ စကားပြောပြီးပါပြီ။",
             "en": "You have spoken to every passenger.",
-            "ja": "You have spoken to every passenger."
+            "ja": "すべての乗客に話を聞きました。"
            }
           }
          ]
@@ -1809,9 +1783,9 @@
     },
     {
      "label": {
-      "my": "The boots never left the train. Who wore them?",
+      "my": "ဘွတ်ဖိနပ်တွေ ရထားကနေ ဆင်းမသွားခဲ့ဘူး။ ဘယ်သူ စီးခဲ့တာလဲ။",
       "en": "The boots never left the train. Who wore them?",
-      "ja": "The boots never left the train. Who wore them?"
+      "ja": "ブーツは列車の外へ出ていません。誰が履いていたのですか？"
      },
      "acts": [
       {
@@ -1823,9 +1797,9 @@
     },
     {
      "label": {
-      "my": "Is the red kimono yours?",
+      "my": "အနီရောင်ကီမိုနိုက မင်းရဲ့ဟာလား။",
       "en": "Is the red kimono yours?",
-      "ja": "Is the red kimono yours?"
+      "ja": "赤い着物はあなたのものですか？"
      },
      "acts": [
       {
@@ -1839,16 +1813,16 @@
   },
   "minthant": {
    "title": {
-    "my": "Ko Min Thant",
+    "my": "ကိုမင်းသန့်",
     "en": "Ko Min Thant",
-    "ja": "Ko Min Thant"
+    "ja": "コー・ミンタン"
    },
    "options": [
     {
      "label": {
-      "my": "Tell me about Mr. Kyaw Zin.",
+      "my": "မစ္စတာကျော်ဇင်အကြောင်း ပြောပြပါ။",
       "en": "Tell me about Mr. Kyaw Zin.",
-      "ja": "Tell me about Mr. Kyaw Zin."
+      "ja": "キョー・ズィン氏について教えてください。"
      },
      "acts": [
       {
@@ -1878,9 +1852,9 @@
           {
            "do": "toast",
            "text": {
-            "my": "You have spoken to every passenger.",
+            "my": "ခရီးသည်အားလုံးနဲ့ စကားပြောပြီးပါပြီ။",
             "en": "You have spoken to every passenger.",
-            "ja": "You have spoken to every passenger."
+            "ja": "すべての乗客に話を聞きました。"
            }
           }
          ]
@@ -1891,9 +1865,9 @@
     },
     {
      "label": {
-      "my": "He always burned his threats. This one survived.",
+      "my": "သူက ခြိမ်းခြောက်စာတွေကို အမြဲမီးရှို့ပစ်တယ်။ ဒါပေမဲ့ ဒီစောင်ကတော့ ကျန်ခဲ့တယ်။",
       "en": "He always burned his threats. This one survived.",
-      "ja": "He always burned his threats. This one survived."
+      "ja": "彼は脅迫状をいつも燃やしていた。これだけが残っていた。"
      },
      "acts": [
       {
@@ -1929,9 +1903,9 @@
      "w": 33,
      "h": 45,
      "label": {
-      "my": "Body",
+      "my": "အလောင်း",
       "en": "Body",
-      "ja": "Body"
+      "ja": "遺体"
      },
      "click": [
       {
@@ -1947,9 +1921,9 @@
      "w": 13,
      "h": 36,
      "label": {
-      "my": "Bedside Table",
+      "my": "အိပ်ရာဘေးစားပွဲ",
       "en": "Bedside Table",
-      "ja": "Bedside Table"
+      "ja": "ナイトテーブル"
      },
      "click": [
       {
@@ -1965,9 +1939,9 @@
      "w": 24,
      "h": 32,
      "label": {
-      "my": "Writing Desk",
+      "my": "စာရေးစားပွဲ",
       "en": "Writing Desk",
-      "ja": "Writing Desk"
+      "ja": "書き物机"
      },
      "click": [
       {
@@ -1983,9 +1957,9 @@
      "w": 12,
      "h": 18.5,
      "label": {
-      "my": "Leather Satchel",
+      "my": "သားရေလက်ဆွဲအိတ်",
       "en": "Leather Satchel",
-      "ja": "Leather Satchel"
+      "ja": "革のカバン"
      },
      "click": [
       {
@@ -2005,9 +1979,9 @@
      "w": 28,
      "h": 15,
      "label": {
-      "my": "Under the Bed",
+      "my": "အိပ်ရာခင်းအောက်",
       "en": "Under the Bed",
-      "ja": "Under the Bed"
+      "ja": "ベッドの下"
      },
      "when": "!kimono_open",
      "click": [
@@ -2024,9 +1998,9 @@
      "w": 28,
      "h": 15,
      "label": {
-      "my": "Under the Bed",
+      "my": "အိပ်ရာခင်းအောက်",
       "en": "Under the Bed",
-      "ja": "Under the Bed"
+      "ja": "ベッドの下"
      },
      "when": "kimono_open",
      "click": [
@@ -2043,9 +2017,9 @@
      "w": 14,
      "h": 90,
      "label": {
-      "my": "Door",
+      "my": "တံခါး",
       "en": "Door",
-      "ja": "Door"
+      "ja": "ドア"
      },
      "click": [
       {
@@ -2089,9 +2063,9 @@
      "w": 56,
      "h": 40,
      "label": {
-      "my": "Body",
+      "my": "အလောင်း",
       "en": "Body",
-      "ja": "Body"
+      "ja": "遺体"
      },
      "click": [
       {
@@ -2119,9 +2093,9 @@
         {
          "do": "toast",
          "text": {
-          "my": "There is nothing more to find on the body.",
+          "my": "အလောင်းပေါ်မှာ နောက်ထပ်ရှာဖွေစရာ မရှိတော့ပါဘူး။",
           "en": "There is nothing more to find on the body.",
-          "ja": "There is nothing more to find on the body."
+          "ja": "遺体からこれ以上見つかるものはない。"
          }
         }
        ]
@@ -2450,9 +2424,9 @@
      "w": 24,
      "h": 38.5,
      "label": {
-      "my": "Newspaper Clipping",
+      "my": "သတင်းစာဖြတ်စာ",
       "en": "Newspaper Clipping",
-      "ja": "Newspaper Clipping"
+      "ja": "新聞の切り抜き"
      },
      "when": "!took_clipping",
      "click": [
@@ -2495,9 +2469,9 @@
      "w": 18.5,
      "h": 36.5,
      "label": {
-      "my": "Photo",
+      "my": "ဓာတ်ပုံ",
       "en": "Photo",
-      "ja": "Photo"
+      "ja": "写真"
      },
      "when": "!took_photo",
      "click": [
@@ -2534,9 +2508,9 @@
       {
        "do": "toast",
        "text": {
-        "my": "The satchel is empty now.",
+        "my": "လက်ဆွဲအိတ်က အခုတော့ လွတ်နေပါပြီ။",
         "en": "The satchel is empty now.",
-        "ja": "The satchel is empty now."
+        "ja": "カバンはもう空だ。"
        }
       }
      ]
@@ -2565,9 +2539,9 @@
      "w": 9,
      "h": 92,
      "label": {
-      "my": "Compartment 7",
+      "my": "အခန်း ၇",
       "en": "Compartment 7",
-      "ja": "Compartment 7"
+      "ja": "7号客室"
      },
      "click": [
       {
@@ -2587,9 +2561,9 @@
      "w": 13,
      "h": 19,
      "label": {
-      "my": "Muddy Prints",
+      "my": "ရွှံ့ခြေရာများ",
       "en": "Muddy Prints",
-      "ja": "Muddy Prints"
+      "ja": "泥の足跡"
      },
      "click": [
       {
@@ -2625,9 +2599,9 @@
      "w": 12,
      "h": 22,
      "label": {
-      "my": "Dining Car",
+      "my": "စားသောက်ခန်းတွဲ",
       "en": "Dining Car",
-      "ja": "Dining Car"
+      "ja": "食堂車"
      },
      "click": [
       {
@@ -2647,9 +2621,9 @@
      "w": 29,
      "h": 68,
      "label": {
-      "my": "Rear Door",
+      "my": "နောက်တံခါး",
       "en": "Rear Door",
-      "ja": "Rear Door"
+      "ja": "後部ドア"
      },
      "click": [
       {
@@ -2687,9 +2661,9 @@
      "w": 14,
      "h": 55,
      "label": {
-      "my": "Open Door",
+      "my": "ဖွင့်ထားသောတံခါး",
       "en": "Open Door",
-      "ja": "Open Door"
+      "ja": "開いたドア"
      },
      "click": [
       {
@@ -2705,9 +2679,9 @@
      "w": 40,
      "h": 25,
      "label": {
-      "my": "Ground Below the Step",
+      "my": "လှေကားအောက်မြေပြင်",
       "en": "Ground Below the Step",
-      "ja": "Ground Below the Step"
+      "ja": "ステップ下の地面"
      },
      "click": [
       {
@@ -2739,9 +2713,9 @@
      "w": 44,
      "h": 50,
      "label": {
-      "my": "Landslide",
+      "my": "မြေပြိုမှု",
       "en": "Landslide",
-      "ja": "Landslide"
+      "ja": "土砂崩れ"
      },
      "click": [
       {
@@ -2816,9 +2790,9 @@
          {
           "do": "toast",
           "text": {
-           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
            "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+           "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
           }
          }
         ]
@@ -2901,9 +2875,9 @@
          {
           "do": "toast",
           "text": {
-           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
            "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+           "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
           }
          }
         ]
@@ -2933,9 +2907,9 @@
          {
           "do": "toast",
           "text": {
-           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
            "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+           "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
           }
          }
         ]
@@ -3000,9 +2974,9 @@
            {
             "do": "toast",
             "text": {
-             "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
              "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-             "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+             "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
             }
            }
           ]
@@ -3066,9 +3040,9 @@
          {
           "do": "toast",
           "text": {
-           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
            "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+           "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
           }
          }
         ]
@@ -3102,9 +3076,9 @@
            {
             "do": "toast",
             "text": {
-             "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
              "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-             "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+             "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
             }
            }
           ]
@@ -3164,9 +3138,9 @@
          {
           "do": "toast",
           "text": {
-           "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+           "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
            "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-           "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+           "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
           }
          }
         ]
@@ -3236,9 +3210,9 @@
            {
             "do": "toast",
             "text": {
-             "my": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
+             "my": "သင့်မှတ်စုစာအုပ် ပြည့်စုံသွားပါပြီ။ မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
              "en": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board.",
-             "ja": "Your notebook is complete. Open the notebook and press REVIEW to start the Detective Board."
+             "ja": "ノートが完成しました。ノートを開いて REVIEW を押し、探偵ボードを始めましょう。"
             }
            }
           ]
@@ -3280,57 +3254,57 @@
  "guide": [
   {
    "text": {
-    "my": "Examine the body in the room.",
+    "my": "အခန်းထဲက အလောင်းကို စစ်ဆေးပါ။",
     "en": "Examine the body in the room.",
-    "ja": "Examine the body in the room."
+    "ja": "部屋の遺体を調べよう。"
    },
    "done": "got_knife_note"
   },
   {
    "text": {
-    "my": "Search the bedside table, the writing desk and the leather satchel. Read the newspaper closely: tap words to collect them, then fill in the fact.",
+    "my": "အိပ်ရာဘေးစားပွဲ၊ စာရေးစားပွဲနဲ့ သားရေလက်ဆွဲအိတ်တို့ကို ရှာဖွေပါ။ သတင်းစာကို သေချာဖတ်ပါ- စာလုံးတွေကို နှိပ်ပြီးစုဆောင်းကာ အချက်အလက်ကို ဖြည့်ပါ။",
     "en": "Search the bedside table, the writing desk and the leather satchel. Read the newspaper closely: tap words to collect them, then fill in the fact.",
-    "ja": "Search the bedside table, the writing desk and the leather satchel. Read the newspaper closely: tap words to collect them, then fill in the fact."
+    "ja": "ナイトテーブル、書き物机、革のカバンを調べよう。新聞をよく読み、単語をタップして集め、事実を埋めよう。"
    },
    "done": "took_watch & took_towel & took_paper & has_note:clipping_note & took_photo"
   },
   {
    "text": {
-    "my": "Inspect the muddy prints in the corridor, then look at the rear door.",
+    "my": "စင်္ကြံက ရွှံ့ခြေရာတွေကို စစ်ဆေးပြီး နောက်တံခါးကို ကြည့်ပါ။",
     "en": "Inspect the muddy prints in the corridor, then look at the rear door.",
-    "ja": "Inspect the muddy prints in the corridor, then look at the rear door."
+    "ja": "廊下の泥の足跡を調べ、それから後部ドアを見よう。"
    },
    "done": "seen_footprints & has_note:outside_untouched"
   },
   {
    "text": {
-    "my": "Question the passengers in the dining car. Ask again when you learn something new.",
+    "my": "စားသောက်ခန်းတွဲက ခရီးသည်တွေကို မေးမြန်းပါ။ အသစ်တစ်ခုခုသိလာရင် ပြန်မေးပါ။",
     "en": "Question the passengers in the dining car. Ask again when you learn something new.",
-    "ja": "Question the passengers in the dining car. Ask again when you learn something new."
+    "ja": "食堂車の乗客に話を聞こう。新しいことを知ったら、もう一度聞こう。"
    },
    "done": "all_talked"
   },
   {
    "text": {
-    "my": "Daw Khin Hla mentions a red kimono. Search under the bed again.",
+    "my": "ဒေါ်ခင်လှက အနီရောင်ကီမိုနိုအကြောင်း ပြောတယ်။ အိပ်ရာအောက်ကို ပြန်ရှာပါ။",
     "en": "Daw Khin Hla mentions a red kimono. Search under the bed again.",
-    "ja": "Daw Khin Hla mentions a red kimono. Search under the bed again."
+    "ja": "ドー・キンフラーが赤い着物のことを言っていた。もう一度ベッドの下を探そう。"
    },
    "done": "took_kimono"
   },
   {
    "text": {
-    "my": "Show your evidence to the right people: the watch, the handkerchief, the clipping, the photo.",
+    "my": "သင့်အထောက်အထားတွေကို သင့်တော်တဲ့သူတွေကို ပြပါ- နာရီ၊ လက်ကိုင်ပဝါ၊ သတင်းစာဖြတ်စာ၊ ဓာတ်ပုံ။",
     "en": "Show your evidence to the right people: the watch, the handkerchief, the clipping, the photo.",
-    "ja": "Show your evidence to the right people: the watch, the handkerchief, the clipping, the photo."
+    "ja": "証拠を正しい相手に見せよう。腕時計、ハンカチ、新聞の切り抜き、写真。"
    },
    "done": "has_note:watch_time & has_note:doctor_time & has_note:footprints & has_note:outside_untouched & has_note:st_aungmyo & has_note:st_hla & has_note:kimono_note & has_note:hla_handkerchief & has_note:many_hands & has_note:clipping_note & has_note:hla_grandmother & has_note:thiri_nanny & has_note:minthant_father & has_note:nilar_godmother"
   },
   {
    "text": {
-    "my": "Open your notebook and press REVIEW to start the Detective Board.",
+    "my": "မှတ်စုစာအုပ်ကို ဖွင့်ပြီး REVIEW ကိုနှိပ်ကာ စုံထောက်ဘုတ်ကို စတင်ပါ။",
     "en": "Open your notebook and press REVIEW to start the Detective Board.",
-    "ja": "Open your notebook and press REVIEW to start the Detective Board."
+    "ja": "ノートを開いて REVIEW を押し、探偵ボードを始めよう。"
    },
    "done": "detective_board_done"
   }

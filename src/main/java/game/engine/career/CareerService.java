@@ -232,12 +232,11 @@ public final class CareerService {
         List<CaseDefinition> defs = CaseRegistry.get().all();
         int total = Math.max(Rank.TOTAL_CASES, defs.size());
         Set<String> completedIds = new LinkedHashSet<>();
-        for (CaseRecord r : records.values()) if (r != null && r.caseId != null) completedIds.add(r.caseId);
         int completed = 0;
         Map<String, CaseRecord> knownRecords = new LinkedHashMap<>();
         for (CaseDefinition def : defs) {
             CaseRecord r = records.get(def.id);
-            if (r != null) { knownRecords.put(def.id, r); completed++; }
+            if (r != null) { knownRecords.put(def.id, r); completedIds.add(def.id); completed++; }
         }
         Rank rank = Rank.forCompleted(completed);
         Rank next = rank.next();

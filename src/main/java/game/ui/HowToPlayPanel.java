@@ -36,7 +36,7 @@ public final class HowToPlayPanel {
         box.setMinSize(1000, 560);
         box.setMaxSize(1000, 560);
 
-        Label title = new Label("HOW TO PLAY");
+        Label title = new Label(UiText.of("HOW TO PLAY"));
         title.setFont(Fx.serif(32));
         title.setTextFill(Color.web("#f1e8cc"));
         title.setLayoutX(36);

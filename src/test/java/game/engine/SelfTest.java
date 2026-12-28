@@ -12,6 +12,7 @@ import java.util.function.IntConsumer;
  * Run:  java -cp target/classes:target/test-classes:<gson.jar> game.engine.SelfTest
  */
 public final class SelfTest {
+    static boolean nonBlank(String s) { return s != null && !s.isBlank(); }
     static int errors = 0;
     static void check(boolean ok, String msg) { if (!ok) { errors++; System.out.println("  FAIL: " + msg); } }
 
@@ -20,7 +21,12 @@ public final class SelfTest {
         Set<String> seenImgs = new TreeSet<>();
         for (Story.Scene sc : s.scenes.values()) {
             seenImgs.add(sc.bg);
+            if (sc.bgs != null) for (Story.BgRule r : sc.bgs) seenImgs.add(r.bg);
             acts(s, sc.onEnter, sc.id); acts(s, sc.onFirstEnter, sc.id);
+            boolean localized = sc.titles != null && nonBlank(sc.titles.my) && nonBlank(sc.titles.en) && nonBlank(sc.titles.ja);
+            check(localized || nonBlank(sc.title), "location title missing for scene " + sc.id);
+            for (String lang : new String[]{"my", "en", "ja"})
+                check(nonBlank(sc.titleFor(lang)), "blank " + lang + " location title for scene " + sc.id);
             for (Story.Obj o : sc.objects) {
                 if (o.img != null) seenImgs.add(o.img);
                 acts(s, o.click, sc.id + "/" + o.id);
@@ -40,7 +46,13 @@ public final class SelfTest {
             check(l.size() == 4 || l.size() == 5, "dialogue line must have 4 parts: " + d.getKey());
             check("@".equals(l.get(0)) || s.chars.containsKey(l.get(0)), "unknown speaker " + l.get(0) + " in " + d.getKey());
         }
-        for (Story.Item it : s.items.values()) { seenImgs.add(it.img); if (it.big != null) seenImgs.addAll(it.big); }
+        for (var e : s.items.entrySet()) {
+            Story.Item it = e.getValue();
+            seenImgs.add(it.img);
+            if (it.big != null) seenImgs.addAll(it.big);
+            if (it.usedOn != null) for (String c : it.usedOn)
+                check(s.chars.containsKey(c), "usedOn character " + c + " for item " + e.getKey());
+        }
         for (Story.Chr c : s.chars.values()) if (c.sprite != null) seenImgs.add(c.sprite);
         for (String p : seenImgs) check(SelfTest.class.getResource("/" + p) != null, "missing resource " + p);
         System.out.println("validated: " + s.scenes.size() + " scenes, " + s.dialogues.size() + " dialogues, " + seenImgs.size() + " images");
@@ -54,13 +66,13 @@ public final class SelfTest {
                 case "menu" -> check(s.menus.containsKey(a.id), where + ": menu " + a.id);
                 case "goto" -> check(s.scenes.containsKey(a.scene), where + ": scene " + a.scene);
                 case "give", "remove", "use" -> check(s.items.containsKey(a.item), where + ": item " + a.item);
+                case "shown" -> check(s.items.containsKey(a.item) && s.items.get(a.item).usedOn != null, where + ": shown " + a.item);
                 case "note" -> check(s.notes.containsKey(a.id), where + ": note " + a.id);
                 case "choice" -> { for (Story.Choice c : a.choices) acts(s, c.acts, where); }
                 case "if" -> { acts(s, a.then, where); acts(s, a.otherwise, where); }
                 case "puzzle" -> acts(s, a.then, where);
                 case "elevator" -> check(s.scenes.containsKey(a.scene), where + ": scene " + a.scene);
-                case "shown" -> check(s.items.containsKey(a.item) && s.items.get(a.item).usedOn != null, where + ": shown " + a.item);
-                case "flag", "toast", "popup", "show", "sfx", "ending", "scare" -> { }
+                case "flag", "toast", "show", "sfx", "ending", "scare" -> { }
                 default -> check(false, where + ": unknown action " + a.op);
             }
         }
@@ -71,6 +83,13 @@ public final class SelfTest {
         final Deque<Integer> menuPicks = new ArrayDeque<>(), choicePicks = new ArrayDeque<>();
         final List<String> log = new ArrayList<>();
         boolean ended; String scene;
+        /** Room-to-room changes routed through Ui.transition (the same hook GameScreen animates). */
+        int transitions;
+        @Override public void transition(Runnable swap, Runnable after) {
+            transitions++;
+            swap.run();
+            if (after != null) after.run();
+        }
         public void dialogue(List<Line> lines, Runnable done) { for (Line l : lines) log.add(l.speaker + ": " + l.text.get("en")); done.run(); }
         public void menu(Story.Menu m, List<Story.Option> vis, IntConsumer picked) {
             int p = menuPicks.isEmpty() ? -1 : menuPicks.poll();
@@ -85,7 +104,10 @@ public final class SelfTest {
         public void ending() { ended = true; }
         public void refresh() { }
         public void sfx(String n) { }
-        public void elevator(int from, int to, String title, Runnable mid, Runnable done) { mid.run(); done.run(); }
+        public void elevator(int from, int to, String title, Runnable mid, Runnable done) {
+            transitions++;                    // the elevator has its own door/ride animation instead of the fade
+            mid.run(); done.run();
+        }
         public void scare(String kind, Runnable done) { done.run(); }
     }
 
@@ -99,7 +121,12 @@ public final class SelfTest {
         check(scene.equals(st.scene), "expected to be in " + scene + " but in " + st.scene);
         Story.Obj o = obj(story, scene, id);
         check(r.visible(o), scene + "/" + id + " should be visible");
+        int before = ui.transitions;
         r.click(o); check(!r.busy() || ui.ended, "runner stuck after click " + scene + "/" + id);
+        if (!scene.equals(st.scene))
+            check(ui.transitions == before + 1, "room change must use one transition: " + scene + " -> " + st.scene);
+        else
+            check(ui.transitions == before, "in-room action must not fade/transition: " + scene + "/" + id);
     }
     static void drop(String scene, String id, String item) {
         check(scene.equals(st.scene), "expected to be in " + scene + " but in " + st.scene);
@@ -158,10 +185,7 @@ public final class SelfTest {
         picks(0, 1, -1); click("classroom", "jue"); check(st.hasNote("j_threat") && st.has("unknown_phone"), "j note + phone");
         check(r.dropItem("call_log", "unknown_phone"), "unknown_phone combines with call_log");
         check(st.hasNote("unknown_phone"), "unknown_phone note");
-        picks(0, -1); click("classroom", "hein"); check(!st.hasNote("h_k_encounter"), "storage-room question needs the wallet");
-        check(st.bar().contains("wallet"), "wallet stays until Hein has seen it");
-        drop("classroom", "hein", "wallet"); check(st.hasNote("h_k_encounter") && !st.bar().contains("wallet"), "h note, wallet used up");
-        picks(0, 1, -1); click("classroom", "hein");
+        picks(0, 1, -1); click("classroom", "hein"); check(st.hasNote("h_k_encounter"), "h note");
         picks(0, 1, -1); click("classroom", "nang"); check(st.hasNote("n_other"), "n note");
         check(r.reviewReady(), "review should be ready; notes=" + st.notes.keySet());
         r.startReview(); check("after_puzzle".equals(st.scene), "after puzzle, was " + st.scene);
@@ -181,19 +205,28 @@ public final class SelfTest {
         game.engine.progression.CaseUnlockSystem.UnlockState c2Open = game.engine.progression.CaseUnlockSystem.state(c2def, Set.of());
         check(c2Open.open() && !c2Open.locked() && !c2Open.comingSoon(), "case2 is open without needing case1");
         game.engine.progression.CaseUnlockSystem.UnlockState c3Fresh = game.engine.progression.CaseUnlockSystem.state(c3def, Set.of());
-        check(!c3Fresh.locked() && c3Fresh.comingSoon() && !c3Fresh.open(), "case3 is coming soon on a fresh save (same Rookie rank)");
-        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked on a fresh save");
-        check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1")), "case4 waits for both Rookie cases");
-        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")),
-                "case4 opens after case1 and case2; empty case3 counts as already closed");
-        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2")).open(),
-                "case4 is open once the playable Rookie cases are closed");
-        check(game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2", "case3")),
-                "case4 stays open for an old save that also lists case3");
+        check(c3Fresh.open() && !c3Fresh.locked() && !c3Fresh.comingSoon(), "case3 is open on a fresh save (same Rookie rank)");
+        check("Room Zero".equals(c3def.title) && "pixel_bw".equals(c3def.cardTheme),
+                "case3 manifest provides Room Zero and its black-and-white pixel card theme");
+        check(c3def.killerAsset != null && SelfTest.class.getResource("/" + c3def.killerAsset) != null,
+                "case3 killer portrait resource exists");
+        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of()).locked(), "case4 locked below Detective rank");
+        check(!game.engine.progression.CaseUnlockSystem.isUnlocked(c4def, Set.of("case1", "case2")), "case4 waits for Detective rank");
+        check(game.engine.progression.CaseUnlockSystem.state(c4def, Set.of("case1", "case2", "case3")).comingSoon(),
+                "case4 is coming soon once Detective rank is reached");
 
         // save / load round trip
         GameState copy = GameState.fromJson(st.toJson());
         check(copy.flags.equals(st.flags) && copy.inventory.equals(st.inventory) && copy.notes.equals(st.notes) && copy.history.equals(st.history), "save/load round trip");
+        // resuming a save fades into the saved room through the same transition hook, without replaying entry actions
+        TestUi resumeUi = new TestUi();
+        Runner resumeRunner = new Runner(story, GameState.fromJson(st.toJson()), resumeUi);
+        int resumeBefore = resumeUi.transitions;
+        resumeRunner.resume();
+        check(resumeUi.transitions == resumeBefore + 1 && st.scene.equals(resumeUi.scene),
+                "resume must fade into the saved room (" + st.scene + " vs " + resumeUi.scene + ")");
+        Story.Scene plain = new Story.Scene(); plain.title = "Plain";
+        check("Plain".equals(plain.titleFor("my")) && "Plain".equals(plain.titleFor("ja")), "scene title falls back when no localized titles exist");
         // review must not be ready too early
         GameState fresh = new GameState(); check(!new Runner(story, fresh, new TestUi()).reviewReady(), "review not ready on a new game");
         System.out.println(errors == 0 ? "ALL CHECKS PASSED (" + ui.log.size() + " log lines)" : errors + " CHECK(S) FAILED");

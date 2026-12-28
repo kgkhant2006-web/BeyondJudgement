@@ -12,14 +12,14 @@ public final class PausePanel {
     private PausePanel() {}
 
     public static Pane create(Runnable resume, Runnable restart, Runnable settings, Runnable menu, Runnable quit) {
-        Label title = new Label("PAUSED");
+        Label title = new Label(UiText.of("PAUSED"));
         title.setFont(Fx.serif(46));
         title.setTextFill(Color.web("#f1e8cc"));
         Label line = new Label("\u2500\u2500\u2500\u2500  \u25C6  \u2500\u2500\u2500\u2500");
         line.setTextFill(Color.web("#a89a76"));
         VBox box = new VBox(12, title, line,
-                wide(Fx.menuItem("RESUME", resume)), wide(Fx.menuItem("RESTART CASE", restart)), wide(Fx.menuItem("SETTINGS", settings)),
-                wide(Fx.menuItem("MAIN MENU", menu)), wide(Fx.menuItem("QUIT GAME", quit)));
+                wide(Fx.menuItem(UiText.of("RESUME"), resume)), wide(Fx.menuItem(UiText.of("RESTART CASE"), restart)), wide(Fx.menuItem(UiText.of("SETTINGS"), settings)),
+                wide(Fx.menuItem(UiText.of("MAIN MENU"), menu)), wide(Fx.menuItem(UiText.of("QUIT GAME"), quit)));
         box.setAlignment(Pos.CENTER);
         box.setPrefSize(480, 560);
         box.setMinSize(480, 560);

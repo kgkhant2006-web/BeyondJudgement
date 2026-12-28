@@ -45,9 +45,14 @@ public final class Fx {
         if (jaFamily == null) jaFamily = pick("Yu Mincho", "Yu Gothic UI", "Meiryo", "MS Mincho");
         return jaFamily;
     }
-    public static Font ui(double size) { return Font.font(uiFamily(), size); }
-    public static Font ui(FontWeight weight, double size) { return Font.font(uiFamily(), weight, size); }
-    public static Font hand(double size) { return Font.font(handFamily(), size); }
+    public static Font ui(double size) { return text(lang(), size); }
+    public static Font ui(FontWeight weight, double size) { return text(lang(), weight, size); }
+    public static Font text(String lang, FontWeight weight, double size) {
+        return Font.font(text(lang, size).getFamily(), weight, size);
+    }
+    public static Font hand(double size) {
+        return "en".equals(lang()) ? Font.font(handFamily(), size) : text(lang(), size);
+    }
 
     /**
      * Myanmar text uses the OS composite font ("System" -> Myanmar Text on Windows). It renders
@@ -144,7 +149,7 @@ public final class Fx {
         return cssFont("ja".equals(lang()) ? "ja" : "en");
     }
 
-    public static Font serif(double size) { return Font.font(uiFamily(), FontWeight.NORMAL, size); }
+    public static Font serif(double size) { return text(lang(), FontWeight.NORMAL, size); }
 
     /** Small text was too hard to read: everything under 26px is drawn bigger. */
     public static double big(double size) {
@@ -156,7 +161,7 @@ public final class Fx {
 
     public static Label label(String text, double size, Color color) {
         Label l = new Label(text);
-        l.setFont(Font.font(hasMyanmar(text) ? myFamily : uiFamily(), big(size)));
+        l.setFont(text(hasMyanmar(text) ? "my" : lang(), big(size)));
         l.setTextFill(color);
         return l;
     }
@@ -164,7 +169,7 @@ public final class Fx {
     public static Button button(String text, Runnable action) {
         Button b = new Button(text);
         b.getStyleClass().add("btn");
-        if (hasMyanmar(text)) b.setStyle(cssFont("my"));
+        b.setStyle(cssFontFor(text));
         b.setFocusTraversable(false);
         b.setOnAction(e -> { App.sfx("click"); action.run(); });
         Cursors.handButton(b);
@@ -173,14 +178,14 @@ public final class Fx {
 
     public static Button compactButton(String text, double fontSize, Runnable action) {
         Button b = button(text, action);
-        b.setStyle((hasMyanmar(text) ? cssFont("my") + " " : "") + "-fx-font-size: " + fontSize + "px; -fx-padding: 6 12 6 12;");
+        b.setStyle(cssFontFor(text) + "-fx-font-size: " + fontSize + "px; -fx-padding: 6 12 6 12;");
         return b;
     }
 
     public static Button menuItem(String text, Runnable action) {
         Button b = new Button(text);
         b.getStyleClass().add("menu-item");
-        if (hasMyanmar(text)) b.setStyle(cssFont("my"));
+        b.setStyle(cssFontFor(text));
         b.setFocusTraversable(false);
         b.setOnAction(e -> { App.sfx("click"); action.run(); });
         Cursors.handButton(b);

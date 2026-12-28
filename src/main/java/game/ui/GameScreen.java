@@ -15,7 +15,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelWriter;
+import javafx.scene.image.WritableImage;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCode;
@@ -32,7 +35,9 @@ import javafx.util.Duration;
 
 import java.io.InputStream;
 import java.text.BreakIterator;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
@@ -46,6 +51,7 @@ import java.util.function.IntConsumer;
 public final class GameScreen extends Screen implements Ui {
     private final CaseDefinition caseDef;
     private final String caseId;
+    private boolean pixel;            // Case 3: black-and-white pixel boxes
     private final Story STORY;
 
     private final GameState st;
@@ -77,11 +83,30 @@ public final class GameScreen extends Screen implements Ui {
     private final Label toastLabel = new Label();
     private final Label hoverLabel = new Label();
 
+    // Polished room-to-room transition: fade to black, swap behind it, show the location name, fade in.
+    private final Pane transitionLayer = new Pane();
+    private final Rectangle transitionVeil = new Rectangle(App.W, App.H, Color.BLACK);
+    private final VBox transitionCard = new VBox(12);
+    private final Label transitionTitle = new Label();
+    private final Deque<TransitionJob> transitionQueue = new ArrayDeque<>();
+    private Animation transitionAnim;
+    private boolean transitioning;
+    private boolean sceneShown;
+
+    private record TransitionJob(Runnable swap, Runnable after) { }
+
     private final List<Node> objNodes = new ArrayList<>();
     private final List<Story.Obj> objData = new ArrayList<>();
+    private Node corridorShroud, corridorDoorway;
     private boolean hints;
     private boolean editor;
     private boolean ended;
+    private boolean discardSave;      // true while restarting a case: leave() must not write the old run back
+
+    /** Full-screen deduction-board theme, and story dialogue ids that borrow their own track while on screen. */
+    private static final String DEDUCTION_BOARD_MUSIC = "deduction_board";
+    private static final Map<String, String> DIALOGUE_MUSIC = Map.of("k_board", "kaung_confession");
+    private boolean dialogueMusic;
 
     // dialogue state
     private List<Ui.Line> lines;
@@ -111,10 +136,13 @@ public final class GameScreen extends Screen implements Ui {
         if (def == null) throw new IllegalStateException("No case is registered in story/cases.json");
         this.caseDef = def;
         this.caseId = def.id;
+        this.pixel = "case3".equals(def.id);
         this.STORY = loadStory(def);
         this.st = st;
         this.resume = resume;
         this.runner = new Runner(STORY, st, this);
+        // Begin the Case 1-only ambience immediately so the intro video hands off without a silent gap.
+        if ("case1".equals(caseId)) App.AUDIO.playMusic("case1_ambient");
         setStyle("-fx-background-color: black;");
 
         bg.setFitWidth(App.W);
@@ -146,13 +174,39 @@ public final class GameScreen extends Screen implements Ui {
         toastLabel.setGraphic(toastSeal);
         toastLabel.setGraphicTextGap(12);
         toastLabel.setStyle(toastStyle(""));
+        if (pixel) toastSeal.setStyle("-fx-fill: #f2f2f2;");
         overlay.setPickOnBounds(false);
 
         fxBase.setMouseTransparent(true);
         fxTop.setPickOnBounds(false);
         fxTop.setMouseTransparent(true);
         edgeLayer.setPickOnBounds(false);
-        getChildren().addAll(bg, dim, objLayer, stage, fxBase, edgeLayer, hoverLabel, hud, invBar, editorLayer, dlgLayer, overlay, fxTop, dragLayer, toastLabel);
+
+        // Transition veil sits above every gameplay layer so nothing can be clicked while the room changes.
+        transitionLayer.setPrefSize(App.W, App.H);
+        transitionLayer.setMinSize(App.W, App.H);
+        transitionLayer.setMaxSize(App.W, App.H);
+        transitionLayer.setPickOnBounds(false);
+        transitionLayer.setMouseTransparent(true);
+        transitionLayer.setVisible(false);
+        transitionVeil.setMouseTransparent(false);   // while visible, the black veil swallows every click
+        transitionTitle.setAlignment(Pos.CENTER);
+        transitionTitle.setWrapText(true);
+        transitionTitle.setMaxWidth(App.W - 180);
+        transitionTitle.setTextFill(Color.web("#f1e8cc"));
+        transitionTitle.setMouseTransparent(true);
+        Rectangle ruleTop = new Rectangle(58, 2, Color.web("#d9a441"));
+        Rectangle ruleBottom = new Rectangle(58, 2, Color.web("#d9a441"));
+        ruleTop.setOpacity(0.85);
+        ruleBottom.setOpacity(0.85);
+        transitionCard.setAlignment(Pos.CENTER);
+        transitionCard.setPrefWidth(App.W);
+        transitionCard.setLayoutY((App.H - 92) / 2.0);
+        transitionCard.setMouseTransparent(true);
+        transitionCard.getChildren().addAll(ruleTop, transitionTitle, ruleBottom);
+        transitionLayer.getChildren().addAll(transitionVeil, transitionCard);
+
+        getChildren().addAll(bg, dim, objLayer, stage, fxBase, edgeLayer, hoverLabel, hud, invBar, editorLayer, dlgLayer, overlay, fxTop, dragLayer, toastLabel, transitionLayer);
         installEditor();
 
         clock = new Timeline(new KeyFrame(Duration.seconds(1), e -> tick()));
@@ -167,24 +221,26 @@ public final class GameScreen extends Screen implements Ui {
     }
 
     private static Story loadStory(CaseDefinition def) {
-        if (def == null || def.file == null) throw new IllegalStateException("Case has no story file: " + def);
+        if (def == null || def.file == null) throw new IllegalStateException(UiText.of("Case has no story file: ") + def);
         try (InputStream in = GameScreen.class.getResourceAsStream(def.file)) {
-            if (in == null) throw new IllegalStateException("Missing " + def.file);
+            if (in == null) throw new IllegalStateException(UiText.of("Missing ") + def.file);
             return Story.load(in);
         } catch (Exception e) {
-            throw new IllegalStateException("Cannot load " + def.file, e);
+            throw new IllegalStateException(UiText.of("Cannot load ") + def.file, e);
         }
     }
 
     /** Cream hover tag; the font follows the text so Myanmar/Japanese stay readable. */
-    private static String hoverStyle(String text) {
+    private String hoverStyle(String text) {
+        if (pixel) return PixelTheme.tag(text, 22);
         return "-fx-background-color: #f1e8cc; -fx-text-fill: #1d1a14; " + Fx.cssFontFor(text)
                 + " -fx-font-weight: bold; -fx-padding: 4 12 4 12; -fx-font-size: 22px;"
                 + " -fx-background-radius: 6; -fx-border-radius: 6;";
     }
 
     /** Cream case-file toast tag; inline font family so localized messages render. */
-    private static String toastStyle(String text) {
+    private String toastStyle(String text) {
+        if (pixel) return PixelTheme.tag(text, 22);
         return "-fx-background-color: linear-gradient(to bottom, #f7f0da, #eadfc0);"
                 + " -fx-text-fill: #241d10; " + Fx.cssFontFor(text) + " -fx-font-weight: bold;"
                 + " -fx-font-size: 21px; -fx-padding: 9 26 9 20;"
@@ -208,9 +264,13 @@ public final class GameScreen extends Screen implements Ui {
         locLabel.setMaxWidth(340);
         locLabel.setStyle(PANEL + " -fx-padding: 8 16 8 16;");
         locLabel.setLayoutX(16); locLabel.setLayoutY(12);
-        hintBtn = hudIconButton(ICON_HINT, "Hints (G)", this::openHints);
-        noteBtn = hudIconButton(ICON_NOTE, "Notebook (N)", this::openNotebook);
-        menuBtn = hudIconButton(ICON_SETTINGS, "Menu / Settings (Esc)", this::pause);
+        if (pixel) {
+            locLabel.setTextFill(Color.web("#f2f2f2"));
+            locLabel.setStyle(PixelTheme.PANEL + " -fx-padding: 8 16 8 16;");
+        }
+        hintBtn = hudIconButton(ICON_HINT, UiText.of("Hints (G)"), this::openHints);
+        noteBtn = hudIconButton(ICON_NOTE, UiText.of("Notebook (N)"), this::openNotebook);
+        menuBtn = hudIconButton(ICON_SETTINGS, UiText.of("Menu / Settings (Esc)"), this::pause);
         for (Button b : new Button[]{hintBtn, noteBtn, menuBtn}) {
             b.setPrefSize(HUD_ICON, HUD_ICON); b.setMinSize(HUD_ICON, HUD_ICON); b.setMaxSize(HUD_ICON, HUD_ICON);
             b.setLayoutY(8);
@@ -252,7 +312,7 @@ public final class GameScreen extends Screen implements Ui {
         return b;
     }
 
-    private boolean canAct() { return !runner.busy() && !hasModal() && overlayClose == null && !puzzleOpen && !menuOpen && !dlgLayer.isVisible() && !ended; }
+    private boolean canAct() { return !transitioning && !runner.busy() && !hasModal() && overlayClose == null && !puzzleOpen && !menuOpen && !dlgLayer.isVisible() && !ended; }
 
     private void updateHud() {
         boolean free = canAct();
@@ -268,19 +328,150 @@ public final class GameScreen extends Screen implements Ui {
     // ------------------------------------------------------------------ Ui: scene
     @Override public void sceneChanged(Story.Scene sc) {
         closeOverlay();
+        sceneShown = true;
         objLayer.setVisible(true);
         locLabel.setText(sc.title == null ? "" : sc.title);
+        locLabel.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 23));
+        locLabel.setStyle(PANEL + " -fx-padding: 8 16 8 16;");
+        if (pixel) {
+            locLabel.setTextFill(Color.web("#f2f2f2"));
+            locLabel.setStyle(PixelTheme.PANEL + " -fx-padding: 8 16 8 16;");
+        }
         Motion.slideFadeIn(locLabel, -14, 0, 260, 0);
         showBg(sc, true);
         zoomBg();
         buildEdge(sc);
         dim.setVisible(sc.dim);
-        if (sc.music != null && !sc.music.isEmpty()) App.AUDIO.playMusic(sc.music);
-        else App.AUDIO.playMusic("ambient");
+        restoreSceneMusic(sc);
         rebuildObjects();
         refreshInventory();
         updateHud();
         save(false);
+    }
+
+    /** Puts back the current room's own track after the deduction board or a special dialogue borrowed the audio. */
+    private void restoreSceneMusic() {
+        restoreSceneMusic(st.scene == null ? null : STORY.scenes.get(st.scene));
+    }
+
+    private void restoreSceneMusic(Story.Scene sc) {
+        if (sc != null && sc.music != null && !sc.music.isEmpty()) App.AUDIO.playMusic(sc.music);
+        else App.AUDIO.playMusic("case1".equals(caseId) ? "case1_ambient" : "ambient");
+    }
+
+    /** Location name in the chosen language for the transition card. */
+    private static String sceneTitle(Story.Scene sc) {
+        return sc == null ? "" : sc.titleFor(Fx.lang());
+    }
+
+    // ------------------------------------------------------------------ room-to-room transition
+    /**
+     * Cinematic room change: block input, creak of the door, fade to black, swap the room behind the veil,
+     * show the localized location name, fade into the new room, then run entry actions and restore input.
+     * Calls arriving while a transition is playing are queued, never overlapped.
+     */
+    @Override public void transition(Runnable swap, Runnable after) {
+        if (swap == null) { if (after != null) after.run(); return; }
+        transitionQueue.addLast(new TransitionJob(swap, after));
+        if (!transitioning) runNextTransition();
+    }
+
+    /** Instant first entry (e.g. a jumpscare stall): swap the room and run its entry actions on the click itself. */
+    @Override public void instantTransition(Runnable swap, Runnable after) {
+        if (swap == null) { if (after != null) after.run(); return; }
+        if (transitioning || !transitionQueue.isEmpty()) { transition(swap, after); return; }
+        hoverLabel.setVisible(false);
+        swap.run();
+        if (after != null) after.run();
+    }
+
+    private void runNextTransition() {
+        if (transitioning) return;
+        TransitionJob job = transitionQueue.pollFirst();
+        if (job == null) return;
+        transitioning = true;
+        hoverLabel.setVisible(false);
+        // Moving through a door or the edge strip: creak over the fade; first load/resume stays quiet.
+        if (sceneShown) App.sfx("creak");
+        if (transitionAnim != null) transitionAnim.stop();
+        transitionVeil.setOpacity(0);
+        transitionCard.setOpacity(0);
+        transitionCard.setVisible(false);
+        transitionLayer.setVisible(true);
+        transitionLayer.setMouseTransparent(false);
+        transitionLayer.toFront();
+
+        FadeTransition out = new FadeTransition(Duration.millis(240), transitionVeil);
+        out.setFromValue(0);
+        out.setToValue(1);
+        out.setInterpolator(Interpolator.EASE_IN);
+        out.setOnFinished(e -> {
+            try {
+                job.swap().run();                 // switch GameState + draw the destination behind the black veil
+            } catch (RuntimeException | Error ex) {
+                transitionLayer.setVisible(false);
+                transitionLayer.setMouseTransparent(true);
+                transitionVeil.setOpacity(0);
+                transitionAnim = null;
+                transitioning = false;
+                Platform.runLater(this::runNextTransition);
+                throw ex;
+            }
+            showTransitionCard(job);
+        });
+        transitionAnim = out;
+        out.play();
+    }
+
+    private void showTransitionCard(TransitionJob job) {
+        String title = sceneTitle(scene());
+        boolean hasTitle = title != null && !title.isBlank();
+        transitionTitle.setText(hasTitle ? title : "");
+        if (hasTitle) transitionTitle.setFont(titleFont(title, 46));
+        transitionCard.setOpacity(0);
+        transitionCard.setVisible(hasTitle);
+
+        FadeTransition veilOut = new FadeTransition(Duration.millis(380), transitionVeil);
+        veilOut.setFromValue(1);
+        veilOut.setToValue(0);
+        veilOut.setInterpolator(Interpolator.EASE_OUT);
+        FadeTransition cardOut = new FadeTransition(Duration.millis(220), transitionCard);
+        cardOut.setFromValue(hasTitle ? 1 : 0);
+        cardOut.setToValue(0);
+        ParallelTransition reveal = new ParallelTransition(veilOut, cardOut);
+
+        Animation anim;
+        if (hasTitle) {
+            FadeTransition cardIn = new FadeTransition(Duration.millis(200), transitionCard);
+            cardIn.setFromValue(0);
+            cardIn.setToValue(1);
+            cardIn.setInterpolator(Interpolator.EASE_OUT);
+            PauseTransition hold = new PauseTransition(Duration.millis(520));
+            anim = new SequentialTransition(cardIn, hold, reveal);
+        } else {
+            anim = reveal;
+        }
+        anim.setOnFinished(e -> finishTransition(job));
+        transitionAnim = anim;
+        anim.play();
+    }
+
+    private void finishTransition(TransitionJob job) {
+        transitionLayer.setVisible(false);
+        transitionLayer.setMouseTransparent(true);
+        transitionVeil.setOpacity(0);
+        transitionCard.setOpacity(0);
+        transitionAnim = null;
+        transitioning = false;
+        updateHud();
+        if (job.after() != null) job.after().run();
+        if (!transitionQueue.isEmpty()) Platform.runLater(this::runNextTransition);
+    }
+
+    private static javafx.scene.text.Font titleFont(String text, double size) {
+        if (Fx.hasMyanmar(text)) return Fx.text("my", size);
+        if ("ja".equals(Fx.lang())) return Fx.text("ja", size);
+        return Fx.text("en", size);
     }
 
     @Override public void refresh() {
@@ -302,6 +493,7 @@ public final class GameScreen extends Screen implements Ui {
         hoverLabel.setVisible(false);
         Story.Scene sc = scene();
         if (sc == null) return;
+        if (pixel && "corridor".equals(sc.id)) addCorridorState();
         for (Story.Obj o : sc.objects) {
             if (!runner.visible(o)) continue;
             Node n = o.cx != null ? sprite(o) : o.x != null ? hotspot(o) : null;
@@ -360,6 +552,67 @@ public final class GameScreen extends Screen implements Ui {
             fgv.setMouseTransparent(true);
             objLayer.getChildren().add(fgv);
         }
+    }
+
+    /** Case 3 corridor: the painted Room 0 door stays hidden in shadow until the headmaster's plan reveals it. */
+    private void addCorridorState() {
+        if (!st.eval("has_note:note_room_gap")) {
+            if (corridorShroud == null) corridorShroud = corridorShroud();
+            objLayer.getChildren().add(corridorShroud);
+        } else if (st.eval("door_open")) {
+            if (corridorDoorway == null) corridorDoorway = openDoorway();
+            objLayer.getChildren().add(corridorDoorway);
+        }
+    }
+
+    private static double smoothStep(double t) {
+        t = Math.max(0, Math.min(1, t));
+        return t * t * (3 - 2 * t);
+    }
+
+    /** Soft-edged patch of grainy dark wall covering the painted door (948..1042 x 306..446) without touching the art. */
+    private static Node corridorShroud() {
+        double x0 = 900, y0 = 234, w = 208, h = 258;
+        double lx0 = 38, lx1 = 148, ly0 = 48, ly1 = 222;   // opaque core safely covers the whole door
+        int iw = (int) Math.round(w), ih = (int) Math.round(h);
+        WritableImage img = new WritableImage(iw, ih);
+        PixelWriter pw = img.getPixelWriter();
+        java.util.Random noise = new java.util.Random(303L);
+        double[] coarse = new double[64];
+        for (int i = 0; i < coarse.length; i++) coarse[i] = noise.nextDouble();
+        for (int y = 0; y < ih; y++) {
+            double ay = smoothStep(y / ly0) * (1 - smoothStep((y - ly1) / (ih - ly1)));
+            double vertical = Math.sin(Math.PI * y / (ih - 1.0));
+            for (int x = 0; x < iw; x++) {
+                double ax = smoothStep(x / lx0) * (1 - smoothStep((x - lx1) / (iw - lx1)));
+                double a = ax * ay;
+                if (a <= 0.001) { pw.setArgb(x, y, 0); continue; }
+                double blot = coarse[((x / 11) + (y / 13) * 7) & 63] - 0.5;
+                double grain = noise.nextDouble() - 0.5;
+                int v = (int) Math.round(11.5 + 4.0 * vertical + 4.5 * blot + 6.0 * grain);
+                v = Math.max(2, Math.min(27, v));
+                pw.setArgb(x, y, ((int) Math.round(a * 255) << 24) | (v << 16) | (v << 8) | v);
+            }
+        }
+        ImageView cover = new ImageView(img);
+        cover.setLayoutX(x0);
+        cover.setLayoutY(y0);
+        cover.setSmooth(false);
+        cover.setMouseTransparent(true);
+        cover.setUserData("corridor-shroud");
+        return cover;
+    }
+
+    /** After the latch gives way: the boards are gone and Room 0 is a pitch-black opening. */
+    private static Node openDoorway() {
+        Pane p = new Pane();
+        p.setMouseTransparent(true);
+        p.setUserData("corridor-open-door");
+        Rectangle hole = new Rectangle(950, 320, 92, 122);
+        hole.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.web("#020203")), new Stop(0.65, Color.web("#060607")), new Stop(1, Color.web("#0b0b0c"))));
+        p.getChildren().add(hole);
+        return p;
     }
 
     /** Same pixels + alpha + dimensions, every visible pixel recolored solid black. */
@@ -505,7 +758,7 @@ public final class GameScreen extends Screen implements Ui {
             for (int i = objNodes.size() - 1; i >= 0; i--) {
                 if (objNodes.get(i).getBoundsInParent().contains(p)) {
                     if (runner.drop(objData.get(i), id)) { App.sfx("click"); return; }
-                    // hotspots overlap (wallet on top of the chair): try the one underneath too
+                    break;
                 }
             }
             // dropping onto another inventory item (e.g. unknown_phone onto call_log)
@@ -515,7 +768,7 @@ public final class GameScreen extends Screen implements Ui {
                 String target = (String) s.getUserData();
                 if (target != null && runner.dropItem(target, id)) { App.sfx("click"); return; }
             }
-            toast("That doesn't work here.");
+            toast(UiText.of("That doesn't work here."));
             App.sfx("error");
         });
         slot.setOnMouseClicked(e -> { if (e.isStillSincePress() && canAct()) { App.sfx("page"); inspect(id, it); } });
@@ -603,7 +856,7 @@ public final class GameScreen extends Screen implements Ui {
         Timeline blink = new Timeline(new KeyFrame(Duration.millis(500), e -> arrow.setOpacity(arrow.getOpacity() > 0.5 ? 0.25 : 1)));
         blink.setCycleCount(Timeline.INDEFINITE);
         blink.play();
-        backLine = new Button("\u25C0 Back");
+        backLine = new Button("\u25C0 " + UiText.of("Back"));
         backLine.setStyle("-fx-background-color: transparent; -fx-text-fill: #6b5330; -fx-font-size: 20px; -fx-font-weight: bold;");
         backLine.setFocusTraversable(false);
         Cursors.handButton(backLine);
@@ -612,10 +865,27 @@ public final class GameScreen extends Screen implements Ui {
         backLine.setOnMouseClicked(e -> e.consume());
         backLine.setOnAction(e -> { App.sfx("click"); stepBackLine(); });
         dlgLayer.getChildren().addAll(box, inner, inner2, faceFrame, faceView, nameLabel, textLabel, arrow, backLine);
+        if (pixel) {
+            dlgLayer.getChildren().removeAll(box, inner, inner2);
+            dlgLayer.getChildren().add(0, PixelTheme.panel(bx, by, bw, bh));
+            PixelTheme.frame(faceFrame);
+            faceView.setEffect(PixelTheme.gray());
+            nameLabel.setFont(PixelTheme.font("en", 30));
+            nameLabel.setStyle(PixelTheme.NAME);
+            nameLabel.setRotate(0);
+            textLabel.setTextFill(Color.web("#f2f2f2"));
+            arrow.setTextFill(Color.web("#f2f2f2"));
+            backLine.setStyle("-fx-background-color: transparent; -fx-text-fill: #bbbbbb; -fx-font-size: 22px; " + PixelTheme.cssFont("en"));
+        }
     }
 
-    @Override public void dialogue(List<Ui.Line> ls, Runnable done) {
+    @Override public void dialogue(List<Ui.Line> ls, Runnable done) { dialogue((String) null, ls, done); }
+
+    @Override public void dialogue(String id, List<Ui.Line> ls, Runnable done) {
         hoverLabel.setVisible(false);
+        String track = id == null ? null : DIALOGUE_MUSIC.get(id);
+        dialogueMusic = track != null;
+        if (track != null) App.AUDIO.playMusic(track);   // e.g. Kaung Khant Kyaw's confession theme
         lines = paginate(ls);
         lineIdx = 0;
         lineDone = done;
@@ -644,9 +914,10 @@ public final class GameScreen extends Screen implements Ui {
         String lang = Session.settings.lang;
         fullText = l.text.get(lang);
         double size = fitSize(fullText, lang, baseSize(lang), App.W - tx - 80, 172);
-        textLabel.setFont(Fx.text(lang, size));
+        javafx.scene.text.Font font = pixel ? PixelTheme.font(lang, size) : Fx.text(lang, size);
+        textLabel.setFont(font);
         // also set through the style, which nothing else can override
-        textLabel.setStyle("-fx-font-size: " + size + "px; -fx-font-family: '" + Fx.text(lang, size).getFamily() + "';");
+        textLabel.setStyle("-fx-font-size: " + font.getSize() + "px; -fx-font-family: '" + font.getFamily() + "';");
         System.out.println("[Dialogue] lang=" + lang + " size=" + size);
         applyMood(l);
         textLabel.setLineSpacing(size * 0.18);
@@ -759,10 +1030,14 @@ public final class GameScreen extends Screen implements Ui {
         if (lineIdx < lines.size() - 1) { lineIdx++; showLine(); return; }
         dlgLayer.setVisible(false);
         clearStage();
+        boolean restoreMusic = dialogueMusic;
+        dialogueMusic = false;
         Runnable d = lineDone;
         lineDone = null;
         updateHud();
         if (d != null) d.run();
+        // Confession music hands back to the room; if the dialogue triggered the ending, the ending theme takes over.
+        if (restoreMusic && !ended && !dlgLayer.isVisible()) restoreSceneMusic();
     }
 
     private void stepBackLine() {
@@ -884,6 +1159,11 @@ public final class GameScreen extends Screen implements Ui {
             t.setStyle("-fx-padding: 0 0 9 2;"
                     + " -fx-border-color: transparent transparent rgba(201,162,74,0.8) transparent;"
                     + " -fx-border-width: 0 0 1.5 0; " + Fx.cssFont(lang));
+            if (pixel) {
+                t.setFont(PixelTheme.font(lang, 32));
+                t.setTextFill(Color.web("#f2f2f2"));
+                t.setStyle(PixelTheme.title(lang));
+            }
             box.getChildren().add(t);
         }
         for (int i = 0; i < visible.size(); i++) {
@@ -942,6 +1222,7 @@ public final class GameScreen extends Screen implements Ui {
         b.setStyle(idle + " " + font);
         b.setOnMouseEntered(e -> { b.setStyle(lit + " " + font); mark.setFill(Color.web(seen ? "#9a8a62" : "#ffe08a")); });
         b.setOnMouseExited(e -> { b.setStyle(idle + " " + font); mark.setFill(Color.web(seen ? "#6b5f45" : "#c9a24a")); });
+        if (pixel) { b.setFont(PixelTheme.font(lang, 26)); PixelTheme.option(b, mark, lang, seen); }
         b.setOnAction(e -> { App.sfx("click"); r.run(); });
         Cursors.handButton(b);
         return b;
@@ -952,7 +1233,7 @@ public final class GameScreen extends Screen implements Ui {
         closeOverlay();
         Pane shade = new Pane();
         shade.setPrefSize(App.W, App.H);
-        shade.setStyle("-fx-background-color: rgba(0,0,0,0.52);");
+        shade.setStyle("-fx-background-color: rgba(0,0,0," + (pixel ? 0.68 : 0.52) + ");");
         shade.setOnMouseClicked(e -> e.consume());
         box.setPrefWidth(860);
         box.setMaxWidth(860);
@@ -1011,7 +1292,7 @@ public final class GameScreen extends Screen implements Ui {
             c.setAlignment(Pos.CENTER);
             text.getChildren().add(c);
         }
-        text.getChildren().add(Fx.label("click anywhere to close", 13, Color.web("#777777")));
+        text.getChildren().add(Fx.label(UiText.of("click anywhere to close"), 13, Color.web("#777777")));
         overlay.getChildren().addAll(shade, row, text);
         Motion.slideFadeIn(shade, 0, 0, 180, 0);
         Motion.slideFadeIn(text, 0, 10, 220, 80);
@@ -1038,9 +1319,11 @@ public final class GameScreen extends Screen implements Ui {
         if ("detective_board".equals(id)) {
             puzzleOpen = true;
             updateHud();
+            App.AUDIO.playMusic(DEDUCTION_BOARD_MUSIC);   // the board has its own thinking theme
             DetectiveBoardScreen board = new DetectiveBoardScreen(STORY, st, () -> {
                 puzzleOpen = false;
                 App.show(this);          // return to normal game scene
+                restoreSceneMusic();     // hand the audio back to the room (or to the ending that follows)
                 updateHud();
                 recordBoardCompletionIfNeeded();   // save board credit before any `then` actions can end the case
                 result.accept(true);     // solved -> run `then`
@@ -1049,6 +1332,7 @@ public final class GameScreen extends Screen implements Ui {
                 updateHud();
                 save(false);
                 App.show(this);          // Back from the board: return without solving/advancing
+                restoreSceneMusic();
                 result.accept(false);    // cancel the puzzle branch (no `then` actions run)
             });
             App.show(board);
@@ -1063,9 +1347,17 @@ public final class GameScreen extends Screen implements Ui {
         };
         Pane p;
         Runnable onHintProgress = () -> { updateHud(); save(false); };
-        if ("key".equals(id)) p = new KeyPuzzle(finish, STORY, st, onHintProgress, caseId);
+        if ("c3_lock".equals(id)) p = new Case3LockPuzzle(finish);
+        else if ("c3_ledger".equals(id)) p = new Case3LedgerPuzzle(finish);
+        else if ("key".equals(id)) p = new KeyPuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("newspaper".equals(id)) p = new NewspaperPuzzle(finish, STORY, st, onHintProgress, caseId);
-        else p = new LanguagePuzzle(finish, STORY, st, onHintProgress, caseId);   // former language puzzle restored
+        else if ("language".equals(id)) p = new LanguagePuzzle(finish, STORY, st, onHintProgress, caseId);
+        else {
+            // Unknown puzzle ids must never silently open an unrelated puzzle.
+            System.err.println("[GameScreen] unknown puzzle id: " + id);
+            finish.accept(false);
+            return;
+        }
         holder[0] = p;
         overlay.getChildren().add(p);
         // Instant: no fade/slide/scale on the question box when it opens.
@@ -1075,35 +1367,6 @@ public final class GameScreen extends Screen implements Ui {
         p.setTranslateX(0);
         p.setTranslateY(0);
         puzzleOpen = true;
-        updateHud();
-    }
-
-    // ------------------------------------------------------------------ popup (closed with the button, a click, Enter or Esc)
-    @Override public void popup(String title, String text, Runnable done) {
-        closeOverlay();
-        hoverLabel.setVisible(false);
-        App.sfx("evidence");
-        String lang = Session.settings.lang;
-        Pane shade = new Pane();
-        shade.setPrefSize(App.W, App.H);
-        shade.setStyle("-fx-background-color: rgba(0,0,0,0.6);");
-        shade.setOnMouseClicked(e -> e.consume());
-        Label head = new Label(title);
-        head.setStyle("-fx-text-fill: #8e1b1b; -fx-font-size: 32px; -fx-font-weight: bold; " + Fx.cssFontFor(title));
-        Label body = new Label(text);
-        body.setWrapText(true);
-        body.setMaxWidth(640);
-        body.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
-        body.setStyle("-fx-text-fill: #1d1a14; -fx-font-size: 26px; " + Fx.cssFontFor(text));
-        VBox card = new VBox(18, head, body, Fx.button(L(lang, "အိုကေ", "OK", "OK"), this::closeViewer));
-        card.setAlignment(Pos.CENTER);
-        card.setPadding(new javafx.geometry.Insets(26, 36, 26, 36));
-        card.setStyle(PANEL);
-        card.setPrefWidth(720);
-        card.setLayoutX((App.W - 720) / 2);
-        card.layoutBoundsProperty().addListener((o, a, b) -> card.setLayoutY((App.H - b.getHeight()) / 2));
-        overlay.getChildren().addAll(shade, card);
-        overlayClose = () -> { overlay.getChildren().clear(); overlayClose = null; updateHud(); done.run(); };
         updateHud();
     }
 
@@ -1156,6 +1419,7 @@ public final class GameScreen extends Screen implements Ui {
 
     private void pause() {
         if (hasModal()) return;
+        save(true);
         showModal(PausePanel.create(this::closeModal, this::restartCase, this::pauseSettings, this::toOffice, App::exit), true, null);
     }
 
@@ -1164,8 +1428,10 @@ public final class GameScreen extends Screen implements Ui {
     }
 
     private void restartCase() {
+        discardSave = true;
         final int pid = Session.pid;
-        App.BG.execute(() -> SaveStore.clear(pid, caseId));
+        // Finish the clear before the fresh screen can write its first save, and never save this old run from leave().
+        App.runOnBgAndWait(() -> SaveStore.clear(pid, caseId));
         App.show(new GameScreen(caseId, new GameState(), false));
     }
 
@@ -1182,21 +1448,23 @@ public final class GameScreen extends Screen implements Ui {
         final int pid = Session.pid;
         final List<String> items = new ArrayList<>(st.inventory), notes = new ArrayList<>(st.notes.keySet());
         final game.engine.career.ScoreBreakdown breakdown = game.engine.career.ScoreCalculator.score(st, caseId);
-        App.BG.execute(() -> {
+        // Persist completion + clues + career record before leaving the case so closing the game cannot lose it.
+        final game.engine.career.CareerService.CompletionOutcome[] outcome =
+                new game.engine.career.CareerService.CompletionOutcome[1];
+        App.runOnBgAndWait(() -> {
             SaveStore.complete(pid, caseId, json);
             SaveStore.clues(pid, caseId, items, notes);
-            final game.engine.career.CareerService.CompletionOutcome outcome =
-                    game.engine.career.CareerService.recordCaseCompletion(pid, caseId, breakdown);
-            Platform.runLater(() -> App.show(new EndingScreen(STORY.ending, caseDef, outcome)));
+            outcome[0] = game.engine.career.CareerService.recordCaseCompletion(pid, caseId, breakdown);
         });
+        App.show(new EndingScreen(STORY.ending, caseDef, outcome[0]));
     }
 
     /** Records a completed Detective Board once per playthrough, unlocking board achievements immediately. */
     private void recordBoardCompletionIfNeeded() {
         if (st.boardCompletionRecorded) return;
-        final boolean flawless = game.engine.career.CareerService.isFlawlessBoard(st, DetectiveBoardScreen.questionList().size());
+        final boolean flawless = game.engine.career.CareerService.isFlawlessBoard(st, DetectiveBoardScreen.questionList(caseId).size());
         st.boardCompletionRecorded = true;
-        save(false);                                      // persist the guard + first-attempt stats
+        save(true);                                       // persist the guard + first-attempt stats before `then` actions
         final int pid = Session.pid;
         App.BG.execute(() -> {
             final game.engine.career.CareerService.BoardOutcome outcome =
@@ -1223,7 +1491,9 @@ public final class GameScreen extends Screen implements Ui {
         final String json = st.toJson();
         final int pid = Session.pid;
         final List<String> items = new ArrayList<>(st.inventory), notes = new ArrayList<>(st.notes.keySet());
-        App.BG.execute(() -> { SaveStore.save(pid, caseId, json); SaveStore.clues(pid, caseId, items, notes); });
+        Runnable job = () -> { SaveStore.save(pid, caseId, json); SaveStore.clues(pid, caseId, items, notes); };
+        if (now) App.runOnBgAndWait(job);
+        else App.BG.execute(job);
     }
 
     // ------------------------------------------------------------------ keys
@@ -1233,6 +1503,7 @@ public final class GameScreen extends Screen implements Ui {
         KeyCode k = e.getCode();
         if (k == KeyCode.F2) { toggleEditor(); return; }
         if (hasModal()) return;
+        if (transitioning) return;                 // keys stay inert while the room fades
         if (overlayClose != null) {
             if (k == KeyCode.SPACE || k == KeyCode.ENTER || k == KeyCode.ESCAPE) closeViewer();
             return;
@@ -1248,10 +1519,16 @@ public final class GameScreen extends Screen implements Ui {
         if (k == KeyCode.N) openNotebook();
         else if (k == KeyCode.BACK_SPACE && canAct()) runner.leave();
         else if (k == KeyCode.G) openHints();
-        else if (k == KeyCode.H) { hints = !hints; rebuildObjects(); toast(hints ? "Hotspot hints ON" : "Hotspot hints OFF"); }
+        else if (k == KeyCode.H) { hints = !hints; rebuildObjects(); toast(hints ? UiText.of("Hotspot hints ON") : UiText.of("Hotspot hints OFF")); }
     }
 
     @Override public void leave() {
+        if (!discardSave && !ended) save(true);          // flush progress on every exit (office, pause-exit, window close)
+        if (transitionAnim != null) { transitionAnim.stop(); transitionAnim = null; }
+        transitionQueue.clear();
+        transitioning = false;
+        transitionLayer.setVisible(false);
+        transitionLayer.setMouseTransparent(true);
         stopTyping();
         for (Animation a : fxTimers) a.stop();
         if (clock != null) clock.stop();
@@ -1291,21 +1568,14 @@ public final class GameScreen extends Screen implements Ui {
         edgeLayer.getChildren().clear();
         Story.Exit ex = sc.exit;
         if (ex == null || ex.scene == null || Boolean.FALSE.equals(ex.edge)) return;
-        addEdge(ex, false);
-        if (ex.both) addEdge(ex, true);
-    }
-
-    private void addEdge(Story.Exit ex, boolean right) {
-        Rectangle zone = new Rectangle(right ? App.W - 40 : 0, 0, 40, App.H);
+        Rectangle zone = new Rectangle(0, 0, 40, App.H);
         zone.setFill(Color.rgb(255, 220, 120, 0.0));
         Cursors.hand(zone);
-        String word = ex.label == null || ex.label.isEmpty() ? "Leave" : ex.label;
-        Label tag = new Label(right ? word + "  ▶" : "◀  " + word);
+        Label tag = new Label("◀  " + (ex.label == null || ex.label.isEmpty() ? UiText.of("Leave") : ex.label));
         tag.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 34));
         tag.setTextFill(Color.WHITE);
         tag.setStyle("-fx-padding: 8 20 8 20; -fx-effect: dropshadow(gaussian, black, 10, 0.7, 0, 0);");
         tag.setLayoutX(52);
-        if (right) tag.layoutBoundsProperty().addListener((o, a, b) -> tag.setLayoutX(App.W - 52 - b.getWidth()));
         tag.setLayoutY(App.H / 2 - 28);
         tag.setVisible(false);
         tag.setMouseTransparent(true);
@@ -1414,7 +1684,7 @@ public final class GameScreen extends Screen implements Ui {
         panel.getChildren().addAll(arrow, num);
         panel.setOpacity(0);
 
-        Label txt = new Label((up ? "Going up to the " : "Going down to the ") + ord(to) + " floor...");
+        Label txt = new Label((up ? UiText.of("Going up to the ") : UiText.of("Going down to the ")) + ord(to) + " floor...");
         txt.setFont(Fx.serif(40));
         txt.setTextFill(Color.web("#f7f0de"));
         txt.setPrefWidth(App.W); txt.setAlignment(Pos.CENTER); txt.setLayoutY(490);
@@ -1512,29 +1782,8 @@ public final class GameScreen extends Screen implements Ui {
                 shake();
                 t.play();
             }
-            case "ghost" -> {
-                App.sfx("whisper"); App.sfx("heartbeat");
-                ImageView g = new ImageView(Fx.img("chars/phyo.png"));
-                g.setPreserveRatio(true);
-                g.setFitHeight(780);
-                ColorAdjust dark = new ColorAdjust();
-                dark.setBrightness(-0.92);
-                g.setEffect(dark);
-                double w = g.getBoundsInLocal().getWidth();
-                g.setLayoutX(rnd.nextBoolean() ? 120 : App.W - 120 - w);
-                g.setLayoutY(-20);
-                g.setOpacity(0);
-                g.setMouseTransparent(true);
-                fxTop.getChildren().add(g);
-                Timeline t = new Timeline(
-                        new KeyFrame(Duration.ZERO, new KeyValue(g.opacityProperty(), 0)),
-                        new KeyFrame(Duration.millis(900), new KeyValue(g.opacityProperty(), 0.8)),
-                        new KeyFrame(Duration.millis(1300), new KeyValue(g.scaleXProperty(), 1.0), new KeyValue(g.scaleYProperty(), 1.0)),
-                        new KeyFrame(Duration.millis(1380), new KeyValue(g.scaleXProperty(), 1.35), new KeyValue(g.scaleYProperty(), 1.35), new KeyValue(g.opacityProperty(), 1)),
-                        new KeyFrame(Duration.millis(1500), new KeyValue(g.opacityProperty(), 0)));
-                t.setOnFinished(e -> { fxTop.getChildren().remove(g); App.sfx("stinger"); done.run(); });
-                t.play();
-            }
+            case "face" -> faceScare(done);
+            case "ghost" -> ghostScare("chars/phyo.png", done);
             case "flicker" -> {
                 App.sfx("flicker");
                 Rectangle b = new Rectangle(App.W, App.H, Color.BLACK); b.setOpacity(0); b.setMouseTransparent(true);
@@ -1560,10 +1809,46 @@ public final class GameScreen extends Screen implements Ui {
         }
     }
 
-    /** A black silhouette of a sprite lunges in for a moment, with whisper + heartbeat, then a stinger. */
+    /** A pale ghost portrait pops up for a moment over the room, with a stinger and shake. */
+    private void faceScare(Runnable done) {
+        if (!Fx.exists("chars/ghost_face.png")) { scare("whisper", done); return; }
+        App.sfx("stinger"); App.sfx("heartbeat");
+        Image img = Fx.img("chars/ghost_face.png");
+        ImageView g = new ImageView(img);
+        g.setPreserveRatio(true);
+        g.setSmooth(true);
+        g.setFitHeight(App.H * 1.08);
+        double w = img.getWidth() * (App.H * 1.08) / img.getHeight();
+        double h = App.H * 1.08;
+        g.setLayoutX((App.W - w) / 2);
+        g.setLayoutY((App.H - h) / 2);
+        g.setOpacity(0);
+        g.setMouseTransparent(true);
+        g.setEffect(new DropShadow(26, Color.rgb(180, 0, 0, 0.55)));
+        fxTop.getChildren().add(g);
+        Timeline t = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(g.opacityProperty(), 0),
+                        new KeyValue(g.scaleXProperty(), 0.82), new KeyValue(g.scaleYProperty(), 0.82)),
+                new KeyFrame(Duration.millis(60), new KeyValue(g.opacityProperty(), 1),
+                        new KeyValue(g.scaleXProperty(), 1.03), new KeyValue(g.scaleYProperty(), 1.03)),
+                new KeyFrame(Duration.millis(620), new KeyValue(g.opacityProperty(), 1),
+                        new KeyValue(g.scaleXProperty(), 1.07), new KeyValue(g.scaleYProperty(), 1.07)),
+                new KeyFrame(Duration.millis(880), new KeyValue(g.opacityProperty(), 0),
+                        new KeyValue(g.scaleXProperty(), 1.12), new KeyValue(g.scaleYProperty(), 1.12)));
+        t.setOnFinished(e -> { fxTop.getChildren().remove(g); done.run(); });
+        shake();
+        t.play();
+    }
+
+    /** The ghost jumpscare: the animated ghost lunges out of the dark with its dedicated audio/scream. */
+    private static final String GHOST_GIF = "chars/ghost.gif";
+    private static final String GHOST_SOUND = "ghost_scare";
+
     private void ghostScare(String sprite, Runnable done) {
+        Fx.Gif gif = Fx.gif(GHOST_GIF);
+        if (gif != null) { playGhostGif(gif, done); return; }
         if (!Fx.exists(sprite)) { done.run(); return; }
-        App.sfx("whisper"); App.sfx("heartbeat");
+        App.sfx(GHOST_SOUND);
         ImageView g = new ImageView(Fx.img(sprite));
         g.setPreserveRatio(true);
         g.setFitHeight(780);
@@ -1582,7 +1867,45 @@ public final class GameScreen extends Screen implements Ui {
                 new KeyFrame(Duration.millis(1200), new KeyValue(g.scaleXProperty(), 1.0), new KeyValue(g.scaleYProperty(), 1.0)),
                 new KeyFrame(Duration.millis(1280), new KeyValue(g.scaleXProperty(), 1.35), new KeyValue(g.scaleYProperty(), 1.35), new KeyValue(g.opacityProperty(), 1)),
                 new KeyFrame(Duration.millis(1400), new KeyValue(g.opacityProperty(), 0)));
-        t.setOnFinished(e -> { fxTop.getChildren().remove(g); App.sfx("stinger"); done.run(); });
+        t.setOnFinished(e -> { fxTop.getChildren().remove(g); done.run(); });
+        t.play();
+    }
+
+    /** Plays chars/ghost.gif frame by frame: it creeps out, lunges at the screen (with ghost_scare audio and shake), then vanishes. */
+    private void playGhostGif(Fx.Gif gif, Runnable done) {
+        App.sfx(GHOST_SOUND);
+        List<Image> frames = gif.frames();
+        Image first = frames.get(0);
+        double fitH = 760;
+        double fitW = first.getWidth() * fitH / first.getHeight();
+        ImageView g = new ImageView(first);
+        g.setPreserveRatio(true);
+        g.setSmooth(true);
+        g.setFitHeight(fitH);
+        g.setLayoutX((App.W - fitW) / 2);
+        g.setLayoutY((App.H - fitH) / 2 + 8);
+        g.setOpacity(0);
+        g.setMouseTransparent(true);
+        fxTop.getChildren().add(g);
+
+        double frameMs = gif.frameMs();
+        double t0 = 40;
+        double lungeEnd = t0 + frameMs * frames.size();   // 40 + 6*140 = 880ms
+        Timeline t = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(g.imageProperty(), first), new KeyValue(g.opacityProperty(), 0)),
+                new KeyFrame(Duration.millis(90), new KeyValue(g.opacityProperty(), 1)),
+                new KeyFrame(Duration.millis(lungeEnd), new KeyValue(g.scaleXProperty(), 1.0), new KeyValue(g.scaleYProperty(), 1.0)),
+                new KeyFrame(Duration.millis(lungeEnd + 170), new KeyValue(g.scaleXProperty(), 1.3), new KeyValue(g.scaleYProperty(), 1.3)),
+                new KeyFrame(Duration.millis(lungeEnd + 550), new KeyValue(g.opacityProperty(), 1)),
+                new KeyFrame(Duration.millis(lungeEnd + 1050), new KeyValue(g.opacityProperty(), 0),
+                        new KeyValue(g.scaleXProperty(), 1.36), new KeyValue(g.scaleYProperty(), 1.36)));
+        for (int i = 1; i < frames.size(); i++)
+            t.getKeyFrames().add(new KeyFrame(Duration.millis(t0 + frameMs * i),
+                    new KeyValue(g.imageProperty(), frames.get(i), Interpolator.DISCRETE)));
+        PauseTransition hit = new PauseTransition(Duration.millis(lungeEnd));
+        hit.setOnFinished(e -> shake());
+        t.setOnFinished(e -> { fxTop.getChildren().remove(g); done.run(); });
+        hit.play();
         t.play();
     }
 

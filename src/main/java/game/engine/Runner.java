@@ -30,8 +30,8 @@ public final class Runner {
     /** Show the saved scene again without replaying its first-visit actions. */
     public void resume() {
         if (st.scene == null || !story.scenes.containsKey(st.scene)) { st.history.clear(); st.scene = null; startNewGame(); return; }
-        returnUnfinishedEvidence();
-        ui.sceneChanged(story.scenes.get(st.scene));
+        Story.Scene sc = story.scenes.get(st.scene);
+        ui.transition(() -> { returnUnfinishedEvidence(); ui.sceneChanged(sc); }, () -> { });
     }
 
     /** A save from an older version may have used up evidence that still has someone to be shown to. */
@@ -70,9 +70,19 @@ public final class Runner {
     }
 
     private void goScene(String id, Runnable done) {
-        List<Story.Act> entry = beginScene(id);
-        if (entry == null) { ui.toast("Missing scene: " + id); done.run(); return; }
-        run(entry, null, done);
+        if (!story.scenes.containsKey(id)) { ui.toast(L("မတွေ့ရှိသော နေရာ: ", "Missing scene: ", "シーンが見つかりません: ") + id); done.run(); return; }
+        final List<Story.Act>[] entry = new List[1];
+        Runnable swap = () -> entry[0] = beginScene(id);
+        Runnable after = () -> run(entry[0], null, done);
+        if (id.equals(st.scene)) {
+            // Same-room refresh (e.g. the picture changes after an item is taken): no blackout, no door sound.
+            swap.run();
+            after.run();
+        } else if (story.scenes.get(id).instantFirstEnter && !st.visited.contains(id)) {
+            ui.instantTransition(swap, after);   // cut straight in so a first-entry scare hits on the click
+        } else {
+            ui.transition(swap, after);     // fade out, load the room behind black, title + fade in, then entry actions
+        }
     }
 
     /** Switches to the scene and returns its entry actions (not yet run). */
@@ -96,7 +106,7 @@ public final class Runner {
 
     public void click(Story.Obj o) {
         if (busy) return;
-        if (!unlocked(o)) { ui.toast("You don't know who this is yet."); return; }
+        if (!unlocked(o)) { ui.toast(L("ဒီလူကို အခုထိ မသိသေးပါ။", "You don't know who this is yet.", "まだこの人物の正体は分かっていない。")); return; }
         if (o.click == null) return;
         runTop(o.click, o.charId);
     }
@@ -146,14 +156,14 @@ public final class Runner {
         switch (a.op) {
             case "dialogue" -> {
                 List<List<String>> raw = story.dialogues.get(a.id);
-                if (raw == null) { ui.toast("Missing dialogue: " + a.id); next.run(); return; }
+                if (raw == null) { ui.toast(L("မတွေ့ရှိသော စကားပြောမှု: ", "Missing dialogue: ", "会話が見つかりません: ") + a.id); next.run(); return; }
                 List<Ui.Line> lines = new ArrayList<>();
                 for (List<String> r : raw) {
                     String spk = "@".equals(r.get(0)) ? (who == null ? "detective" : who) : r.get(0);
                     Text t = new Text(); t.my = r.get(1); t.en = r.get(2); t.ja = r.get(3);
                     lines.add(new Ui.Line(spk, t, r.size() > 4 && !r.get(4).isEmpty() ? r.get(4) : null));
                 }
-                ui.dialogue(lines, next);
+                ui.dialogue(a.id, lines, next);
             }
             case "menu" -> runMenu(a.id, who, next);
             case "choice" -> {
@@ -166,7 +176,7 @@ public final class Runner {
             case "elevator" -> {
                 Story.Scene target = story.scenes.get(a.scene);
                 @SuppressWarnings("unchecked") List<Story.Act>[] entry = new List[1];
-                ui.elevator(a.from, a.to, target == null ? "" : target.title, () -> entry[0] = beginScene(a.scene), () -> run(entry[0], null, next));
+                ui.elevator(a.from, a.to, target == null ? "" : target.titleFor(lang()), () -> entry[0] = beginScene(a.scene), () -> run(entry[0], null, next));
             }
             case "use" -> { st.used.add(a.item); next.run(); }
             case "shown" -> {
@@ -179,7 +189,6 @@ public final class Runner {
                 ui.refresh();
                 next.run();
             }
-            case "popup" -> ui.popup(a.heading == null ? "" : a.heading.get(lang()), a.text == null ? "" : a.text.get(lang()), next);
             case "give" -> {
                 if (st.inventory.add(a.item)) {
                     Story.Item it = story.items.get(a.item);
@@ -210,16 +219,16 @@ public final class Runner {
             case "if" -> run(st.eval(a.cond) ? a.then : a.otherwise, who, next);
             case "sfx" -> { ui.sfx(a.id); next.run(); }
             case "puzzle" -> ui.puzzle(a.id, ok -> {
-                if (ok) run(a.then, who, next); else done.run();
+                if (ok) run(a.then, who, next); else next.run();
             });
             case "ending" -> { st.flags.add("case_done"); ui.ending(); }
-            default -> { ui.toast("Unknown action: " + a.op); next.run(); }
+            default -> { ui.toast(L("မသိသော လုပ်ဆောင်ချက်: ", "Unknown action: ", "不明なアクション: ") + a.op); next.run(); }
         }
     }
 
     private void runMenu(String id, String ctx, Runnable done) {
         Story.Menu m = story.menus.get(id);
-        if (m == null) { ui.toast("Missing menu: " + id); done.run(); return; }
+        if (m == null) { ui.toast(L("မတွေ့ရှိသော ရွေးချယ်စရာ: ", "Missing menu: ", "メニューが見つかりません: ") + id); done.run(); return; }
         List<Story.Option> vis = new ArrayList<>();
         for (int i = 0; i < m.options.size(); i++) {
             Story.Option o = m.options.get(i);

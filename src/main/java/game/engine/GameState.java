@@ -1,6 +1,8 @@
 package game.engine;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 
 import java.util.*;
 
@@ -108,10 +110,36 @@ public final class GameState {
 
     public String toJson() { return new Gson().toJson(this); }
 
+    /**
+     * Strict parser for saved-game data: returns null when the text is blank, corrupt, or not a JSON
+     * object, instead of silently replacing it with an empty state. Use this when loading a save slot
+     * so a damaged save can be reported/cleared rather than mistaken for a fresh game.
+     */
+    public static GameState tryFromJson(String json) {
+        if (json == null || json.isBlank()) return null;
+        try {
+            JsonElement parsed = JsonParser.parseString(json);
+            if (parsed == null || !parsed.isJsonObject()) return null;
+            GameState g = new Gson().fromJson(parsed, GameState.class);
+            return g == null ? null : normalize(g);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Lenient parser kept for backwards compatibility: corrupt/blank input yields an empty state. */
     public static GameState fromJson(String json) {
         try {
+            if (json == null || json.isBlank()) return new GameState();
             GameState g = new Gson().fromJson(json, GameState.class);
-            if (g == null) return new GameState();
+            return g == null ? new GameState() : normalize(g);
+        } catch (Exception e) {
+            return new GameState();
+        }
+    }
+
+    private static GameState normalize(GameState g) {
+        {
             if (g.flags == null) g.flags = new LinkedHashSet<>();
             if (g.inventory == null) g.inventory = new LinkedHashSet<>();
             if (g.notes == null) g.notes = new LinkedHashMap<>();
@@ -141,8 +169,6 @@ public final class GameState {
             }
             if (g.hintsUsed < 0) g.hintsUsed = 0;
             return g;
-        } catch (Exception e) {
-            return new GameState();
         }
     }
 }

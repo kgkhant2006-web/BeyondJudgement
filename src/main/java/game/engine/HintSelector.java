@@ -19,9 +19,7 @@ public final class HintSelector {
             if (h == null || h.id == null || h.id.isBlank() || !ids.add(h.id)) continue;
             if (!scope.equals(h.scope)) continue;
             if ("scene".equals(scope)) {
-                if (h.scene == null || h.scene.isBlank() || !h.scene.equals(scene)) continue;
-                // A scene hint cannot appear before that scene has actually been visited or entered.
-                if (!h.scene.equals(scene) && (st.visited == null || !st.visited.contains(h.scene))) continue;
+                if (h.scene == null || h.scene.isBlank() || !sameScene(h.scene, scene)) continue;
             }
             if (!safeEval(st, h.when)) continue;
             out.add(h);
@@ -79,6 +77,16 @@ public final class HintSelector {
             if (token.isEmpty() || !validToken(token)) return false;
         }
         try { return st.eval(cond); } catch (RuntimeException e) { return false; }
+    }
+
+    /** Lit variants (e.g. yard_lit) are the same location as their base scene for hint selection. */
+    private static boolean sameScene(String a, String b) {
+        if (a == null || b == null) return false;
+        return a.equals(b) || sceneKey(a).equals(sceneKey(b));
+    }
+
+    private static String sceneKey(String s) {
+        return s.endsWith("_lit") ? s.substring(0, s.length() - 4) : s;
     }
 
     private static boolean validToken(String token) {

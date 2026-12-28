@@ -1,0 +1,3685 @@
+{
+  "start": "corridor",
+  "chars": {
+    "detective": {
+      "name": "Detective",
+      "sprite": "chars/c3_detective.png",
+      "face": "chars/c3_face_detective.png"
+    },
+    "aye": {
+      "name": "Ma Aye",
+      "sprite": "chars/c3_aye.png",
+      "face": "chars/c3_face_aye.png"
+    },
+    "headmaster": {
+      "name": "U Thein Zaw",
+      "sprite": "chars/c3_headmaster.png",
+      "face": "chars/c3_face_headmaster.png"
+    },
+    "police": {
+      "name": "Police Officer",
+      "sprite": "chars/c3_police.png",
+      "face": "chars/c3_face_police.png"
+    },
+    "kaung": {
+      "name": "Ko Kaung",
+      "sprite": "chars/c3_kaung.png",
+      "face": "chars/c3_face_kaung.png"
+    },
+    "thet": {
+      "name": "Ma Thet",
+      "sprite": "chars/c3_thet.png",
+      "face": "chars/c3_face_thet.png"
+    },
+    "hnin": {
+      "name": "Ma Hnin Wai",
+      "face": "chars/c3_face_hnin.png"
+    }
+  },
+  "items": {
+    "wooden_bird": {
+      "name": {
+        "my": "သစ်သားငှက်ရုပ်",
+        "en": "Wooden Bird",
+        "ja": "木の小鳥"
+      },
+      "img": "items/c3_bird.png",
+      "desc": {
+        "my": "ပိတ်ထားတဲ့ တံခါးရှေ့မှာ ကျနေတဲ့ ငှက်ရုပ်။ မသက်ကို ပြပါ။",
+        "en": "A wooden bird dropped in front of the boarded door. Show it to Ma Thet.",
+        "ja": "塞がれた扉の前に落ちていた木の小鳥。テッに見せよう。"
+      },
+      "usedOn": [
+        "thet"
+      ]
+    },
+    "torn_bow": {
+      "name": {
+        "my": "စုတ်နေတဲ့ ဖဲကြိုး",
+        "en": "Torn Ribbon",
+        "ja": "破れたリボン"
+      },
+      "img": "items/c3_bow.png",
+      "desc": {
+        "my": "နံရံအက်ကြောင်းက သစ်သားပြားမှာ ငြိနေတဲ့ ဖဲကြိုး။",
+        "en": "A ribbon torn off on the loose board in the cracked wall.",
+        "ja": "ひび割れた壁の板に引っかかっていたリボン。"
+      },
+      "usedOn": [
+        "headmaster"
+      ]
+    },
+    "old_blueprint": {
+      "name": {
+        "my": "၁၉၉၈ မြေပုံဟောင်း",
+        "en": "1998 Floor Plan",
+        "ja": "1998年の見取り図"
+      },
+      "img": "items/c3_blueprint.png",
+      "desc": {
+        "my": "စင်္ကြံအဆုံးမှာ အခန်း (၀) ဆိုတာ ရေးထားတယ်။",
+        "en": "It shows a Room 0 at the far end of the corridor.",
+        "ja": "廊下の突き当たりに「ゼロ号室」が描かれている。"
+      }
+    },
+    "rusty_key": {
+      "name": {
+        "my": "သံချေးတက်သော့",
+        "en": "Rusty Key",
+        "ja": "錆びた鍵"
+      },
+      "img": "items/c3_key.png",
+      "desc": {
+        "my": "သံချေးအရမ်းတက်နေတယ်။ တစ်ခုခုနဲ့ ချောအောင်လုပ်ရမယ်။",
+        "en": "Badly rusted. It needs something to loosen it.",
+        "ja": "ひどく錆びている。何かで滑りをよくしないと。"
+      },
+      "drops": {
+        "oil_can": [
+          {
+            "do": "sfx",
+            "id": "page"
+          },
+          {
+            "do": "remove",
+            "item": "rusty_key"
+          },
+          {
+            "do": "remove",
+            "item": "oil_can"
+          },
+          {
+            "do": "give",
+            "item": "oiled_key"
+          }
+        ]
+      }
+    },
+    "oil_can": {
+      "name": {
+        "my": "ဆီဘူး",
+        "en": "Oil Can",
+        "ja": "油差し"
+      },
+      "img": "items/c3_oilcan.png",
+      "desc": {
+        "my": "သံချေးတက်တာတွေကို ဆီထည့်ဖို့။",
+        "en": "For oiling rusty metal.",
+        "ja": "錆びた金具に差す油。"
+      },
+      "drops": {
+        "rusty_key": [
+          {
+            "do": "sfx",
+            "id": "page"
+          },
+          {
+            "do": "remove",
+            "item": "rusty_key"
+          },
+          {
+            "do": "remove",
+            "item": "oil_can"
+          },
+          {
+            "do": "give",
+            "item": "oiled_key"
+          }
+        ]
+      }
+    },
+    "oiled_key": {
+      "name": {
+        "my": "ဆီထည့်ပြီးသား သော့",
+        "en": "Oiled Key",
+        "ja": "油を差した鍵"
+      },
+      "img": "items/c3_key.png",
+      "desc": {
+        "my": "ချောချောမွေ့မွေ့ လှည့်လို့ရပြီ။",
+        "en": "Now it will turn.",
+        "ja": "これなら回る。"
+      }
+    }
+  },
+  "notes": {
+    "note_window": {
+      "src": "School Yard",
+      "text": {
+        "my": "ငါးခုမြောက် ပြတင်းပေါက်က အခန်း (၁) မှ (၄) နဲ့ မသက်ဆိုင်ဘူး။",
+        "en": "The fifth window belongs to none of Rooms 1 to 4.",
+        "ja": "5番目の窓は1～4号室のどれでもない。"
+      }
+    },
+    "note_bird": {
+      "src": "Ma Thet",
+      "text": {
+        "my": "နှင်းဝေက မြေဖြူအမှတ်ဘေးမှာ ငှက်ကလေး အမြဲ ဆွဲတယ်။",
+        "en": "Hnin always draws a little bird beside her chalk marks.",
+        "ja": "ニンはチョークの印の横に必ず小鳥を描く。"
+      }
+    },
+    "note_bow": {
+      "src": "Store Room",
+      "text": {
+        "my": "နှင်းဝေရဲ့ ဖဲကြိုးက ပစ္စည်းခန်း နောက်နံရံမှာ ငြိနေတယ်။ အဲဒီနံရံနောက်မှာ အခန်းရှိနိုင်တယ်။",
+        "en": "Hnin's ribbon was caught on the store room's back wall. There may be a room behind it.",
+        "ja": "ニンのリボンが倉庫の奥の壁にあった。裏に部屋があるかもしれない。"
+      }
+    },
+    "note_room_gap": {
+      "src": "Headmaster",
+      "text": {
+        "my": "မနှစ်က အခန်း (၀) ကို ပိတ်ခဲ့တယ်။ ပိတ်ဖို့ စီစဉ်သူက မအေး။",
+        "en": "Room 0 was sealed last year. Ma Aye arranged it.",
+        "ja": "ゼロ号室は昨年閉鎖された。手配したのはアエ。"
+      }
+    },
+    "note_key": {
+      "src": "Staff Room",
+      "text": {
+        "my": "သော့ဟောင်းက မအေးရဲ့ စားပွဲအံဆွဲထဲမှာ ရှိနေတယ်။",
+        "en": "An old key was in Ma Aye's desk drawer.",
+        "ja": "古い鍵はマ・アエの机の引き出しにあった。"
+      }
+    },
+    "note_gate": {
+      "src": "Police",
+      "text": {
+        "my": "ဂိတ်ကို လုံးဝ မဖွင့်ခဲ့ဘူး။ ရွှံ့ထဲမှာ ခြေရာ တစ်ခုမှ မရှိဘူး။",
+        "en": "The gate was never opened. There is not one footprint in the mud.",
+        "ja": "門は一度も開いていない。泥に足跡は一つもない。"
+      }
+    },
+    "note_kaung": {
+      "src": "Ko Kaung",
+      "text": {
+        "my": "ခြောက်နာရီ ငါးဆယ်မှာ မအေးက စာရင်းစာအုပ်ပိုက်ပြီး အဆောင်ဟောင်းဘက်က အမြန်ထွက်လာတယ်။",
+        "en": "At 6:50 Aye hurried out of the old wing hugging a ledger.",
+        "ja": "6時50分、アエが帳簿を抱えて旧棟から急ぎ足で出てきた。"
+      }
+    },
+    "note_chalk": {
+      "src": "Corridor",
+      "text": {
+        "my": "နှင်းဝေရဲ့ အမှတ်အစစ်မှာ ငှက်ပုံပါတယ်။ စင်္ကြံအဆုံးကို ညွှန်တယ်။ ဂိတ်ဘက်ညွှန်တဲ့ မြားက အတု။",
+        "en": "Hnin's true mark has a bird and points to the dark end. The arrow toward the gate is fake.",
+        "ja": "ニンの本物の印には鳥があり、廊下の奥を指す。門への矢印は偽物。"
+      }
+    },
+    "note_light": {
+      "src": "Fuse Box",
+      "text": {
+        "my": "မီးဖွင့်တော့ ငါးခုမြောက် ပြတင်းပေါက် လင်းလာတယ်။ အထဲမှာ အရိပ်ငယ်တစ်ခု လှုပ်သွားတယ်။",
+        "en": "With the power back, the fifth window lit up. A small shadow moved inside.",
+        "ja": "電気を戻すと5番目の窓が灯り、中で小さな影が動いた。"
+      }
+    },
+    "note_motive": {
+      "src": "Ledger",
+      "text": {
+        "my": "မီးဘေးပြင်ဆင်ငွေ ပျောက်တယ်။ သက်သေစာရွက်က အခန်း (၀) မှာ။ ဒီည မီးရှို့ဖို့ စီစဉ်ထားတယ်။",
+        "en": "The repair money is gone. The proof is in Room 0, and someone planned to burn it tonight.",
+        "ja": "修繕費は消えた。証拠はゼロ号室にあり、今夜燃やす計画だった。"
+      }
+    },
+    "note_doll": {
+      "src": "Corridor",
+      "text": {
+        "my": "နှင်းဝေရဲ့ ငှက်ရုပ်က ပိတ်ထားတဲ့ တံခါးရှေ့မှာ ကျနေတယ်။ သူ ဂိတ်ဘက် မဟုတ်ဘဲ ဒီဘက်ကို လာခဲ့တာ။",
+        "en": "Hnin's bird was lying at the boarded door. She came this way, not to the gate.",
+        "ja": "ニンの小鳥は塞がれた扉の前にあった。門ではなくこちらへ来たのだ。"
+      }
+    }
+  },
+  "reviewNeeds": "has_note:note_gate & has_note:note_chalk & has_note:note_window & has_note:note_light & has_note:note_bow & has_note:note_room_gap & has_note:note_key & has_note:note_motive & has_note:note_kaung & has_note:note_doll & door_open",
+  "ending": {
+    "my": "အခန်း (၀) ပွင့်သွားပြီ။ နှင်းဝေ အသက်ရှင်လျက်။",
+    "en": "Room 0 is open. Hnin Wai is alive.",
+    "ja": "ゼロ号室は開いた。ニン・ウェイは生きている。"
+  },
+  "guide": [
+    {
+      "text": {
+        "my": "မသက်ကို နှင်းဝေ ဘယ်လိုဆွဲတတ်လဲ မေးပါ။",
+        "en": "Ask Ma Thet how Hnin draws.",
+        "ja": "ニンの描き方をテッに聞こう。"
+      },
+      "done": "has_note:note_bird"
+    },
+    {
+      "text": {
+        "my": "စင်္ကြံက မြေဖြူအမှတ်အစစ်ကို ရွေးပါ။",
+        "en": "Find the true chalk mark in the corridor.",
+        "ja": "廊下の本物の印を見分けよう。"
+      },
+      "done": "has_note:note_chalk"
+    },
+    {
+      "text": {
+        "my": "ဝင်းထဲက လူနှစ်ယောက်ကို မေးပါ။",
+        "en": "Question both people in the yard.",
+        "ja": "校庭の二人に話を聞こう。"
+      },
+      "done": "has_note:note_gate & has_note:note_kaung"
+    },
+    {
+      "text": {
+        "my": "ပြတင်းပေါက် ငါးခုကို စစ်ပါ။",
+        "en": "Examine all five windows.",
+        "ja": "五つの窓を調べよう。"
+      },
+      "done": "has_note:note_window"
+    },
+    {
+      "text": {
+        "my": "မီးခလုတ်ခုံကို အစီအစဉ်မှန် ဖွင့်ပါ။",
+        "en": "Restore the power in the right order.",
+        "ja": "正しい順で電気を戻そう。"
+      },
+      "done": "has_note:note_light"
+    },
+    {
+      "text": {
+        "my": "ပစ္စည်းခန်းက သဲလွန်စကို ကျောင်းအုပ်ကြီးကို ပြပါ။",
+        "en": "Take the store room clue to the headmaster.",
+        "ja": "倉庫の手がかりを校長に見せよう。"
+      },
+      "done": "has_note:note_room_gap"
+    },
+    {
+      "text": {
+        "my": "စင်္ကြံအဆုံးက ပိတ်ထားတဲ့ တံခါးရှေ့က ငှက်ရုပ်ကို ကောက်ယူပါ။",
+        "en": "Pick up the wooden bird at the boarded door at the end of the corridor.",
+        "ja": "廊下の突き当たり、塞がれた扉の前で木の小鳥を拾おう。"
+      },
+      "done": "has_note:note_doll"
+    },
+    {
+      "text": {
+        "my": "အံဆွဲကို ဖွင့်ပြီး စာရွက်ကို ပြန်စီပါ။",
+        "en": "Open the drawer and rebuild the page.",
+        "ja": "引き出しを開けて紙を復元しよう。"
+      },
+      "done": "has_note:note_motive"
+    },
+    {
+      "text": {
+        "my": "မအေးကို မေးပြီး သူ့လိမ်ညာချက်ကို ဖော်ထုတ်ပါ။",
+        "en": "Question Ma Aye, then confront her lies.",
+        "ja": "アエに話を聞き、嘘を暴こう。"
+      },
+      "done": "aye_confessed"
+    },
+    {
+      "text": {
+        "my": "သော့ကို ဆီထည့်ပြီး ပိတ်ထားတဲ့ တံခါးကို ဖွင့်ပါ။",
+        "en": "Oil the key and open the boarded door.",
+        "ja": "鍵に油を差して扉を開けよう。"
+      },
+      "done": "door_open"
+    },
+    {
+      "text": {
+        "my": "မှတ်စုစာအုပ်မှာ REVIEW ကို နှိပ်ပါ။",
+        "en": "Press REVIEW in the notebook.",
+        "ja": "ノートのREVIEWを押そう。"
+      },
+      "done": "case_done"
+    }
+  ],
+  "dialogues": {
+    "intro": [
+      [
+        "detective",
+        "မန္တလေး၊ ည ခုနစ်နာရီ။ မိုးသည်းထဲမှာ ၇ နှစ်အရွယ် မနှင်းဝေ ပျောက်သွားတယ်။ မီးပြတ်နေတဲ့ အဆောင်ဟောင်းက စမယ်။",
+        "Mandalay, seven at night. Seven-year-old Hnin Wai vanished in the storm. We start in the old wing, where the power is out.",
+        "マンダレー、夜七時。七歳のニン・ウェイが嵐の中で消えた。停電した旧棟から調べる。"
+      ],
+      [
+        "police",
+        "ကျောင်းရုံးက မအေးက ကလေး ဂိတ်ဘက် ပြေးသွားတယ်လို့ ပြောပါတယ်။ ဒါပေမဲ့... သိပ်မသင်္ကာစရာပဲ။ ကျွန်တော် ဝင်းထဲမှာ ရှိနေပါမယ်။",
+        "Ma Aye from the office says the girl ran to the gate. Something feels off. I'll be in the yard.",
+        "事務のアエさんは、あの子が門へ走ったと言っています。でも何かおかしい。私は校庭にいます。"
+      ],
+      [
+        "detective",
+        "...ဒုတ်။ ဒုတ်။ နံရံထဲက အသံလား၊ မိုးသံလား။",
+        "...Knock. Knock. Was that inside the wall, or only the rain?",
+        "…コツ。コツ。壁の中か、それとも雨音か。"
+      ]
+    ],
+    "police_q": [
+      [
+        "detective",
+        "ဂိတ်ကို စစ်ပြီးပြီလား။",
+        "Did you check the gate?",
+        "門は調べたか？"
+      ],
+      [
+        "police",
+        "ဂိတ်သော့က သံချေးတက်နေဆဲပဲ။ လုံးဝ မဖွင့်ခဲ့ဘူး။ ရွှံ့ထဲမှာလည်း ကလေးခြေရာ တစ်ခုမှ မရှိဘူး။",
+        "The gate bolt is still rusted shut. It was never opened. No child's footprints in the mud either.",
+        "門のかんぬきは錆びたまま。一度も開いていません。泥にも子供の足跡はありません。"
+      ],
+      [
+        "detective",
+        "ဒါဆို သူ အထဲမှာပဲ ရှိနေသေးတယ်။",
+        "Then she is still inside.",
+        "なら、あの子はまだ中にいる。"
+      ]
+    ],
+    "police_win": [
+      [
+        "police",
+        "ညဘက်မှာ အဲဒီ ဘယ်ဘက်အဆောင်ကနေ ခေါက်သံ ကြားရတယ်လို့ ကျောင်းသားတွေ ပြောကြတယ်။ ပြတင်းပေါက်တွေကို တစ်ခုချင်း ကြည့်ပါ။",
+        "Pupils say they hear knocking from that wing at night. Look at the windows one by one.",
+        "生徒たちは夜、あの棟からノックの音がすると言います。窓を一つずつ見てください。"
+      ]
+    ],
+    "board": [
+      [
+        "detective",
+        "(၁) စာသင်ခန်း၊ (၂) ဆရာများနားနေခန်း၊ (၃) သေတ္တာသိုလှောင်ခန်း၊ (၄) ပိတ်ထား။ အောက်ဆုံးစာကြောင်းကို ခြစ်ဖျက်ထားတယ်။",
+        "1 Classroom, 2 Teachers' Room, 3 Box Store, 4 Closed. The last line has been scratched out.",
+        "1教室、2職員室、3箱の倉庫、4閉鎖。最後の一行は削り取られている。"
+      ]
+    ],
+    "thet_q": [
+      [
+        "detective",
+        "နှင်းဝေကို နောက်ဆုံး ဘယ်အချိန် တွေ့လဲ။",
+        "When did you last see Hnin?",
+        "最後にニンを見たのはいつ？"
+      ],
+      [
+        "thet",
+        "ခြောက်နာရီ လေးဆယ့်ငါးလောက်မှာ သူ့ငှက်ရုပ်လေး ပိုက်ပြီး စင်္ကြံအဆုံးဘက် ပြေးသွားတာ တွေ့လိုက်တယ်။ ကြောက်နေပုံပဲ။",
+        "Around 6:45 I saw her run toward the end of the corridor, hugging her wooden bird. She looked frightened.",
+        "6時45分ごろ、木の小鳥を抱えて廊下の奥へ走っていくのを見ました。怯えた様子でした。"
+      ]
+    ],
+    "thet_bird": [
+      [
+        "thet",
+        "ဒါ နှင်းဝေရဲ့ ငှက်ရုပ်ပဲ... သူ ဒါမပါဘဲ ဘယ်မှ မသွားဘူး။",
+        "That is Hnin's bird... She never goes anywhere without it.",
+        "ニンちゃんの小鳥…これなしではどこへも行かない子です。"
+      ],
+      [
+        "detective",
+        "ပိတ်ထားတဲ့ တံခါးရှေ့မှာ ကျနေတာ။",
+        "It was lying in front of the boarded door.",
+        "塞がれた扉の前に落ちていました。"
+      ]
+    ],
+    "kaung_q1": [
+      [
+        "detective",
+        "မီးပြတ်ချိန်မှာ ခင်ဗျား ဘယ်မှာလဲ။",
+        "Where were you when the power went out?",
+        "停電の時、どこにいた？"
+      ],
+      [
+        "kaung",
+        "ဒီမီးခလုတ်ခုံနားမှာ... တစ်ယောက်တည်းပါ။ ကျွန်တော်ကို မသင်္ကာပါနဲ့။",
+        "Here at the fuse box... alone. Please don't suspect me.",
+        "このヒューズ箱の所に…一人で。疑わないでください。"
+      ],
+      [
+        "kaung",
+        "ခြောက်နာရီ ငါးဆယ်လောက်မှာ မအေးက စာရင်းစာအုပ်ပိုက်ပြီး အဆောင်ဟောင်းဘက်က အမြန်ထွက်လာတာ တွေ့တယ်။ မျက်နှာက ဖြူလျော်နေတယ်။",
+        "Around 6:50 I saw Aye hurry out of the old wing, hugging a ledger. Her face was white.",
+        "6時50分ごろ、アエさんが帳簿を抱えて旧棟から急いで出てきました。顔が真っ白でした。"
+      ],
+      [
+        "kaung",
+        "ပြီးတော့ နံရံနောက်က တုန်းခနဲ... ဂျက်ချသံလိုမျိုး။",
+        "Then a clack from behind the wall... like a latch.",
+        "それから壁の裏でガタン…掛け金のような音が。"
+      ]
+    ],
+    "hm_q1": [
+      [
+        "detective",
+        "အဆောင်ဟောင်းမှာ အခန်း ဘယ်နှခန်းရှိလဲ။",
+        "How many rooms are in the old wing?",
+        "旧棟に部屋はいくつ？"
+      ],
+      [
+        "headmaster",
+        "...လေးခန်း။ လေးခန်းပဲ။ ဒီကိစ္စ ထပ်မမေးပါနဲ့။",
+        "...Four. Only four. Do not ask me again.",
+        "…四つ。四つだけです。二度と聞かないでください。"
+      ]
+    ],
+    "hm_map": [
+      [
+        "detective",
+        "ဒီဖဲကြိုးက ပစ္စည်းခန်းနံရံ သစ်သားပြားမှာ ငြိနေတာ။ အဲဒီနောက်မှာ ဘာရှိလဲ။",
+        "This ribbon was caught on a board in the store room wall. What is behind it?",
+        "このリボンは倉庫の壁の板に引っかかっていた。裏に何がある？"
+      ],
+      [
+        "headmaster",
+        "...အခန်း တစ်ခန်း။ ၁၉၉၈ မီးလောင်ပြီးကတည်းက မသုံးတော့ဘူး။ မနှစ်က ကျွန်တော် ပိတ်ခိုင်းခဲ့တယ်။",
+        "...A room. Unused since the 1998 fire. Last year I ordered it sealed.",
+        "…部屋です。1998年の火事以来使っていません。昨年、私が閉鎖させました。"
+      ],
+      [
+        "headmaster",
+        "ဒီမှာ မြေပုံဟောင်း။ ပိတ်တဲ့အလုပ်နဲ့ သော့ကို မအေး ကိုင်ခဲ့တာ။ သူ့အံဆွဲကို သူပဲ ဖွင့်လို့ရတယ်။",
+        "Here is the old plan. Aye handled the sealing and the key. Only she can open that drawer.",
+        "これが古い図面です。閉鎖と鍵はアエが扱いました。あの引き出しを開けられるのは彼女だけです。"
+      ]
+    ],
+    "desk_no": [
+      [
+        "detective",
+        "ဂဏန်းလေးလုံး သော့ခတ်ထားတဲ့ အံဆွဲ။ အရင် ဘယ်သူ့အံဆွဲလဲ၊ ဘာကြောင့် ဖွင့်ရမလဲ သိရမယ်။",
+        "A drawer with a four-digit lock. I need a reason to open it first.",
+        "四桁の錠が付いた引き出し。開ける理由がまず必要だ。"
+      ]
+    ],
+    "desk_key": [
+      [
+        "detective",
+        "ပွင့်သွားပြီ။ သံချေးတက်သော့တစ်ချောင်းနဲ့... အစိတ်စိတ် ဆုတ်ထားတဲ့ စာရွက်။",
+        "It opens. A rusted key... and a page torn into strips.",
+        "開いた。錆びた鍵と…細く引き裂かれた紙。"
+      ]
+    ],
+    "aye_first": [
+      [
+        "aye",
+        "ကလေးက ဂိတ်ဘက် ပြေးသွားတာ ကျွန်မ မြင်လိုက်ပါတယ်။ အဆောင်ဟောင်းမှာ ဘာမှ မရှိပါဘူး။",
+        "I saw the child run to the gate. There is nothing in the old wing.",
+        "あの子が門へ走るのを見ました。旧棟には何もありません。"
+      ],
+      [
+        "aye",
+        "အခန်း (၀) ဆိုတာ ကျွန်မ တစ်ခါမှ မကြားဖူးဘူး။ ဒီည ကျွန်မ အဲဒီဘက် မသွားခဲ့ဘူး။",
+        "I have never heard of any Room 0. I did not go near that wing tonight.",
+        "ゼロ号室なんて聞いたことがありません。今夜はあちらへ行っていません。"
+      ]
+    ],
+    "aye_confront": [
+      [
+        "aye",
+        "...ဟုတ်ပါတယ်။ စစ်ဆေးရေးမလာခင် စာရွက်တွေ မီးရှို့ဖို့ သွားခဲ့တာ။ အထဲမှာ အသံကြားတယ်။",
+        "...Yes. I went to burn the papers before the audit. I heard a sound inside.",
+        "…ええ。監査の前に書類を燃やしに行きました。中で音がしました。",
+        "2"
+      ],
+      [
+        "aye",
+        "ကလေးမှန်း သိတယ်။ ဒါပေမဲ့ သူ ကျွန်မကို မြင်ပြီးသား... ကြောက်ပြီး တံခါးဂျက်ချလိုက်တယ်။ ဂိတ်ဘက်မြားလည်း ကျွန်မ ဆွဲတာပါ။",
+        "I knew it was a child. But she had seen me... I panicked and dropped the latch. I drew the gate arrow too.",
+        "子供だと分かりました。でも顔を見られて…怖くなって掛け金を下ろしました。門の矢印も私が描きました。",
+        "2"
+      ],
+      [
+        "detective",
+        "ခင်ဗျား မီးရှို့ဖို့ ပြန်သွားမယ့်အချိန်မတိုင်ခင် ကျွန်တော်တို့ ရောက်ရမယ်။",
+        "Then we get there before you go back with the matches.",
+        "あなたがマッチを持って戻る前に、我々が行く。"
+      ]
+    ],
+    "door_look": [
+      [
+        "detective",
+        "သစ်သားပြားတွေနဲ့ ပိတ်ထားတဲ့ တံခါး။ အောက်က အေးစက်စက် လေ တိုးထွက်နေတယ်။ ပိတ်ခဲ့သူကို အရင် ဖမ်းမိအောင် မေးရမယ်။",
+        "A boarded door. Cold air breathes from under it. I must first catch whoever sealed it.",
+        "板で塞がれた扉。下から冷たい風が漏れる。まず閉ざした者を追い詰めよう。"
+      ]
+    ],
+    "key_stuck": [
+      [
+        "detective",
+        "သော့က သံချေးတက်လွန်းလို့ မလှည့်ဘူး။ ဆီထည့်မှ ရမယ်။",
+        "The key is too rusty to turn. It needs oil.",
+        "錆びすぎて鍵が回らない。油が要る。"
+      ]
+    ],
+    "door_open": [
+      [
+        "detective",
+        "လှည့်သွားပြီ... သစ်သားပြား ကျွတ်ကျတယ်။ မှောင်မည်းနေတယ်။ နှင်းဝေ...?",
+        "It turns... the boards fall away. Pitch black. Hnin Wai...?",
+        "回った…板が落ちる。真っ暗だ。ニン・ウェイ…？"
+      ]
+    ],
+    "finale": [
+      [
+        "hnin",
+        "...ဦးလေးလား။ အဲဒီအစ်မ ပြန်လာတာလို့ ထင်လို့ အသံမထွက်ဘဲ နေနေတာ။",
+        "...Uncle? I kept quiet. I thought the lady had come back.",
+        "…おじさん？あのお姉さんが戻ったと思って、黙っていたの。"
+      ],
+      [
+        "detective",
+        "မကြောက်နဲ့တော့။ ဘယ်သူမှ ဒီတံခါးကို ထပ်မပိတ်တော့ဘူး။",
+        "Don't be afraid. Nobody will shut this door again.",
+        "もう怖くない。この扉は二度と閉めさせない。"
+      ],
+      [
+        "hnin",
+        "ကြောက်လို့ ငှက်သိုက်ထဲ ဝင်ပုန်းတာ... ငှက်ကလေး အပြင်မှာ ကျန်ခဲ့တယ်။ အဲဒီနောက် မီးခြစ်သေတ္တာ ကိုင်ထားတဲ့ အရိပ်ကို မြင်ခဲ့တယ်။",
+        "I hid in my nest because I was scared... my bird got left outside. Then I saw a shadow holding a box of matches.",
+        "怖くて巣に隠れたの…小鳥は外に置いてきちゃった。それからマッチ箱を持った影が見えた。"
+      ]
+    ],
+    "hnin_talk": [
+      [
+        "hnin",
+        "ငှက်ကလေး တွေ့ခဲ့လား ဦးလေး။",
+        "Did you find my bird, Uncle?",
+        "おじさん、わたしの小鳥は？"
+      ],
+      [
+        "detective",
+        "တွေ့ပြီ။ တံခါးရှေ့မှာ စောင့်နေတယ်။ ဒီမှာ ယူပါ။",
+        "I did. It was waiting for you at the door. Here.",
+        "見つけたよ。扉の前で君を待っていた。ほら。"
+      ]
+    ],
+    "review_ask": [
+      [
+        "detective",
+        "နောက်ဆုံး မှတ်တမ်း။ ဘယ်သူ၊ ဘယ်လို၊ ဘာကြောင့်။",
+        "The last report: who, how, and why.",
+        "最後の報告。誰が、どうやって、なぜ。"
+      ]
+    ],
+    "review_wrong": [
+      [
+        "detective",
+        "မဟုတ်သေးဘူး... သက်သေတွေနဲ့ မကိုက်ဘူး။ ထပ်စဉ်းစားရမယ်။",
+        "No... that doesn't fit the evidence. Think again.",
+        "違う…証拠と合わない。もう一度考えよう。"
+      ]
+    ],
+    "wrapup": [
+      [
+        "police",
+        "မအေးဆီမှာ မီးခြစ်နဲ့ ရေနံဆီပုလင်း တွေ့ပါတယ်။ ဒီည ဒုတိယအကြိမ် သွားမလို့ပဲ။",
+        "We found matches and kerosene on her. She was going back tonight.",
+        "彼女からマッチと灯油が出ました。今夜また行くつもりでした。"
+      ],
+      [
+        "headmaster",
+        "တိတ်ဆိတ်အောင် ထားရင် ကိစ္စပြီးမယ် ထင်ခဲ့တာ... ကျွန်တော်ရဲ့ တိတ်ဆိတ်မှုက ကလေးတစ်ယောက်ကို သတ်မလို့။",
+        "I thought silence would bury it... my silence nearly buried a child.",
+        "黙っていれば済むと思った…私の沈黙が子供を葬るところでした。"
+      ],
+      [
+        "detective",
+        "အခန်းတစ်ခန်းကို ပိတ်လို့ရတယ်။ ခေါက်သံကိုတော့ ပိတ်လို့မရဘူး။",
+        "You can seal a room. You cannot seal a knock.",
+        "部屋は塞げる。だがノックの音は塞げない。"
+      ]
+    ],
+    "kaung_fuse": [
+      [
+        "kaung",
+        "မီးပြန်ဖွင့်ချင်ရင် အစီအစဉ်မှန်ရမယ်။ မဟုတ်ရင် ဖျူးပြတ်မယ်။",
+        "To restore the power, the order must be right, or the fuse blows.",
+        "電気を戻すには順番が大事です。間違えるとヒューズが飛びます。"
+      ],
+      [
+        "kaung",
+        "အဖိုးကြီးတွေ သင်ပေးခဲ့တာက— ကလေးတွေ စာသင်တဲ့အခန်း၊ ပြီးရင် သေတ္တာတွေ အိပ်တဲ့အခန်း၊ ပြီးရင် ဆရာတွေ လက်ဖက်ရည်သောက်တဲ့အခန်း၊ နောက်ဆုံးမှ နာမည်မရှိတဲ့ဟာ။",
+        "The old staff taught me: where children learn, then where boxes sleep, then where teachers drink tea, and last the one with no name.",
+        "古参の職員にこう教わりました。子供が学ぶ部屋、次に箱が眠る部屋、次に先生がお茶を飲む部屋、最後に名前のないもの。"
+      ]
+    ],
+    "thet_room": [
+      [
+        "detective",
+        "နှင်းဝေက ပိတ်ထားတဲ့ နေရာထဲ ဘာကြောင့် ဝင်မှာလဲ။",
+        "Why would Hnin crawl into a sealed place?",
+        "ニンはなぜ塞がれた場所に入る？"
+      ],
+      [
+        "thet",
+        "စင်္ကြံအဆုံးက အပေါက်လေးကို သူက “ငှက်သိုက်” လို့ ခေါ်တယ်။ ကြောက်တဲ့အခါ အဲဒီမှာ ပုန်းတယ်... ဒီညနေ သူ တစ်ခုခုကို ကြောက်နေခဲ့တယ်။",
+        "She calls a gap at the end of the corridor her \"nest\". She hides there when scared... and tonight something had frightened her.",
+        "廊下の奥の隙間を「巣」と呼んで、怖い時に隠れます…今夜、あの子は何かに怯えていました。"
+      ]
+    ],
+    "hm_q2": [
+      [
+        "detective",
+        "ဒီည ဘယ်မှာ ရှိနေလဲ။",
+        "Where have you been tonight?",
+        "今夜はどこに？"
+      ],
+      [
+        "headmaster",
+        "ဒီစားပွဲမှာပဲ။ ဘယ်သူမှ သက်သေ မရှိဘူး... ကျွန်တော် သိပါတယ်။",
+        "At this desk. No one can prove it... I know.",
+        "この机に。証明できる者はいない…分かっています。"
+      ]
+    ],
+    "calendar": [
+      [
+        "detective",
+        "ပြက္ခဒိန်ပေါ်မှာ လက်ရေးသေးသေး— “သော့ = မီးနှစ်၊ နောက်ပြန်ဖတ်”။",
+        "Small handwriting on the calendar: \"Lock = the year of the fire, read it backwards.\"",
+        "暦に小さな字。「錠＝火事の年、逆から読む」。"
+      ]
+    ],
+    "ledger_read": [
+      [
+        "detective",
+        "ရန်ပုံငွေ ပျောက်တယ်။ သက်သေစာရွက်တွေ အခန်း (၀) ထဲမှာ။ ဒီည မီးရှို့မယ်တဲ့... ကလေးက အဲဒီအထဲမှာ ရှိနေရင်—",
+        "Missing money. The proof is in Room 0, to be burned tonight. And if the child is in there...",
+        "消えた金。証拠はゼロ号室にあり、今夜燃やす。もし子供が中にいたら…"
+      ]
+    ],
+    "no_window": [
+      [
+        "detective",
+        "ငါးခုစလုံး ကြည့်ပြီးပြီ။ တစ်ခုက အခန်းနံပါတ် ဘယ်ဟာနဲ့မှ မကိုက်ဘူး။ ဘယ်ဟာလဲ။",
+        "I've seen all five. One matches no numbered room. Which one?",
+        "五つとも見た。番号の部屋に合わない窓が一つある。どれだ？"
+      ]
+    ],
+    "w1": [
+      [
+        "detective",
+        "ပထမ ပြတင်းပေါက်— အထဲမှာ မြေဖြူမှုန့်နဲ့ ခုံတန်းအရိပ်။",
+        "First window: chalk dust on the sill and the shadow of desks.",
+        "1番目の窓。窓枠にチョークの粉、机の影。"
+      ]
+    ],
+    "w2": [
+      [
+        "detective",
+        "ဒုတိယ— လက်ဖက်ရည်ခွက်တစ်လုံး ကျန်နေတယ်။",
+        "Second: a forgotten tea glass on the sill.",
+        "2番目。飲み残しのお茶のグラス。"
+      ]
+    ],
+    "w3": [
+      [
+        "detective",
+        "တတိယ— စက္ကူသေတ္တာတွေ အထပ်လိုက်။",
+        "Third: cardboard boxes stacked high.",
+        "3番目。積み上げた段ボール箱。"
+      ]
+    ],
+    "w4": [
+      [
+        "detective",
+        "စတုတ္ထ— ပင့်ကူအိမ်ထူထူ၊ သော့ခလောက်ဟောင်း။ ကြာကြာ ဘယ်သူမှ မဝင်ဘူး။",
+        "Fourth: thick cobwebs and an old padlock. Nobody has been in for ages.",
+        "4番目。厚い蜘蛛の巣と古い南京錠。長く誰も入っていない。"
+      ]
+    ],
+    "w5": [
+      [
+        "detective",
+        "ပဉ္စမ— သံတိုင်ကို မကြာသေးခင်က သုတ်ထားတယ်။ အထဲက... ခေါက်သံ တိုးတိုးလား။",
+        "Fifth: the bars were wiped recently. And inside... is that a faint tapping?",
+        "5番目。格子は最近拭かれている。中から…かすかなノック？"
+      ]
+    ],
+    "window_yes": [
+      [
+        "detective",
+        "ငါးခုမြောက်။ အခန်း (၁) က (၄) အထိ နေရာယူပြီးသား။ ဒီတစ်ခုက ပိုနေတဲ့ အခန်း။",
+        "The fifth. Rooms 1 to 4 are used up. This one is the extra room.",
+        "5番目だ。1～4号室は出そろった。これは余分な部屋だ。"
+      ]
+    ],
+    "window_no": [
+      [
+        "detective",
+        "မဟုတ်သေးဘူး။ အဲဒီပြတင်းက အခန်းတစ်ခုနဲ့ ကိုက်နေတယ်။",
+        "No. That window fits one of the numbered rooms.",
+        "違う。その窓は番号の部屋に合う。"
+      ]
+    ],
+    "fuse_look": [
+      [
+        "detective",
+        "ခလုတ်လေးခု။ အစီအစဉ် မသိဘဲ မထိသင့်ဘူး။ ဒီခုံကို သိတဲ့သူကို မေးရမယ်။",
+        "Four switches. I shouldn't touch them without the order. Ask someone who knows this box.",
+        "四つのスイッチ。順番を知らずに触れない。詳しい人に聞こう。"
+      ]
+    ],
+    "light_on": [
+      [
+        "detective",
+        "ငါးခုမြောက် ပြတင်းပေါက် လင်းသွားပြီ... အထဲမှာ အရိပ်ငယ်လေး လှုပ်သွားတယ်!",
+        "The fifth window is lit... and something small moved behind the bars!",
+        "5番目の窓が灯った…格子の奥で小さな何かが動いた！"
+      ],
+      [
+        "kaung",
+        "ဘုရားရေ... အဲဒီမှာ မီးလိုင်း ရှိနေသေးတယ်ဆိုတာ ကျွန်တော် မသိဘူး!",
+        "Good heavens... I never knew there was still a line to that place!",
+        "なんてことだ…あそこにまだ配線があったなんて！"
+      ]
+    ],
+    "chalk_ask": [
+      [
+        "detective",
+        "မြေဖြူအမှတ် နှစ်မျိုး။ ဘယ်ဟာကို ယုံရမလဲ။",
+        "Two chalk marks. Which one do I trust?",
+        "二つのチョークの印。どちらを信じる？"
+      ]
+    ],
+    "chalk_dunno": [
+      [
+        "detective",
+        "နှင်းဝေ ဘယ်လိုဆွဲတတ်လဲ သိတဲ့သူကို အရင်မေးရမယ်။",
+        "I need someone who knows how Hnin draws.",
+        "ニンの描き方を知る人に先に聞こう。"
+      ]
+    ],
+    "chalk_right": [
+      [
+        "detective",
+        "ငှက်ပါတဲ့ အမှတ်။ စင်္ကြံအဆုံးကို ညွှန်တယ်။ ဂိတ်ဘက်မြားကို လူကြီးတစ်ယောက် ဆွဲထားတာ... ငါတို့ကို လမ်းလွှဲဖို့။",
+        "The mark with the bird points to the dark end. An adult drew the gate arrow... to send us away.",
+        "鳥のある印は奥を指す。門への矢印は大人が描いた…我々を遠ざけるために。"
+      ]
+    ],
+    "chalk_wrong": [
+      [
+        "detective",
+        "ဂိတ်ရောက်တော့ ဘာမှမရှိဘူး။ အချိန်ကုန်ခဲ့ပြီ... နံရံထဲက ခေါက်သံ ပိုတိုးသွားတယ်။",
+        "Nothing at the gate. Time wasted... and the knocking in the wall grows weaker.",
+        "門には何もない。時間を無駄にした…壁のノックが弱くなっていく。"
+      ]
+    ],
+    "lie_start": [
+      [
+        "detective",
+        "မအေး၊ ခင်ဗျား သုံးကြိမ် လိမ်ခဲ့တယ်။ တစ်ခုချင်း ပြမယ်။",
+        "Aye, you lied three times. I'll show you each one.",
+        "アエ、あなたは三つ嘘をついた。一つずつ示そう。"
+      ],
+      [
+        "detective",
+        "ပထမ— “ကလေး ဂိတ်ဘက် ပြေးသွားတာ မြင်တယ်”။",
+        "First: \"I saw the child run to the gate.\"",
+        "一つ目。「門へ走るのを見た」。"
+      ]
+    ],
+    "lie2": [
+      [
+        "aye",
+        "...မိုးထဲမှာ မှားမြင်တာ ဖြစ်မယ်။",
+        "...I must have seen wrong in the rain.",
+        "…雨で見間違えたのかも。",
+        "2"
+      ],
+      [
+        "detective",
+        "ဒုတိယ— “အခန်း (၀) မကြားဖူးဘူး”။",
+        "Second: \"I never heard of Room 0.\"",
+        "二つ目。「ゼロ号室は知らない」。"
+      ]
+    ],
+    "lie3": [
+      [
+        "aye",
+        "ပိတ်ရုံပဲ ပိတ်ခဲ့တာ! ဒီည အနားမကပ်ဘူး!",
+        "I only arranged the sealing! I never went there tonight!",
+        "閉鎖を手配しただけ！今夜は近づいていません！",
+        "2"
+      ],
+      [
+        "detective",
+        "တတိယ— “ဒီည အဲဒီဘက် မသွားခဲ့ဘူး”။",
+        "Third: \"I did not go near that wing tonight.\"",
+        "三つ目。「今夜はあちらへ行っていない」。"
+      ]
+    ],
+    "lie_fail": [
+      [
+        "aye",
+        "အဲဒါက ဘာမှ သက်သေမပြဘူး။",
+        "That proves nothing.",
+        "それは何の証明にもなりません。"
+      ],
+      [
+        "detective",
+        "...မှားသွားပြီ။ ပြန်စဉ်းစားပြီးမှ မေးမယ်။",
+        "...Wrong proof. I'll think, then confront her again.",
+        "…証拠を間違えた。考えてから問い直そう。"
+      ]
+    ],
+    "review_how": [
+      [
+        "detective",
+        "ဘယ်လို ပိတ်ခဲ့တာလဲ။",
+        "How was she shut in?",
+        "どうやって閉じ込めた？"
+      ]
+    ],
+    "review_why": [
+      [
+        "detective",
+        "ဘာကြောင့်လဲ။",
+        "Why?",
+        "なぜ？"
+      ]
+    ],
+    "locked4": [
+      [
+        "detective",
+        "အခန်း (၄)။ သော့ခတ်ထားတယ်။ တံခါးနောက်မှာ လေတိုးသံပဲ ရှိတယ်။",
+        "Room 4. Locked. Only the wind moves behind it.",
+        "4号室。鍵がかかっている。中には風の音だけ。"
+      ]
+    ],
+    "aye_after": [
+      [
+        "aye",
+        "သူ အသက်ရှင်သေးရဲ့လား... မြန်မြန် သွားပါ။",
+        "Is she still breathing... please, hurry.",
+        "あの子は無事…？お願い、急いで。",
+        "2"
+      ]
+    ],
+    "thet_draw": [
+      [
+        "detective",
+        "နှင်းဝေ မြေဖြူနဲ့ ဘယ်လို ဆွဲတတ်လဲ။",
+        "How does Hnin draw with chalk?",
+        "ニンはチョークでどう描く？"
+      ],
+      [
+        "thet",
+        "စက်ဝိုင်းနဲ့ မြား ဆွဲတိုင်း ဘေးမှာ ငှက်ကလေး အမြဲ ဆွဲတယ်။ ငှက်မပါရင် သူ့လက်ရာ မဟုတ်ဘူး။",
+        "Whenever she draws a circle and arrow, she adds a little bird beside it. No bird, not hers.",
+        "丸と矢印を描く時は必ず横に小鳥を添えます。鳥がなければ、あの子の印ではありません。"
+      ]
+    ],
+    "bird_found": [
+      [
+        "detective",
+        "သစ်သားငှက်ရုပ်လေး... ပိတ်ထားတဲ့ တံခါးရှေ့မှာ။ ဒါ ဘယ်သူ့ဟာလဲ။",
+        "A little wooden bird... right at the boarded door. Whose is it?",
+        "小さな木の小鳥…塞がれた扉の前に。誰の物だろう。"
+      ]
+    ],
+    "fuse_done": [
+      [
+        "detective",
+        "ခလုတ်လေးခုစလုံး တက်သွားပြီ... မီးသံ တဝီဝီ ကြားရတယ်။",
+        "All four are up... I can hear the current humming.",
+        "四つとも上がった…電気の唸る音がする。"
+      ]
+    ]
+  },
+  "menus": {
+    "police": {
+      "title": {
+        "my": "ရဲအရာရှိ",
+        "en": "Police Officer",
+        "ja": "警察官"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "ဂိတ် အခြေအနေ",
+            "en": "About the gate",
+            "ja": "門のこと"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "police_q"
+            },
+            {
+              "do": "note",
+              "id": "note_gate"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "ဒီအဆောင်အကြောင်း",
+            "en": "About this wing",
+            "ja": "この棟のこと"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "police_win"
+            }
+          ]
+        }
+      ]
+    },
+    "kaung": {
+      "title": {
+        "my": "ကိုကောင်း",
+        "en": "Ko Kaung",
+        "ja": "コー・カウン"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "မီးပြတ်ချိန်",
+            "en": "The power cut",
+            "ja": "停電のこと"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "kaung_q1"
+            },
+            {
+              "do": "note",
+              "id": "note_kaung"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "မီးခလုတ်ခုံ",
+            "en": "The fuse box",
+            "ja": "ヒューズ箱"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "kaung_fuse"
+            },
+            {
+              "do": "flag",
+              "set": "fuse_hint"
+            }
+          ]
+        }
+      ]
+    },
+    "headmaster": {
+      "title": {
+        "my": "ဦးသိန်းဇော်",
+        "en": "U Thein Zaw",
+        "ja": "ウー・テインゾー"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "အခန်း ဘယ်နှခန်းလဲ",
+            "en": "How many rooms?",
+            "ja": "部屋はいくつ？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "hm_q1"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "ဒီည ဘယ်မှာလဲ",
+            "en": "Where were you tonight?",
+            "ja": "今夜はどこに？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "hm_q2"
+            }
+          ]
+        }
+      ]
+    },
+    "thet": {
+      "title": {
+        "my": "မသက်",
+        "en": "Ma Thet",
+        "ja": "マ・テッ"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "နှင်းဝေကို နောက်ဆုံး ဘယ်အချိန် တွေ့လဲ",
+            "en": "When did you last see her?",
+            "ja": "最後に見たのはいつ？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "thet_q"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "နှင်းဝေ ဘယ်လို ဆွဲတတ်လဲ",
+            "en": "How does she draw?",
+            "ja": "どんな絵を描く？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "thet_draw"
+            },
+            {
+              "do": "note",
+              "id": "note_bird"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "နှင်းဝေ ပုန်းတတ်တဲ့နေရာ",
+            "en": "Where does Hnin hide?",
+            "ja": "ニンの隠れ場所は？"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "thet_room"
+            }
+          ],
+          "when": "has_note:note_bird"
+        }
+      ]
+    },
+    "aye": {
+      "title": {
+        "my": "မအေး",
+        "en": "Ma Aye",
+        "ja": "マ・エー"
+      },
+      "options": [
+        {
+          "label": {
+            "my": "ဘာဖြစ်ခဲ့တာလဲ",
+            "en": "What happened?",
+            "ja": "何があった？"
+          },
+          "acts": [
+            {
+              "do": "if",
+              "cond": "aye_confessed",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "aye_after"
+                }
+              ],
+              "else": [
+                {
+                  "do": "dialogue",
+                  "id": "aye_first"
+                },
+                {
+                  "do": "flag",
+                  "set": "aye_spoke"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "သူ့လိမ်ညာချက်တွေကို ရင်ဆိုင်မေးရန်",
+            "en": "Confront her lies",
+            "ja": "嘘を追及する"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "lie_start"
+            },
+            {
+              "do": "choice",
+              "choices": [
+                {
+                  "label": {
+                    "my": "ဂိတ်တံခါး လုံးဝ မဖွင့်ခဲ့ဘူး",
+                    "en": "The gate was never opened",
+                    "ja": "門は開いていない"
+                  },
+                  "acts": [
+                    {
+                      "do": "scare",
+                      "id": "whisper"
+                    },
+                    {
+                      "do": "dialogue",
+                      "id": "lie_fail"
+                    }
+                  ]
+                },
+                {
+                  "label": {
+                    "my": "သံချေးတက်သော့",
+                    "en": "The rusty key",
+                    "ja": "錆びた鍵"
+                  },
+                  "acts": [
+                    {
+                      "do": "scare",
+                      "id": "whisper"
+                    },
+                    {
+                      "do": "dialogue",
+                      "id": "lie_fail"
+                    }
+                  ]
+                },
+                {
+                  "label": {
+                    "my": "တံခါးရှေ့က နှင်းဝေရဲ့ ငှက်ရုပ်",
+                    "en": "Hnin's bird at the boarded door",
+                    "ja": "扉の前のニンの小鳥"
+                  },
+                  "acts": [
+                    {
+                      "do": "dialogue",
+                      "id": "lie2"
+                    },
+                    {
+                      "do": "choice",
+                      "choices": [
+                        {
+                          "label": {
+                            "my": "ဂိတ်ဘက် ညွှန်တဲ့ မြား",
+                            "en": "The arrow to the gate",
+                            "ja": "門への矢印"
+                          },
+                          "acts": [
+                            {
+                              "do": "scare",
+                              "id": "whisper"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "lie_fail"
+                            }
+                          ]
+                        },
+                        {
+                          "label": {
+                            "my": "သူ့အံဆွဲထဲက သော့နဲ့ မြေပုံမှတ်တမ်း",
+                            "en": "The key in her drawer and the plan",
+                            "ja": "彼女の引き出しの鍵と図面"
+                          },
+                          "acts": [
+                            {
+                              "do": "dialogue",
+                              "id": "lie3"
+                            },
+                            {
+                              "do": "choice",
+                              "choices": [
+                                {
+                                  "label": {
+                                    "my": "နှင်းဝေရဲ့ ဖဲကြိုး",
+                                    "en": "Hnin's torn ribbon",
+                                    "ja": "ニンのリボン"
+                                  },
+                                  "acts": [
+                                    {
+                                      "do": "scare",
+                                      "id": "whisper"
+                                    },
+                                    {
+                                      "do": "dialogue",
+                                      "id": "lie_fail"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "label": {
+                                    "my": "ငါးခုမြောက် ပြတင်းပေါက်",
+                                    "en": "The fifth window",
+                                    "ja": "5番目の窓"
+                                  },
+                                  "acts": [
+                                    {
+                                      "do": "scare",
+                                      "id": "whisper"
+                                    },
+                                    {
+                                      "do": "dialogue",
+                                      "id": "lie_fail"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "label": {
+                                    "my": "၆:၅၀ မှာ စာရင်းစာအုပ်ပိုက်ပြီး ထွက်လာတာ",
+                                    "en": "Seen leaving at 6:50 with a ledger",
+                                    "ja": "6時50分に帳簿を抱えて出るのを目撃"
+                                  },
+                                  "acts": [
+                                    {
+                                      "do": "dialogue",
+                                      "id": "aye_confront"
+                                    },
+                                    {
+                                      "do": "flag",
+                                      "set": "aye_confessed"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "label": {
+                            "my": "အခန်း (၄) သော့ခလောက်",
+                            "en": "Room 4's padlock",
+                            "ja": "4号室の南京錠"
+                          },
+                          "acts": [
+                            {
+                              "do": "scare",
+                              "id": "whisper"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "lie_fail"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "when": "has_note:note_gate & has_note:note_chalk & has_note:note_window & has_note:note_light & has_note:note_bow & has_note:note_room_gap & has_note:note_key & has_note:note_motive & has_note:note_kaung & has_note:note_doll & aye_spoke & !aye_confessed"
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "corridor": {
+      "bg": "img/c3_corridor.jpg",
+      "title": "Old Wing Corridor",
+      "onFirstEnter": [
+        {
+          "do": "scare",
+          "id": "flicker"
+        },
+        {
+          "do": "dialogue",
+          "id": "intro"
+        },
+        {
+          "do": "scare",
+          "id": "thunder"
+        }
+      ],
+      "objects": [
+        {
+          "id": "to_class",
+          "label": {
+            "my": "အခန်း (၁)",
+            "en": "Room 1",
+            "ja": "1号室"
+          },
+          "x": 12,
+          "y": 16,
+          "w": 15,
+          "h": 80,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "classroom"
+            }
+          ]
+        },
+        {
+          "id": "to_staff",
+          "label": {
+            "my": "အခန်း (၂)",
+            "en": "Room 2",
+            "ja": "2号室"
+          },
+          "x": 51.5,
+          "y": 35,
+          "w": 5,
+          "h": 40,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "staffroom"
+            }
+          ]
+        },
+        {
+          "id": "to_store",
+          "label": {
+            "my": "အခန်း (၃)",
+            "en": "Room 3",
+            "ja": "3号室"
+          },
+          "x": 63,
+          "y": 40,
+          "w": 3,
+          "h": 27,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "goto",
+              "scene": "storeroom"
+            }
+          ]
+        },
+        {
+          "id": "room4",
+          "label": {
+            "my": "အခန်း (၄)",
+            "en": "Room 4",
+            "ja": "4号室"
+          },
+          "x": 68.5,
+          "y": 44,
+          "w": 2.2,
+          "h": 18,
+          "click": [
+            {
+              "do": "scare",
+              "id": "whisper"
+            },
+            {
+              "do": "dialogue",
+              "id": "locked4"
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "label": {
+            "my": "ကြေညာသင်ပုန်း",
+            "en": "Notice Board",
+            "ja": "掲示板"
+          },
+          "x": 44.5,
+          "y": 36,
+          "w": 6,
+          "h": 21,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "board"
+            }
+          ]
+        },
+        {
+          "id": "chalk_true",
+          "label": {
+            "my": "မြေဖြူအမှတ်",
+            "en": "Chalk Mark",
+            "ja": "チョークの印"
+          },
+          "x": 30,
+          "y": 37,
+          "w": 10,
+          "h": 20,
+          "click": [
+            {
+              "do": "if",
+              "cond": "has_note:note_chalk",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "chalk_right"
+                }
+              ],
+              "else": [
+                {
+                  "do": "if",
+                  "cond": "has_note:note_bird",
+                  "then": [
+                    {
+                      "do": "dialogue",
+                      "id": "chalk_ask"
+                    },
+                    {
+                      "do": "choice",
+                      "choices": [
+                        {
+                          "label": {
+                            "my": "ငှက်ပါတဲ့ အမှတ် (အဆုံးဘက်)",
+                            "en": "The mark with the bird (to the dark end)",
+                            "ja": "鳥のある印（奥へ）"
+                          },
+                          "acts": [
+                            {
+                              "do": "dialogue",
+                              "id": "chalk_right"
+                            },
+                            {
+                              "do": "note",
+                              "id": "note_chalk"
+                            },
+                            {
+                              "do": "sfx",
+                              "id": "ding"
+                            }
+                          ]
+                        },
+                        {
+                          "label": {
+                            "my": "ဂိတ်ဘက် မြား",
+                            "en": "The arrow toward the gate",
+                            "ja": "門への矢印"
+                          },
+                          "acts": [
+                            {
+                              "do": "scare",
+                              "id": "flicker"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "chalk_wrong"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "dialogue",
+                      "id": "chalk_dunno"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chalk_fake",
+          "label": {
+            "my": "မြေဖြူမြား",
+            "en": "Chalk Arrow",
+            "ja": "チョークの矢印"
+          },
+          "x": 44,
+          "y": 59,
+          "w": 8,
+          "h": 7,
+          "click": [
+            {
+              "do": "if",
+              "cond": "has_note:note_chalk",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "chalk_right"
+                }
+              ],
+              "else": [
+                {
+                  "do": "if",
+                  "cond": "has_note:note_bird",
+                  "then": [
+                    {
+                      "do": "dialogue",
+                      "id": "chalk_ask"
+                    },
+                    {
+                      "do": "choice",
+                      "choices": [
+                        {
+                          "label": {
+                            "my": "ငှက်ပါတဲ့ အမှတ် (အဆုံးဘက်)",
+                            "en": "The mark with the bird (to the dark end)",
+                            "ja": "鳥のある印（奥へ）"
+                          },
+                          "acts": [
+                            {
+                              "do": "dialogue",
+                              "id": "chalk_right"
+                            },
+                            {
+                              "do": "note",
+                              "id": "note_chalk"
+                            },
+                            {
+                              "do": "sfx",
+                              "id": "ding"
+                            }
+                          ]
+                        },
+                        {
+                          "label": {
+                            "my": "ဂိတ်ဘက် မြား",
+                            "en": "The arrow toward the gate",
+                            "ja": "門への矢印"
+                          },
+                          "acts": [
+                            {
+                              "do": "scare",
+                              "id": "flicker"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "chalk_wrong"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "do": "dialogue",
+                      "id": "chalk_dunno"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zero_door",
+          "label": {
+            "my": "ပိတ်ထားသော တံခါး",
+            "en": "Boarded Door",
+            "ja": "塞がれた扉"
+          },
+          "x": 74,
+          "y": 43,
+          "w": 8,
+          "h": 19,
+          "click": [
+            {
+              "do": "scare",
+              "id": "whisper"
+            },
+            {
+              "do": "dialogue",
+              "id": "door_look"
+            }
+          ],
+          "when": "has_note:note_room_gap & !door_open",
+          "drops": {
+            "rusty_key": [
+              {
+                "do": "if",
+                "cond": "aye_confessed",
+                "then": [
+                  {
+                    "do": "dialogue",
+                    "id": "key_stuck"
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "dialogue",
+                    "id": "door_look"
+                  }
+                ]
+              }
+            ],
+            "oiled_key": [
+              {
+                "do": "if",
+                "cond": "aye_confessed",
+                "then": [
+                  {
+                    "do": "dialogue",
+                    "id": "door_open"
+                  },
+                  {
+                    "do": "sfx",
+                    "id": "creak"
+                  },
+                  {
+                    "do": "use",
+                    "item": "oiled_key"
+                  },
+                  {
+                    "do": "flag",
+                    "set": "door_open"
+                  },
+                  {
+                    "do": "scare",
+                    "id": "flicker"
+                  },
+                  {
+                    "do": "goto",
+                    "scene": "room_zero"
+                  },
+                  {
+                    "do": "dialogue",
+                    "id": "finale"
+                  },
+                  {
+                    "do": "toast",
+                    "text": {
+                      "my": "မှတ်စုစာအုပ်ဖွင့်ပြီး REVIEW ကို နှိပ်ပါ။",
+                      "en": "Open the notebook and press REVIEW.",
+                      "ja": "ノートを開いてREVIEWを押そう。"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "dialogue",
+                    "id": "door_look"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "zero_open",
+          "label": {
+            "my": "အခန်း (၀)",
+            "en": "Room Zero",
+            "ja": "ゼロ号室"
+          },
+          "x": 74,
+          "y": 43,
+          "w": 8,
+          "h": 19,
+          "click": [
+            {
+              "do": "goto",
+              "scene": "room_zero"
+            }
+          ],
+          "when": "door_open"
+        },
+        {
+          "id": "wooden_bird",
+          "label": {
+            "my": "ငှက်ရုပ်",
+            "en": "Wooden Bird",
+            "ja": "木の小鳥"
+          },
+          "img": "items/c3_bird.png",
+          "cx": 77.5,
+          "by": 67,
+          "size": 7,
+          "when": "!took_bird & has_note:note_room_gap",
+          "click": [
+            {
+              "do": "flag",
+              "set": "took_bird"
+            },
+            {
+              "do": "give",
+              "item": "wooden_bird"
+            },
+            {
+              "do": "note",
+              "id": "note_doll"
+            },
+            {
+              "do": "dialogue",
+              "id": "bird_found"
+            }
+          ]
+        },
+        {
+          "id": "to_yard",
+          "label": {
+            "my": "ကျောင်းဝင်း",
+            "en": "School Yard",
+            "ja": "校庭"
+          },
+          "x": 87,
+          "y": 28,
+          "w": 12,
+          "h": 50,
+          "click": [
+            {
+              "do": "sfx",
+              "id": "creak"
+            },
+            {
+              "do": "if",
+              "cond": "lit",
+              "then": [
+                {
+                  "do": "goto",
+                  "scene": "yard_lit"
+                }
+              ],
+              "else": [
+                {
+                  "do": "goto",
+                  "scene": "yard"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "titles": {
+        "my": "အဟောင်းတောင်ပံ စင်္ကြံ",
+        "en": "Old Wing Corridor",
+        "ja": "旧校舎の廊下"
+      }
+    },
+    "classroom": {
+      "bg": "img/c3_classroom.jpg",
+      "title": "Room 1",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "onFirstEnter": [
+        {
+          "do": "scare",
+          "id": "thunder"
+        }
+      ],
+      "objects": [
+        {
+          "id": "thet",
+          "label": {
+            "my": "မသက်",
+            "en": "Ma Thet",
+            "ja": "マ・テッ"
+          },
+          "x": 68.5,
+          "y": 30,
+          "w": 9,
+          "h": 64,
+          "click": [
+            {
+              "do": "menu",
+              "id": "thet"
+            }
+          ],
+          "char": "thet",
+          "drops": {
+            "wooden_bird": [
+              {
+                "do": "dialogue",
+                "id": "thet_bird"
+              },
+              {
+                "do": "shown",
+                "item": "wooden_bird"
+              }
+            ]
+          }
+        }
+      ],
+      "titles": {
+        "my": "အခန်း ၁",
+        "en": "Room 1",
+        "ja": "1号室"
+      }
+    },
+    "yard": {
+      "bg": "img/c3_yard.jpg",
+      "title": "School Yard",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "w1",
+          "label": {
+            "my": "ပြတင်းပေါက် ၁",
+            "en": "Window 1",
+            "ja": "窓 1"
+          },
+          "x": 3.2,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w1"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w1"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "label": {
+            "my": "ပြတင်းပေါက် ၂",
+            "en": "Window 2",
+            "ja": "窓 2"
+          },
+          "x": 15.2,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w2"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w2"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "label": {
+            "my": "ပြတင်းပေါက် ၃",
+            "en": "Window 3",
+            "ja": "窓 3"
+          },
+          "x": 25.5,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w3"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w3"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "label": {
+            "my": "ပြတင်းပေါက် ၄",
+            "en": "Window 4",
+            "ja": "窓 4"
+          },
+          "x": 34.5,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w4"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w4"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "label": {
+            "my": "ပြတင်းပေါက် ၅",
+            "en": "Window 5",
+            "ja": "窓 5"
+          },
+          "x": 43,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w5"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w5"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kaung",
+          "label": {
+            "my": "ကိုကောင်း",
+            "en": "Ko Kaung",
+            "ja": "コ・カウン"
+          },
+          "x": 52,
+          "y": 64,
+          "w": 8,
+          "h": 21,
+          "click": [
+            {
+              "do": "menu",
+              "id": "kaung"
+            }
+          ],
+          "char": "kaung"
+        },
+        {
+          "id": "police",
+          "label": {
+            "my": "ရဲအရာရှိ",
+            "en": "Police Officer",
+            "ja": "警察官"
+          },
+          "x": 66,
+          "y": 54,
+          "w": 7.5,
+          "h": 32,
+          "click": [
+            {
+              "do": "menu",
+              "id": "police"
+            }
+          ],
+          "char": "police"
+        },
+        {
+          "id": "fuse",
+          "label": {
+            "my": "မီးခလုတ်ခုံ",
+            "en": "Fuse Box",
+            "ja": "ヒューズ箱"
+          },
+          "x": 49,
+          "y": 55,
+          "w": 5,
+          "h": 13,
+          "click": [
+            {
+              "do": "if",
+              "cond": "fuse_hint",
+              "then": [
+                {
+                  "do": "goto",
+                  "scene": "fusebox"
+                }
+              ],
+              "else": [
+                {
+                  "do": "dialogue",
+                  "id": "fuse_look"
+                }
+              ]
+            }
+          ],
+          "when": "!lit"
+        }
+      ],
+      "titles": {
+        "my": "ကျောင်းဝင်း",
+        "en": "School Yard",
+        "ja": "校庭"
+      }
+    },
+    "yard_lit": {
+      "bg": "img/c3_yard_lit.jpg",
+      "title": "School Yard",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "w1",
+          "label": {
+            "my": "ပြတင်းပေါက် ၁",
+            "en": "Window 1",
+            "ja": "窓 1"
+          },
+          "x": 3.2,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w1"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w1"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "label": {
+            "my": "ပြတင်းပေါက် ၂",
+            "en": "Window 2",
+            "ja": "窓 2"
+          },
+          "x": 15.2,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w2"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w2"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "label": {
+            "my": "ပြတင်းပေါက် ၃",
+            "en": "Window 3",
+            "ja": "窓 3"
+          },
+          "x": 25.5,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w3"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w3"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "label": {
+            "my": "ပြတင်းပေါက် ၄",
+            "en": "Window 4",
+            "ja": "窓 4"
+          },
+          "x": 34.5,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w4"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w4"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "label": {
+            "my": "ပြတင်းပေါက် ၅",
+            "en": "Window 5",
+            "ja": "窓 5"
+          },
+          "x": 43,
+          "y": 49,
+          "w": 7,
+          "h": 16,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "w5"
+            },
+            {
+              "do": "flag",
+              "set": "seen_w5"
+            },
+            {
+              "do": "if",
+              "cond": "seen_w1 & seen_w2 & seen_w3 & seen_w4 & seen_w5 & !has_note:note_window",
+              "then": [
+                {
+                  "do": "dialogue",
+                  "id": "no_window"
+                },
+                {
+                  "do": "choice",
+                  "choices": [
+                    {
+                      "label": {
+                        "my": "ဒုတိယ ပြတင်းပေါက်",
+                        "en": "The second window",
+                        "ja": "2番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "စတုတ္ထ ပြတင်းပေါက်",
+                        "en": "The fourth window",
+                        "ja": "4番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "scare",
+                          "id": "whisper"
+                        },
+                        {
+                          "do": "dialogue",
+                          "id": "window_no"
+                        }
+                      ]
+                    },
+                    {
+                      "label": {
+                        "my": "ပဉ္စမ ပြတင်းပေါက်",
+                        "en": "The fifth window",
+                        "ja": "5番目の窓"
+                      },
+                      "acts": [
+                        {
+                          "do": "dialogue",
+                          "id": "window_yes"
+                        },
+                        {
+                          "do": "note",
+                          "id": "note_window"
+                        },
+                        {
+                          "do": "sfx",
+                          "id": "ding"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kaung",
+          "label": {
+            "my": "ကိုကောင်း",
+            "en": "Ko Kaung",
+            "ja": "コ・カウン"
+          },
+          "x": 52,
+          "y": 64,
+          "w": 8,
+          "h": 21,
+          "click": [
+            {
+              "do": "menu",
+              "id": "kaung"
+            }
+          ],
+          "char": "kaung"
+        },
+        {
+          "id": "police",
+          "label": {
+            "my": "ရဲအရာရှိ",
+            "en": "Police Officer",
+            "ja": "警察官"
+          },
+          "x": 66,
+          "y": 54,
+          "w": 7.5,
+          "h": 32,
+          "click": [
+            {
+              "do": "menu",
+              "id": "police"
+            }
+          ],
+          "char": "police"
+        },
+        {
+          "id": "fuse",
+          "label": {
+            "my": "မီးခလုတ်ခုံ",
+            "en": "Fuse Box",
+            "ja": "ヒューズ箱"
+          },
+          "x": 49,
+          "y": 55,
+          "w": 5,
+          "h": 13,
+          "click": [
+            {
+              "do": "if",
+              "cond": "fuse_hint",
+              "then": [
+                {
+                  "do": "goto",
+                  "scene": "fusebox"
+                }
+              ],
+              "else": [
+                {
+                  "do": "dialogue",
+                  "id": "fuse_look"
+                }
+              ]
+            }
+          ],
+          "when": "!lit"
+        }
+      ],
+      "titles": {
+        "my": "ကျောင်းဝင်း",
+        "en": "School Yard",
+        "ja": "校庭"
+      }
+    },
+    "fusebox": {
+      "bg": "img/c3_fusebox.jpg",
+      "bgs": [
+        {
+          "when": "lit",
+          "bg": "img/c3_fuse4.jpg"
+        },
+        {
+          "when": "f3",
+          "bg": "img/c3_fuse3.jpg"
+        },
+        {
+          "when": "f2",
+          "bg": "img/c3_fuse2.jpg"
+        },
+        {
+          "when": "f1",
+          "bg": "img/c3_fuse1.jpg"
+        }
+      ],
+      "title": "Fuse Box",
+      "exit": {
+        "scene": "yard",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "sw1",
+          "label": {
+            "my": "ခလုတ် 1",
+            "en": "Switch 1",
+            "ja": "スイッチ1"
+          },
+          "x": 28.5,
+          "y": 32,
+          "w": 9,
+          "h": 38,
+          "click": [
+            {
+              "do": "if",
+              "cond": "f2 & !f3",
+              "then": [
+                {
+                  "do": "flag",
+                  "set": "f3"
+                },
+                {
+                  "do": "sfx",
+                  "id": "click"
+                }
+              ],
+              "else": [
+                {
+                  "do": "flag",
+                  "clear": "f1"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f2"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f3"
+                },
+                {
+                  "do": "sfx",
+                  "id": "error"
+                },
+                {
+                  "do": "scare",
+                  "id": "flicker"
+                },
+                {
+                  "do": "toast",
+                  "text": {
+                    "my": "ဖြောင်း! ဖျူးပြတ်သွားပြီ။ အစက ပြန်စ။",
+                    "en": "Spark! The fuse trips. Start again.",
+                    "ja": "バチッ！最初からやり直し。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sw2",
+          "label": {
+            "my": "ခလုတ် 2",
+            "en": "Switch 2",
+            "ja": "スイッチ2"
+          },
+          "x": 40.3,
+          "y": 32,
+          "w": 9,
+          "h": 38,
+          "click": [
+            {
+              "do": "if",
+              "cond": "f3",
+              "then": [
+                {
+                  "do": "flag",
+                  "set": "lit"
+                },
+                {
+                  "do": "sfx",
+                  "id": "rumble"
+                },
+                {
+                  "do": "scare",
+                  "id": "thunder"
+                },
+                {
+                  "do": "dialogue",
+                  "id": "fuse_done"
+                },
+                {
+                  "do": "goto",
+                  "scene": "yard_lit"
+                },
+                {
+                  "do": "dialogue",
+                  "id": "light_on"
+                },
+                {
+                  "do": "note",
+                  "id": "note_light"
+                }
+              ],
+              "else": [
+                {
+                  "do": "flag",
+                  "clear": "f1"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f2"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f3"
+                },
+                {
+                  "do": "sfx",
+                  "id": "error"
+                },
+                {
+                  "do": "scare",
+                  "id": "flicker"
+                },
+                {
+                  "do": "toast",
+                  "text": {
+                    "my": "ဖြောင်း! ဖျူးပြတ်သွားပြီ။ အစက ပြန်စ။",
+                    "en": "Spark! The fuse trips. Start again.",
+                    "ja": "バチッ！最初からやり直し。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sw3",
+          "label": {
+            "my": "ခလုတ် 3",
+            "en": "Switch 3",
+            "ja": "スイッチ3"
+          },
+          "x": 51.8,
+          "y": 32,
+          "w": 9,
+          "h": 38,
+          "click": [
+            {
+              "do": "if",
+              "cond": "f1",
+              "then": [
+                {
+                  "do": "flag",
+                  "clear": "f1"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f2"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f3"
+                },
+                {
+                  "do": "sfx",
+                  "id": "error"
+                },
+                {
+                  "do": "scare",
+                  "id": "flicker"
+                },
+                {
+                  "do": "toast",
+                  "text": {
+                    "my": "ဖြောင်း! ဖျူးပြတ်သွားပြီ။ အစက ပြန်စ။",
+                    "en": "Spark! The fuse trips. Start again.",
+                    "ja": "バチッ！最初からやり直し。"
+                  }
+                }
+              ],
+              "else": [
+                {
+                  "do": "flag",
+                  "set": "f1"
+                },
+                {
+                  "do": "sfx",
+                  "id": "click"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sw4",
+          "label": {
+            "my": "ခလုတ် 4",
+            "en": "Switch 4",
+            "ja": "スイッチ4"
+          },
+          "x": 63.5,
+          "y": 32,
+          "w": 9,
+          "h": 38,
+          "click": [
+            {
+              "do": "if",
+              "cond": "f1 & !f2",
+              "then": [
+                {
+                  "do": "flag",
+                  "set": "f2"
+                },
+                {
+                  "do": "sfx",
+                  "id": "click"
+                }
+              ],
+              "else": [
+                {
+                  "do": "flag",
+                  "clear": "f1"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f2"
+                },
+                {
+                  "do": "flag",
+                  "clear": "f3"
+                },
+                {
+                  "do": "sfx",
+                  "id": "error"
+                },
+                {
+                  "do": "scare",
+                  "id": "flicker"
+                },
+                {
+                  "do": "toast",
+                  "text": {
+                    "my": "ဖြောင်း! ဖျူးပြတ်သွားပြီ။ အစက ပြန်စ။",
+                    "en": "Spark! The fuse trips. Start again.",
+                    "ja": "バチッ！最初からやり直し。"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "titles": {
+        "my": "မီးခလုတ်ခုံ",
+        "en": "Fuse Box",
+        "ja": "ヒューズボックス"
+      }
+    },
+    "storeroom": {
+      "bg": "img/c3_storeroom.jpg",
+      "bgs": [
+        {
+          "when": "took_bow & took_oil",
+          "bg": "img/c3_store_none.jpg"
+        },
+        {
+          "when": "took_bow",
+          "bg": "img/c3_store_oil.jpg"
+        },
+        {
+          "when": "took_oil",
+          "bg": "img/c3_store_bow.jpg"
+        }
+      ],
+      "title": "Room 3",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "onFirstEnter": [
+        {
+          "do": "scare",
+          "id": "whisper"
+        }
+      ],
+      "objects": [
+        {
+          "id": "torn_bow",
+          "label": {
+            "my": "ဖဲကြိုး",
+            "en": "Ribbon",
+            "ja": "リボン"
+          },
+          "x": 67,
+          "y": 39.5,
+          "w": 5.5,
+          "h": 13,
+          "click": [
+            {
+              "do": "flag",
+              "set": "took_bow"
+            },
+            {
+              "do": "give",
+              "item": "torn_bow"
+            },
+            {
+              "do": "note",
+              "id": "note_bow"
+            }
+          ],
+          "when": "!took_bow"
+        },
+        {
+          "id": "oil_can",
+          "label": {
+            "my": "ဆီဘူး",
+            "en": "Oil Can",
+            "ja": "油差し"
+          },
+          "x": 76,
+          "y": 50,
+          "w": 10.5,
+          "h": 19,
+          "click": [
+            {
+              "do": "flag",
+              "set": "took_oil"
+            },
+            {
+              "do": "give",
+              "item": "oil_can"
+            }
+          ],
+          "when": "!took_oil"
+        }
+      ],
+      "titles": {
+        "my": "အခန်း ၃",
+        "en": "Room 3",
+        "ja": "3号室"
+      }
+    },
+    "staffroom": {
+      "bg": "img/c3_staffroom.jpg",
+      "title": "Room 2",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "calendar",
+          "label": {
+            "my": "ပြက္ခဒိန်",
+            "en": "Calendar",
+            "ja": "暦"
+          },
+          "x": 72.5,
+          "y": 30,
+          "w": 7,
+          "h": 14,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "calendar"
+            }
+          ]
+        },
+        {
+          "id": "headmaster",
+          "label": {
+            "my": "ကျောင်းအုပ်ကြီး",
+            "en": "Headmaster",
+            "ja": "校長"
+          },
+          "x": 55,
+          "y": 37,
+          "w": 13,
+          "h": 28,
+          "click": [
+            {
+              "do": "menu",
+              "id": "headmaster"
+            }
+          ],
+          "char": "headmaster",
+          "drops": {
+            "torn_bow": [
+              {
+                "do": "dialogue",
+                "id": "hm_map"
+              },
+              {
+                "do": "give",
+                "item": "old_blueprint"
+              },
+              {
+                "do": "note",
+                "id": "note_room_gap"
+              },
+              {
+                "do": "shown",
+                "item": "torn_bow"
+              }
+            ]
+          }
+        },
+        {
+          "id": "desk",
+          "label": {
+            "my": "သော့ခတ်ထားသော အံဆွဲ",
+            "en": "Locked Drawer",
+            "ja": "鍵付き引き出し"
+          },
+          "x": 46.5,
+          "y": 66,
+          "w": 10.5,
+          "h": 7,
+          "click": [
+            {
+              "do": "if",
+              "cond": "has_note:note_room_gap",
+              "then": [
+                {
+                  "do": "puzzle",
+                  "id": "c3_lock",
+                  "then": [
+                    {
+                      "do": "flag",
+                      "set": "took_key"
+                    },
+                    {
+                      "do": "dialogue",
+                      "id": "desk_key"
+                    },
+                    {
+                      "do": "give",
+                      "item": "rusty_key"
+                    },
+                    {
+                      "do": "note",
+                      "id": "note_key"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "do": "dialogue",
+                  "id": "desk_no"
+                }
+              ]
+            }
+          ],
+          "when": "!took_key"
+        },
+        {
+          "id": "scraps",
+          "label": {
+            "my": "ဆုတ်ထားသော စာရွက်",
+            "en": "Torn Page",
+            "ja": "破れた紙"
+          },
+          "x": 46.5,
+          "y": 66,
+          "w": 10.5,
+          "h": 7,
+          "click": [
+            {
+              "do": "puzzle",
+              "id": "c3_ledger",
+              "then": [
+                {
+                  "do": "flag",
+                  "set": "ledger_done"
+                },
+                {
+                  "do": "dialogue",
+                  "id": "ledger_read"
+                },
+                {
+                  "do": "note",
+                  "id": "note_motive"
+                },
+                {
+                  "do": "scare",
+                  "id": "flicker"
+                }
+              ]
+            }
+          ],
+          "when": "took_key & !ledger_done"
+        },
+        {
+          "id": "aye",
+          "label": {
+            "my": "မအေး",
+            "en": "Ma Aye",
+            "ja": "マ・アエ"
+          },
+          "char": "aye",
+          "img": "chars/c3_aye_room.png",
+          "cx": 33,
+          "by": 97,
+          "size": 64,
+          "when": "!aye_confessed",
+          "click": [
+            {
+              "do": "menu",
+              "id": "aye"
+            }
+          ]
+        },
+        {
+          "id": "aye_scared",
+          "label": {
+            "my": "မအေး",
+            "en": "Ma Aye",
+            "ja": "マ・アエ"
+          },
+          "char": "aye",
+          "img": "chars/c3_aye_2_room.png",
+          "cx": 33,
+          "by": 97,
+          "size": 64,
+          "when": "aye_confessed",
+          "click": [
+            {
+              "do": "menu",
+              "id": "aye"
+            }
+          ]
+        }
+      ],
+      "titles": {
+        "my": "အခန်း ၂",
+        "en": "Room 2",
+        "ja": "2号室"
+      }
+    },
+    "room_zero": {
+      "bg": "img/c3_room_zero.jpg",
+      "title": "Room 0",
+      "exit": {
+        "scene": "corridor",
+        "label": "Back",
+        "edge": true
+      },
+      "objects": [
+        {
+          "id": "hnin",
+          "label": {
+            "my": "မနှင်းဝေ",
+            "en": "Hnin Wai",
+            "ja": "ニン・ウェイ"
+          },
+          "x": 45.5,
+          "y": 53,
+          "w": 9,
+          "h": 23,
+          "click": [
+            {
+              "do": "dialogue",
+              "id": "hnin_talk"
+            },
+            {
+              "do": "use",
+              "item": "wooden_bird"
+            }
+          ]
+        }
+      ],
+      "titles": {
+        "my": "အခန်း (၀)",
+        "en": "Room 0",
+        "ja": "ゼロ号室"
+      }
+    }
+  },
+  "reviewActs": [
+    {
+      "do": "dialogue",
+      "id": "review_ask"
+    },
+    {
+      "do": "choice",
+      "choices": [
+        {
+          "label": {
+            "my": "ကျောင်းအုပ်ကြီး",
+            "en": "The headmaster",
+            "ja": "校長"
+          },
+          "acts": [
+            {
+              "do": "scare",
+              "id": "whisper"
+            },
+            {
+              "do": "dialogue",
+              "id": "review_wrong"
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "မအေး",
+            "en": "Ma Aye",
+            "ja": "マ・アエ"
+          },
+          "acts": [
+            {
+              "do": "dialogue",
+              "id": "review_how"
+            },
+            {
+              "do": "choice",
+              "choices": [
+                {
+                  "label": {
+                    "my": "ကလေး အထဲရှိမှန်းသိရက် ဂျက်ချ",
+                    "en": "She latched the door knowing the child was inside",
+                    "ja": "中に子供がいると知りつつ掛け金を下ろした"
+                  },
+                  "acts": [
+                    {
+                      "do": "dialogue",
+                      "id": "review_why"
+                    },
+                    {
+                      "do": "choice",
+                      "choices": [
+                        {
+                          "label": {
+                            "my": "ကလေးကို မုန်းလို့",
+                            "en": "She hated the child",
+                            "ja": "子供が憎かった"
+                          },
+                          "acts": [
+                            {
+                              "do": "scare",
+                              "id": "whisper"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "review_wrong"
+                            }
+                          ]
+                        },
+                        {
+                          "label": {
+                            "my": "ကျောင်းကို အရှက်မရစေချင်လို့",
+                            "en": "To save the school's name",
+                            "ja": "学校の名誉のため"
+                          },
+                          "acts": [
+                            {
+                              "do": "scare",
+                              "id": "whisper"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "review_wrong"
+                            }
+                          ]
+                        },
+                        {
+                          "label": {
+                            "my": "ရန်ပုံငွေ သက်သေကို မီးရှို့ဖို့",
+                            "en": "To destroy the proof of stolen money",
+                            "ja": "横領の証拠を燃やすため"
+                          },
+                          "acts": [
+                            {
+                              "do": "goto",
+                              "scene": "corridor"
+                            },
+                            {
+                              "do": "dialogue",
+                              "id": "wrapup"
+                            },
+                            {
+                              "do": "ending"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": {
+                    "my": "လေတိုက်ပြီး တံခါးပိတ်",
+                    "en": "The wind slammed it",
+                    "ja": "風で閉まった"
+                  },
+                  "acts": [
+                    {
+                      "do": "scare",
+                      "id": "whisper"
+                    },
+                    {
+                      "do": "dialogue",
+                      "id": "review_wrong"
+                    }
+                  ]
+                },
+                {
+                  "label": {
+                    "my": "မီးပြတ်လို့ တံခါးညပ်",
+                    "en": "The power cut jammed it",
+                    "ja": "停電で開かなくなった"
+                  },
+                  "acts": [
+                    {
+                      "do": "scare",
+                      "id": "whisper"
+                    },
+                    {
+                      "do": "dialogue",
+                      "id": "review_wrong"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": {
+            "my": "ကိုကောင်း",
+            "en": "Ko Kaung",
+            "ja": "コ・カウン"
+          },
+          "acts": [
+            {
+              "do": "scare",
+              "id": "whisper"
+            },
+            {
+              "do": "dialogue",
+              "id": "review_wrong"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

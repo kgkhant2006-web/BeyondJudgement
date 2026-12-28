@@ -6,7 +6,6 @@ import game.db.SaveStore;
 import game.engine.GameState;
 import game.engine.progression.CaseUnlockSystem;
 import javafx.animation.FadeTransition;
-import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -19,6 +18,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
@@ -53,17 +54,17 @@ public final class CaseScreen extends Screen {
         bg.setFitHeight(App.H);
         Rectangle shade = new Rectangle(App.W, App.H, Color.rgb(3, 5, 14, 0.86));
 
-        Label title = new Label("CASE FILES");
+        Label title = new Label(UiText.of("CASE FILES"));
         title.setFont(Fx.serif(54));
         title.setTextFill(Color.web("#f1e8cc"));
         title.setLayoutX(70);
         title.setLayoutY(34);
-        Label hint = Fx.label("Choose a file to open it.", 20, Color.web("#c9b98a"));
+        Label hint = Fx.label(UiText.of("Choose a file to open it."), 20, Color.web("#c9b98a"));
         hint.setLayoutX(74);
         hint.setLayoutY(104);
         contextLabel.setLayoutX(74);
         contextLabel.setLayoutY(132);
-        Button office = Fx.button("Office", () -> App.show(new OfficeScreen()));
+        Button office = Fx.button(UiText.of("Office"), () -> App.show(new OfficeScreen()));
         office.setPrefWidth(190);
         office.setLayoutX(App.W - 190 - 70);
         office.setLayoutY(48);
@@ -100,18 +101,19 @@ public final class CaseScreen extends Screen {
         getChildren().add(cardScroll);
 
         getChildren().add(detail);
-        buildCards();
 
         final int pid = Session.pid;
-        App.BG.execute(() -> {
-            for (CaseDefinition def : cases) progressByCase.put(def.id, SaveStore.load(pid, def.id));
-            Set<String> closedFromDb = SaveStore.solvedCases(pid);
-            Platform.runLater(() -> {
-                solved = new HashSet<>(closedFromDb);
-                contextLabel.setText(solved.size() + " / " + cases.size() + " cases closed");
-                buildCards();
-            });
+        // Load progress before building the cards, so cards never show a stale lock/open state.
+        final Map<String, SaveStore.Progress> loaded = new HashMap<>();
+        final Set<String> closedFromDb = new HashSet<>();
+        App.runOnBgAndWait(() -> {
+            for (CaseDefinition def : cases) loaded.put(def.id, SaveStore.load(pid, def.id));
+            closedFromDb.addAll(SaveStore.solvedCases(pid));
         });
+        progressByCase.putAll(loaded);
+        solved = closedFromDb;
+        contextLabel.setText(UiText.fmt("%d / %d cases closed", solved.size(), cases.size()));
+        buildCards();
     }
 
     private void buildCards() {
@@ -125,23 +127,25 @@ public final class CaseScreen extends Screen {
     }
 
     /** One folder card, 340 x 440, driven by the case manifest and its unlock state. */
-    private VBox card(CaseDefinition def, double x, double y, int index) {
+    private Pane card(CaseDefinition def, double x, double y, int index) {
         CaseUnlockSystem.UnlockState us = CaseUnlockSystem.state(def, solved);
         boolean open = us.open();
         boolean locked = us.locked();
+        if ("pixel_bw".equals(def.cardTheme)) return pixelCard(def, x, y, open, locked, us);
 
         Label no = Fx.label(def.label(), 17,
                 open ? Color.web("#6b5f44") : Color.web("#8a8470"));
         no.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 18));
-        Label name = new Label(open ? (def.title == null || def.title.isBlank() ? def.label() : def.title)
-                : locked ? "Locked" : "Coming Soon");
+        Label name = new Label(open ? def.title(Fx.lang())
+                : locked ? UiText.of("Locked") : UiText.of("Coming Soon"));
         name.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 28));
         name.setTextFill(open ? Color.web("#1d1a14") : Color.web("#8a8470"));
         name.setWrapText(true);
         name.setMaxWidth(290);
         String lineText = open
-                ? (def.description == null ? "" : def.description)
-                : locked ? us.reason() : "A new case is on its way. Stay tuned!";
+                ? def.description(Fx.lang())
+                : locked ? UiText.unlockReason(def, solved.size())
+                : UiText.of("A new case is on its way. Stay tuned!");
         Label line = Fx.label(lineText, 18, open ? Color.web("#3b3426") : Color.web("#8a8470"));
         line.setFont(Fx.ui(18));
         line.setWrapText(true);
@@ -150,9 +154,9 @@ public final class CaseScreen extends Screen {
 
         String stampText;
         if (open) {
-            stampText = solved.contains(def.id) ? "CLOSED" : "OPEN";
+            stampText = solved.contains(def.id) ? UiText.of("CLOSED") : UiText.of("OPEN");
         } else {
-            stampText = locked ? "LOCKED" : "SOON";
+            stampText = locked ? UiText.of("LOCKED") : UiText.of("SOON");
         }
         Label stamp = new Label(stampText);
         stamp.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 24));
@@ -184,8 +188,284 @@ public final class CaseScreen extends Screen {
         return box;
     }
 
+    // ------------------------------------------------------------------ black-and-white pixel card
+    private static Font pixelFont(FontWeight weight, double size) {
+        if (!"en".equals(Fx.lang())) return Fx.text(Fx.lang(), weight, size);
+        return Font.font(Fx.pick("OCR A Extended", "Consolas", "Lucida Console", "Courier New", "Monospaced"), weight, size);
+    }
+
+    private static Font monoFont(double size) {
+        if (!"en".equals(Fx.lang())) return Fx.text(Fx.lang(), size);
+        return Font.font(Fx.pick("Consolas", "Lucida Console", "Courier New", "Monospaced"), size);
+    }
+
+    /**
+     * Alternate card treatment selected by "cardTheme": "pixel_bw" in the case manifest.
+     * Hard square borders, dithering, a procedural monochrome pixel scene and block typography.
+     */
+    private Pane pixelCard(CaseDefinition def, double x, double y, boolean open, boolean locked,
+                           CaseUnlockSystem.UnlockState us) {
+        final Color WHITE = Color.web("#f4f4ee");
+        final Color CHROME = open ? WHITE : Color.web("#b8b8b0");
+        final Color INK = Color.web("#080808");
+        final Color BODY = Color.web(open ? "#e4e4de" : "#a6a6a0");
+
+        Pane root = new Pane();
+        root.setPrefSize(340, 440);
+        root.setMinSize(340, 440);
+        root.setMaxSize(340, 440);
+        root.setLayoutX(x);
+        root.setLayoutY(y);
+
+        Rectangle shadow = new Rectangle(8, 8, 332, 432);
+        shadow.setFill(open ? WHITE : Color.web("#74746f"));
+        shadow.setMouseTransparent(true);
+
+        Pane body = new Pane();
+        body.setPrefSize(332, 432);
+        body.setMinSize(332, 432);
+        body.setMaxSize(332, 432);
+        final String base = "-fx-background-color: #080808; -fx-border-color: " + (open ? "#f4f4ee" : "#a8a8a0")
+                + "; -fx-border-width: 3;";
+        final String lit = "-fx-background-color: #111110; -fx-border-color: #ffffff; -fx-border-width: 3;"
+                + " -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.28), 14, 0.10, 0, 0);";
+        body.setStyle(base);
+
+        // Sparse pixel dust in the margins, behind the content.
+        int[][] dust = {
+                {306, 12, 4, 4}, {298, 12, 4, 4}, {314, 58, 2, 2}, {14, 148, 2, 2},
+                {312, 190, 3, 3}, {14, 396, 3, 3}, {302, 402, 2, 2}, {96, 13, 2, 2}
+        };
+        for (int[] d : dust) {
+            Rectangle px = new Rectangle(d[0], d[1], d[2], d[3]);
+            px.setFill(Color.web(open ? "#2c2c2a" : "#222220"));
+            body.getChildren().add(px);
+        }
+
+        // Top-left inverted file number chip.
+        Rectangle chip = new Rectangle(22, 18, 112, 24);
+        chip.setFill(CHROME);
+        Label no = new Label(def.label());
+        no.setFont(pixelFont(FontWeight.BOLD, 15));
+        no.setTextFill(INK);
+        no.setAlignment(Pos.CENTER);
+        no.setPrefSize(112, 24);
+        no.setLayoutX(22);
+        no.setLayoutY(18);
+        body.getChildren().addAll(chip, no);
+
+        // Three blocky "signal" squares at the top right.
+        Color[] signal = {CHROME, Color.web(open ? "#9c9c96" : "#6c6c68"), Color.web(open ? "#4a4a46" : "#3a3a38")};
+        for (int i = 0; i < 3; i++) {
+            Rectangle b = new Rectangle(284 + i * 10, 27, 6, 6);
+            b.setFill(signal[i]);
+            body.getChildren().add(b);
+        }
+
+        String display = open ? def.title(Fx.lang())
+                : locked ? UiText.of("Locked") : UiText.of("Coming Soon");
+        String upper = display.toUpperCase();
+        Label titleShadow = pixelTitle(upper, 35, Color.web(open ? "#50504d" : "#3c3c3a"));
+        titleShadow.setLayoutX(25);
+        titleShadow.setLayoutY(54);
+        Label title = pixelTitle(upper, 35, open ? WHITE : CHROME);
+        title.setLayoutX(22);
+        title.setLayoutY(51);
+        body.getChildren().addAll(titleShadow, title);
+
+        pixelDashedLine(body, 22, 101, 288, 4, 12, 6, CHROME);
+        pixelDashedLine(body, 28, 108, 282, 2, 6, 10, Color.web("#5a5a56"));
+
+        String lineText = open
+                ? def.description(Fx.lang())
+                : locked ? UiText.unlockReason(def, solved.size())
+                : UiText.of("A new case is on its way. Stay tuned!");
+        Label line = new Label(lineText);
+        line.setFont(monoFont(14));
+        line.setTextFill(BODY);
+        line.setWrapText(true);
+        line.setPrefWidth(288);
+        line.setMaxWidth(288);
+        line.setLayoutX(22);
+        line.setLayoutY(121);
+        line.setLineSpacing(1.5);
+        body.getChildren().add(line);
+
+        // Framed procedural pixel-art scene of the dark wing.
+        Pane artFrame = new Pane();
+        artFrame.setLayoutX(20);
+        artFrame.setLayoutY(210);
+        artFrame.setPrefSize(292, 124);
+        artFrame.setMinSize(292, 124);
+        artFrame.setMaxSize(292, 124);
+        artFrame.setStyle("-fx-background-color: #080808; -fx-border-color: " + (open ? "#f4f4ee" : "#8a8a84")
+                + "; -fx-border-width: 2;");
+        Pane art = pixelArt(6);
+        art.setLayoutX(2);
+        art.setLayoutY(2);
+        art.setMouseTransparent(true);
+        artFrame.getChildren().add(art);
+        body.getChildren().add(artFrame);
+
+        addBarcode(body, 22, 350, open ? WHITE : Color.web("#8c8c86"), def.number);
+
+        String stampText = open ? (solved.contains(def.id) ? UiText.of("CLOSED") : UiText.of("OPEN"))
+                : locked ? UiText.of("LOCKED") : UiText.of("SOON");
+        Label stamp = new Label(stampText);
+        stamp.setFont(pixelFont(FontWeight.BOLD, 21));
+        stamp.setTextFill(open ? WHITE : Color.web("#a8a8a2"));
+        stamp.setStyle("-fx-border-color: " + (open ? "#f4f4ee" : "#8a8a84")
+                + "; -fx-border-width: 3; -fx-padding: 2 10 2 10; -fx-background-color: #080808;");
+        stamp.setRotate(-5);
+        HBox stampBox = new HBox(stamp);
+        stampBox.setAlignment(Pos.CENTER_RIGHT);
+        stampBox.setPrefSize(134, 44);
+        stampBox.setLayoutX(176);
+        stampBox.setLayoutY(344);
+        body.getChildren().add(stampBox);
+
+        pixelCheckerStrip(body, 22, 410, 288, 4, 2,
+                open ? WHITE : Color.web("#a0a09a"), Color.web("#42423f"));
+
+        root.getChildren().addAll(shadow, body);
+        Cursors.hand(root);
+        root.setOnMouseEntered(e -> {
+            if (!open) return;
+            body.setStyle(lit);
+            shadow.setFill(Color.WHITE);
+        });
+        root.setOnMouseExited(e -> {
+            body.setStyle(base);
+            shadow.setFill(open ? WHITE : Color.web("#74746f"));
+        });
+        root.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); showDetail(def); });
+        return root;
+    }
+
+    private static Label pixelTitle(String text, double size, Color color) {
+        Label title = new Label(text);
+        title.setFont(pixelFont(FontWeight.BOLD, size));
+        title.setTextFill(color);
+        title.setWrapText(true);
+        title.setPrefWidth(288);
+        title.setMaxWidth(288);
+        title.setMouseTransparent(true);
+        return title;
+    }
+
+    private static void pixelDashedLine(Pane p, double x, double y, double width,
+                                        double height, double dash, double gap, Color color) {
+        for (double dx = 0; dx < width; dx += dash + gap) {
+            double w = Math.min(dash, width - dx);
+            Rectangle r = new Rectangle(x + dx, y, w, height);
+            r.setFill(color);
+            p.getChildren().add(r);
+        }
+    }
+
+    private static void pixelCheckerStrip(Pane p, double x, double y, double width,
+                                          double cell, int rows, Color a, Color b) {
+        int cols = (int) Math.ceil(width / cell);
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                double w = Math.min(cell, width - c * cell);
+                Rectangle sq = new Rectangle(x + c * cell, y + r * cell, w, cell);
+                sq.setFill((r + c) % 2 == 0 ? a : b);
+                p.getChildren().add(sq);
+            }
+        }
+    }
+
+    private static void addBarcode(Pane p, double x, double y, Color barColor, int number) {
+        String code = "1101001011100101101001110100110101100101";
+        double unit = 2, barHeight = 20;
+        for (int i = 0; i < code.length(); i++) {
+            if (code.charAt(i) != '1') continue;
+            Rectangle bar = new Rectangle(x + i * unit, y, unit, barHeight);
+            bar.setFill(barColor);
+            bar.setMouseTransparent(true);
+            p.getChildren().add(bar);
+        }
+        Label cap = new Label(String.format(UiText.of("ARCHIVE COPY // %03d"), number));
+        cap.setFont(pixelFont(FontWeight.BOLD, 9.5));
+        cap.setTextFill(Color.web("#8f8f89"));
+        cap.setLayoutX(x);
+        cap.setLayoutY(y + barHeight + 4);
+        p.getChildren().add(cap);
+    }
+
+    /** 48 x 20 monochrome pixel scene: the dark corridor and a small figure in the lit Room 0 doorway. */
+    private static Pane pixelArt(double cell) {
+        final int cols = 48, rows = 20;
+        char[][] g = new char[rows][cols];
+        for (int r = 0; r < rows; r++) java.util.Arrays.fill(g[r], ' ');
+
+        // Dithered wall on both sides of the doorway.
+        for (int r = 1; r <= 15; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (c >= 16 && c <= 31) continue;
+                if ((c * 5 + r * 3) % 17 == 0) g[r][c] = '.';
+                else if ((c * 2 + r * 7) % 29 == 0) g[r][c] = ':';
+            }
+        }
+        // Light from the room: bright centre, dithered edges.
+        for (int r = 2; r <= 15; r++) {
+            for (int c = 17; c <= 30; c++) {
+                boolean edge = c <= 19 || c >= 28;
+                g[r][c] = edge ? ((c + r) % 3 == 0 ? ':' : '+') : '#';
+            }
+        }
+        // Door frame.
+        for (int r = 1; r <= 16; r++) { g[r][16] = '#'; g[r][31] = '#'; }
+        for (int c = 16; c <= 31; c++) g[1][c] = '#';
+        for (int c = 17; c <= 30; c++) g[16][c] = '#';
+
+        // Small silhouette in the doorway (head, pigtails, dress, legs).
+        int[][] figure = {
+                {7, 24, 25}, {8, 24, 25},
+                {8, 22, 22}, {9, 22, 22}, {8, 27, 27}, {9, 27, 27},
+                {9, 24, 25}, {10, 23, 26}, {11, 23, 26}, {12, 22, 27}, {13, 22, 27},
+                {14, 23, 23}, {14, 26, 26}, {15, 23, 23}, {15, 26, 26}
+        };
+        for (int[] f : figure) for (int c = f[1]; c <= f[2]; c++) g[f[0]][c] = ' ';
+
+        // Floor line, then a pixel checkerboard with light spilling out of the doorway.
+        for (int c = 0; c < cols; c++) {
+            if (c < 16 || c > 31) g[16][c] = c % 2 == 0 ? '.' : ' ';
+        }
+        for (int r = 17; r <= 19; r++) {
+            for (int c = 0; c < cols; c++) {
+                boolean spill = c >= 18 && c <= 29 && r <= 18;
+                if (spill) g[r][c] = ((c + r) % 2 == 0) ? '#' : '+';
+                else g[r][c] = ((c + r) % 2 == 0) ? ((r == 17) ? ':' : '.') : ' ';
+            }
+        }
+
+        Pane art = new Pane();
+        art.setPrefSize(cols * cell, rows * cell);
+        art.setMinSize(cols * cell, rows * cell);
+        art.setMaxSize(cols * cell, rows * cell);
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                Color fill = switch (g[r][c]) {
+                    case '#' -> Color.web("#f4f4ee");
+                    case '+' -> Color.web("#b8b8b0");
+                    case ':' -> Color.web("#6e6e68");
+                    case '.' -> Color.web("#343432");
+                    default -> null;
+                };
+                if (fill == null) continue;
+                Rectangle px = new Rectangle(c * cell, r * cell, cell, cell);
+                px.setFill(fill);
+                art.getChildren().add(px);
+            }
+        }
+        return art;
+    }
+
     private void showDetail(CaseDefinition def) {
         detail.getChildren().clear();
+        if ("pixel_bw".equals(def.cardTheme)) { pixelDetail(def); return; }
         Rectangle backdrop = new Rectangle(App.W, App.H, Color.rgb(0, 0, 0, 0.60));
         Cursors.hand(backdrop);
         backdrop.setOnMouseClicked(e -> { e.consume(); detail.getChildren().clear(); });
@@ -211,27 +491,27 @@ public final class CaseScreen extends Screen {
         Label body;
         HBox row = new HBox(20);
         if (open) {
-            t = new Label(def.label() + "  -  " + (def.title == null ? "" : def.title.toUpperCase()));
-            String status = progress.completed ? "Closed" : "Open";
-            meta = Fx.label("Status: " + status, 18, Color.web("#6b5f44"));
+            t = new Label(def.label() + "  -  " + def.title(Fx.lang()).toUpperCase());
+            String status = progress.completed ? UiText.of("Closed") : UiText.of("Open");
+            meta = Fx.label(UiText.fmt("Status: %s", status), 18, Color.web("#6b5f44"));
             meta.setFont(Fx.ui(18));
-            String desc = def.description == null ? "" : def.description;
+            String desc = def.description(Fx.lang());
             body = Fx.label(desc, 20, Color.web("#1d1a14"));
             body.setFont(Fx.ui(20));
             if (progress.hasSave()) {
-                row.getChildren().add(Fx.button("Continue", () -> play(def, true)));
-                row.getChildren().add(Fx.button("New game", () -> play(def, false)));
+                row.getChildren().add(Fx.button(UiText.of("Continue"), () -> play(def, true)));
+                row.getChildren().add(Fx.button(UiText.of("New game"), () -> play(def, false)));
             } else {
-                Button start = Fx.button(progress.completed ? "Play again" : "Start", () -> play(def, false));
+                Button start = Fx.button(progress.completed ? UiText.of("Play again") : UiText.of("Start"), () -> play(def, false));
                 start.getStyleClass().add("btn-red");
                 row.getChildren().add(start);
             }
         } else {
             boolean locked = us.locked();
-            t = new Label(def.label() + (locked ? "  -  LOCKED" : "  -  COMING SOON"));
+            t = new Label(def.label() + (locked ? "  -  " + UiText.of("LOCKED") : "  -  " + UiText.of("COMING SOON")));
             body = Fx.label(locked
-                    ? us.reason() + "\n\nCases closed: " + solved.size() + " of " + cases.size()
-                    : "A new case is on its way. Stay tuned!", 22, Color.web("#1d1a14"));
+                    ? UiText.unlockReason(def, solved.size()) + "\n\n" + UiText.fmt("Cases closed: %d of %d", solved.size(), cases.size())
+                    : UiText.of("A new case is on its way. Stay tuned!"), 22, Color.web("#1d1a14"));
         }
         t.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 32));
         t.setTextFill(Color.web("#1d1a14"));
@@ -248,7 +528,7 @@ public final class CaseScreen extends Screen {
             meta.setLayoutY(220);
             detail.getChildren().add(meta);
         }
-        row.getChildren().add(Fx.button("Close", () -> detail.getChildren().clear()));
+        row.getChildren().add(Fx.button(UiText.of("Close"), () -> detail.getChildren().clear()));
         row.setLayoutX(150);
         row.setLayoutY(515);
         detail.getChildren().add(row);
@@ -259,32 +539,186 @@ public final class CaseScreen extends Screen {
         Motion.slideFadeIn(row, 0, 12, 220, 50);
     }
 
+    /** Detail modal for the black-and-white pixel card theme, matching the card's square mono treatment. */
+    private void pixelDetail(CaseDefinition def) {
+        final Color INK = Color.web("#080808");
+        final Color WHITE = Color.web("#f4f4ee");
+        final Color MUTED = Color.web("#b8b8b0");
+
+        Rectangle backdrop = new Rectangle(App.W, App.H, Color.rgb(0, 0, 0, 0.72));
+        Cursors.hand(backdrop);
+        backdrop.setOnMouseClicked(e -> { e.consume(); detail.getChildren().clear(); });
+        detail.getChildren().add(backdrop);
+        Motion.slideFadeIn(backdrop, 0, 0, 180, 0);
+
+        Rectangle shadow = new Rectangle(118, 138, 1060, 460);
+        shadow.setFill(WHITE);
+        shadow.setMouseTransparent(true);
+
+        Pane back = new Pane();
+        back.setLayoutX(110);
+        back.setLayoutY(130);
+        back.setPrefSize(1060, 460);
+        back.setMinSize(1060, 460);
+        back.setMaxSize(1060, 460);
+        back.setStyle("-fx-background-color: #080808; -fx-border-color: #f4f4ee; -fx-border-width: 3;");
+        back.setOnMouseClicked(e -> e.consume());
+        back.setOpacity(1);
+        back.setScaleX(1);
+        back.setScaleY(1);
+        detail.getChildren().addAll(shadow, back);
+
+        // Margin pixel dust, matching the card behind this modal.
+        int[][] dust = {{1014, 30, 4, 4}, {1006, 30, 4, 4}, {30, 302, 2, 2}, {1020, 270, 3, 3},
+                {1024, 396, 2, 2}, {32, 438, 2, 2}};
+        for (int[] d : dust) {
+            Rectangle px = new Rectangle(d[0], d[1], d[2], d[3]);
+            px.setFill(Color.web("#2c2c2a"));
+            px.setMouseTransparent(true);
+            back.getChildren().add(px);
+        }
+
+        Rectangle chip = new Rectangle(40, 34, 208, 26);
+        chip.setFill(WHITE);
+        Label chipText = new Label(String.format(UiText.of("CASE FILE // %03d"), def.number));
+        chipText.setFont(pixelFont(FontWeight.BOLD, 14));
+        chipText.setTextFill(INK);
+        chipText.setAlignment(Pos.CENTER);
+        chipText.setPrefSize(208, 26);
+        chipText.setLayoutX(40);
+        chipText.setLayoutY(34);
+        back.getChildren().addAll(chip, chipText);
+
+        Color[] signal = {WHITE, MUTED, Color.web("#6e6e68")};
+        for (int i = 0; i < 3; i++) {
+            Rectangle b = new Rectangle(968 + i * 16, 43, 10, 10);
+            b.setFill(signal[i]);
+            back.getChildren().add(b);
+        }
+
+        CaseUnlockSystem.UnlockState us = CaseUnlockSystem.state(def, solved);
+        boolean open = us.open();
+        SaveStore.Progress progress = progressByCase.getOrDefault(def.id, new SaveStore.Progress());
+
+        String heading = def.label() + " - " + (open
+                ? def.title(Fx.lang()).toUpperCase()
+                : us.locked() ? UiText.of("LOCKED") : UiText.of("COMING SOON"));
+        Label titleShadow = pixelDetailTitle(heading, 34, Color.web("#50504d"));
+        titleShadow.setLayoutX(43);
+        titleShadow.setLayoutY(73);
+        Label t = pixelDetailTitle(heading, 34, WHITE);
+        t.setLayoutX(40);
+        t.setLayoutY(70);
+        back.getChildren().addAll(titleShadow, t);
+
+        pixelDashedLine(back, 40, 122, 980, 4, 12, 6, WHITE);
+        pixelDashedLine(back, 40, 129, 980, 2, 6, 10, Color.web("#5a5a56"));
+
+        HBox row = new HBox(16);
+        row.setAlignment(Pos.CENTER_LEFT);
+        Label body;
+        if (open) {
+            Label meta = new Label(UiText.fmt("STATUS: %s", progress.completed ? UiText.of("CLOSED") : UiText.of("OPEN")));
+            meta.setFont(pixelFont(FontWeight.BOLD, 15));
+            meta.setTextFill(MUTED);
+            meta.setLayoutX(40);
+            meta.setLayoutY(144);
+            back.getChildren().add(meta);
+
+            body = pixelDetailBody(def.description(Fx.lang()));
+            body.setLayoutY(182);
+            if (progress.hasSave()) {
+                row.getChildren().add(pixelButton(UiText.of("CONTINUE"), true, () -> play(def, true)));
+                row.getChildren().add(pixelButton(UiText.of("NEW GAME"), false, () -> play(def, false)));
+            } else {
+                row.getChildren().add(pixelButton(progress.completed ? UiText.of("PLAY AGAIN") : UiText.of("START"), true,
+                        () -> play(def, false)));
+            }
+        } else {
+            boolean locked = us.locked();
+            body = pixelDetailBody(locked
+                    ? UiText.unlockReason(def, solved.size()) + "\n\n" + UiText.fmt("Cases closed: %d of %d", solved.size(), cases.size())
+                    : UiText.of("A new case is on its way. Stay tuned!"));
+            body.setLayoutY(176);
+        }
+        back.getChildren().add(body);
+        row.getChildren().add(pixelButton(UiText.of("CLOSE"), false, () -> detail.getChildren().clear()));
+        row.setLayoutX(40);
+        row.setLayoutY(386);
+        back.getChildren().add(row);
+
+        addBarcode(back, 792, 400, Color.web("#8f8f89"), def.number);
+        pixelCheckerStrip(back, 40, 446, 980, 4, 2, WHITE, Color.web("#42423f"));
+
+        FadeTransition f = new FadeTransition(Duration.millis(150), detail);
+        f.setFromValue(0);
+        f.setToValue(1);
+        f.play();
+        Motion.slideFadeIn(row, 0, 12, 220, 50);
+    }
+
+    private static Label pixelDetailTitle(String text, double size, Color color) {
+        Label title = new Label(text);
+        title.setFont(pixelFont(FontWeight.BOLD, size));
+        title.setTextFill(color);
+        title.setMouseTransparent(true);
+        return title;
+    }
+
+    private static Label pixelDetailBody(String text) {
+        Label body = new Label(text);
+        body.setFont(monoFont(19));
+        body.setTextFill(Color.web("#e4e4de"));
+        body.setWrapText(true);
+        body.setPrefWidth(980);
+        body.setMaxWidth(980);
+        body.setLayoutX(40);
+        body.setLineSpacing(2);
+        return body;
+    }
+
+    private static Button pixelButton(String text, boolean primary, Runnable action) {
+        Button b = Fx.button(text, action);
+        b.setFont(pixelFont(FontWeight.BOLD, 17));
+        String base = primary
+                ? "-fx-background-color: #f4f4ee; -fx-text-fill: #080808; -fx-border-color: #f4f4ee;"
+                : "-fx-background-color: #080808; -fx-text-fill: #f4f4ee; -fx-border-color: #f4f4ee;";
+        String hover = primary
+                ? "-fx-background-color: #080808; -fx-text-fill: #f4f4ee; -fx-border-color: #f4f4ee;"
+                : "-fx-background-color: #f4f4ee; -fx-text-fill: #080808; -fx-border-color: #f4f4ee;";
+        String tail = " -fx-border-width: 3; -fx-background-radius: 0; -fx-border-radius: 0; -fx-effect: none;"
+                + " -fx-padding: 8 22 8 22; -fx-cursor: hand;";
+        b.setStyle(base + tail);
+        b.setOnMouseEntered(e -> b.setStyle(hover + tail));
+        b.setOnMouseExited(e -> b.setStyle(base + tail));
+        return b;
+    }
+
     private void play(CaseDefinition def, boolean resume) {
         final int pid = Session.pid;
         SaveStore.Progress progress = progressByCase.getOrDefault(def.id, new SaveStore.Progress());
-        GameState loaded = resume ? GameState.fromJson(progress.saveJson) : null;
+        GameState loaded = resume ? GameState.tryFromJson(progress.saveJson) : null;
         if (loaded != null && loaded.flags.contains("case_done")) resume = false;   // already ended -> start fresh
         if (resume && loaded != null) {
             GameState st = loaded;
             App.show(new DisclaimerScreen(() -> App.show(new GameScreen(def.id, st, true))));
         } else {
-            App.show(new DisclaimerScreen(() -> App.BG.execute(() -> {
-                SaveStore.clear(pid, def.id);
-                Platform.runLater(() -> {
-                    String[] intro = introFor(def);
-                    App.show(new IntroScreen(intro, () -> App.show(new GameScreen(def.id, new GameState(), false))));
-                });
-            })));
+            App.show(new DisclaimerScreen(() -> {
+                // Clear synchronously before the new run starts writing saves, so the new game can never be wiped.
+                App.runOnBgAndWait(() -> SaveStore.clear(pid, def.id));
+                String[] intro = introFor(def);
+                App.show(new IntroScreen(intro, () -> App.show(new GameScreen(def.id, new GameState(), false))));
+            }));
         }
     }
 
     private static String[] introFor(CaseDefinition def) {
         if (def.number == 1) return IntroScreen.CASE;
-        String sub = def.description == null ? "" : def.description;
+        String sub = def.description(Fx.lang());
         if (sub.length() > 70) sub = sub.substring(0, 67) + "...";
         return new String[]{
                 "C A S E   " + String.format("%03d", def.number),
-                def.title == null ? "" : def.title.toUpperCase(),
+                def.title(Fx.lang()).toUpperCase(),
                 sub,
                 "video/case" + def.number + "_intro.mp4"
         };

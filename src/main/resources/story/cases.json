@@ -10,7 +10,32 @@
     "killerAsset": "chars/prison_kaung.jpg",
     "killerFullFrame": true,
     "killerAlias": "ALSO KNOWN AS [PANDA]",
-    "finalWords": "At last, the truth has come to light. Behind the lies, the threats, and the carefully arranged clues was Kaung Khant Kyaw - the one responsible for this crime.\nThe mystery is solved. But the consequences of his actions will remain."
+    "finalWords": "At last, the truth has come to light. Behind the lies, the threats, and the carefully arranged clues was Kaung Khant Kyaw - the one responsible for this crime.\nThe mystery is solved. But the consequences of his actions will remain.",
+    "titleI18n": {
+      "my": "တီးတိုးသံလမ်းကြောင်း",
+      "en": "The Whisper Path",
+      "ja": "囁きの小道"
+    },
+    "descriptionI18n": {
+      "my": "ကျောင်းသုံးအိမ်သာထဲမှာ ကျောင်းသူတစ်ဦး သေဆုံးနေတာကို တွေ့ရပါတယ်။ ကျောင်းတစ်ခုလုံးကို ရှာဖွေပြီး အထောက်အထားတွေ စုဆောင်းကာ လူတိုင်းကို စစ်ဆေးမေးမြန်းပါ။",
+      "en": "A student has been found dead in the school toilet. Search the school, collect evidence and question everyone.",
+      "ja": "女子生徒が学校のトイレで遺体となって見つかった。校内を捜索し、証拠を集め、関係者全員から話を聞こう。"
+    },
+    "killerNameI18n": {
+      "my": "ကောင်းခန့်ကျော်",
+      "en": "Kaung Khant Kyaw",
+      "ja": "カウン・カン・チョー"
+    },
+    "killerAliasI18n": {
+      "my": "အမည်ပြောင် [ပန်ဒါ]",
+      "en": "ALSO KNOWN AS [PANDA]",
+      "ja": "別名［パンダ］"
+    },
+    "finalWordsI18n": {
+      "my": "နောက်ဆုံးတော့ အမှန်တရား ထွန်းလင်းလာပါပြီ။ လိမ်လည်မှုတွေ၊ ခြိမ်းခြောက်မှုတွေ၊ သေချာစွာစီစဉ်ထားတဲ့ သဲလွန်စတွေအနောက်မှာ ရှိနေတာက ဒီအမှုကို ကျူးလွန်ခဲ့တဲ့ ကောင်းခန့်ကျော်ပါပဲ။\nပဟေဠိ ဖြေရှင်းပြီးသွားပါပြီ။ ဒါပေမဲ့ သူ့လုပ်ရပ်ရဲ့ အကျိုးဆက်တွေကတော့ ဆက်လက်ကျန်ရှိနေပါလိမ့်မယ်။",
+      "en": "At last, the truth has come to light. Behind the lies, the threats, and the carefully arranged clues was Kaung Khant Kyaw - the one responsible for this crime.\nThe mystery is solved. But the consequences of his actions will remain.",
+      "ja": "ついに真実が明らかになった。嘘、脅迫、そして入念に仕組まれた手がかりの裏にいたのは、この事件の犯人カウン・カン・チョーだった。\n謎は解かれた。しかし彼の行いがもたらした代償は、これからも残り続ける。"
+    }
   },
   {
     "id": "case2",
@@ -22,27 +47,88 @@
     "finalWords": "Six passengers. Twelve wounds. A watch that lied about the time.\nThe court never gave Mya Mya justice, so they gave it themselves. The storm is fading, and dawn is coming.",
     "killerName": "The Six Passengers",
     "killerAsset": "chars/c2_face_all.png",
-    "killerAlias": "A JURY OF SIX - TWELVE WOUNDS"
+    "killerAlias": "A JURY OF SIX - TWELVE WOUNDS",
+    "titleI18n": {
+      "my": "ညဉ့်အမြန်ရထား",
+      "en": "Night Express",
+      "ja": "ナイト・エクスプレス"
+    },
+    "descriptionI18n": {
+      "my": "မြေပြိုမှုကြောင့် ပိတ်မိနေတဲ့ ညဉ့်ရထားပေါ်မှာ စီးပွားရေးသမားတစ်ဦး ဓားဖြင့်ထိုးသတ်ခံရပါတယ်။ သူ့အခန်းနဲ့ လက်ဆွဲအိတ်ကို ရှာဖွေပြီး ခရီးသည်ခြောက်ဦးကို အကြိမ်ကြိမ်မေးမြန်းကာ အထောက်အထားတွေနဲ့ သူတို့ရဲ့ပြောချက်တွေကို ချိုးဖျက်ပါ။",
+      "en": "A businessman is stabbed on a night train trapped by a landslide. Search his compartment and satchel, question six passengers again and again, and use your evidence to break their stories.",
+      "ja": "土砂崩れで足止めされた夜行列車の中で、実業家が刺し殺された。彼の客室とカバンを調べ、六人の乗客に何度も話を聞き、証拠で彼らの証言を崩していこう。"
+    },
+    "killerNameI18n": {
+      "my": "ခရီးသည်ခြောက်ဦး",
+      "en": "The Six Passengers",
+      "ja": "六人の乗客"
+    },
+    "killerAliasI18n": {
+      "my": "ခြောက်ဦးပါ ဂျူရီ - ဒဏ်ရာဆယ့်နှစ်ချက်",
+      "en": "A JURY OF SIX - TWELVE WOUNDS",
+      "ja": "六人の陪審員 ― 十二の傷"
+    },
+    "finalWordsI18n": {
+      "my": "ခရီးသည်ခြောက်ဦး။ ဒဏ်ရာဆယ့်နှစ်ချက်။ အချိန်ကို လိမ်ပြောခဲ့တဲ့ နာရီတစ်လုံး။\nတရားရုံးက မြမြကို တရားမျှတမှု မပေးခဲ့လို့ သူတို့ကိုယ်တိုင် ပေးလိုက်တာပါ။ မုန်တိုင်းလည်း ငြိမ်းချမ်းလာပြီး အရုဏ်တက်ခါနီးပါပြီ။",
+      "en": "Six passengers. Twelve wounds. A watch that lied about the time.\nThe court never gave Mya Mya justice, so they gave it themselves. The storm is fading, and dawn is coming.",
+      "ja": "六人の乗客。十二の傷。時刻を偽った腕時計。\n法廷はミャミャに正義を与えなかった。だから彼らは自らの手でそれを与えた。嵐は去り、夜明けが近づいている。"
+    }
   },
   {
     "id": "case3",
     "number": 3,
     "file": "/story/case3.json",
-    "title": "Classified File",
-    "description": "A new case is on its way.",
-    "available": false
+    "title": "Room Zero",
+    "description": "A seven-year-old girl vanished into a storm. Somewhere in the dark wing, something is still knocking.",
+    "available": true,
+    "cardTheme": "pixel_bw",
+    "killerName": "Ma Aye",
+    "killerAsset": "chars/c3_face_aye_2.png",
+    "killerAlias": "THE RECORDS CLERK",
+    "finalWords": "She drew an arrow to send us away, and kept matches to finish the job.\nHnin Wai is alive. Room Zero will never be locked again.",
+    "titleI18n": {
+      "my": "အခန်း (၀)",
+      "en": "Room Zero",
+      "ja": "ゼロ号室"
+    },
+    "descriptionI18n": {
+      "my": "အသက်ခုနစ်နှစ်အရွယ် ကလေးမလေးတစ်ဦး မုန်တိုင်းထဲမှာ ပျောက်ကွယ်သွားခဲ့ပါတယ်။ မှောင်မိုက်နေတဲ့ အဆောင်တောင်ပံတစ်နေရာရာမှာ တစ်ခုခုက ခေါက်သံဆက်ထွက်နေဆဲပါ။",
+      "en": "A seven-year-old girl vanished into a storm. Somewhere in the dark wing, something is still knocking.",
+      "ja": "七歳の少女が嵐の中へ姿を消した。暗い校舎のどこかで、何かがまだ扉を叩き続けている。"
+    },
+    "killerNameI18n": {
+      "my": "မအေး",
+      "en": "Ma Aye",
+      "ja": "マ・エー"
+    },
+    "killerAliasI18n": {
+      "my": "မှတ်တမ်းစာရေးဆရာမ",
+      "en": "THE RECORDS CLERK",
+      "ja": "記録係"
+    },
+    "finalWordsI18n": {
+      "my": "သူမက ကျွန်တော်တို့ကို လွှဲဖို့ မြားတစ်စင်းဆွဲထားခဲ့ပြီး အလုပ်ကိုအပြီးသတ်ဖို့ မီးခြစ်တွေကို သိမ်းထားခဲ့ပါတယ်။\nနှင်းဝေ အသက်ရှင်နေပါတယ်။ အခန်း (၀) ကို ဘယ်တော့မှ ပြန်မပိတ်တော့ပါဘူး။",
+      "en": "She drew an arrow to send us away, and kept matches to finish the job.\nHnin Wai is alive. Room Zero will never be locked again.",
+      "ja": "彼女は私たちを追い払うために矢印を描き、始末をつけるためにマッチを隠し持っていた。\nニン・ウェイは生きている。ゼロ号室が二度と閉ざされることはない。"
+    }
   },
   {
     "id": "case4",
     "number": 4,
     "file": "/story/case4.json",
-    "title": "Room Zero",
-    "description": "A seven-year-old girl vanished from an old school wing on a stormy evening. The doors are numbered one to four, but a light burns in a room that has no number.",
-    "available": true,
-    "killerName": "Ma Aye",
-    "killerAsset": "chars/c4_face_aye_2.png",
-    "killerAlias": "THE RECORDS CLERK",
-    "finalWords": "She pointed us to the gate while the child waited behind the wall.\nHnin Wai is home, and Room Zero is no longer a secret."
+    "title": "Classified File",
+    "description": "A new case is on its way.",
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case5",
@@ -50,7 +136,17 @@
     "file": "/story/case5.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case6",
@@ -58,7 +154,17 @@
     "file": "/story/case6.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case7",
@@ -66,7 +172,17 @@
     "file": "/story/case7.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case8",
@@ -74,7 +190,17 @@
     "file": "/story/case8.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case9",
@@ -82,7 +208,17 @@
     "file": "/story/case9.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case10",
@@ -90,7 +226,17 @@
     "file": "/story/case10.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case11",
@@ -98,7 +244,17 @@
     "file": "/story/case11.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   },
   {
     "id": "case12",
@@ -106,6 +262,16 @@
     "file": "/story/case12.json",
     "title": "Classified File",
     "description": "A new case is on its way.",
-    "available": false
+    "available": false,
+    "titleI18n": {
+      "my": "လျှို့ဝှက်ဖိုင်",
+      "en": "Classified File",
+      "ja": "機密ファイル"
+    },
+    "descriptionI18n": {
+      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
+      "en": "A new case is on its way.",
+      "ja": "新しい事件がまもなくやってくる。"
+    }
   }
 ]

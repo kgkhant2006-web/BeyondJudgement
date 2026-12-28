@@ -528,6 +528,13 @@ public final class CareerUiTest {
             EndingScreen ending = new EndingScreen(null, CaseRegistry.get().byId("case1"), outcome3);
             App.show(ending);
             check(hasLabel(ending, "SCORE 100") && hasLabel(ending, "GRADE S"), "EndingScreen shows score/grade");
+            boolean fullFrameMugshot = false;
+            for (Node n : allNodes(ending)) {
+                if (n instanceof ImageView iv && iv.getImage() != null && iv.getImage().getUrl() != null
+                        && iv.getImage().getUrl().contains("prison_kaung.jpg")
+                        && iv.isPreserveRatio() && iv.getFitHeight() >= 320) fullFrameMugshot = true;
+            }
+            check(fullFrameMugshot, "Case 1 ending shows the uncropped full-frame prison mugshot");
             check(hasLabel(ending, "ACHIEVEMENT") || hasLabel(ending, "PROMOTION"), "EndingScreen hosts notifications");
             check(hasLabel(ending, "PROMOTION"), "promotion toast appears first");
             check(hasLabel(ending, "RANK UP - DETECTIVE"), "promotion toast names new rank");

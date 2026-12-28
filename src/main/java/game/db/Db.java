@@ -220,24 +220,55 @@ public final class Db {
             try (InputStream in = Db.class.getResourceAsStream(def.file)) {
                 if (in == null) continue;
                 Story story = Story.load(in);
+                java.util.Set<String> valid = new java.util.HashSet<>();
                 try (PreparedStatement ps = c.prepareStatement(
                         "INSERT INTO clues(case_id, clue_type, code, name, description) VALUES((SELECT case_id FROM cases WHERE code=?),?,?,?,?) " +
                         "ON CONFLICT(case_id, clue_type, code) DO UPDATE SET name=excluded.name, description=excluded.description")) {
                     for (var e : story.items.entrySet()) {
+                        valid.add("item\u0000" + e.getKey());
                         ps.setString(1, def.id); ps.setString(2, "item"); ps.setString(3, e.getKey());
-                        ps.setString(4, cut(e.getValue().name == null ? e.getKey() : e.getValue().name.en(), 255));
-                        ps.setString(5, e.getValue().desc == null ? null : cut(e.getValue().desc.en(), 255));
+                        ps.setString(4, localized(e.getValue().name, e.getKey()));
+                        ps.setString(5, localized(e.getValue().desc, null));
                         ps.addBatch();
                     }
                     for (var e : story.notes.entrySet()) {
+                        valid.add("note\u0000" + e.getKey());
                         ps.setString(1, def.id); ps.setString(2, "note"); ps.setString(3, e.getKey());
-                        ps.setString(4, cut(e.getValue().text.en(), 255));
+                        ps.setString(4, localized(e.getValue().text, e.getKey()));
                         ps.setString(5, e.getValue().src == null ? null : cut(e.getValue().src, 255));
                         ps.addBatch();
                     }
                     ps.executeBatch();
                 }
+                pruneStaleClues(c, def.id, valid);
             } catch (java.io.IOException ignored) { }
+        }
+    }
+
+    private static final com.google.gson.Gson GSON = new com.google.gson.Gson();
+
+    /** Snapshot of a localized Text for the catalog: {"my":...,"en":...,"ja":...} (nothing is lost for other languages). */
+    private static String localized(game.engine.Text text, String fallback) {
+        if (text == null) return fallback;
+        return GSON.toJson(text);
+    }
+
+    /** Removes catalog rows that no longer exist in the story so old items/notes never linger in the save. */
+    private static void pruneStaleClues(Connection c, String caseCode, java.util.Set<String> valid) throws SQLException {
+        java.util.List<Integer> stale = new ArrayList<>();
+        try (PreparedStatement ps = c.prepareStatement(
+                "SELECT clue_id, clue_type, code FROM clues WHERE case_id=(SELECT case_id FROM cases WHERE code=?)")) {
+            ps.setString(1, caseCode);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    if (!valid.contains(rs.getString(2) + "\u0000" + rs.getString(3))) stale.add(rs.getInt(1));
+                }
+            }
+        }
+        if (stale.isEmpty()) return;
+        try (PreparedStatement del = c.prepareStatement("DELETE FROM clues WHERE clue_id=?")) {
+            for (int id : stale) { del.setInt(1, id); del.addBatch(); }
+            del.executeBatch();
         }
     }
 

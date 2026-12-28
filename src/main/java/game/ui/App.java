@@ -40,11 +40,13 @@ public final class App extends Application {
     /** Full-window black veil used for a short fade-out/fade-in between screens. */
     private static Pane veil;
     private static Timeline veilAnim;
+    private static boolean shuttingDown;
 
     @Override
     public void start(Stage primary) {
         stage = primary;
         Fx.loadFonts();
+        AUDIO.preload("click", "page", "evidence", "error", "ding");
         view = new Pane();
         view.setPrefSize(W, H);
         view.setMinSize(W, H);
@@ -139,26 +141,57 @@ public final class App extends Application {
 
     /** After the intro: load the saved settings, name and avatar. A new player registers a name first; then comes the office (no login). */
     public static void enterGame() {
-        BG.execute(() -> {
-            Settings loaded = Settings.fromJson(SaveStore.getSettings(Session.pid));
-            String saved = SaveStore.getName(Session.pid);
-            String savedAvatar = SaveStore.getAvatar(Session.pid);
-            Platform.runLater(() -> {
-                Session.settings = loaded;
-                Session.name = saved;
-                Session.avatar = savedAvatar;
-                PlayerAvatar.rememberLatest(savedAvatar);
-                applySettings();
-                // first start (no name saved yet): ask for it once, then go to the office
-                if (saved.isBlank()) show(new NameScreen(() -> show(new OfficeScreen())));
-                else show(new OfficeScreen());
-            });
+        BG.execute(App::enterGameOnBg);
+    }
+
+    /** Must run on the background executor. Waits for the database and reports a save-file failure instead of entering a broken game. */
+    private static void enterGameOnBg() {
+        if (!Db.isReady()) Db.init();
+        if (!Db.isReady()) {
+            final String err = Db.lastError();
+            Platform.runLater(() -> showDbError(err));
+            return;
+        }
+        Settings loaded = Settings.fromJson(SaveStore.getSettings(Session.pid));
+        String saved = SaveStore.getName(Session.pid);
+        String savedAvatar = SaveStore.getAvatar(Session.pid);
+        boolean ageConfirmed = SaveStore.isAgeConfirmed(Session.pid);
+        Platform.runLater(() -> {
+            Session.settings = loaded;
+            Session.name = saved;
+            Session.avatar = savedAvatar;
+            Session.ageConfirmed = ageConfirmed;
+            PlayerAvatar.rememberLatest(savedAvatar);
+            applySettings();
+            // first start (no name or no age confirmation yet): ask once before entering the office
+            if (saved.isBlank() || !ageConfirmed) show(new NameScreen(() -> show(new OfficeScreen())));
+            else show(new OfficeScreen());
         });
+    }
+
+    private static String dbMessage(String my, String en, String ja) {
+        String l = Fx.lang();
+        return "my".equals(l) ? my : "ja".equals(l) ? ja : en;
+    }
+
+    private static void showDbError(String error) {
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR);
+        alert.setTitle("Beyond Judgement");
+        alert.setHeaderText(dbMessage("သိမ်းဆည်းဖိုင် ဖွင့်၍မရပါ။", "The save file could not be opened.", "セーブファイルを開けませんでした。"));
+        alert.setContentText(error == null || error.isBlank() ? "?" : error);
+        javafx.scene.control.ButtonType retry = new javafx.scene.control.ButtonType(
+                dbMessage("ထပ်ကြိုးစားရန်", "Retry", "再試行"));
+        javafx.scene.control.ButtonType quit = new javafx.scene.control.ButtonType(
+                dbMessage("ထွက်ရန်", "Exit", "終了"), javafx.scene.control.ButtonBar.ButtonData.CANCEL_CLOSE);
+        alert.getButtonTypes().setAll(retry, quit);
+        java.util.Optional<javafx.scene.control.ButtonType> choice = alert.showAndWait();
+        if (choice.isPresent() && choice.get() == retry) enterGame();
+        else exit();
     }
 
     /** Called after a backup was imported: read everything again and return to the office. */
     public static void reloadAfterImport() {
-        BG.execute(() -> { Db.init(); enterGame(); });
+        BG.execute(() -> { Db.init(); enterGameOnBg(); });
     }
 
     /** Called after the whole save was deleted: build an empty save and play the game from the very beginning. */
@@ -166,8 +199,14 @@ public final class App extends Application {
         Session.settings = new Settings();
         Session.name = "";
         Session.avatar = "";
+        Session.ageConfirmed = false;
         BG.execute(() -> {
             Db.init();
+            if (!Db.isReady()) {
+                final String err = Db.lastError();
+                Platform.runLater(() -> showDbError(err));
+                return;
+            }
             Platform.runLater(() -> {
                 applySettings();
                 show(new IntroScreen(IntroScreen.GAME, App::enterGame));
@@ -175,11 +214,36 @@ public final class App extends Application {
         });
     }
 
+    /**
+     * Runs a background task and waits for it to finish when called from the FX thread. All jobs are
+     * submitted to the single background executor, so database writes keep their original order.
+     * If already on the background thread (or the executor is shutting down) the job runs inline.
+     */
+    public static void runOnBgAndWait(Runnable job) {
+        if (job == null) return;
+        if ("bj-background".equals(Thread.currentThread().getName())) { job.run(); return; }
+        try {
+            BG.submit(job).get(8, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (java.util.concurrent.RejectedExecutionException e) {
+            job.run();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception e) {
+            System.err.println("[DB] background task failed: " + e.getMessage());
+        }
+    }
+
     public static Stage stage() { return stage; }
 
     public static void exit() { shutdown(); Platform.exit(); }
 
     private static void shutdown() {
+        if (shuttingDown) return;
+        shuttingDown = true;
+        // Give the current screen a chance to flush progress (GameScreen.leave() saves immediately).
+        if (entered != null) {
+            try { entered.leave(); } catch (RuntimeException e) { System.err.println("[App] leave failed: " + e.getMessage()); }
+        }
         AUDIO.shutdown();
         BG.shutdown();
         try { BG.awaitTermination(3, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }

@@ -143,7 +143,7 @@ public final class ProfilePanel {
         root.setMinSize(PANEL_W, PANEL_H);
         root.setMaxSize(PANEL_W, PANEL_H);
 
-        Label title = new Label("DETECTIVE PROFILE");
+        Label title = new Label(UiText.of("DETECTIVE PROFILE"));
         title.setFont(Fx.serif(34));
         title.setTextFill(Color.web("#f1e8cc"));
         title.setLayoutX(40);

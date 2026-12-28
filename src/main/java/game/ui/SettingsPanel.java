@@ -22,7 +22,7 @@ public final class SettingsPanel {
         box.setMinSize(1000, 560);
         box.setMaxSize(1000, 560);
 
-        Label title = new Label("SETTINGS");
+        Label title = new Label(UiText.of("SETTINGS"));
         title.setFont(Fx.serif(34));
         title.setTextFill(Color.web("#f1e8cc"));
         title.setLayoutX(44);
@@ -61,18 +61,18 @@ public final class SettingsPanel {
             Settings s = Session.settings;
             switch (cur[0]) {
                 case 0 -> {
-                    body.getChildren().add(seg("Fullscreen  (F11)", new String[][]{{"off", "Off"}, {"on", "On"}},
+                    body.getChildren().add(seg(UiText.of("Fullscreen  (F11)"), new String[][]{{"off", UiText.of("Off")}, {"on", UiText.of("On")}},
                             () -> s.full ? "on" : "off", v -> { s.full = "on".equals(v); App.applySettings(); }, draw[0]));
                     body.getChildren().add(howToPlayRow(box));
                     body.getChildren().add(backupRow());
                     body.getChildren().add(startOverRow(box));
                 }
                 case 1 -> {
-                    body.getChildren().add(slider("Master volume", s.master, v -> { s.master = v; App.applySettings(); }));
-                    body.getChildren().add(slider("Music volume", s.music, v -> { s.music = v; App.applySettings(); }));
-                    body.getChildren().add(slider("Effects volume", s.sfx, v -> { s.sfx = v; App.applySettings(); }));
+                    body.getChildren().add(slider(UiText.of("Master volume"), s.master, v -> { s.master = v; App.applySettings(); }));
+                    body.getChildren().add(slider(UiText.of("Music volume"), s.music, v -> { s.music = v; App.applySettings(); }));
+                    body.getChildren().add(slider(UiText.of("Effects volume"), s.sfx, v -> { s.sfx = v; App.applySettings(); }));
                 }
-                default -> body.getChildren().add(seg("Dialogue language", new String[][]{{"en", "English"}, {"my", "မြန်မာ"}, {"ja", "日本語"}},
+                default -> body.getChildren().add(seg(UiText.of("Dialogue language"), new String[][]{{"en", UiText.of("English")}, {"my", "မြန်မာ"}, {"ja", "日本語"}},
                         () -> s.lang, v -> s.lang = v, draw[0]));
             }
         };
@@ -82,7 +82,7 @@ public final class SettingsPanel {
 
     /** Opens the How To Play card on top of this panel (its button closes it again). */
     private static HBox howToPlayRow(Pane box) {
-        Button open = new Button("Open");
+        Button open = new Button(UiText.of("Open"));
         open.getStyleClass().add("btn");
         open.setFocusTraversable(false);
         Cursors.handButton(open);
@@ -92,19 +92,19 @@ public final class SettingsPanel {
             card[0] = HowToPlayPanel.create("Back", () -> box.getChildren().remove(card[0]));
             box.getChildren().add(card[0]);
         });
-        HBox r = row("How to play", new HBox());
+        HBox r = row(UiText.of("How to play"), new HBox());
         r.getChildren().set(1, new HBox(8, open));
         return r;
     }
 
     /** Destructive: wipe every save file and start the whole game again (behind a confirm card). */
     private static HBox startOverRow(Pane box) {
-        Button del = new Button("Delete progress");
+        Button del = new Button(UiText.of("Delete progress"));
         del.getStyleClass().addAll("btn", "btn-red");
         del.setFocusTraversable(false);
         Cursors.handButton(del);
         del.setOnAction(e -> { App.sfx("click"); showWipeConfirm(box); });
-        HBox r = row("Start over", new HBox());
+        HBox r = row(UiText.of("Start over"), new HBox());
         r.getChildren().set(1, new HBox(8, del));
         return r;
     }
@@ -126,7 +126,7 @@ public final class SettingsPanel {
         card.setLayoutX(150);
         card.setLayoutY(120);
 
-        Label title = new Label("DELETE ALL PROGRESS?");
+        Label title = new Label(UiText.of("DELETE ALL PROGRESS?"));
         title.setFont(Fx.serif(28));
         title.setTextFill(Color.web("#f1e8cc"));
         title.setLayoutX(32);
@@ -141,9 +141,9 @@ public final class SettingsPanel {
         body.setLayoutX(32);
         body.setLayoutY(78);
 
-        Button export = new Button("Export first");
-        Button wipe = new Button("Delete everything");
-        Button cancel = new Button("Cancel");
+        Button export = new Button(UiText.of("Export first"));
+        Button wipe = new Button(UiText.of("Delete everything"));
+        Button cancel = new Button(UiText.of("Cancel"));
         for (Button b : new Button[]{export, wipe, cancel}) {
             b.setFocusTraversable(false);
             Cursors.handButton(b);
@@ -181,19 +181,19 @@ public final class SettingsPanel {
 
     /** Export / import the whole save (progress, notes, settings) as one file. */
     private static HBox backupRow() {
-        Button exp = new Button("Export");
-        Button imp = new Button("Import");
+        Button exp = new Button(UiText.of("Export"));
+        Button imp = new Button(UiText.of("Import"));
         for (Button b : new Button[]{exp, imp}) { b.getStyleClass().add("btn"); b.setFocusTraversable(false); Cursors.handButton(b); }
         exp.setOnAction(e -> { App.sfx("click"); exportBackup(); });
         imp.setOnAction(e -> { App.sfx("click"); importBackup(); });
-        HBox r = row("Backup your save", new HBox());
+        HBox r = row(UiText.of("Backup your save"), new HBox());
         r.getChildren().set(1, new HBox(8, exp, imp));
         return r;
     }
 
     private static void exportBackup() {
         javafx.stage.FileChooser fc = new javafx.stage.FileChooser();
-        fc.setTitle("Export backup");
+        fc.setTitle(UiText.of("Export backup"));
         fc.setInitialFileName("BeyondJudgement_backup_" + java.time.LocalDate.now() + ".db");
         fc.getExtensionFilters().add(new javafx.stage.FileChooser.ExtensionFilter("Beyond Judgement backup (*.db)", "*.db"));
         java.io.File f = fc.showSaveDialog(App.stage());
@@ -209,7 +209,7 @@ public final class SettingsPanel {
 
     private static void importBackup() {
         javafx.stage.FileChooser fc = new javafx.stage.FileChooser();
-        fc.setTitle("Import backup");
+        fc.setTitle(UiText.of("Import backup"));
         fc.getExtensionFilters().add(new javafx.stage.FileChooser.ExtensionFilter("Beyond Judgement backup (*.db)", "*.db"));
         java.io.File f = fc.showOpenDialog(App.stage());
         if (f == null) return;
@@ -220,7 +220,7 @@ public final class SettingsPanel {
                 javafx.scene.control.Alert a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.CONFIRMATION,
                         "Replace your current progress with this backup?\nYour current save is kept as backup/before_import.db.",
                         javafx.scene.control.ButtonType.OK, javafx.scene.control.ButtonType.CANCEL);
-                a.setHeaderText("Import backup");
+                a.setHeaderText(UiText.of("Import backup"));
                 if (a.showAndWait().orElse(javafx.scene.control.ButtonType.CANCEL) != javafx.scene.control.ButtonType.OK) return;
                 App.BG.execute(() -> {
                     String err = null;
