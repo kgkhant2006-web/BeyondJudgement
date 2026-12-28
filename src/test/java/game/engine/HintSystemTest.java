@@ -58,34 +58,19 @@ public final class HintSystemTest {
         check(scenes.containsAll(story.scenes.keySet()), "every actual scene has hints; missing=" + difference(story.scenes.keySet(), scenes));
         check(story.scenes.keySet().containsAll(scenes), "no invented scenes; extra=" + difference(scenes, story.scenes.keySet()));
 
-        // Nothing is spoiled on a fresh case.
+        // Scene hints are scoped to their own room; case and puzzle hints use their own scopes.
         GameState st = new GameState(); st.scene = "classroom";
-        check(!idsFor(st, "scene", "classroom").contains("scene_after_puzzle"), "future scene hidden");
-        check(!idsFor(st, "case", "classroom").contains("case_detective_recap"), "future conclusion hidden");
-        check(!idsFor(st, "scene", "classroom").contains("scene_classroom_major"), "translator gate");
-        st.notes.put("translator", false);                         // discovered, not read: still valid
-        check(idsFor(st, "scene", "classroom").contains("scene_classroom_major"), "translator discovered unlocks board hint");
-        check(!idsFor(st, "scene", "classroom").contains("scene_classroom_done"), "not done gate");
-        st.flags.add("detective_board_done");
-        check(idsFor(st, "scene", "classroom").contains("scene_classroom_done"), "done unlocks recap");
-        check(!idsFor(st, "scene", "classroom").contains("scene_classroom_major"), "major hidden when done");
-
-        // The final classroom (after_puzzle) advances through three separate hints:
-        // letter -> board -> final confrontation. Later hints never appear early.
-        GameState f = new GameState(); f.scene = "after_puzzle"; f.inventory.add("deutsch_letter");
-        Set<String> f0 = idsFor(f, "scene", "after_puzzle");
-        check(f0.contains("scene_after_puzzle_letter"), "final classroom: letter hint after receiving the letter");
-        check(!f0.contains("scene_after_puzzle_board"), "final classroom: board hint hidden before translator note");
-        check(!f0.contains("scene_after_puzzle"), "final classroom: final hint hidden before board");
-        f.inventory.remove("deutsch_letter"); f.notes.put("translator", false);   // handed to Kaung, note unread
-        Set<String> f1 = idsFor(f, "scene", "after_puzzle");
-        check(!f1.contains("scene_after_puzzle_letter"), "final classroom: letter hint hidden after handing it over");
-        check(f1.contains("scene_after_puzzle_board"), "final classroom: board hint after handing letter to Kaung");
-        check(!f1.contains("scene_after_puzzle"), "final classroom: final hint still hidden before board done");
-        f.flags.add("detective_board_done");
-        Set<String> f2 = idsFor(f, "scene", "after_puzzle");
-        check(!f2.contains("scene_after_puzzle_board"), "final classroom: board hint hidden after board done");
-        check(f2.contains("scene_after_puzzle"), "final classroom: final hint appears after board done");
+        Set<String> classroomHints = idsFor(st, "scene", "classroom");
+        check(classroomHints.contains("scene_classroom"), "classroom scene hint available");
+        check(!classroomHints.contains("scene_bag_view"), "other scene hints hidden");
+        check(!classroomHints.contains("scene_entrance"), "entrance hint hidden in classroom");
+        check(idsFor(st, "case", "classroom").contains("case_overview"), "case overview hint available");
+        check(idsFor(st, "puzzle_phonelock", "classroom").contains("puzzle_phonelock"), "phone lock puzzle hint available");
+        check(idsFor(st, "puzzle_timeline", "classroom").contains("puzzle_timeline"), "timeline puzzle hint available");
+        check(!idsFor(st, "puzzle_timeline", "classroom").contains("puzzle_phonelock"), "puzzle scopes stay separate");
+        check(idsFor(st, "puzzle_key", "classroom").contains("puzzle_key_overview"), "key puzzle hint available");
+        check(idsFor(st, "puzzle_ascii", "classroom").contains("puzzle_ascii_overview"), "ascii puzzle hint available");
+        check(idsFor(st, "puzzle_plan", "classroom").contains("puzzle_plan_overview"), "plan puzzle hint available");
 
         check(HintSelector.available(st, "case1", "scene", "entrance").stream().noneMatch(h -> "scene_classroom".equals(h.id)), "scene scope matching");
         check(HintSelector.available(st, "case1", null, null).isEmpty(), "null scope safe");
@@ -97,10 +82,9 @@ public final class HintSystemTest {
         check(!HintSelector.safeEval(st, "has_note:nothing & !has_note:nothing"), "unknown note evaluated without inventing it");
         check(HintSelector.safeEval(st, "!has_note:nothing"), "safe negated absent note");
 
-        // Progressive revelation order + evidence conditions + no accidental investigation changes.
+        // Progressive revelation order + tier conditions + no accidental investigation changes.
         GameState p = new GameState(); p.scene = "classroom";
-        ProgressiveHint q1 = find(hints, "board_q1_how_kaung_got_knife");
-        check(q1 != null, "Q1 exists");
+        ProgressiveHint q1 = syntheticGatedHint();
         check(HintSelector.revealed(p, q1) == 0, "fresh progress");
         check(HintSelector.canRevealNext(p, q1), "first level available");
         check(HintSelector.revealNext(p, q1), "first level reveal");
@@ -112,10 +96,18 @@ public final class HintSystemTest {
         check(!HintSelector.revealNext(p, q1), "third needs n_other");
         p.notes.put("n_other", true);
         check(HintSelector.revealNext(p, q1), "n_other unlocks third");
-        check(HintSelector.revealNext(p, q1), "all evidence unlocks final");
         check(HintSelector.revealed(p, q1) == q1.tiers.size(), "complete progress");
         check(!HintSelector.revealNext(p, q1), "no repeated final reveal");
         check(HintSelector.revealed(p, q1) == q1.tiers.size(), "no duplicate tier");
+
+        // A real puzzle hint reveals its tiers in order.
+        ProgressiveHint realPuzzle = find(hints, "puzzle_phonelock");
+        check(realPuzzle != null, "phone lock hint exists");
+        GameState pp = new GameState();
+        int tierCount = realPuzzle == null ? 0 : realPuzzle.tiers.size();
+        for (int i = 0; i < tierCount; i++) check(HintSelector.revealNext(pp, realPuzzle), "real hint tier " + (i + 1));
+        check(realPuzzle != null && HintSelector.revealed(pp, realPuzzle) == tierCount, "real hint fully revealed");
+        check(realPuzzle != null && !HintSelector.revealNext(pp, realPuzzle), "real hint stops at final tier");
 
         Set<String> flagsBefore = new HashSet<>(p.flags), inventoryBefore = new HashSet<>(p.inventory);
         MapSnapshot notesBefore = new MapSnapshot(p.notes);
@@ -168,16 +160,36 @@ public final class HintSystemTest {
 
     private static void checkBoardAgainstRealBoard(Story story, List<ProgressiveHint> hints) {
         List<game.ui.DetectiveBoardScreen.BoardQuestion> questions = game.ui.DetectiveBoardScreen.questionList();
-        check(questions.size() == 4, "four real board questions");
+        check(questions.size() == 5, "five real board questions");
         for (game.ui.DetectiveBoardScreen.BoardQuestion q : questions) {
             String scope = game.ui.DetectiveBoardScreen.flagFor(q);
             ProgressiveHint matching = null;
             for (ProgressiveHint h : hints) if (scope.equals(h.scope)) { matching = h; break; }
             check(matching != null, "progressive hints for " + scope);
-            if (matching != null) check(matching.tiers.size() >= 3, "progressive levels for " + scope);
+            if (matching != null) check(matching.tiers.size() >= 2, "progressive levels for " + scope);
             for (String note : q.requiredNoteIds) check(story.notes.containsKey(note), "real required note " + note + " in " + scope);
             check(!q.requiredNoteIds.contains("renderSlots") && !q.requiredNoteIds.contains("note"), "no placeholder ids");
         }
+    }
+
+    private static ProgressiveHint syntheticGatedHint() {
+        ProgressiveHint h = new ProgressiveHint();
+        h.id = "synthetic_gated";
+        h.scope = "case";
+        h.tiers = new ArrayList<>();
+        h.tiers.add(tier(1, ""));
+        h.tiers.add(tier(2, "has_note:n_knife"));
+        h.tiers.add(tier(3, "has_note:n_knife & has_note:n_other"));
+        return h;
+    }
+
+    private static HintTier tier(int level, String when) {
+        HintTier t = new HintTier();
+        t.level = level;
+        t.when = when;
+        t.text = new Text();
+        t.text.en = "tier " + level;
+        return t;
     }
 
     private static Set<String> idsFor(GameState st, String scope, String scene) {

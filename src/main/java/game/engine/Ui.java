@@ -27,6 +27,8 @@ public interface Ui {
     void toast(String message);
     void sceneChanged(Story.Scene scene);
     void show(List<String> images, Runnable done);
+    /** Show images with an optional localized caption, used by story-driven evidence interactions. */
+    default void show(List<String> images, Text caption, Runnable done) { show(images, done); }
     void puzzle(String id, Consumer<Boolean> result);
     void ending();
     void refresh();
@@ -35,6 +37,8 @@ public interface Ui {
     void elevator(int from, int to, String title, Runnable mid, Runnable done);
     /** kind: flash, ghost, flicker, whisper. */
     void scare(String kind, Runnable done);
+    /** Flip a card/photo: shows the front image, flips it to reveal the back text, then calls done. */
+    default void flip(String image, Text back, Runnable done) { done.run(); }
     /**
      * Room-to-room transition: fade the current room out, call swap (switch GameState + sceneChanged),
      * show the destination name and fade in, then call after (entry actions / restore interaction).

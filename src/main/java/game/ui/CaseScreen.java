@@ -273,7 +273,15 @@ public final class CaseScreen extends Screen {
                 SaveStore.clear(pid, def.id);
                 Platform.runLater(() -> {
                     String[] intro = introFor(def);
-                    App.show(new IntroScreen(intro, () -> App.show(new GameScreen(def.id, new GameState(), false))));
+                    Runnable afterIntro = () -> {
+                        if (def.number == 1) {
+                            App.show(new Case1OpeningScreen(
+                                    () -> App.show(new GameScreen(def.id, new GameState(), false))));
+                        } else {
+                            App.show(new GameScreen(def.id, new GameState(), false));
+                        }
+                    };
+                    App.show(new IntroScreen(intro, afterIntro));
                 });
             })));
         }

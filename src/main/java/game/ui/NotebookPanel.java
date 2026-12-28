@@ -44,6 +44,19 @@ public final class NotebookPanel {
         return "my".equals(l) ? my : "ja".equals(l) ? ja : en;
     }
     private static String tx(Text t) { return t == null ? "" : t.get(lang()); }
+    /** Description text is required by evidence cards. Fall back across languages, then to the item name. */
+    private static String evidenceDescription(Story.Item item) {
+        if (item == null) return "";
+        if (item.desc != null) {
+            String desc = item.desc.get(lang());
+            if (desc != null && !desc.isBlank()) return desc;
+        }
+        if (item.name != null) {
+            String name = item.name.get(lang());
+            if (name != null && !name.isBlank()) return name;
+        }
+        return "";
+    }
     /** Font per language (Myanmar/Japanese use their own family), optionally bold. */
     private static Font font(double size, boolean bold) {
         Font base = Fx.text(lang(), size);
@@ -276,7 +289,7 @@ public final class NotebookPanel {
             VBox row = new VBox(3, noteText, srcLabel);
             HBox line = new HBox(14, row);
             line.setAlignment(Pos.CENTER_LEFT);
-            if (n.phone) {
+            if (n.phone && Fx.exists("items/phone_contact.png")) {
                 Button call = Fx.button(L("ဖုန်းခေါ်ရန် 09xxxxx", "Call 09xxxxx", "09xxxxxに電話"), () -> showContact(content));
                 call.setStyle(Fx.cssFont(lang()));
                 line.getChildren().add(call);
@@ -378,7 +391,7 @@ public final class NotebookPanel {
             Label name = new Label(tx(it.name));
             name.setFont(font(24, true));
             name.setTextFill(Color.web("#2a1f10"));
-            Label desc = new Label(it.desc == null ? "" : tx(it.desc));
+            Label desc = new Label(evidenceDescription(it));
             desc.setWrapText(true);
             desc.setMaxWidth(620);
             desc.setFont(font(16, false));

@@ -121,7 +121,7 @@ public final class DetectiveBoardScreen extends Screen {
     private String tx(Text t){return t==null?"":t.get(lang());}
 
     public static List<BoardQuestion> questionList(){ return QuestionData.all(); }
-    /** Questions of one case (case 1 = the original four; other cases bring their own list). */
+    /** Case 1 keeps its current deduction set; Case 2 uses the Night Express questions. */
     public static List<BoardQuestion> questionList(String caseId){ return "case2".equals(caseId) ? Case2Questions.all() : QuestionData.all(); }
 
     public static String flagFor(BoardQuestion q){return FLAG_PREFIX + q.id;}
@@ -544,11 +544,68 @@ public final class DetectiveBoardScreen extends Screen {
     }
 
     // ------------------------------------------------------------ QUESTION DATA
+    /** CASE1_FINAL: five deduction questions over NOTE_01 - NOTE_12. */
     public static final class QuestionData {
-        public static List<BoardQuestion> all(){List<BoardQuestion> qs=new ArrayList<>();qs.add(q1());qs.add(q2());qs.add(q3());qs.add(q4());return qs;}
-        private static BoardQuestion q1(){return new BoardQuestion("q1_how_kaung_got_knife",T("How did Kaung Khant Kyaw get the knife?","How did Kaung Khant Kyaw get the knife?","How did Kaung Khant Kyaw get the knife?"),List.of("n_knife","n_other"),T("The knife found near Phyo's body was originally borrowed by Nann Khin. However, according to Nann Khin, Kaung Khant Kyaw had an opportunity to take it.\\n\\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nann Khin’s knife to divert suspicion away from himself.","The knife found near Phyo's body was originally borrowed by Nann Khin. However, according to Nann Khin, Kaung Khant Kyaw had an opportunity to take it.\n\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nann Khin’s knife to divert suspicion away from himself.","The knife found near Phyo's body was originally borrowed by Nann Khin. However, according to Nann Khin, Kaung Khant Kyaw had an opportunity to take it.\\n\\nThis suggests that.Kaung Khant Kyaw may have deliberately used Nann Khin’s knife to divert suspicion away from himself."),T("K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it.","K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it.","K had an opportunity to obtain the knife that was found near Phyo's body. We cannot ignore the possibility that he took it."));}
-        private static BoardQuestion q2(){return new BoardQuestion("q2_why_metal_rod_near_window",T("Why did murderer leave the rod on the window?","Why did murderer leave the rod on the window?","Why did murderer leave the rod on the window?"),List.of("storage_doubt","h_wallet","h_k_encounter"),T("\\\"The broken metal rod found near the window appears to be connected to the damaged chair in the storage room.\\n\" + \"\\n\" + \"Hein Tay Zar's wallet was also discovered in that room, while his statement places Kaung Khant Kyaw near the storage room.\\n\" + \"\\n\" + \"These discoveries raise questions about who had access to the area and how the rod ended up near the window.\\\" \"","\"The broken metal rod found near the window appears to be connected to the damaged chair in the storage room.\n" + "\n" + "Hein Tay Zar's wallet was also discovered in that room, while his statement places Kaung Khant Kyaw near the storage room.\n" + "\n" + "These discoveries raise questions about who had access to the area and how the rod ended up near the window.\" ","\\\"The broken metal rod found near the window appears to be connected to the damaged chair in the storage room.\\n\" + \"\\n\" + \"Hein Tay Zar's wallet was also discovered in that room, while his statement places Kaung Khant Kyaw near the storage room.\\n\" + \"\\n\" + \"These discoveries raise questions about who had access to the area and how the rod ended up near the window.\\\" "),T("If Hein Tay Zar were the murderer, he wouldn’t have left the metal rod behind at the crime scene.","If Hein Tay Zar were the murderer, he wouldn’t have left the metal rod behind at the crime scene.","If Hein Tay Zar were the murderer, he wouldn’t have left the metal rod behind at the crime scene."));}
-        private static BoardQuestion q3(){return new BoardQuestion("q3_why_k_lied_leaving_early",T("Why did Kaung Khant Kyaw lie about leaving school early?","Why did Kaung Khant Kyaw lie about leaving school early?","Why did Kaung Khant Kyaw lie about leaving school early?"),List.of("t_k_unsure","k_not_home","h_k_encounter"),T("Kaung Khant Kyaw initially claimed that he had left school early because he was feeling sick.\n\nHowever, Thet Paing Min's statement makes his departure time uncertain. Furthermore, Hein Tay Zar saw K near the storage room.\n\nThese statements contradict K's claim that he had already gone home. He was still at school, and his actual movements remain unexplained.","Kaung Khant Kyaw initially claimed that he had left school early because he was feeling sick.\n\nHowever, Thet Paing Min's statement makes his departure time uncertain. Furthermore, Hein Tay Zar saw K near the storage room.\n\nThese statements contradict K's claim that he had already gone home. He was still at school, and his actual movements remain unexplained.","Kaung Khant Kyaw initially claimed that he had left school early because he was feeling sick.\n\nHowever, Thet Paing Min's statement makes his departure time uncertain. Furthermore, Hein Tay Zar saw K near the storage room.\n\nThese statements contradict K's claim that he had already gone home. He was still at school, and his actual movements remain unexplained."),T("Kaung Khant Kyaw lied about leaving school early. He wanted us to believe that he was no longer at school, but the witness statements suggest otherwise.\n\nIf he wasn't home, where was he during the incident?","Kaung Khant Kyaw lied about leaving school early. He wanted us to believe that he was no longer at school, but the witness statements suggest otherwise.\n\nIf he wasn't home, where was he during the incident?","Kaung Khant Kyaw lied about leaving school early. He wanted us to believe that he was no longer at school, but the witness statements suggest otherwise.\n\nIf he wasn't home, where was he during the incident?"));}
-        private static BoardQuestion q4(){return new BoardQuestion("q4_who_is_panda",T("Who is Panda?","Who is Panda?","Who is Panda?"),List.of("call_log","unknown_phone","j_threat","j_k_conversation","nickname","translator"),T("The phone records reveal that Panda was the last person to contact Phyo before her death.\n\nThe same phone number was also used to threaten Jue, who was forced to lure Aye Myat Kyi Phyu.\n\nFurthermore, Kaung Khant Kyaw was seen talking with Jue Nadi Lwin, connecting him to someone involved in the threatening incident.\n\nBut there is another important clue.\n\nPhyo Ei Zin used to call Kaung Khant Kyaw 'Panda'.","The phone records reveal that Panda was the last person to contact Phyo before her death.\n\nThe same phone number was also used to threaten Jue, who was forced to lure Aye Myat Kyi Phyu.\n\nFurthermore, Kaung Khant Kyaw was seen talking with Jue Nadi Lwin, connecting him to someone involved in the threatening incident.\n\nBut there is another important clue.\n\nPhyo Ei Zin used to call Kaung Khant Kyaw 'Panda'.","The phone records reveal that Panda was the last person to contact Phyo before her death.\n\nThe same phone number was also used to threaten Jue, who was forced to lure Aye Myat Kyi Phyu.\n\nFurthermore, Kaung Khant Kyaw was seen talking with Jue Nadi Lwin, connecting him to someone involved in the threatening incident.\n\nBut there is another important clue.\n\nPhyo Ei Zin used to call Kaung Khant Kyaw 'Panda'."),T("Panda wasn't just an unknown person.\n\nPhyo had been calling Kaung Khant Kyaw by that nickname all along.\n\nThe phone records, the threats, and the German letter finally point to the same person.\n\nKaung Khant Kyaw was Panda.","Panda wasn't just an unknown person.\n\nPhyo had been calling Kaung Khant Kyaw by that nickname all along.\n\nThe phone records, the threats, and the German letter finally point to the same person.\n\nKaung Khant Kyaw was Panda.","Panda wasn't just an unknown person.\n\nPhyo had been calling Kaung Khant Kyaw by that nickname all along.\n\nThe phone records, the threats, and the German letter finally point to the same person.\n\nKaung Khant Kyaw was Panda."));}
+        public static List<BoardQuestion> all(){List<BoardQuestion> qs=new ArrayList<>();qs.add(q1());qs.add(q2());qs.add(q3());qs.add(q4());qs.add(q5());return qs;}
+
+        private static BoardQuestion q1(){return new BoardQuestion("q1_real_murder_weapon",
+            T("Phyo Ei Zin ကို သေစေခဲ့တဲ့ တကယ့်လူသတ်လက်နက်က ဘာလဲ။ ဘယ်ကနေ ရလာတာလဲ။",
+              "What is the real murder weapon that killed Phyo Ei Zin, and where did it come from?",
+              "ピョー・エイ・ジンを殺した本当の凶器は何か。どこから来たのか。"),
+            List.of("note_02","note_03"),
+            T("ဝမ်းဗိုက်က ဓားဒဏ်ရာက သေဆုံးရတဲ့ အကြောင်းရင်း မဟုတ်ဘူး။ ဦးခေါင်းဒဏ်ရာကြောင့် သေဆုံးခဲ့တာပါ။\n\nပြီးတော့ အိမ်သာပြတင်းပေါက်နားက သွေးစွန်းနေတဲ့ သံချောင်းဟာ Storage Room ထဲက ခုံကျိုးခြေထောက်နဲ့ အတိအကျ ကွက်တိကျတယ်။",
+              "The abdominal stab wound was not the cause of death - she died from the head injury. And the bloodstained rod found by the restroom window matches the broken chair leg from the Storage Room exactly.",
+              "腹部の刺し傷は死因ではない。死因は頭部の傷だ。\n\nしかもトイレの窓の近くで見つかった血の付いた金属棒は、倉庫の壊れた椅子の脚と正確に一致する。"),
+            T("ဒါက တကယ့်လူသတ်လက်နက်ပဲ!",
+              "That was the real murder weapon!",
+              "これこそ本当の凶器だ！"));}
+
+        private static BoardQuestion q2(){return new BoardQuestion("q2_framing_nann_khin",
+            T("ဓားဟာ Nann Khin ငှားထားတဲ့ ဓားဖြစ်ပေမဲ့ အမှိုက်ပုံးထဲ ဘယ်လို ရောက်သွားလဲ။",
+              "Nann Khin borrowed the knife - so how did it end up in the trash can?",
+              "ナン・キンが借りたナイフが、なぜゴミ箱の中に？"),
+            List.of("note_05","note_09","note_10"),
+            T("Nann Khin ဟာ မနက်အစောကတည်းက Equipment Room ဓားကို ငှားခဲ့ပေမဲ့ Phyo Ei Zin နဲ့ ရန်ဖြစ်ပြီး ပြန်လာချိန်မှာ Booth နားကနေ ပျောက်သွားခဲ့တယ်။\n\nအစီအစဉ်စာရွက်အရလည်း လူသတ်သမားက အဲ့ဒီဓားကို တမင်ခိုးပြီး Nann Khin ကို ချောက်ချဖို့ သုံးခဲ့တာပဲ။",
+              "Nann Khin borrowed the Equipment Room knife early that morning, but after quarrelling with Phyo Ei Zin it vanished from near her booth.\n\nAnd the plan paper shows the killer stole that knife on purpose to frame Nann Khin.",
+              "ナン・キンは朝早く備品室のナイフを借りたが、ピョー・エイ・ジンと口論した後、ブースの近くから消えた。\n\nさらに計画メモにより、犯人はわざとそのナイフを盗み、ナン・キンに罪を着せようとした。"),
+            T("Nann Khin ကို ချောက်ချဖို့ သုံးခဲ့တာ ရှင်းနေပြီ။",
+              "It was used to frame Nann Khin.",
+              "ナン・キンを陥れるために使われたのだ。"));}
+
+        private static BoardQuestion q3(){return new BoardQuestion("q3_locked_room_slip1",
+            T("လူသတ်သမား အိမ်သာကနေ ဘယ်လို ထွက်ပြေးခဲ့လဲ။",
+              "How did the killer escape from the restroom?",
+              "犯人はどうやってトイレから逃げたのか。"),
+            List.of("note_01","note_11"),
+            T("လူသတ်သမားဟာ အိမ်သာတံခါးကို အတွင်းက Lock ချပြီး နံရံပေါ်ကနေ ဘေးအခန်းကို ခုန်ကျော်ထွက်ပြေးခဲ့တယ်။\n\nဒီအချက်ကို ငါ ဘယ်သူ့ကိုမှ မပြောပြရသေးဘဲ Kaung Khant Kyaw ကိုယ်တိုင် သိနေပြီး နှုတ်ကျွံထုတ်ပြောမိခဲ့တာပဲ။",
+              "The killer locked the restroom door from the inside and climbed over the wall into the next stall to escape.\n\nAnd Kaung Khant Kyaw knew that - he let it slip - even though I never told anyone.",
+              "犯人は内側から鍵をかけ、壁を越えて隣の個室へ逃げた。\n\nそしてカウン・カン・チョーは、誰も言っていないのにそれを知っていて口を滑らせた。"),
+            T("အတွင်းက Lock ချတဲ့ အခန်းကနေ ထွက်ပြေးနည်းကို သိနေတဲ့သူက လူသတ်သမားရဲ့ အနီးကပ်လူပဲ။",
+              "Only someone very close to the killer could know how that locked room was left.",
+              "施錠された部屋の抜け方を知っているのは、犯人のごく近くにいた者だけだ。"));}
+
+        private static BoardQuestion q4(){return new BoardQuestion("q4_framing_hein_slip2",
+            T("Hein Tay Zar ကို တရားခံလို့ ထင်အောင် ဘယ်လို ထောင်ချောက်ဆင်ထားလဲ။",
+              "How was the trap set to frame Hein Tay Zar?",
+              "ハイン・テイ・ザーに罪を着せる罠は、どう仕掛けられたのか。"),
+            List.of("note_06","note_07","note_12"),
+            T("Hein Tay Zar က 'သတ်မယ်' လို့ ခြိမ်းခြောက်ခဲ့ဖူးတဲ့ အပေါ် အခွင့်ကောင်းယူပြီး မသွားခင်ကတည်းက ပျောက်နေတဲ့ သူ့ပိုက်ဆံအိတ်ကို ယူပြီး Storage Room ထဲမှာ ချထားခဲ့နိုင်တယ်။\n\nဒါပေမဲ့ သူ့ပိုက်ဆံအိတ် Storage Room ထဲမှာ ကျန်နေတယ်ဆိုတာကို ဘယ်သူမှ မပြောပြဘဲ Kaung Khant Kyaw က သိနေခဲ့တယ်။",
+              "The killer exploited Hein Tay Zar's old threat to kill, took his already-missing wallet and planted it in the Storage Room.\n\nBut Kaung Khant Kyaw knew the wallet had been left there - when nobody had told him.",
+              "犯人は「殺す」というかつての脅しを利用し、行く前から失くなっていた財布を倉庫に置いた。\n\nしかしカウン・カン・チョーは、誰も言っていないのに財布がそこに残っていることを知っていた。"),
+            T("ဒုတိယအကြိမ် နှုတ်ကျွံမိတဲ့ အချက်က တရားခံဆီကိုပဲ ဦးတည်နေတယ်။",
+              "The second slip of the tongue points straight at the killer.",
+              "二度目の口の滑りは、まっすぐ犯人を指している。"));}
+
+        private static BoardQuestion q5(){return new BoardQuestion("q5_kaung_traps",
+            T("Fake Account Message နဲ့ လူသတ်မှုအစီအစဉ်စာရွက်က Kaung Khant Kyaw နဲ့ ဘယ်လို ပတ်သတ်မှု ရှိလဲ။",
+              "How do the fake-account message and the plan paper connect to Kaung Khant Kyaw?",
+              "偽アカウントのメッセージと計画メモは、カウン・カン・チョーとどう繋がるのか。"),
+            List.of("note_04"),
+            T("Unknown Phone Number က ပို့တဲ့ Message ဟာ Phyo Ei Zin ရဲ့ Locker ထဲက ASCII Cheat Sheet နောက်ကျောက နံပါတ်တွေနဲ့ အတူတူပဲ။ အဲ့ cheat sheet ကို Kaung Khant Kyaw က ပေးခဲ့တာ။",
+              "The message from the unknown number matches the numbers on the back of the ASCII cheat sheet from Phyo Ei Zin's locker - a sheet Kaung Khant Kyaw himself gave her.",
+              "不明な番号からのメッセージは、ロッカーのASCIIチートシート裏の数字と一致する。そのシートを渡したのはカウン・カン・チョー本人だ。"),
+            T("သက်သေတွေအားလုံး စုံသွားပြီ… တရားခံက Kaung Khant Kyaw ပဲ။",
+              "All the evidence is in place... the killer is Kaung Khant Kyaw.",
+              "全ての証拠が揃った…犯人はカウン・カン・チョーだ。"));}
     }
 }

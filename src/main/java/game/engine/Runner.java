@@ -165,7 +165,7 @@ public final class Runner {
                 @SuppressWarnings("unchecked") List<Story.Act>[] entry = new List[1];
                 ui.elevator(a.from, a.to, target == null ? "" : target.titleFor(lang()), () -> entry[0] = beginScene(a.scene), () -> run(entry[0], null, next));
             }
-            case "use" -> { st.used.add(a.item); next.run(); }
+            case "use" -> { st.used.add(a.item); ui.refresh(); next.run(); }
             case "give" -> {
                 if (st.inventory.add(a.item)) {
                     Story.Item it = story.items.get(a.item);
@@ -192,7 +192,8 @@ public final class Runner {
                 next.run();
             }
             case "toast" -> { ui.toast(a.text == null ? "" : a.text.get(lang())); next.run(); }
-            case "show" -> ui.show(a.img, next);
+            case "show" -> ui.show(a.img, a.text, next);
+            case "flip" -> ui.flip(a.img == null || a.img.isEmpty() ? null : a.img.get(0), a.text, next);
             case "if" -> run(st.eval(a.cond) ? a.then : a.otherwise, who, next);
             case "sfx" -> { ui.sfx(a.id); next.run(); }
             case "puzzle" -> ui.puzzle(a.id, ok -> {
