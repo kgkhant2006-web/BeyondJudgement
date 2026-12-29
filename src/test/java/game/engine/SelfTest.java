@@ -84,7 +84,7 @@ public final class SelfTest {
                 case "if" -> { acts(s, a.then, where); acts(s, a.otherwise, where); }
                 case "puzzle" -> acts(s, a.then, where);
                 case "elevator" -> check(s.scenes.containsKey(a.scene), where + ": scene " + a.scene);
-                case "flag", "toast", "popup", "show", "sfx", "ending", "scare" -> { }
+                case "flag", "toast", "popup", "show", "flip", "sfx", "ending", "scare" -> { }
                 default -> check(false, where + ": unknown action " + a.op);
             }
         }
@@ -175,17 +175,17 @@ public final class SelfTest {
         click("toilet_hall", "female"); check("toilet_in".equals(st.scene), "female toilet");
         click("toilet_in", "stalls"); click("toilet_stalls", "stall1"); check("toilet_empty".equals(st.scene), "wrong stall");
         st.back(); click("toilet_stalls", "stall3"); check("toilet_body".equals(st.scene), "right stall");
-        click("toilet_body", "body"); check(st.has("EV_Medical_Report") && st.flags.contains("body_inspected"), "report");
-        click("toilet_body", "trash_can"); check(st.has("EV_KNIFE") && st.flags.contains("knife_found"), "knife");
+        click("toilet_body", "body");
+        check(st.has("EV_AUTOPSY") && st.hasNote("note_02") && st.flags.contains("autopsy_received") && st.flags.contains("body_inspected"), "autopsy via medical report puzzle");
+        check(ui.log.contains("[puzzle] medreport"), "medical report puzzle opened");
+        click("toilet_body", "trash_can");
+        check(st.has("EV_KNIFE") && st.flags.contains("knife_found"), "knife");
+        check(ui.log.contains("[puzzle] trash"), "trash puzzle opened");
         click("toilet_body", "wall_footprints"); check(st.hasNote("note_01") && st.flags.contains("footprint_found"), "footprints");
         st.back(); st.back(); check("toilet_in".equals(st.scene), "back in toilet");
-        drop("toilet_in", "police", "EV_Medical_Report");
-        check(st.has("EV_AUTOPSY") && st.hasNote("note_02") && st.flags.contains("autopsy_received"), "autopsy");
-        check(st.used.contains("EV_Medical_Report"), "medical report consumed");
         click("toilet_in", "bag");
-        click("bag_view", "victim_phone"); click("bag_view", "locker_key");
-        check(st.has("EV_LOCKED_PHONE") && st.has("EV_LOCKER_KEY") && st.flags.contains("phone_found") && st.flags.contains("key_found"), "bag items");
-        check(r.visible(obj(story, "bag_view", "empty_bag")), "empty bag visible after taking items");
+        click("bag_view", "victim_phone"); click("bag_view", "locker_key"); click("bag_view", "photo_clue");
+        check(st.has("EV_LOCKED_PHONE") && st.has("EV_LOCKER_KEY") && st.has("EV_PHOTO") && st.flags.contains("phone_found") && st.flags.contains("key_found") && st.flags.contains("photo_found"), "bag items");
         st.back(); check("toilet_in".equals(st.scene), "back to toilet from bag");
         st.back(); check("toilet_hall".equals(st.scene), "back to toilet hall");
         click("toilet_hall", "window"); click("window", "rod");
@@ -209,15 +209,13 @@ public final class SelfTest {
         check("locker_open".equals(st.scene) && st.flags.contains("locker_opened"), "locker opened");
         check(ui.log.contains("[puzzle] key"), "key puzzle opened");
         click("locker_open", "ascii_sheet"); check(st.has("EV_ASCII_SHEET") && st.flags.contains("sheet_collected"), "ascii sheet");
-        click("locker_open", "locker_photo"); check(st.has("EV_PHOTO") && st.flags.contains("photo_found"), "photo");
         inspect("EV_PHOTO"); check(st.flags.contains("photo_flipped"), "photo flipped");
         check(ui.log.stream().anyMatch(l -> l.contains("Click once more to flip the photo.")), "photo caption shown");
         inspect("EV_LOCKED_PHONE");
         check(st.hasNote("note_13") && st.flags.contains("phone_unlocked"), "phone unlocked");
         check(st.has("EV_PHONE_LOG") && st.has("EV_UNKNOWN_PROFILE") && st.used.contains("EV_LOCKED_PHONE") && st.used.contains("EV_PHOTO"), "phone evidence");
         check(ui.log.contains("[puzzle] phonelock"), "phone lock puzzle opened");
-        check(r.dropItem("EV_ASCII_SHEET", "EV_PHONE_LOG") && !st.flags.contains("ascii_decoded"), "sheet must be flipped first");
-        inspect("EV_ASCII_SHEET"); check(st.flags.contains("sheet_flipped"), "sheet flipped");
+        check(st.flags.contains("sheet_flipped"), "ascii sheet flipped when collected");
         check(r.dropItem("EV_ASCII_SHEET", "EV_PHONE_LOG") && st.flags.contains("ascii_decoded") && st.hasNote("note_04"), "ascii decoded");
         check(ui.log.contains("[puzzle] ascii"), "ascii puzzle opened");
         check(st.used.contains("EV_ASCII_SHEET") && st.used.contains("EV_PHONE_LOG"), "ascii evidence used");
@@ -258,6 +256,8 @@ public final class SelfTest {
         for (int n = 1; n <= 10; n++) check(st.hasNote(String.format("note_%02d", n)), "note_" + String.format("%02d", n) + " collected");
         check(r.visible(obj(story, "classroom", "accuse_suspects")), "accusation button visible");
         click("classroom", "accuse_suspects");
+        check(st.flags.contains("deduction_ready"), "deduction ready");
+        click("classroom", "detective");
         check(ui.ended, "ending reached");
         check(st.flags.contains("deduction_ready") && st.flags.contains("board_solved") && st.flags.contains("after_deduction_done") && st.flags.contains("timeline_solved") && st.flags.contains("case_done"), "final flags");
         check(st.hasNote("note_11") && st.hasNote("note_12"), "accusation notes");

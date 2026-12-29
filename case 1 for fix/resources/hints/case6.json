@@ -1,0 +1,340 @@
+[
+ {
+  "id": "c6_h1",
+  "title": {
+   "my": "Her house",
+   "en": "Her house",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာ၊ ဓာတ်ပုံ၊ ပြက္ခဒိန်၊ ပြီး တံခါး။",
+     "en": "Letter, side-table photograph, calendar. Then the door.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_home"
+ },
+ {
+  "id": "c6_h2",
+  "title": {
+   "my": "The street",
+   "en": "The street",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ရှေ့တံခါးက လူတွေ။ အခန်း ၃ မှ ဘယ်ဂိတ်၊ ညာလမ်းကြား။",
+     "en": "Front door for people. From chapter 3, left gate and right lane for originals.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၅ တွင် စခန်းက ဘယ်ဘက်အောက်။",
+     "en": "In chapter 5 the station is bottom left.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_exterior"
+ },
+ {
+  "id": "c6_h3",
+  "title": {
+   "my": "Lobby",
+   "en": "Lobby",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "မှတ်ပုံတင်ယူပြီး ဒေါ်မြကို မေး။ အားလုံးကို အကုန်မေး။",
+     "en": "Register, then ask Daw Mya Thida why she met him. Ask everyone everything.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၄ - သန္တာကို မူကြမ်း၊ ဒေါ်မြနဲ့ ယှဉ်၊ ပြီး မင်းဇော်။",
+     "en": "Chapter 4: draft to Ma Thandar, then 'compare the documents' with Daw Mya Thida, then Ko Min Zaw.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_lobby"
+ },
+ {
+  "id": "c6_h4",
+  "title": {
+   "my": "Meeting room",
+   "en": "Meeting room",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ချိန်းဆိုမှုမှတ်စု ရမှ နေလင်း ပြောမယ်။",
+     "en": "Ko Nay Lin talks about the work once you hold the appointment note.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "နောက်မှ ဓာတ်ပုံဆရာကို ဖြန့်ထားတဲ့ပုံ ပြပြီး အစုံ ဘယ်သူယူလဲ မေးပါ။",
+     "en": "Later: show the photographer the circulated print and ask who got the full set.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_meeting"
+ },
+ {
+  "id": "c6_h5",
+  "title": {
+   "my": "Office",
+   "en": "Office",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ကွန်ပျူတာ၊ ဗီရို၊ အမှိုက်ခြင်း၊ ပြီး သင်ပုန်း။",
+     "en": "Computer, cabinet, waste basket, then the notice board.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_office"
+ },
+ {
+  "id": "c6_h6",
+  "title": {
+   "my": "Workroom",
+   "en": "Workroom",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "မူရင်းက မီးစားပွဲပေါ်မှာ။",
+     "en": "The light table holds the original.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_workroom"
+ },
+ {
+  "id": "c6_h7",
+  "title": {
+   "my": "Station",
+   "en": "Station",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "သက်သေသင်ပုန်းကို နှိပ်ပါ။",
+     "en": "Click the evidence board.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_station"
+ },
+ {
+  "id": "c6_pz_time",
+  "title": {
+   "my": "The evening",
+   "en": "The evening",
+   "ja": ""
+  },
+  "scope": "puzzle_timeline",
+  "tiers": [
+   {
+    "text": {
+     "my": "မှတ်ပုံတင်၊ အစီအစဉ်၊ မှတ်စု၊ မူရင်းပုံ အချိန်။",
+     "en": "Use register, schedule, note and the original's time.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "သန္တာ၊ နေလင်း၊ မိန့်ခွန်း၊ စာရွက်၊ ဓာတ်ပုံ၊ ထွက်ခွာ။",
+     "en": "Thandar, Nay Lin, speeches, papers, photograph, departure.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_pz_cmp",
+  "title": {
+   "my": "The agreement",
+   "en": "The agreement",
+   "ja": ""
+  },
+  "scope": "puzzle_method",
+  "tiers": [
+   {
+    "text": {
+     "my": "မူကြမ်း ၃ ရက်စွဲနဲ့ အပိုဒ် ၉ ဖတ်ပါ။",
+     "en": "Read the date on draft 3 and clause 9.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "မတ် ၁၄ စာမှာ ဘယ်သူ ဘာမျှော်လဲ ပါတယ်။",
+     "en": "The letter of 14 March says who expects what.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_pz_photo",
+  "title": {
+   "my": "The pictures",
+   "en": "The pictures",
+   "ja": ""
+  },
+  "scope": "puzzle_photo",
+  "tiers": [
+   {
+    "text": {
+     "my": "လူရေ၊ ပြီး ခွက်ရေ ရေပါ။",
+     "en": "Count the people, then the cups.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အချိန်ရိုက်ထားတဲ့ ထောင့်ကို ကြည့်ပါ။",
+     "en": "Look at the corner where the time is printed.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_h8",
+  "title": {
+   "my": "Looking closer",
+   "en": "Looking closer",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဖန်သားပြင် အရင်၊ ပြီး ပုံစာရွက်နဲ့ ယှဉ်။",
+     "en": "Screen first, then the contact sheet to compare.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c6_sub_station"
+ },
+ {
+  "id": "c6_hq1",
+  "title": {
+   "my": "Accusation",
+   "en": "Accusation",
+   "ja": ""
+  },
+  "scope": "detective_board_c6_q1_accusation",
+  "tiers": [
+   {
+    "text": {
+     "my": "တွေ့ဆုံမှုက တကယ် ဘာအတွက်လဲ။",
+     "en": "What was the meeting really for?",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_hq2",
+  "title": {
+   "my": "Picture",
+   "en": "Picture",
+   "ja": ""
+  },
+  "scope": "detective_board_c6_q2_photo",
+  "tiers": [
+   {
+    "text": {
+     "my": "မူရင်းနဲ့ ဖြန့်ပုံ ယှဉ်ပါ။",
+     "en": "Compare the original with the print.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_hq3",
+  "title": {
+   "my": "Hour",
+   "en": "Hour",
+   "ja": ""
+  },
+  "scope": "detective_board_c6_q3_timeline",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာထဲကအချိန်နဲ့ မှတ်ပုံတင်။",
+     "en": "The letter's hour against the register.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_hq4",
+  "title": {
+   "my": "Property",
+   "en": "Property",
+   "ja": ""
+  },
+  "scope": "detective_board_c6_q4_property",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာချုပ်ရက်စွဲနဲ့ စာထဲကရက်။",
+     "en": "A date on an agreement, and a date in a letter.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6_hq5",
+  "title": {
+   "my": "The hand",
+   "en": "The hand",
+   "ja": ""
+  },
+  "scope": "detective_board_c6_q5_culprit",
+  "tiers": [
+   {
+    "text": {
+     "my": "လက်ရေး၊ ပိုင်ရှင်၊ ကတိ။",
+     "en": "Handwriting, its owner, and the promise.",
+     "ja": ""
+    }
+   }
+  ]
+ }
+]

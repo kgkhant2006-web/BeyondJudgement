@@ -1,0 +1,265 @@
+[
+ {
+  "id": "c4_outside",
+  "title": {
+   "my": "Outside the building",
+   "en": "Outside the building",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "အလယ်က အဝင်တံခါးမှ ဝင်ပါ။",
+     "en": "Go in through the entrance gate in the middle.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၃ မှစ၍ ဘယ်ဘက်အောက် ပလက်ဖောင်းမှ စခန်းသွားနိုင်သည်။",
+     "en": "From chapter 3 the station is reached from the pavement at the bottom left.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c4_exterior"
+ },
+ {
+  "id": "c4_lobby",
+  "title": {
+   "my": "The entrance",
+   "en": "The entrance",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ညာဘက်လှေကားက 4B သို့။ သက်သေရှိမှ မန်နေဂျာ ဆက်ပြောမည်။",
+     "en": "The stairs on the right lead to 4B. The manager has more to say once you hold proof.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "CCTV မေးပါ၊ မင်းထက်ကို ဓာတ်ပုံပြ၊ မော်နီတာနှိပ်။ ဦးဘစိုးကို သော့ပြပြီး ဘာလို့ဖုံးလဲ မေးပါ။",
+     "en": "Ask about CCTV, show Ko Min Htet the photograph, then click the monitor. Show U Ba Soe the key and ask why he hid the visitor.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c4_entrance"
+ },
+ {
+  "id": "c4_hall",
+  "title": {
+   "my": "The corridor",
+   "en": "The corridor",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "4B က ဘယ်ဘက်တံခါး။",
+     "en": "Flat 4B is the door on the left.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "ဘာကြားလဲ၊ ဘယ်အချိန်၊ ဘယ်သူ - အစဉ်လိုက် မေးပါ။",
+     "en": "Ask Daw Than Than in order: what, when, who.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c4_corridor"
+ },
+ {
+  "id": "c4_flat",
+  "title": {
+   "my": "Flat 4B",
+   "en": "Flat 4B",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "စားပွဲပေါ်၊ ရှေ့ကြမ်းပြင်၊ အံဆွဲ၊ ထမင်းစားပွဲ၊ ပြတင်း၊ တံခါး။",
+     "en": "Look at the desk top, the floor in front of it, its drawer, the table, the window and the door.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၃ တွင် စားပွဲဘေး အမှိုက်ပုံးနှင့် အောက်အံဆွဲများ စစ်ပါ။",
+     "en": "In chapter 3, check the waste bin beside the desk and the lower drawers.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c4_apartment"
+ },
+ {
+  "id": "c4_station",
+  "title": {
+   "my": "The station",
+   "en": "The station",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "စားပွဲပေါ်က ဆေးစစ်ချက်ဖတ်ပြီး သင်ပုန်းနှိပ်ပါ။",
+     "en": "Read the medical file on the desk, then click the evidence board.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "ဇော်လင်းကို CCTV၊ စုတ်ပြဲစာ၊ နာရီ၊ ဆေးစစ်ချက် ပြပြီး - ဘာလို့လာလဲ၊ ဘာလို့ရန်ဖြစ်လဲ၊ စာအုပ်၊ ပြီးနောက်ဘာဖြစ်လဲ မေးပါ။",
+     "en": "Zaw Lin: show CCTV, torn note, watch and medical report, then ask why he visited, why they argued, about the ledger, and what happened after.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c4_office"
+ },
+ {
+  "id": "c4_pz_time",
+  "title": {
+   "my": "The timeline",
+   "en": "The timeline",
+   "ja": ""
+  },
+  "scope": "puzzle_timeline",
+  "tiers": [
+   {
+    "text": {
+     "my": "အချိန်ပါသော ဘောက်ချာ၊ ကင်မရာ၊ စာ မှ စပါ။",
+     "en": "Start with what has a printed or recorded time: the receipt, the camera, the note.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အိမ်နီးချင်း အသံကြားတာ လဲကျခြင်းမတိုင်ခင်။ နာရီက လဲကျချိန်။ ဆရာဝန်က အချိန်အပိုင်းအခြားသာမို့ နောက်ဆုံး။",
+     "en": "The neighbour heard voices before the fall. The watch marks the fall. The doctor gives only a range, so it goes last.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4_hq1",
+  "title": {
+   "my": "Who visited",
+   "en": "Who visited",
+   "ja": ""
+  },
+  "scope": "detective_board_c4_q1_visitor",
+  "tiers": [
+   {
+    "text": {
+     "my": "တစ်ခုက ရောက်လာတာပြ၊ တစ်ခုက နာမည်ပေး။",
+     "en": "One clue shows him arriving. Another gives him a name.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4_hq2",
+  "title": {
+   "my": "Why the meeting",
+   "en": "Why the meeting",
+   "ja": ""
+  },
+  "scope": "detective_board_c4_q2_meeting",
+  "tiers": [
+   {
+    "text": {
+     "my": "သေသူ့လက်ရေး နှစ်ခု။",
+     "en": "Two things in the victim's own handwriting.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4_hq3",
+  "title": {
+   "my": "When",
+   "en": "When",
+   "ja": ""
+  },
+  "scope": "detective_board_c4_q3_time",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဆရာဝန်ရဲ့ အချိန်ပိုင်း၊ ရပ်သွားတဲ့အရာ၊ သင်စီထားသော အစဉ်။",
+     "en": "The doctor's range, the thing that stopped, and the order you built.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4_hq4",
+  "title": {
+   "my": "Who heard",
+   "en": "Who heard",
+   "ja": ""
+  },
+  "scope": "detective_board_c4_q4_heard",
+  "tiers": [
+   {
+    "text": {
+     "my": "လူနှင့် သူကြားသည့်အရာ။",
+     "en": "The person, and what reached her ears.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4_hq5",
+  "title": {
+   "my": "Why concealed",
+   "en": "Why concealed",
+   "ja": ""
+  },
+  "scope": "detective_board_c4_q5_hidden",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဧည့်သည်ဘယ်သူ၊ ဘာပေးခဲ့၊ ဘာဖျက်ခဲ့။",
+     "en": "Who the visitor was to him, what was paid, what was erased.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4_hq6",
+  "title": {
+   "my": "Who is responsible",
+   "en": "Who is responsible",
+   "ja": ""
+  },
+  "scope": "detective_board_c4_q6_responsible",
+  "tiers": [
+   {
+    "text": {
+     "my": "သူ့စကား၊ ရောက်ခဲ့ကြောင်းသက်သေ၊ အချိန်စဉ်။",
+     "en": "His own words, proof he was there, and the night in order.",
+     "ja": ""
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "c3_case",
+    "title": {
+      "my": "အခန်း (၀)",
+      "en": "Room Zero",
+      "ja": "ゼロ号室"
+    },
+    "scope": "case",
+    "scene": "",
+    "tiers": [
+      {
+        "text": {
+          "my": "ကလေးရဲ့ လက်ရာနဲ့ လူကြီးရဲ့ လက်ရာကို ခွဲကြည့်ပါ။",
+          "en": "Separate what a child left from what an adult planted.",
+          "ja": "子供が残した物と大人が仕掛けた物を分けよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မအေးကို မေးပြီး သူ့လိမ်ညာချက်ကို ဖော်ထုတ်ပါ။",
+          "en": "Question Ma Aye, then confront her lies.",
+          "ja": "アエに話を聞き、嘘を暴こう。"
+        },
+        "when": "has_note:note_room_gap",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "သော့ကို ဆီထည့်ပြီး ပိတ်ထားတဲ့ တံခါးကို ဖွင့်ပါ။",
+          "en": "Oil the key and open the boarded door.",
+          "ja": "鍵に油を差して扉を開けよう。"
+        },
+        "when": "aye_confessed",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3_corridor",
+    "title": {
+      "my": "စင်္ကြံ",
+      "en": "The corridor",
+      "ja": "廊下"
+    },
+    "scope": "scene",
+    "scene": "corridor",
+    "tiers": [
+      {
+        "text": {
+          "my": "မသက်ကို နှင်းဝေ ဘယ်လိုဆွဲတတ်လဲ မေးပါ။",
+          "en": "Ask Ma Thet how Hnin draws.",
+          "ja": "ニンの描き方をテッに聞こう。"
+        }
+      },
+      {
+        "text": {
+          "my": "စင်္ကြံက မြေဖြူအမှတ်အစစ်ကို ရွေးပါ။",
+          "en": "Find the true chalk mark in the corridor.",
+          "ja": "廊下の本物の印を見分けよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "စင်္ကြံအဆုံးကို ကြည့်ပါ။ ပိတ်ထားတဲ့ တံခါးရှေ့မှာ နှင်းဝေရဲ့ ငှက်ရုပ်ရှိတယ်။",
+          "en": "Look at the far end of the corridor. Hnin's wooden bird is lying at the boarded door.",
+          "ja": "廊下の突き当たりを見よう。塞がれた扉の前にニンの木の小鳥が落ちている。"
+        },
+        "when": "has_note:note_room_gap",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "သော့ကို ဆီထည့်ပြီး ပိတ်ထားတဲ့ တံခါးကို ဖွင့်ပါ။",
+          "en": "Oil the key and open the boarded door.",
+          "ja": "鍵に油を差して扉を開けよう。"
+        },
+        "when": "aye_confessed",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3_class",
+    "title": {
+      "my": "အခန်း (၁)",
+      "en": "Room 1",
+      "ja": "1号室"
+    },
+    "scope": "scene",
+    "scene": "classroom",
+    "tiers": [
+      {
+        "text": {
+          "my": "မသက်နဲ့ စကားပြောပါ။",
+          "en": "Talk to Ma Thet.",
+          "ja": "テッと話そう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မသက်ကို နှင်းဝေ ဘယ်လိုဆွဲတတ်လဲ မေးပါ။",
+          "en": "Ask Ma Thet how Hnin draws.",
+          "ja": "ニンの描き方をテッに聞こう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3_yard",
+    "title": {
+      "my": "ကျောင်းဝင်း",
+      "en": "The yard",
+      "ja": "校庭"
+    },
+    "scope": "scene",
+    "scene": "yard",
+    "tiers": [
+      {
+        "text": {
+          "my": "ဝင်းထဲက လူနှစ်ယောက်ကို မေးပါ။",
+          "en": "Question both people in the yard.",
+          "ja": "校庭の二人に話を聞こう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ပြတင်းပေါက် ငါးခုကို စစ်ပါ။",
+          "en": "Examine all five windows.",
+          "ja": "五つの窓を調べよう。"
+        },
+        "when": "has_note:note_gate & has_note:note_kaung",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ကိုကောင်းကို မီးခလုတ်ခုံအကြောင်း မေးပါ။",
+          "en": "Ask Ko Kaung about the fuse box.",
+          "ja": "カウンにヒューズ箱のことを聞こう。"
+        },
+        "when": "has_note:note_window",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မီးပြန်လင်းပြီးရင် ကျောင်းဝင်းက ပိုလင်းလာပြီး အိမ်ခန်းအမှတ်တွေကို ရှင်းရှင်းလင်းလင်း မြင်နိုင်ပါပြီ။",
+          "en": "With the power restored, look around the lit yard again: the room numbers are easier to read now.",
+          "ja": "電気が戻ったら、明るくなった校庭をもう一度見回そう。部屋番号が読みやすくなっている。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3_fuse",
+    "title": {
+      "my": "မီးခလုတ်ခုံ",
+      "en": "The fuse box",
+      "ja": "ヒューズ箱"
+    },
+    "scope": "scene",
+    "scene": "fusebox",
+    "tiers": [
+      {
+        "text": {
+          "my": "ကိုကောင်းပြောတဲ့ အခန်းတွေကို နံပါတ်နဲ့ တွဲပါ။",
+          "en": "Match Kaung's riddle to the room numbers.",
+          "ja": "カウンの言葉を部屋番号に当てはめよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ကြေညာသင်ပုန်းမှာ အခန်းနာမည်တွေ ရှိတယ်။",
+          "en": "The notice board names each room.",
+          "ja": "掲示板に各部屋の名前がある。"
+        }
+      },
+      {
+        "text": {
+          "my": "၁၊ ၃၊ ၂၊ ?",
+          "en": "1, 3, 2, ?",
+          "ja": "1、3、2、?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3_store",
+    "title": {
+      "my": "အခန်း (၃)",
+      "en": "Room 3",
+      "ja": "3号室"
+    },
+    "scope": "scene",
+    "scene": "storeroom",
+    "tiers": [
+      {
+        "text": {
+          "my": "အက်နေတဲ့ နံရံနဲ့ စားပွဲကို ကြည့်ပါ။",
+          "en": "Check the cracked wall and the table.",
+          "ja": "ひびの壁と机を調べよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "c3_staff",
+    "title": {
+      "my": "အခန်း (၂)",
+      "en": "Room 2",
+      "ja": "2号室"
+    },
+    "scope": "scene",
+    "scene": "staffroom",
+    "tiers": [
+      {
+        "text": {
+          "my": "ပစ္စည်းခန်းက သဲလွန်စကို ကျောင်းအုပ်ကြီးကို ပြပါ။",
+          "en": "Take the store room clue to the headmaster.",
+          "ja": "倉庫の手がかりを校長に見せよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ပြက္ခဒိန်နဲ့ အစီအစဉ်ပုံပေါ်က ခုနှစ်ကို ပေါင်းစပ်ပါ။ အဲဒီခုနှစ်ကို နောက်ပြန်ဖတ်ပြီး အံဆွဲသော့ကို ဖွင့်ပါ။",
+          "en": "Combine the calendar with the year on the plan. Read that year backwards for the drawer lock.",
+          "ja": "暦と図面の年を組み合わせよう。その年を逆から読むと引き出しの錠の番号になる。"
+        },
+        "when": "has_note:note_room_gap",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "သော့နဲ့ ဆီဘူးကို တစ်ခုပေါ်တစ်ခု ဆွဲချပါ။",
+          "en": "Drag the oil can and the key onto each other.",
+          "ja": "油差しと鍵を重ねよう。"
+        },
+        "when": "has_note:note_key",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဆုတ်ထားသော စာရွက်ကို ဖွင့်ပါ။ စာကြောင်းအားလုံး နေရာမှန်ပြန်ရောက်တဲ့အထိ စာရွက်နှစ်ခုကို တစ်လှည့်စီ နှိပ်ပြီး နေရာလဲလှယ်ပါ။",
+          "en": "Open the torn page. Click two strips to swap them until every line is back in order.",
+          "ja": "破れた紙を開こう。2つの紙片をクリックして入れ替え、すべての行が正しい順に戻るまで並べ直そう。"
+        },
+        "when": "has_note:note_key",
+        "locked": {
+          "my": "အရင်ဆက်စုံစမ်းစစ်ဆေးပါ။",
+          "en": "Keep investigating first.",
+          "ja": "まず調査を進めよう。"
+        }
+      }
+    ]
+  }
+]

@@ -78,15 +78,15 @@
   },
   "EV_LOCKED_PHONE": {
    "name": {
-    "my": "",
+    "my": "Phyo ရဲ့ ဖုန်း (လော့ခ်ချထားသည်)",
     "en": "Phyo's Phone (locked)",
-    "ja": ""
+    "ja": "Phyoのスマートフォン（ロック中）"
    },
    "img": "items/EV_LOCKED_PHONE.png",
    "desc": {
-    "my": "",
-    "en": "Locked. The screen asks for a 4-digit passcode. Hint: \"Together since… (DDMM)\".",
-    "ja": ""
+    "my": "လော့ခ်ဖွင့်ရန် ၄ လုံးပါ passcode လိုအပ်သည်။ အရိပ်အမြွက် — Panda ရဲ့ အထူးရက်စွဲ (DDMM)။",
+    "en": "Locked. The screen asks for a 4-digit passcode. Hint: Panda's special date (DDMM).",
+    "ja": "ロック解除には4桁のパスコードが必要。ヒント：Pandaの特別な日付（DDMM）。"
    },
    "inspectWhen": "!phone_unlocked",
    "onInspect": [
@@ -100,7 +100,7 @@
       },
       {
        "do": "note",
-       "item": "note_13"
+       "id": "note_13"
       },
       {
        "do": "dialogue",
@@ -134,9 +134,9 @@
   },
   "EV_PHOTO": {
    "name": {
-    "my": "Phyo Ei Zin နဲ့ ကောင်လေးတစ်ယောက်ရဲ့ ဓာတ်ပုံဟောင်း",
-    "en": "Old photo of Phyo Ei Zin and a boy",
-    "ja": "ピョー・エイ・ジンと少年の古い写真"
+    "my": "Phyo Ei Zin နဲ့ သူမရဲ့ ချစ်သူတို့ အတူရိုက်ထားတဲ့ ဓာတ်ပုံ။",
+    "en": "Photo of Phyo Ei Zin & her boyfriend",
+    "ja": "Phyo Ei Zinと彼氏が一緒に写っている写真"
    },
    "img": "items/photo.png",
    "big": [
@@ -176,9 +176,9 @@
     }
    ],
    "desc": {
-    "my": "Phyo Ei Zin ရဲ့ locker ထဲက ဓာတ်ပုံဟောင်း။ နောက်ကျောမှာ စာရေးထားတယ်။",
-    "en": "An old photo from Phyo Ei Zin's locker. Something is written on the back.",
-    "ja": "ロッカーにあった古い写真。裏に何か書かれている。"
+    "my": "Phyo Ei Zin နဲ့ သူမရဲ့ ငယ်သူငယ်ချင်းတစ်ယောက် အတူရိုက်ထားတဲ့ ဓာတ်ပုံ။",
+    "en": "A photo of Pyo Ei Zin and her childhood friend.",
+    "ja": "Phyo Ei Zinと幼なじみが一緒に写っている写真"
    }
   },
   "EV_PHONE_LOG": {
@@ -333,9 +333,9 @@
    },
    "img": "items/EV_Medical_Report.png",
    "desc": {
-    "my": "ရဲအရာရှိထံ ပြရန် လိုသော ဆေးစစ်ချက်။",
-    "en": "An unreviewed medical report. Hand it to the police officer.",
-    "ja": "未確認の診断書。警察官に渡すこと。"
+    "my": "အလောင်းကို စစ်ဆေးရာမှ ရရှိထားသော ဆေးစစ်ချက် (မသုံးသပ်ရသေး)။",
+    "en": "An unreviewed medical report from the body examination.",
+    "ja": "遺体の検査で得た未確認の診断書。"
    },
    "inspectWhen": "!autopsy_received",
    "onInspect": [
@@ -344,14 +344,6 @@
      "img": [
       "items/EV_Medical_Report.png"
      ]
-    },
-    {
-     "do": "toast",
-     "text": {
-      "my": "ရဲအရာရှိဆီ ယူသွားပြပါ — အဖြေရမယ်။",
-      "en": "Drag it onto the Police Officer to get the autopsy result.",
-      "ja": "警察官に渡して検死結果をもらおう。"
-     }
     }
    ]
   },
@@ -419,7 +411,6 @@
    },
    "img": "items/EV_ASCII_SHEET.jpg",
    "big": [
-    "items/EV_ASCII_SHEET.jpg",
     "items/EV_ASCII_SHEET_BACK.jpg"
    ],
    "bigWhen": "sheet_flipped",
@@ -433,19 +424,12 @@
     {
      "do": "show",
      "img": [
-      "items/EV_ASCII_SHEET.jpg"
-     ]
-    },
-    {
-     "do": "sfx",
-     "id": "page"
-    },
-    {
-     "do": "toast",
+      "items/EV_ASCII_SHEET_BACK.jpg"
+     ],
      "text": {
-      "my": "စာရွက်ကို လှည့်ကြည့်တော့ — နောက်ကျောမှာ နံပါတ်တွေ ရေးထားတယ်။",
-      "en": "You flip the sheet over — numbers are written on the back.",
-      "ja": "シートを裏返すと — 裏に数字が書かれている。"
+      "my": "စာရွက်ရဲ့ နောက်ဘက်မှာ တစ်ခုခု ရေးထားတယ်။ ဒီစာရွက်ကို လှည့်ကြည့်သင့်တယ်။",
+      "en": "There's something written on the other side. I should turn this paper over.",
+      "ja": "裏側にも何か書いてある。この紙をひっくり返してみよう。"
      }
     },
     {
@@ -745,9 +729,9 @@
   },
   "note_13": {
    "text": {
-    "my": "Phyo Ei Zin နောက်ဆုံး ဖုန်းခေါ်ခဲ့သူက Kaung Khant Kyaw ပါ။ ၂:၅၀ PM မှာ ခေါ်ခဲ့တယ်။",
-    "en": "Phyo Ei Zin's last call was to Kaung Khant Kyaw, at 2:50 PM.",
-    "ja": "ピョー・エイ・ジンの最後の通話は午後2時50分、カウン・カン・チョー宛てだった。"
+    "my": "Phyo Ei Zin နောက်ဆုံးဖုန်းခေါ်ခဲ့သူက Kaung Khant Kyawဖြစ်သည်။2:50တွင်ဖုန်းခေါ်ခဲ့သည်။",
+    "en": "Kaung Khant Kyaw was the last person to call Phyo Ei Zin. He called her at 2:50 PM.",
+    "ja": "Phyo Ei Zinに最後に電話をかけたのはKaung Khant Kyawだった。彼は午後2時50分に電話をかけている。"
    },
    "src": "Phyo's Phone_logs"
   }
@@ -772,8 +756,7 @@
     "detective",
     "ဘာအမှုလဲ။",
     "What case?",
-    "どんな事件ですか。",
-    "confused"
+    "どんな事件ですか。"
    ],
    [
     "police",
@@ -785,8 +768,7 @@
     "detective",
     "လူသတ်မှုလို့ သတ်မှတ်ထားပြီလား။",
     "Has it been confirmed as murder?",
-    "殺人事件として確定していますか。",
-    "confused"
+    "殺人事件として確定していますか。"
    ],
    [
     "police",
@@ -798,8 +780,7 @@
     "detective",
     "နားလည်ပြီ။ လက်ရှိအခြေနေအားလုံးကို မထိခိုက်အောင် ထိန်းသိမ်းထားပါ။ ကျွန်တော် အမှုကို လက်ခံစစ်ဆေးမယ်။",
     "Understood. Preserve the scene as it is. I will take the case.",
-    "分かりました。現場をそのまま保存してください。私が担当します。",
-    "think"
+    "分かりました。現場をそのまま保存してください。私が担当します。"
    ]
   ],
   "entrance_intro": [
@@ -827,8 +808,7 @@
     "detective",
     "အခင်းဖြစ်တာ ဒီအခန်းပဲ။ကျွန်တော် အလောင်းကို စစ်ဆေးချင်တယ်။",
     "This is where it happened. I want to examine the body.",
-    "現場はここだ。遺体を調べたい。",
-    "think"
+    "現場はここだ。遺体を調べたい。"
    ],
    [
     "police",
@@ -842,16 +822,15 @@
     "detective",
     "ကောင်းမလေးဘေး ကသူ့ကောင်လေးလား။",
     "Is the boy next to the girl her boyfriend?",
-    "女の子の隣にいる男の子は、彼氏なの？",
-    "confused"
+    "女の子の隣にいる男の子は、彼氏なの？"
    ]
   ],
   "photo_back_inspected": [
    [
     "detective",
-    "Together since -12.4.2024…",
-    "Together since -12.4.2024…",
-    "Together since -12.4.2024…"
+    "Together since -12.4.2028…",
+    "Together since -12.4.2028…",
+    "Together since -12.4.2028…"
    ]
   ],
   "toilet_door_checked": [
@@ -859,8 +838,7 @@
     "detective",
     "တံခါးကိုဖွင့်ထားခဲ့ပြီး အလောင်းကိုဒီတိုင်းထားခဲ့တာလား",
     "Was the door opened and the body left like this?",
-    "ドアは開けられたままで、遺体はこの状態だったのですか？",
-    "confused"
+    "ドアは開けられたままで、遺体はこの状態だったのですか？"
    ],
    [
     "police",
@@ -880,22 +858,19 @@
     "detective",
     "ဟာခြေရာတွေပါလား။",
     "Huh... footprints?",
-    "えっ…足跡？",
-    "confused"
+    "えっ…足跡？"
    ],
    [
     "detective",
     "အဲ့တာဆို ကျောင်းပွဲမပြီးခင် မှာသေဆုံးနေတာ ဖြစ်နိုင်တယ်။",
     "That means the murder may have happened before the school festival ended.",
-    "ということは、学園祭が終わる前に殺された可能性がある。",
-    "think"
+    "ということは、学園祭が終わる前に殺された可能性がある。"
    ],
    [
     "detective",
     "လူသတ်သမားက လူတွေများနေတဲ့ အချိန် အလောင်းကိုတွေ့သွားမှာစိုးရိမ်နေပုံပဲ။",
     "The killer was probably afraid the body would be found while people were still around.",
-    "犯人は、人が多いうちに遺体が見つかるのを恐れていたようだ。",
-    "think"
+    "犯人は、人が多いうちに遺体が見つかるのを恐れていたようだ。"
    ]
   ],
   "knife_found": [
@@ -903,8 +878,7 @@
     "detective",
     "ကျောင်းပိုင်ဓားပဲ။ ဓားသွားမှာ သွေးရှိတယ်။ဒါက အမှိုက်ပုံးထဲ ဘယ်လိုရောက်လာတာလဲ။",
     "A school knife. There is blood on the blade. How did this end up in the trash?",
-    "学校のナイフだ。刃に血が付いている。どうしてゴミ箱に？",
-    "confused"
+    "学校のナイフだ。刃に血が付いている。どうしてゴミ箱に？"
    ]
   ],
   "phone_found_spec": [
@@ -926,15 +900,13 @@
     "detective",
     "အဲ့တာထက် တစ်ဖက်ကပို့ထားတဲ့message ကဘာပြောချင်တာလဲ။",
     "But what is this message trying to say?",
-    "それより、このメッセージは何を伝えたいんだ？",
-    "confused"
+    "それより、このメッセージは何を伝えたいんだ？"
    ],
    [
     "detective",
     "သူနောက်ဆုံးဖုန်းခေါ်ထားတာ Kaung Khant Kyawကိုပဲ။",
     "The last call she made was to Kaung Khant Kyaw.",
-    "最後に彼女が電話した相手はカウン・カン・チョーだ。",
-    "think"
+    "最後に彼女が電話した相手はカウン・カン・チョーだ。"
    ]
   ],
   "body_exam": [
@@ -942,15 +914,13 @@
     "detective",
     "ဦးခေါင်းမှာ ဒဏ်ရာတစ်ခု။ ဝမ်းဗိုက်မှာလည်း တစ်ခု။",
     "One wound on the head. Another on the stomach.",
-    "頭に傷が一つ。腹にも一つ。",
-    "think"
+    "頭に傷が一つ。腹にも一つ。"
    ],
    [
     "detective",
     "ဘယ်တစ်ခုက သူမကို သေစေခဲ့တာလဲဆိုတာ Report မရမချင်း မဆုံးဖြတ်နိုင်သေးဘူး။",
     "Until we get the report, I can't decide which one killed her.",
-    "どちらが死因かは報告書が届くまで判断できない。",
-    "think"
+    "どちらが死因かは報告書が届くまで判断できない。"
    ]
   ],
   "autopsy_result": [
@@ -976,9 +946,9 @@
   "photo_found": [
    [
     "detective",
-    "cheat sheet နောက်မှာ ဓာတ်ပုံတစ်ပုံ ဝှက်ထားတယ်...",
-    "A photo was hidden behind the cheat sheet...",
-    "チートシートの裏に写真が隠されていた…"
+    "ဓာတ်ပုံတစ်ပုံပါလား…",
+    "A cracked photo tucked into the side pocket...",
+    "サイドポケットにしまわれていた、ひび割れた写真……"
    ]
   ],
   "bag_intro": [
@@ -1008,8 +978,7 @@
     "detective",
     "cheat sheetတစ်ခုပါလား။",
     "A cheat sheet?",
-    "カンニングペーパー？",
-    "confused"
+    "カンニングペーパー？"
    ]
   ],
   "sheet_flip": [
@@ -1017,8 +986,7 @@
     "detective",
     "ဒီစာတွေ ကဘာတွေလဲ။",
     "What are these numbers?",
-    "この数字は何だ？",
-    "confused"
+    "この数字は何だ？"
    ]
   ],
   "ascii_pre": [
@@ -1026,8 +994,7 @@
     "detective",
     "cheat sheetပေါ်က နံပါတ်တွေနဲ့ Phyo Ei Zinနောက်ဆုံး ရရှိခဲ့တဲ့messageထဲက နံပါတ်တွေ တူနေပါလား။",
     "The numbers on the cheat sheet match the numbers in Phyo Ei Zin's last message.",
-    "チートシートの数字と、最後のメッセージの数字が一致している。",
-    "think"
+    "チートシートの数字と、最後のメッセージの数字が一致している。"
    ]
   ],
   "ascii_solved": [
@@ -1041,8 +1008,7 @@
     "detective",
     "ဒါ ဆိုဒီစာရွက်က message ပို့တဲ့ကောင်လေးပေးတဲ့ စာရွက်လား။",
     "So this sheet was given by the one who sent the message?",
-    "じゃあこの紙は、メッセージを送った人物が渡したものか。",
-    "confused"
+    "じゃあこの紙は、メッセージを送った人物が渡したものか。"
    ]
   ],
   "account_match": [
@@ -1050,8 +1016,7 @@
     "detective",
     "ဒီ Account က Phyo Ei Zin ဆီ နောက်ဆုံး Message ပို့ခဲ့တဲ့ Unknown Account နဲ့ အတူတူပဲ!",
     "This account is the same as the unknown account that sent the last message to Phyo Ei Zin!",
-    "このアカウントは、ピョー・エイ・ジンに最後のメッセージを送った不明アカウントと同じだ！",
-    "think"
+    "このアカウントは、ピョー・エイ・ジンに最後のメッセージを送った不明アカウントと同じだ！"
    ]
   ],
   "chair_leg_found_spec": [
@@ -1059,8 +1024,7 @@
     "detective",
     "ဒီတံခါးက ဘာလို့ပွင့်နေတာလဲ။",
     "Why is this window open?",
-    "どうしてこの窓が開いている？",
-    "confused"
+    "どうしてこの窓が開いている？"
    ],
    [
     "detective",
@@ -1092,24 +1056,21 @@
    ],
    [
     "detective",
-    "ဓားက တကယ့်လက်နက်ဆိုရင် ဒီသံချောင်းကို ဘာလို့ ဒီလောက်ဝှက်ထားမလဲ။",
-    "If the knife was the real weapon, why hide this rod so carefully?",
-    "ナイフが本当の凶器なら、なぜこの棒をここまで隠すのか。",
-    "confused"
+    "ဒါနဲ့ သူဓားနဲ့ ရိုက်တာဆို အနည်းဆုံးတော့ ဖွက်ထားခဲ့တာမဟုတ်ဘူး။",
+    "If he used the knife, at least it wouldn't be hidden like this.",
+    "ナイフで刺したなら、少なくともこんなふうには隠されていない。"
    ],
    [
     "detective",
     "လူသတ်သမားက ကလေးအကွတ်တွေနဲ့ငါ့လာထောင်ချောက်ဆင်နေတာလား။",
     "Is the killer setting traps for me with childish tricks?",
-    "犯人は子供だましの仕掛けで私を罠にはめようとしているのか。",
-    "confused"
+    "犯人は子供だましの仕掛けで私を罠にはめようとしているのか。"
    ],
    [
     "detective",
-    "တစ်ခုတော့ သေချာတယ်။ ဒီသံချောင်းက အရေးကြီးတဲ့ သက်သေပဲ။",
-    "One thing is certain: this rod is the real clue.",
-    "一つ確かなのは、この棒が重要な手がかりだということだ。",
-    "think"
+    "တစ်ခုခုတော့ တစ်ခုခုပဲ။",
+    "One thing is certain.",
+    "とにかく何かある。"
    ]
   ],
   "wallet_found": [
@@ -1117,8 +1078,7 @@
     "detective",
     "wallet တစ်ခုပါလား။ဒီအခန်းကိုဘယ်သူဝင်ခဲ့တာလဲ။",
     "A wallet? Who came into this room?",
-    "財布？誰がこの部屋に入ったんだ。",
-    "confused"
+    "財布？誰がこの部屋に入ったんだ。"
    ]
   ],
   "hm_knife": [
@@ -1126,15 +1086,13 @@
     "detective",
     "ဒီဓားက ကျောင်းကဓားမလား။ဒါကိုဘယ်သူငှါးခဲ့သေးလဲ။",
     "Is this a school knife? Who borrowed it?",
-    "これは学校のナイフですか。誰が借りましたか。",
-    "confused"
+    "これは学校のナイフですか。誰が借りましたか。"
    ],
    [
     "headmaster",
     "အဲဒါ Equipment Room က Utility Knife ပါ။ Nann Khin က Festival Booth အတွက် ငှားယူထားတာပါ။ ပြန်မအပ်ခဲ့ဘူး။",
     "That is a utility knife from the Equipment Room. Nann Khin borrowed it for the festival booth. She never returned it.",
-    "それは備品室のユーティリティナイフです。ナン・キンが祭りのブース用に借りました。返却されていません。",
-    "explain"
+    "それは備品室のユーティリティナイフです。ナン・キンが祭りのブース用に借りました。返却されていません。"
    ]
   ],
   "hm_q0": [
@@ -1142,22 +1100,19 @@
     "detective",
     "Phyo Ei Zin က ကျောင်းမှာ ဘယ်လိုကလေးမျိုးလဲ။",
     "What kind of student was Phyo Ei Zin?",
-    "ピョー・エイ・ジンはどんな学生でしたか。",
-    "confused"
+    "ピョー・エイ・ジンはどんな学生でしたか。"
    ],
    [
     "headmaster",
     "သူက စာအရမ်းတော်ပြီး အကျင့်စာရိတ္တကောင်းတဲ့ ကျောင်းသူတစ်ဦးပါ။",
     "She was a very smart student with good character.",
-    "とても優秀で、品行の良い生徒でした。",
-    "explain"
+    "とても優秀で、品行の良い生徒でした。"
    ],
    [
     "headmaster",
     "အခုလို ကျောင်းပွဲနေ့ကြီးမှာမှ ဒီလိုဖြစ်သွားတာ တကယ်ကို စိတ်မကောင်းစရာပဲ။",
     "It is truly heartbreaking that this happened on the school festival day.",
-    "学園祭の日にこんなことが起きるなんて、本当に残念です。",
-    "explain"
+    "学園祭の日にこんなことが起きるなんて、本当に残念です。"
    ],
    [
     "detective",
@@ -1171,29 +1126,25 @@
     "detective",
     "Nann Khinနဲ့ Phyo Ei Zin ကဘယ်လိုပတ်သက်တာလဲ။",
     "How were Nann Khin and Phyo Ei Zin connected?",
-    "ナン・キンとピョー・エイ・ジンはどんな関係でしたか。",
-    "confused"
+    "ナン・キンとピョー・エイ・ジンはどんな関係でしたか。"
    ],
    [
     "headmaster",
     "သူငယ်ချင်းတွေပါ။Phyo Ei Zin, Aye Myat Kyi Phyu,Nann Khin ,Kaung Khant Kyaw နဲ့Thet Paing Minတို့က တစ်ဖွဲ့တည်းတွေ",
     "They were friends. Phyo Ei Zin, Aye Myat Kyi Phyu, Nann Khin, Kaung Khant Kyaw, and Thet Paing Min were in the same group.",
-    "友人同士です。5人は同じグループでした。",
-    "explain"
+    "友人同士です。5人は同じグループでした。"
    ],
    [
     "headmaster",
     "ဒါပင်မဲ့ ဒီနောက်ပိုင်း Nann Khin နဲ့Phyo Ei Zinကမတည့်ကြတော့ဘူး။ပွဲနေ့ကတောင် ရန်ဖြစ်ကြသေးတယ်ဆိုပဲ။",
     "But lately Nann Khin and Phyo Ei Zin were not getting along. I heard they even argued on the festival day.",
-    "でも最近は二人はうまくいっていませんでした。祭りの日にも口論したそうです。",
-    "explain"
+    "でも最近は二人はうまくいっていませんでした。祭りの日にも口論したそうです。"
    ],
    [
     "headmaster",
     "Phyo Ei Zin ပဲscholar နဲ့Japan သွားရတော့မှာဆိုတော့ ကလေးသဘာဝ နည်းနည်းပေါ့ ။",
     "Phyo Ei Zin was going to Japan on a scholarship, so maybe it was just childish jealousy.",
-    "ピョー・エイ・ジンが奨学金で日本に行くことになったので、子供らしい嫉妬かもしれません。",
-    "explain"
+    "ピョー・エイ・ジンが奨学金で日本に行くことになったので、子供らしい嫉妬かもしれません。"
    ],
    [
     "headmaster",
@@ -1207,22 +1158,19 @@
     "detective",
     "ကျွန်တော် ကျောင်းကိုပတ်ကြည့်တော့ အခန်းတွေအကုန်သော့ခတ်ထားပြီး ဘာလို့ အဲ့အခန်းကပွင့်နေတာလဲ။",
     "I walked around the school and most rooms were locked. Why was that room open?",
-    "校内を見て回りましたが、ほとんどの部屋は鍵がかかっていました。なぜあの部屋だけ開いていたのですか。",
-    "confused"
+    "校内を見て回りましたが、ほとんどの部屋は鍵がかかっていました。なぜあの部屋だけ開いていたのですか。"
    ],
    [
     "headmaster",
     "အဲ့တာ Kaung Khant Kyawတို့အဖွဲ့ စာလုပ်မယ်ဆိုလို့ သူတို့ကိုအပိုင်ပေးထားတာ။",
     "Kaung Khant Kyaw's group said they would study there, so it was assigned to them.",
-    "カウン・カン・チョーたちのグループがそこで勉強すると言ったので、彼らに割り当ててありました。",
-    "explain"
+    "カウン・カン・チョーたちのグループがそこで勉強すると言ったので、彼らに割り当ててありました。"
    ],
    [
     "headmaster",
     "သူတို့အဖွဲ့ထဲက ဆုံးသွားတဲ့ကလေးမက ကျနော်စစ်တဲ့စာမေးပွဲမှာ အမှတ်အများဆုံးရလို့ ဆုပေးတာ ဆုမယူပဲ အဲ့ အခန်းပေးပါဆိုလို့ သော့ကသူတို့အဖွဲ့ဆီမှာ။",
     "The girl who died got the highest score on my test. As a prize she asked for that room instead, so their group had the key.",
-    "亡くなった子が私のテストで一番高得点だったので、賞品の代わりにその部屋を使いたいと言い、鍵は彼らのグループが持っていました。",
-    "explain"
+    "亡くなった子が私のテストで一番高得点だったので、賞品の代わりにその部屋を使いたいと言い、鍵は彼らのグループが持っていました。"
    ],
    [
     "headmaster",
@@ -1243,15 +1191,13 @@
     "detective",
     "Kaung Khant Kyaw က2:45တုန်းကရုံးခန်းထဲ မှာပဲ ရှိနေတာဆိုတာ ဟုတ်လား။",
     "Is it true Kaung Khant Kyaw was in the office around 2:45?",
-    "2:45頃、カウン・カン・チョーは事務室にいたというのは本当ですか。",
-    "confused"
+    "2:45頃、カウン・カン・チョーは事務室にいたというのは本当ですか。"
    ],
    [
     "headmaster",
     "ဟုတ်ပါတယ်ကျွန်တော်ဆီက အကြံဉာဏ်ယူစရာရှိလို့ဆိုပြီး 2:30တည်းက သူနဲ့စကားပြောနေတာ။",
     "Yes. He said he needed advice, and I had been talking with him since 2:30.",
-    "はい。相談があると言って、2:30から話していました。",
-    "explain"
+    "はい。相談があると言って、2:30から話していました。"
    ],
    [
     "police",
@@ -1269,8 +1215,7 @@
     "headmaster",
     "သူကPhyo Ei Zinကိုတော်တော်ခင်ရှာတာ အခုလည်း သူ့နောက်လိုက်ဖို့ အစီစဉ်ချနေတုန်း အခုလိုဖြစ်သွားတာ…",
     "He cared a lot about Phyo Ei Zin and was planning to follow her. Then this happened...",
-    "彼はピョー・エイ・ジンをとても大切にしていて、彼女を追って行く計画でした。それなのにこんなことに…。",
-    "explain"
+    "彼はピョー・エイ・ジンをとても大切にしていて、彼女を追って行く計画でした。それなのにこんなことに…。"
    ],
    [
     "detective",
@@ -1290,8 +1235,7 @@
     "detective",
     "ကောင်းပြီ။ သူတို့ဆီက သက်သေတစ်ခုခုရမလား စုံစမ်းကြည့်လိုက်မယ်။",
     "Alright. Let's see what we can learn from them.",
-    "よし。彼らから何か得られるか調べよう。",
-    "think"
+    "よし。彼らから何か得られるか調べよう。"
    ]
   ],
   "amkp_q1": [
@@ -1299,8 +1243,7 @@
     "detective",
     "ကျောင်းကနေအစောပြန်ပြီး ဘာလို့ပြန်လာတာလဲ။",
     "Why did you come back after leaving school early?",
-    "早退後に戻った理由は？",
-    "confused"
+    "早退後に戻った理由は？"
    ],
    [
     "aye",
@@ -1312,15 +1255,13 @@
     "aye",
     "အိမ်ကို အမြန်ပြန် အရေးပေါ်ဆိုလို့ ပြန်သွားတာ။",
     "She said it was urgent and to come home quickly, so I went back.",
-    "緊急だからすぐ帰れと言われて帰りました。",
-    "explain"
+    "緊急だからすぐ帰れと言われて帰りました。"
    ],
    [
     "aye",
     "အိမ်ရောက်တော့ အားလုံးပုံမှန်ပဲ။အစကတော့ Jue Nadi Lwin ကိုဘာလို့လိုက်စနေတာလဲဆိုပြီး ရန်တွေ့မို့ကျောင်းကိုပြန်လာတာ။",
     "When I got home everything was normal. I got angry at Jue Nadi Lwin and came back.",
-    "家に着くと問題なかった。からかわれたと思い学校に戻った。",
-    "explain"
+    "家に着くと問題なかった。からかわれたと思い学校に戻った。"
    ],
    [
     "aye",
@@ -1332,8 +1273,7 @@
     "aye",
     "toiletထဲ သွား တော့ Phyo Ei Zin အိတ်တွေ့ပြီး သူ့ကိုအော်ခေါ်ကြည့်တာ ဘာသံမှမကြားရဘဲ…",
     "I went to the toilet, saw Phyo Ei Zin's bag, called her name... no answer.",
-    "トイレで彼女のバッグを見つけて呼んだが、返事がなかった…。",
-    "explain"
+    "トイレで彼女のバッグを見つけて呼んだが、返事がなかった…。"
    ],
    [
     "detective",
@@ -1345,8 +1285,7 @@
     "aye",
     "သမီးသာ သူ့အနားရှိခဲ့ရင်…",
     "If only I had been there with her...",
-    "私がそばにいられたら…。",
-    "explain"
+    "私がそばにいられたら…。"
    ]
   ],
   "amkp_q2": [
@@ -1354,22 +1293,19 @@
     "detective",
     "Panda ဆိုတာဘယ်သူလဲ။",
     "Who is Panda?",
-    "パンダって誰？",
-    "confused"
+    "パンダって誰？"
    ],
    [
     "aye",
     "PandaဆိုတာPhyo Ei ZinကKaung Khant Kyawကိုခေါ်တဲ့ နာမည်ပြောင်ပဲ။",
     "Panda is the nickname Phyo Ei Zin used for Kaung Khant Kyaw.",
-    "パンダはカウン・カン・チョーのあだ名です。",
-    "explain"
+    "パンダはカウン・カン・チョーのあだ名です。"
    ],
    [
     "detective",
     "ဒါဆို Unknown numberနဲ့ စာပို့ခဲ့တာ Kaung Khant Kyaw လား။",
     "Then was Kaung Khant Kyaw the one who messaged from the unknown number?",
-    "じゃあ不明番号から送ったのはカウン・カン・チョー？",
-    "confused"
+    "じゃあ不明番号から送ったのはカウン・カン・チョー？"
    ]
   ],
   "amkp_q3": [
@@ -1377,36 +1313,31 @@
     "detective",
     "အဲ့နေ့က ကျောင်းကနေမထွက်ခင်ဘာတွေဖြစ်ခဲ့သေးလဲ။",
     "What else happened before you left that day?",
-    "出る前に他に何が？",
-    "confused"
+    "出る前に他に何が？"
    ],
    [
     "aye",
     "အဲ့နေ့က သူတော်တော်စိတ်ညစ်နေတာ သူ့ကောင်လေးနဲ့ရန်ဖြစ်ပြီး Nann Khinနဲ့ပါရန်ထပ်ဖြစ်။",
     "She was very upset that day. She fought with her boyfriend and also argued with Nann Khin.",
-    "その日は彼氏ともナン・キンとも喧嘩していた。",
-    "explain"
+    "その日は彼氏ともナン・キンとも喧嘩していた。"
    ],
    [
     "detective",
     "သူ့ကောင်လေးက ဘယ်သူလဲ။",
     "Who is her boyfriend?",
-    "彼氏は誰？",
-    "confused"
+    "彼氏は誰？"
    ],
    [
     "aye",
     "Hein Tay Zarလည်း သူတော်တော်အပြောဆိုးတာ။",
     "Hein Tay Zar... he also says awful things.",
-    "ヘイン・テイ・ザー。ひどいことを言う人。",
-    "explain"
+    "ヘイン・テイ・ザー。ひどいことを言う人。"
    ],
    [
     "aye",
     "ကျွန်မတို့သူငယ်ချင်းကိုသတ်မယ်လေးဘာလေးနဲ့။Kaung Khant Kyawနဲ့Phyo Ei Zinကိုပဲအထင်လွဲနေတယ် အမြဲတမ်း။",
     "He even said he would kill our friend. He always misunderstood Phyo Ei Zin and Kaung Khant Kyaw.",
-    "殺すと言ったりもした。二人をいつも誤解していた。",
-    "explain"
+    "殺すと言ったりもした。二人をいつも誤解していた。"
    ]
   ],
   "kkk_q1": [
@@ -1414,8 +1345,7 @@
     "detective",
     "မင်းက ဘယ်သူလဲ။",
     "Who are you?",
-    "あなたは誰？",
-    "confused"
+    "あなたは誰？"
    ],
    [
     "kaung",
@@ -1429,15 +1359,13 @@
     "detective",
     "မင်းက 2:45လောက်တုန်းက Phyo Ei Zinကို Accအတုနဲ့ message ပို့ခဲ့တာလား။",
     "Did you send a fake-account message around 2:45?",
-    "2:45頃、偽アカウントでメッセージを送った？",
-    "confused"
+    "2:45頃、偽アカウントでメッセージを送った？"
    ],
    [
     "kaung",
     "မပို့ပါဘူး ကျွန်တော် အဲ့အချိန်တုန်းက ရုံးခန်းမှာ ကျောင်းအုပ်ကြီးနဲ့စကားပြောနေတာ။",
     "I didn't. At that time I was in the office talking with the headmaster.",
-    "送りません。その時間は校長室で校長と話していました。",
-    "earnest"
+    "送りません。その時間は校長室で校長と話していました。"
    ]
   ],
   "kkk_q3": [
@@ -1445,13 +1373,12 @@
     "detective",
     "Phyo Ei Zin နဲ့နောက်ဆုံးစကားပြောခဲ့တာ ဘယ်အချိန်လဲ။",
     "When did you last talk to Phyo Ei Zin?",
-    "最後に話したのはいつ？",
-    "confused"
+    "最後に話したのはいつ？"
    ],
    [
     "kaung",
-    "ဟုတ်ပါတယ် 3:00ထိုးခါနီးလောက်ကဖြစ်မယ်။",
-    "Yes, around almost 3:00.",
+    "3:00ထိုးခါနီးလောက်ကဖြစ်မယ်။",
+    "around almost 3:00.",
     "3時少し前です。"
    ],
    [
@@ -1470,8 +1397,7 @@
     "detective",
     "မင်းPhyo Ei Zinကို ASCII cheat sheetစာရွက်ပေးဖူးတယ်မလား။",
     "Did you give Phyo Ei Zin an ASCII cheat sheet?",
-    "ASCIIチートシートを渡した？",
-    "confused"
+    "ASCIIチートシートを渡した？"
    ],
    [
     "kaung",
@@ -1483,8 +1409,7 @@
     "detective",
     "စာရွက်နောက်ကျောမှာရေထားတဲ့ စာနဲ့ message ထဲကစာသွားတူနေလို့ Phyo Ei Zinကမင်းစာပို့တာလို့ထင်တာနေမယ်။",
     "The code on the back matched the message, so she probably thought you sent it.",
-    "裏のコードが一致したから、あなたが送ったと思ったのでしょう。",
-    "think"
+    "裏のコードが一致したから、あなたが送ったと思ったのでしょう。"
    ]
   ],
   "htz_q1": [
@@ -1492,8 +1417,7 @@
     "detective",
     "မင်းက ဘယ်သူလဲ။",
     "Who are you?",
-    "あなたは誰？",
-    "confused"
+    "あなたは誰？"
    ],
    [
     "hein",
@@ -1507,8 +1431,7 @@
     "detective",
     "အဲ့နေ့က Phyo Ei Zinကိုသတ်မယ်လို့ ခြိမ်းခြောက်ခဲ့တယ်ဆိုတာ တကယ်လား။",
     "Is it true you threatened to kill Phyo Ei Zin that day?",
-    "殺すと脅したのは本当？",
-    "confused"
+    "殺すと脅したのは本当？"
    ],
    [
     "hein",
@@ -1522,8 +1445,7 @@
     "detective",
     "ဒါမင်း ဟာလား။",
     "Is this yours?",
-    "これは君のもの？",
-    "confused"
+    "これは君のもの？"
    ],
    [
     "hein",
@@ -1535,8 +1457,7 @@
     "detective",
     "မင်း Storage Roomထဲသွားခဲ့သေးတယ်မလား အဲ့ကတွေလာတာ။",
     "You went to the Storage Room? That's where it was found.",
-    "倉庫に行った？そこで見つかった。",
-    "confused"
+    "倉庫に行った？そこで見つかった。"
    ],
    [
     "hein",
@@ -1548,8 +1469,7 @@
     "detective",
     "မင်းအဲ့ကို ဘာလုပ်ဖို့သွားတာလဲ။ မင်းအပြင် ဘယ်သူတွေပါသေးလဲ။",
     "Why did you go there? Who else was with you?",
-    "なぜ？他に誰がいた？",
-    "confused"
+    "なぜ？他に誰がいた？"
    ],
    [
     "hein",
@@ -1567,8 +1487,7 @@
     "hein",
     "ဒါပင်မဲ့ ကျနော့် အိတ်ပျောက်တာ အဲ့ကိုမသွားခင်ကတည်းကပါ။",
     "But my wallet went missing before we even went there.",
-    "でも財布は行く前から無かった。",
-    "explain"
+    "でも財布は行く前から無かった。"
    ],
    [
     "hein",
@@ -1582,8 +1501,7 @@
     "detective",
     "မင်းက ဘယ်သူလဲ။",
     "Who are you?",
-    "あなたは誰？",
-    "confused"
+    "あなたは誰？"
    ],
    [
     "thet",
@@ -1597,8 +1515,7 @@
     "detective",
     "အဲ့တာအပြင် ဘယ်ထပ်သွားသေးလဲ။",
     "Where else did you go?",
-    "他にどこへ行った？",
-    "confused"
+    "他にどこへ行った？"
    ],
    [
     "thet",
@@ -1610,22 +1527,19 @@
     "thet",
     "Kaung Khant Kyaw ကသူ့ဘောပင်ကျန်ခဲ့ လို့ သွားယူပေးတာ။",
     "Kaung Khant Kyaw left his pen there, so I went to get it for him.",
-    "カウン・カン・チョーのペンを取りに行った。",
-    "explain"
+    "カウン・カン・チョーのペンを取りに行った。"
    ],
    [
     "detective",
     "သူ့ဘာသူ လာမယူဘူးလား။",
     "Why didn't he get it himself?",
-    "なぜ自分で？",
-    "confused"
+    "なぜ自分で？"
    ],
    [
     "thet",
     "သူက ဆရာကြီးနဲ့ ချိန်းထားတာ အလျင်လိုနေလို့ ကျနော်ပဲ လမ်းကြုံသွားယူလိုက်တာ။",
     "He had an appointment with the headmaster and was in a hurry, so I just grabbed it.",
-    "校長との予定があって急いでいたので私が取った。",
-    "explain"
+    "校長との予定があって急いでいたので私が取った。"
    ],
    [
     "thet",
@@ -1639,8 +1553,7 @@
     "detective",
     "မင်းက ဘယ်သူလဲ။",
     "Who are you?",
-    "あなたは誰？",
-    "confused"
+    "あなたは誰？"
    ],
    [
     "nang",
@@ -1654,29 +1567,25 @@
     "detective",
     "ဓားကိုငှါးပြီး ဘာလို့ပြန်မအပ်ခဲ့တာလဲ။",
     "Why didn't you return the knife you borrowed?",
-    "借りたナイフをなぜ返さなかった？",
-    "confused"
+    "借りたナイフをなぜ返さなかった？"
    ],
    [
     "nang",
     "ကျွန်မဓားငှါးခဲ့ပင်မဲ့ ကျွန်မboothအနားပြန်လာတော့ ဓားမရှိတော့ဘူး။",
     "I did borrow it, but when I came back to the booth the knife was gone.",
-    "借りたけどブースに戻ったら無かった。",
-    "explain"
+    "借りたけどブースに戻ったら無かった。"
    ],
    [
     "detective",
     "ဘယ်ကနေပြန်လာတာလဲ။",
     "Where did you come back from?",
-    "どこから戻った？",
-    "confused"
+    "どこから戻った？"
    ],
    [
     "nang",
     "Phyo Ei Zin နဲ့ရန်ဖြစ်ပြီး…",
     "After arguing with Phyo Ei Zin...",
-    "ピョー・エイ・ジンと喧嘩して…。",
-    "worried"
+    "ピョー・エイ・ジンと喧嘩して…。"
    ],
    [
     "detective",
@@ -1688,8 +1597,7 @@
     "nang",
     "ဘာ…ကျွန်မကိုယုံပါ ကျွန်မ မနက်အစောတည်းက ဓားကိုယူလာတာ ပြီးတော့ ရန်ဖြစ်ပြီး ပြန်လာတော့ ပျောက်သွားတာပဲ။",
     "What... please believe me. I brought it in the morning, and after the argument it was just gone.",
-    "信じて。朝持ってきて、喧嘩の後に消えていた。",
-    "worried"
+    "信じて。朝持ってきて、喧嘩の後に消えていた。"
    ]
   ],
   "jnl_q1": [
@@ -1697,8 +1605,7 @@
     "detective",
     "မင်းက ဘယ်သူလဲ။",
     "Who are you?",
-    "あなたは誰？",
-    "confused"
+    "あなたは誰？"
    ],
    [
     "jue",
@@ -1712,8 +1619,7 @@
     "detective",
     "Aye Myat Kyi Phyu ကိုဘာလို့ဖုန်းလိမ်ဆက်တာလဲ။",
     "Why did you make the fake call to Aye Myat Kyi Phyu?",
-    "なぜ嘘の電話を？",
-    "confused"
+    "なぜ嘘の電話を？"
    ],
    [
     "jue",
@@ -1725,8 +1631,7 @@
     "detective",
     "သူများဆက်ခိုင်းတိုင်းဆက်ရလား။",
     "Do you do it just because someone tells you to?",
-    "言われたからってやるの？",
-    "confused"
+    "言われたからってやるの？"
    ],
    [
     "jue",
@@ -1738,15 +1643,13 @@
     "detective",
     "အာ့ဆို အဲ့လူဘယ်သူလဲသိလား။",
     "Then do you know who it was?",
-    "誰か分かる？",
-    "confused"
+    "誰か分かる？"
    ],
    [
     "jue",
     "သိတော့မသိဘူး စာလာပို့တဲ့Accတော့ပြပေးလို့ရတယ်။",
     "I don't really know. But I can show you the account that messaged me.",
-    "分からないけど、アカウントは見せられる。",
-    "think"
+    "分からないけど、アカウントは見せられる。"
    ]
   ],
   "disused_enter": [
@@ -1754,8 +1657,7 @@
     "detective",
     "ဘာလို့ ဒီအခန်းကိုသော့မခတ်ထားတာလဲ။",
     "Why isn't this room locked?",
-    "なぜこの部屋は施錠されていない？",
-    "confused"
+    "なぜこの部屋は施錠されていない？"
    ],
    [
     "detective",
@@ -1769,8 +1671,7 @@
     "detective",
     "စာရွက်တစ်ရွက်ပါလား။ အထဲမှာဘာတွေရေးထားတာလဲ။",
     "A sheet of paper... What's written on it?",
-    "床に紙が一枚ある。何が書かれているんだ？",
-    "confused"
+    "床に紙が一枚ある。何が書かれているんだ？"
    ]
   ],
   "plan_locked": [
@@ -1778,15 +1679,13 @@
     "detective",
     "ဒီစာရွက်ပေါ်ကcodeတွေကို နားလည်ဖို့ အချက်အလက်တွေ မစုံသေးဘူး။ ",
     "I don't have enough information to understand these codes yet.",
-    "この暗号を理解するには情報が足りない。",
-    "think"
+    "この暗号を理解するには情報が足りない。"
    ],
    [
     "detective",
     "လူတွေနဲ့ သက်သေတွေကို အရင် ထပ်စုံစမ်းကြည့်ရမယ်။",
     " I need to investigate more people and evidence first.",
-    "まずもっと調べよう。",
-    "think"
+    "まずもっと調べよう。"
    ]
   ],
   "plan_ready": [
@@ -1794,8 +1693,7 @@
     "detective",
     "သက်သေတွေနဲ့ စကားတွေအားလုံး စုံသွားပြီ။ စာသင်ခန်းအဟောင်းက စာရွက်ပေါ်က Code တွေကို အခု ဖြေရှင်းလို့ရပြီ!",
     "All evidence and statements are in place. Now I can decode this plan paper!",
-    "証拠も証言も揃った。これで計画メモの暗号を解ける！",
-    "think"
+    "証拠も証言も揃った。これで計画メモの暗号を解ける！"
    ]
   ],
   "plan_solved": [
@@ -1809,29 +1707,25 @@
     "detective",
     "Aye Myat Kyi Phyu က Jue Nadi Lwin ဆီက ဖုန်းလိမ်ရပြီး အိမ်ပြန်သွားရတာ။ သူမက အသုံးချခံရတာပဲ။",
     "Aye Myat Kyi Phyu was tricked by Jue Nadi Lwin's fake call and went home. She was used.",
-    "エイ・ミャッ・チー・ピューは偽の電話で帰らされた。利用されただけだ。",
-    "think"
+    "エイ・ミャッ・チー・ピューは偽の電話で帰らされた。利用されただけだ。"
    ],
    [
     "detective",
     "Nann Khin ရဲ့ ဓားကိုလည်း လူသတ်သမားက ခိုးပြီး သူ့ကို ချောက်ချခဲ့တာ။",
     "The killer also stole Nann Khin's knife and framed her.",
-    "犯人はナン・キンのナイフも盗んではめた。",
-    "think"
+    "犯人はナン・キンのナイフも盗んではめた。"
    ],
    [
     "detective",
     "ဒီတော့ Nann Khin နဲ့ Aye Myat Kyi Phyu နှစ်ယောက်လုံး အပြစ်ကင်းတယ်။",
     "So both Nann Khin and Aye Myat Kyi Phyu are innocent.",
-    "だから二人は無実だ。",
-    "think"
+    "だから二人は無実だ。"
    ],
    [
     "detective",
     "ကျန်နေတဲ့ သုံးယောက်ဖြစ်တဲ့ Kaung Khant Kyaw, Thet Paing Min နဲ့ Hein Tay Zar တို့ကို သေချာပြန်စစ်မေးရမယ်။",
     "I need to question the remaining three: Kaung Khant Kyaw, Thet Paing Min, and Hein Tay Zar.",
-    "残る3人を追及する必要がある。",
-    "think"
+    "残る3人を追及する必要がある。"
    ]
   ],
   "after_deduction": [
@@ -1839,52 +1733,45 @@
     "detective",
     "ဘုတ်ပေါ်မှာ သက်သေတွေအားလုံး ချိတ်ဆက်ပြီးပါပြီ။ တရားခံက Kaung Khant Kyaw ပါပဲ။",
     "The board is complete. Kaung Khant Kyaw is the culprit.",
-    "ボードの推理は完成した。犯人はカウン・カン・チョーだ。",
-    "think"
+    "ボードの推理は完成した。犯人はカウン・カン・チョーだ。"
    ],
    [
     "detective",
     "ဒါပေမဲ့ အမှုကို မပိတ်ခင် နောက်ဆုံးတစ်ခု စစ်ဖို့ လိုသေးတယ် — Kaung Khant Kyaw ရဲ့ ၂:၄၅ ကနေ ၃:၀၀ အတွင်း လှုပ်ရှားမှု။",
     "But before closing the case, one last thing must be checked — Kaung Khant Kyaw's movements between 2:45 and 3:00.",
-    "だが事件を閉じる前に、最後にもう一つ確認することがある——カウン・カン・チョーの2時45分から3時までの行動だ。",
-    "think"
+    "だが事件を閉じる前に、最後にもう一つ確認することがある——カウン・カン・チョーの2時45分から3時までの行動だ。"
    ],
    [
     "detective",
     "Panda ရဲ့ message၊ ၂:၅၀ ဖုန်းခေါ်သံ၊ ၃:၀၀ အစီအစဉ်။ အားလုံးကို အချိန်ဇယားပေါ်မှာ စီကြည့်ရအောင်။",
     "Panda's message, the 2:50 call, the 3:00 plan. Let's line them all up on the timeline.",
-    "パンダのメッセージ、2時50分の電話、3時の計画。すべてをタイムラインに並べてみよう。",
-    "think"
+    "パンダのメッセージ、2時50分の電話、3時の計画。すべてをタイムラインに並べてみよう。"
    ]
   ],
   "timeline_solved": [
    [
     "detective",
-    "၂:၄၅ — Kaung Khant Kyaw က ရုံးခန်းထဲမှာ ရှိနေတယ်။ Panda က Phyo Ei Zin ဆီ message ပို့ခဲ့တယ်။",
-    "2:45 PM — Kaung Khant Kyaw is in the office. Panda sends Phyo Ei Zin a message.",
-    "午後2時45分——カウン・カン・チョーは事務室にいる。パンダがフィヨ・エイ・ジンにメッセージを送った。",
-    "think"
+    "၂:၄၅ — Kaung Khant Kyaw က ရုံးခန်းထဲမှာ ရှိနေတယ်။ Panda က Phyo Ei Zinn ဆီ message ပို့ခဲ့တယ်။",
+    "2:45 PM — Kaung Khant Kyaw is in the office. Panda sends Phyo Ei Zinn a message.",
+    "午後2時45分——カウン・カン・チョーは事務室にいる。パンダがフィヨ・エイ・ジンにメッセージを送った。"
    ],
    [
     "detective",
-    "၂:၅၀ — Phyo Ei Zin က Kaung Khant Kyaw ဆီ ဖုန်းခေါ်တယ်။ ၃:၀၀ မတိုင်ခင် ၁၀ မိနစ်ပဲ ကျန်တော့တယ်။",
-    "2:50 PM — Phyo Ei Zin calls Kaung Khant Kyaw. Only ten minutes remain before 3:00.",
-    "午後2時50分——フィヨ・エイ・ジンがカウン・カン・チョーに電話をかける。3時まで残り10分だ。",
-    "think"
+    "၂:၅၀ — Phyo Ei Zinn က Kaung Khant Kyaw ဆီ ဖုန်းခေါ်တယ်။ ၃:၀၀ မတိုင်ခင် ၁၀ မိနစ်ပဲ ကျန်တော့တယ်။",
+    "2:50 PM — Phyo Ei Zinn calls Kaung Khant Kyaw. Only ten minutes remain before 3:00.",
+    "午後2時50分——フィヨ・エイ・ジンがカウン・カン・チョーに電話をかける。3時まで残り10分だ。"
    ],
    [
     "detective",
-    "၃:၀၀ — Panda က Phyo Ei Zin ကို festival ကနေ အိမ်သာဆီ ခေါ်သွားဖို့ စီစဉ်တယ်။",
-    "3:00 PM — Panda plans to pull Phyo Ei Zin from the festival to the toilet.",
-    "午後3時——パンダはフィヨ・エイ・ジンを祭りからトイレへ連れ出す計画を立てた。",
-    "think"
+    "၃:၀၀ — Panda က Phyo Ei Zinn ကို festival ကနေ အိမ်သာဆီ ခေါ်သွားဖို့ စီစဉ်တယ်။",
+    "3:00 PM — Panda plans to pull Phyo Ei Zinn from the festival to the toilet.",
+    "午後3時——パンダはフィヨ・エイ・ジンを祭りからトイレへ連れ出す計画を立てた。"
    ],
    [
     "detective",
     "၃:၀၀ နောက်ပိုင်း — Kaung Khant Kyaw က festival မှာ မရှိဘူး။",
     "After 3:00 PM — Kaung Khant Kyaw is not at the festival.",
-    "午後3時以降——カウン・カン・チョーは祭りにいない。",
-    "think"
+    "午後3時以降——カウン・カン・チョーは祭りにいない。"
    ],
    [
     "detective",
@@ -1904,23 +1791,26 @@
    [
     "detective",
     "စာသင်ခန်းအဟောင်းထဲမှာ လူသတ်သမားရဲ့ အစီအစဉ်တွေချရေးထားတဲ့ စာရွက်တစ်ရွက်ကို ငါတွေ့ခဲ့ပြီး code တွေအားလုံးကို ဖြေပြီးသွားပြီ။",
-    "I found the killer's plan paper in the old classroom and decoded it.",
-    "旧教室で犯人の計画メモを見つけ、暗号をすべて解いた。",
-    "think"
+    "I found the killer's plan paper ",
+    "旧教室で犯人の計画メモを見つけ"
+   ],
+   [
+    "detective",
+    "စာရွက်တစ်ရွက်ကို ငါတွေ့ခဲ့ပြီး code တွေအားလုံးကို ဖြေပြီးသွားပြီ။",
+    "in the old classroom and decoded it.",
+    "暗号をすべて解いた。"
    ],
    [
     "detective",
     "အဲ့ဒီစာရွက်အရ Aye Myat Kyi Phyu က အသုံးချခံရသူဖြစ်ပြီး၊ Nann Khin ကလည်း ဓားခိုးခံရပြီး ချောက်ချခံရသူပါ။ သူတို့နှစ်ယောက်လုံး အပြစ်ကင်းတယ်ဆိုတာ သက်သေပြနိုင်သွားပြီ။",
     "The paper proves Aye Myat Kyi Phyu was used and Nann Khin was framed. Both are innocent.",
-    "メモから二人は無実だと分かった。",
-    "think"
+    "メモから二人は無実だと分かった。"
    ],
    [
     "detective",
     "တကယ့်လူသတ်သမားဟာ ကျန်နေတဲ့ Kaung Khant Kyaw, Hein Tay Zar နဲ့ Thet Paing Min တို့ သုံးယောက်ထဲက တစ်ဦးဖြစ်ရမယ်",
     "The real killer must be one of the remaining three: Kaung Khant Kyaw, Hein Tay Zar, and Thet Paing Min.",
-    "本当の犯人は残る3人の誰かだ。",
-    "think"
+    "本当の犯人は残る3人の誰かだ。"
    ]
   ],
   "accuse_tpm": [
@@ -1928,41 +1818,48 @@
     "detective",
     "Thet Paing Min… စာသင်ခန်းအဟောင်းကို မင်းသွားခဲ့တယ်မလား။ လူသတ်မှုအစီအစဉ် စာရွက်ကို အဲ့ဒီအခန်းထဲမှာ တွေ့ခဲ့တာ။ မင်းက တရားခံမဟုတ်ဘူးလား။",
     "Thet Paing Min... you went to the old classroom. The plan paper was found there. Are you the culprit?",
-    "テッ・パイン・ミン…旧教室に行ったよね。計画メモはそこで見つかった。君が犯人じゃないのか。",
-    "confused"
+    "テッ・パイン・ミン…旧教室に行ったよね。計画メモはそこで見つかった。君が犯人じゃないのか。"
    ],
    [
     "thet",
     "ဗျာ! မဟုတ်ပါဘူး စုံထောက်ကြီး! ကျွန်တော် ဘောပင်သွားယူပြီးတာနဲ့ အကပွဲထဲကို တန်းပြန်သွားတာပါ။",
     "No, Detective! I just grabbed the pen and went straight back to the festival.",
-    "違います！ペンを取ってすぐ祭りに戻りました。",
-    "explain"
+    "違います！ペンを取ってすぐ祭りに戻りました。"
    ],
    [
     "thet",
     "အဲ့ဒီနောက်ပိုင်း ပွဲပြီးတဲ့အထိ ပွဲထဲမှာပဲ ရှိနေတာပါ။ အိမ်သာနားကို လုံးဝ မသွားခဲ့ပါဘူး။",
     "After that I stayed at the festival until the end. I never went near the restroom.",
-    "その後はずっと祭りにいました。トイレの近くには行っていません。",
-    "explain"
+    "その後はずっと祭りにいました。トイレの近くには行っていません。"
    ],
    [
     "detective",
     "မင်းပြောတာကို သက်သေပြနိုင်လား။ ပွဲထဲမှာ တခြားသူတွေကိုရော မင်းတွေ့ခဲ့လား။",
     "Can you prove that? Did you see anyone else there?",
-    "証明できる？他の誰かを見た？",
-    "confused"
+    "証明できる？他の誰かを見た？"
    ],
    [
     "thet",
-    "ကျွန်တော် တခြားသူငယ်ချင်းတွေနဲ့အတူ ရှိနေတာပါ။ ဒါပေမဲ့… သေချာစဉ်းစားကြည့်ရင် အကပွဲအရှိန်တက်နေတဲ့အချိန် Kaung Khant Kyaw နဲ့ Hein Tay Zar ကိုတော့ ပွဲထဲမှာ လုံးဝ မတွေ့မိဘူး။",
-    "I was with other friends. But during the peak of the festival I never saw Kaung Khant Kyaw or Hein Tay Zar there.",
-    "友達といた。でも祭りのピーク時、カウン・カン・チョーとヘイン・テイ・ザーは見かけなかった。",
-    "explain"
+    "ကျွန်တော် တခြားသူငယ်ချင်းတွေနဲ့အတူ ရှိနေတာပါ။",
+    "I was with other friends.",
+    "友達といた。"
+   ],
+   [
+    "thet",
+    "ဒါပေမဲ့… သေချာစဉ်းစားကြည့်ရင် အကပွဲအရှိန်တက်နေတဲ့အချိန် ",
+    " But during the peak of the festival I never saw",
+    "でも祭りのピーク時、"
+   ],
+   [
+    "thet",
+    "Kaung Khant Kyaw နဲ့ Hein Tay Zar ကိုတော့ ပွဲထဲမှာ လုံးဝ မတွေ့မိဘူး။ ",
+    "Kaung Khant Kyaw or Hein Tay Zar there.",
+    "カウン・カン・チョーとヘイン・テイ・ザーは見かけなかった。"
    ],
    [
     "detective",
-    "Thet Paing Min က ပွဲထဲမှာ ရှိနေပြီး Kaung Khant Kyaw နဲ့ Hein Tay Zar က ပျောက်နေခဲ့တယ်လား…",
-    "Thet Paing Min was at the festival... while Kaung Khant Kyaw and Hein Tay Zar were missing.",
+    "Thet Paing Minကပွဲထဲမှာ ရှိနေပြီး Kaung Khant Kyaw နဲ့ Hein Tay Zar က ပျောက်နေခဲ့တယ်လား…",
+    "Thet Paing Min was at the festival while Kaung Khant Kyaw and Hein Tay Zar were missing.",
     "テッ・パイン・ミンは祭りにいた…二人はいなかったのか…。",
     "think"
    ]
@@ -1972,50 +1869,43 @@
     "detective",
     "Hein Tay Zar… မင်းက Phyo Ei Zin ကို သတ်မယ်လို့ ခြိမ်းခြောက်ခဲ့တယ်။ မင်းပိုက်ဆံအိတ်ကလည်း Storage Room ထဲမှာ ရှိနေတယ်။ မင်းလုပ်ခဲ့တာမလား။",
     "Hein Tay Zar... you threatened to kill Phyo Ei Zin. Your wallet was found in the Storage Room. Did you do it?",
-    "ヘイン・テイ・ザー…脅した上に財布も倉庫で見つかった。君がやったのか。",
-    "confused"
+    "ヘイン・テイ・ザー…脅した上に財布も倉庫で見つかった。君がやったのか。"
    ],
    [
     "hein",
     "မဟုတ်ဘူး! ကျွန်တော် တကယ် မလုပ်ပါဘူး! ကျွန်တော် စိတ်တိုတုန်း ပြောမိတာပါ။",
     "No! I really didn't do it! I said that in anger.",
-    "違う！本当にやってない！怒りで言っただけだ！",
-    "earnest"
+    "違う！本当にやってない！怒りで言っただけだ！"
    ],
    [
     "detective",
     "ဒါဆို ပွဲအချိန်မှာ မင်းဘယ်မှာရှိနေတာလဲ။",
     "Then where were you during the festival?",
-    "じゃあ祭りの間どこにいた？",
-    "confused"
+    "じゃあ祭りの間どこにいた？"
    ],
    [
     "hein",
     "ကျွန်တော်… ကျွန်တော် သူ့ကို ချော့ဖို့ လိုက်ရှာနေတာပါ။",
     "I... I was looking for her to calm things down.",
-    "彼女をなだめようと探していた。",
-    "earnest"
+    "彼女をなだめようと探していた。"
    ],
    [
     "hein",
     "ဒါပေမဲ့ ဓာတ်လှေကားနားကို ရောက်တော့ Phyo Ei Zin ကို Kaung Khant Kyaw နဲ့ အတူ စကားပြောနေတာ တွေ့လိုက်ရတယ်။",
     "But when I reached the stairs, I saw Phyo Ei Zin talking with Kaung Khant Kyaw.",
-    "でも階段の近くで、彼女がカウン・カン・チョーと話しているのを見た。",
-    "explain"
+    "でも階段の近くで、彼女がカウン・カン・チョーと話しているのを見た。"
    ],
    [
     "hein",
     "ထပ်ပြီး ရန်ဖြစ်မိမှာစိုးလို့ကျွန်တော် လှည့်ထွက်သွားတာ အိမ်သာနားကျွန်တော်တကယ်မရောက်ဘူး",
     "I left because I was afraid we would argue again. I really didn't go near the restroom.",
-    "また喧嘩になるのが怖くて離れた。トイレには行っていない。",
-    "earnest"
+    "また喧嘩になるのが怖くて離れた。トイレには行っていない。"
    ],
    [
     "hein",
     "ကျွန်တော်တို့ သုံးယောက်ထဲက တစ်ယောက်ယောက်က တရားခံဖြစ်နေတယ်ဆိုရင်… Kaung Khant Kyaw ပဲ ဖြစ်လိမ့်မယ်လို့ ကျွန်တော် ထင်တယ်။",
     "If one of us three is the culprit... I think it's Kaung Khant Kyaw.",
-    "3人の中に犯人がいるなら…カウン・カン・チョーだと思う。",
-    "earnest"
+    "3人の中に犯人がいるなら…カウン・カン・チョーだと思う。"
    ],
    [
     "detective",
@@ -2036,43 +1926,37 @@
     "kaung",
     "စုံထောက်ကြီး… ကျွန်တော် Phyo Ei Zin ကို ဘယ်လောက်ခင်လဲ အားလုံးအသိပါ။ ကျွန်တော် ၂:၃၀ ကတည်းက ဆရာကြီးရုံးခန်းထဲမှာ ရှိနေတာ။",
     "Detective... everyone knows how much I cared for Phyo Ei Zin. I was in the headmaster's office since 2:30.",
-    "刑事さん…彼女を大切にしていたのは皆知っています。2:30から校長室にいました。",
-    "earnest"
+    "刑事さん…彼女を大切にしていたのは皆知っています。2:30から校長室にいました。"
    ],
    [
     "detective",
     "ဒါဆို မင်းရုံးခန်းကနေ ပြန်ထွက်လာပြီး ၃:၀၀ နာရီနောက်ပိုင်း ဘယ်ကိုသွားခဲ့လဲ။",
     "Then where did you go after leaving the office after 3:00?",
-    "3時過ぎに出た後どこへ？",
-    "confused"
+    "3時過ぎに出た後どこへ？"
    ],
    [
     "kaung",
     "ကျွန်တော်… ကျွန်တော် ဘာမှ မသိဘူး။ Hein Tay Zar သတ်မယ်လို့ ခြိမ်းခြောက်ခဲ့တာကို စုံထောက်ကြီး သိတယ်မလား။ သူ့ပိုက်ဆံအိတ်တောင် Storage Room ထဲမှာ ကျန်နေခဲ့သေးတာပဲ!",
     "I... I don't know anything. Detective, you know Hein Tay Zar threatened to kill her. His wallet was even left in the Storage Room!",
-    "何も知らない。ヘイン・テイ・ザーが脅したの知ってるでしょ。財布も倉庫に残っていた！",
-    "earnest"
+    "何も知らない。ヘイン・テイ・ザーが脅したの知ってるでしょ。財布も倉庫に残っていた！"
    ],
    [
     "detective",
     "…နေဦး။ Hein Tay Zar ရဲ့ ပိုက်ဆံအိတ် Storage Room ထဲမှာ ရှိနေတယ်ဆိုတာ မင်းကို ငါဘယ်တုန်းက ပြောဖူးလို့လဲ။",
     "Wait. When did I ever tell you Hein Tay Zar's wallet was in the Storage Room?",
-    "待て。財布が倉庫にあったと、いつ私が言った？",
-    "confused"
+    "待て。財布が倉庫にあったと、いつ私が言った？"
    ],
    [
     "kaung",
     "အဲ့… အဲ့တာက…",
     "That... that is...",
-    "それは…その…",
-    "earnest"
+    "それは…その…"
    ],
    [
     "detective",
     "မင်း ဘာလို့ ဒီလောက် ကြောက်နေတာလဲ။",
     "Why are you so scared?",
-    "なぜそんなに怖がっている？",
-    "confused"
+    "なぜそんなに怖がっている？"
    ],
    [
     "kaung",
@@ -2084,22 +1968,19 @@
     "detective",
     "…စိတ်ဝင်စားစရာပဲ။ အိမ်သာတံခါးကို အတွင်းက Lock ခတ်ထားတယ်ဆိုတာ ငါမင်းကို လုံးဝ မပြောပြရသေးဘူး။",
     "Interesting. I never told you the restroom door was locked from the inside.",
-    "面白い。内側から施錠されていたなんて一度も言っていない。",
-    "think"
+    "面白い。内側から施錠されていたなんて一度も言っていない。"
    ],
    [
     "kaung",
     "မ… မဟုတ်… ကျွန်တော် ကြားမိတာပါ!",
     "N-no... I just heard it!",
-    "ち、違う…聞いただけだ！",
-    "earnest"
+    "ち、違う…聞いただけだ！"
    ],
    [
     "detective",
     "အချက်အလက်တွေ အားလုံး စုံသွားပြီ။ အခု ဒီအမှုကို ဘုတ်ပေါ်မှာ အပြီးသတ် ဆက်စပ်ကြည့်ရအောင်။",
     "All the evidence is in place. Let's connect everything on the board.",
-    "証拠は揃った。ボードでつなげよう。",
-    "think"
+    "証拠は揃った。ボードでつなげよう。"
    ]
   ],
   "deduction_ready_dlg": [
@@ -2107,8 +1988,7 @@
     "detective",
     "သုံးယောက်လုံးရဲ့ ထွက်ဆိုချက်တွေ စုံသွားပြီ။ အခု သက်သေတွေအားလုံးကို ချိတ်ဆက်ပြီး တကယ့်တရားခံကို ဖော်ထုတ်မယ်။ ကျွန်တော်ကို နှိပ်ပါ။",
     "All three statements are complete. Now I will connect every piece of evidence and expose the real culprit. Come to me when you are ready.",
-    "3人の証言が揃った。全ての証拠を繋ぎ、真犯人を暴く。準備ができたら私を訪ねてくれ。",
-    "think"
+    "3人の証言が揃った。全ての証拠を繋ぎ、真犯人を暴く。準備ができたら私を訪ねてくれ。"
    ]
   ],
   "board_intro": [
@@ -2116,8 +1996,7 @@
     "detective",
     "အချက်အလက်တွေ အားလုံး စုံသွားပြီ။ အခု ဒီအမှုကို ဘုတ်ပေါ်မှာ အပြီးသတ် ဆက်စပ်ကြည့်ရအောင်။",
     "All the evidence is in place. Let's connect everything on the board.",
-    "証拠は揃った。ボードでつなげよう。",
-    "think"
+    "証拠は揃った。ボードでつなげよう。"
    ]
   ],
   "police_hint": [
@@ -2139,43 +2018,37 @@
     "detective",
     "မင်းဟာ ASCII Cheat Sheet ပေးပြီး Phyo Ei Zin ကို ယုံအောင်လုပ်ခဲ့တယ်။ Fake Account နဲ့ Jue Nadi Lwin ကို ခြိမ်းခြောက်ပြီး Aye Myat Kyi Phyu ကို အိမ်ပြန်ခိုင်းခဲ့တယ်။",
     "You gave her the ASCII cheat sheet and gained her trust. You used a fake account to threaten Jue Nadi Lwin and send Aye Myat Kyi Phyu home.",
-    "ASCIIチートシートを渡して信用させ、偽アカウントでジュエ・ナディ・ルウィンを脅し、エイ・ミャッ・チー・ピューを帰らせた。",
-    "think"
+    "ASCIIチートシートを渡して信用させ、偽アカウントでジュエ・ナディ・ルウィンを脅し、エイ・ミャッ・チー・ピューを帰らせた。"
    ],
    [
     "detective",
     "ပြီးတော့ ၂:၃၀ မှာ ဆရာကြီးရုံးခန်းထဲ ဝင်ပြီး Alibi ဖန်တီးခဲ့တယ်။ ၃:၀၀ နာရီကျော်လို့ အကပွဲအရှိန်တက်ချိန်ကျမှ ဓာတ်လှေကားနားမှာ Phyo Ei Zin ကို ခေါ်ပြီး အိမ်သာထဲမှာ ခေါက်ကုလားထိုင်ခြေထောက်နဲ့ ရိုက်သတ်ခဲ့တယ်။",
     "You built an alibi in the headmaster's office at 2:30. After 3:00, when the festival was loud, you called Phyo Ei Zin near the stairs and killed her in the restroom with the chair leg.",
-    "2:30にアリバイを作り、3時過ぎに彼女を呼び出してトイレで椅子の脚で殴って殺した。",
-    "think"
+    "2:30にアリバイを作り、3時過ぎに彼女を呼び出してトイレで椅子の脚で殴って殺した。"
    ],
    [
     "detective",
     "Nann Khin ဓားကို ခိုးပြီး သူ့ကို ချောက်ချတယ်၊ Hein Tay Zar ပိုက်ဆံအိတ်ကို Storage Room ထဲ ထားခဲ့တယ်၊ နောက်ဆုံး အိမ်သာတံခါးကို Lock ခတ်ပြီး နံရံပေါ်ကနေ ဘေးအခန်းကို ခုန်ကျော်ထွက်ပြေးခဲ့တယ်။",
     "You stole Nann Khin's knife to frame her, planted Hein Tay Zar's wallet in the Storage Room, then locked the restroom and climbed over the wall to escape.",
-    "ナン・キンのナイフを盗み、ヘイン・テイ・ザーの財布を置き、トイレを施錠して壁を越えて逃げた。",
-    "think"
+    "ナン・キンのナイフを盗み、ヘイン・テイ・ザーの財布を置き、トイレを施錠して壁を越えて逃げた。"
    ],
    [
     "detective",
     "ဒါပေမဲ့ မင်းကိုယ်တိုင်ပဲ Storage Room ထဲက ပိုက်ဆံအိတ်အကြောင်းနဲ့ အိမ်သာတံခါး Lock အကြောင်းကို နှုတ်ကျွံထုတ်ပြောမိသွားပြီ။",
     "But you exposed yourself by mentioning the wallet in the Storage Room and the locked restroom door.",
-    "でも財布と施錠のことを自分から口を滑らせた。",
-    "think"
+    "でも財布と施錠のことを自分から口を滑らせた。"
    ],
    [
     "kaung",
     "…ဟား။ ဟားဟား…",
     "...Ha. Haha...",
-    "……はっ。ははは…。",
-    "earnest"
+    "……はっ。ははは…。"
    ],
    [
     "kaung",
     "တော်လိုက်တဲ့ စုံထောက်ကြီးပါလား။ အကုန်လုံးကို ကွက်တိ ဖော်နိုင်သွားတယ်ပေါ့။",
     "Impressive, Detective. You figured everything out.",
-    "さすが刑事だ。全部見抜いた。",
-    "explain"
+    "さすが刑事だ。全部見抜いた。"
    ],
    [
     "police",
@@ -2187,15 +2060,13 @@
     "detective",
     "ခဏနေဦး။ မင်းဘာလို့ ဒီလိုလုပ်ခဲ့တာလဲ Kaung Khant Kyaw။ မင်းသူ့ကို အရမ်းခင်တာမဟုတ်ဘူးလား။",
     "Wait. Why did you do this, Kaung Khant Kyaw? Didn't you care about her?",
-    "待て。なぜこんなことをした？大切にしていたんじゃないのか。",
-    "confused"
+    "待て。なぜこんなことをした？大切にしていたんじゃないのか。"
    ],
    [
     "kaung",
     "ခင်တယ်… ဟုတ်တယ် ငယ်ငယ်ကတည်းက ကျွန်တော် သူ့ဘေးမှာ အမြဲရှိနေခဲ့တာ",
     "I did... yes. I was always by her side since we were young.",
-    "大切だった。子供の頃からずっとそばにいた。",
-    "earnest"
+    "大切だった。子供の頃からずっとそばにいた。"
    ],
    [
     "kaung",
@@ -2207,36 +2078,31 @@
     "kaung",
     "ကျွန်တော်လည်း ဂျပန်ကို လိုက်ဖို့ ဆရာကြီးဆီမှာ တိုင်ပင်ခဲ့တယ်။ ဒါပေမဲ့ သူ့အဖို့တော့ ကျွန်တော်က 'Panda' ဆိုတဲ့ ငယ်သူငယ်ချင်းတစ်ယောက်ထက် မပိုဘူး။",
     "I even asked the headmaster how to follow her to Japan. But to her, I was nothing more than a childhood friend called Panda.",
-    "日本について校長に相談もした。でも彼女にとって私は『パンダ』という幼なじみ以上じゃなかった。",
-    "explain"
+    "日本について校長に相談もした。でも彼女にとって私は『パンダ』という幼なじみ以上じゃなかった。"
    ],
    [
     "kaung",
     "သူတခြားလူဆီ ရောက်သွားမယ့်အစား၊ ကျွန်တော်တို့အဖွဲ့ထဲက ထွက်သွားမယ့်အစား… ဒီမှာပဲ အပြီးတိုင် ရပ်တန့်သွားတာ ပိုကောင်းမယ်လို့ ထင်ခဲ့တာ။",
     "Instead of letting her go to someone else, instead of letting her leave our group... I thought it was better if she stopped here forever.",
-    "誰かのものになるくらいなら…ここで止まった方がいいと思った。",
-    "earnest"
+    "誰かのものになるくらいなら…ここで止まった方がいいと思った。"
    ],
    [
     "detective",
     "အဲ့ဒါကြောင့် အစီအစဉ်စာရွက်ပေါ်မှာ 'နောက်နေ့ကစပြီး ငါတို့အဖွဲ့ထဲမှာ Phyo Ei Zin ဆိုတာ မရှိတော့ဘူး' လို့ ရေးခဲ့တာပေါ့။",
     "That's why you wrote on the plan paper: from tomorrow, Phyo Ei Zin would no longer be in our group.",
-    "だから計画メモに「明日から彼女はいない」と書いたんだな。",
-    "think"
+    "だから計画メモに「明日から彼女はいない」と書いたんだな。"
    ],
    [
     "kaung",
     "ဟုတ်တယ်။ Thet Paing Min က စာသင်ခန်းအဟောင်းထဲ ဘောပင်သွားယူပြီး သော့ခတ်ဖို့ မေ့သွားတာလည်း ကျွန်တော် မသိလိုက်ဘူး။ Nann Khin နဲ့ Hein Tay Zar တို့ကြားမှာ အာရုံလွှဲထားရင် ကျွန်တော့်ဆီ ဘယ်သူမှ မရောက်လာဘူးလို့ ထင်ခဲ့တာ။",
     "Yes. I didn't know Thet Paing Min forgot to lock the old classroom. I thought if suspicion stayed on Nann Khin and Hein Tay Zar, no one would reach me.",
-    "そうだ。旧教室の鍵をかけ忘れたとも知らなかった。疑いが二人に向けば自分には届かないと思った。",
-    "earnest"
+    "そうだ。旧教室の鍵をかけ忘れたとも知らなかった。疑いが二人に向けば自分には届かないと思った。"
    ],
    [
     "kaung",
     "ကျွန်တော့်ဘက်က မှားခဲ့ပါပြီ…",
     "I was wrong...",
-    "俺が間違っていた…。",
-    "earnest"
+    "俺が間違っていた…。"
    ],
    [
     "police",
@@ -2248,14 +2114,27 @@
     "detective",
     "အမှန်တရားဆိုတာ ဘယ်လောက်ပဲ ထောင်ချောက်တွေနဲ့ ဖုံးကွယ်ထားပါစေ တစ်နေ့မှာ ပေါ်လာစမြဲပဲ။",
     "No matter how many traps hide the truth, it always comes out one day.",
-    "真実はどんな罠で隠されても、いつか必ず出てくる。",
-    "think"
+    "真実はどんな罠で隠されても、いつか必ず出てくる。"
    ],
    [
     "detective",
     "Phyo Ei Zin… ကောင်းရာမွန်ရာ ရောက်ပါစေ။",
     "Phyo Ei Zin... may you rest in peace.",
     "ピョー・エイ・ジン…安らかに。"
+   ]
+  ],
+  "report_torn": [
+   [
+    "police",
+    "စုံထောက်ကြီး၊ ဆေးစစ်ချက် ရောက်ပါပြီ။ ဒါပေမဲ့ လမ်းမှာ စုတ်ပြဲသွားပါတယ်။",
+    "Detective, the medical report is here. But it got torn on the way.",
+    "刑事さん、検死報告書が届きました。ですが途中で破れてしまいました。"
+   ],
+   [
+    "detective",
+    "အပိုင်းတွေ ပေးပါ။ အစဉ်လိုက် ပြန်စီကြည့်မယ်။",
+    "Give me the pieces. I'll put them back in order.",
+    "破片をください。順番に並べ直します。"
    ]
   ]
  },
@@ -2860,47 +2739,7 @@
        "do": "dialogue",
        "id": "police_hint"
       }
-     ],
-     "drops": {
-      "EV_Medical_Report": [
-       {
-        "do": "if",
-        "cond": "!autopsy_received",
-        "then": [
-         {
-          "do": "use",
-          "item": "EV_Medical_Report"
-         },
-         {
-          "do": "dialogue",
-          "id": "autopsy_result"
-         },
-         {
-          "do": "give",
-          "item": "EV_AUTOPSY"
-         },
-         {
-          "do": "note",
-          "id": "note_02"
-         },
-         {
-          "do": "flag",
-          "set": "autopsy_received"
-         }
-        ],
-        "else": [
-         {
-          "do": "toast",
-          "text": {
-           "my": "ပြီးသားပါ။",
-           "en": "Already done.",
-           "ja": "済み。"
-          }
-         }
-        ]
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "detective",
@@ -2949,9 +2788,9 @@
       "en": "Toilet",
       "ja": "トイレ"
      },
-     "x": 28.5,
+     "x": 31,
      "y": 30,
-     "w": 19.5,
+     "w": 17,
      "h": 44,
      "click": [
       {
@@ -2967,9 +2806,9 @@
       "en": "Storage Room",
       "ja": "倉庫"
      },
-     "x": 2.3,
+     "x": 5,
      "y": 36,
-     "w": 11.4,
+     "w": 12,
      "h": 38,
      "click": [
       {
@@ -2985,10 +2824,10 @@
       "en": "Old Classroom",
       "ja": "旧教室"
      },
-     "x": 85.6,
-     "y": 36,
-     "w": 12.2,
-     "h": 38,
+     "x": 85.5,
+     "y": 36.7,
+     "w": 12,
+     "h": 36.8,
      "click": [
       {
        "do": "goto",
@@ -3003,7 +2842,7 @@
       "en": "2F (Elevator)",
       "ja": "2階（エレベーター）"
      },
-     "x": 58,
+     "x": 64,
      "y": 36,
      "w": 14,
      "h": 38,
@@ -3040,9 +2879,9 @@
       "en": "Locker Room",
       "ja": "ロッカー室"
      },
-     "x": 2.3,
+     "x": 4,
      "y": 36,
-     "w": 11.4,
+     "w": 12,
      "h": 38,
      "click": [
       {
@@ -3230,6 +3069,24 @@
      ]
     },
     {
+     "id": "door",
+     "label": {
+      "my": "တံခါး",
+      "en": "Door",
+      "ja": "ドア"
+     },
+     "x": 35.2,
+     "y": 27.8,
+     "w": 12.4,
+     "h": 41.2,
+     "click": [
+      {
+       "do": "goto",
+       "scene": "toilet_hall"
+      }
+     ]
+    },
+    {
      "id": "stalls",
      "label": {
       "my": "အခန်းများ",
@@ -3264,47 +3121,7 @@
        "do": "dialogue",
        "id": "police_hint"
       }
-     ],
-     "drops": {
-      "EV_Medical_Report": [
-       {
-        "do": "if",
-        "cond": "!autopsy_received",
-        "then": [
-         {
-          "do": "use",
-          "item": "EV_Medical_Report"
-         },
-         {
-          "do": "dialogue",
-          "id": "autopsy_result"
-         },
-         {
-          "do": "give",
-          "item": "EV_AUTOPSY"
-         },
-         {
-          "do": "note",
-          "id": "note_02"
-         },
-         {
-          "do": "flag",
-          "set": "autopsy_received"
-         }
-        ],
-        "else": [
-         {
-          "do": "toast",
-          "text": {
-           "my": "ပြီးသားပါ။",
-           "en": "Already done.",
-           "ja": "済み。"
-          }
-         }
-        ]
-       }
-      ]
-     }
+     ]
     },
     {
      "id": "detective",
@@ -3326,24 +3143,6 @@
         "en": "The body is in the last stall on the right.",
         "ja": "遺体は右奥の個室にある。"
        }
-      }
-     ]
-    },
-    {
-     "id": "exit_door",
-     "label": {
-      "my": "ထွက်မည်",
-      "en": "Exit",
-      "ja": "出口"
-     },
-     "x": 35.5,
-     "y": 28.5,
-     "w": 11.8,
-     "h": 40,
-     "click": [
-      {
-       "do": "goto",
-       "scene": "toilet_hall"
       }
      ]
     }
@@ -3490,24 +3289,49 @@
        "cond": "!body_inspected",
        "then": [
         {
-         "do": "dialogue",
-         "id": "body_exam"
+         "do": "if",
+         "cond": "!body_exam_done",
+         "then": [
+          {
+           "do": "dialogue",
+           "id": "body_exam"
+          },
+          {
+           "do": "dialogue",
+           "id": "report_torn"
+          },
+          {
+           "do": "flag",
+           "set": "body_exam_done"
+          }
+         ],
+         "else": []
         },
         {
-         "do": "give",
-         "item": "EV_Medical_Report"
-        },
-        {
-         "do": "toast",
-         "text": {
-          "my": "ဆေးစစ်ချက်ကို ရဲအရာရှိဆီ ယူသွားပြပါ။",
-          "en": "Hand the medical report to the police officer.",
-          "ja": "診断書を警察官に渡そう。"
-         }
-        },
-        {
-         "do": "flag",
-         "set": "body_inspected"
+         "do": "puzzle",
+         "id": "medreport",
+         "then": [
+          {
+           "do": "dialogue",
+           "id": "autopsy_result"
+          },
+          {
+           "do": "give",
+           "item": "EV_AUTOPSY"
+          },
+          {
+           "do": "note",
+           "id": "note_02"
+          },
+          {
+           "do": "flag",
+           "set": "autopsy_received"
+          },
+          {
+           "do": "flag",
+           "set": "body_inspected"
+          }
+         ]
         }
        ],
        "else": [
@@ -3531,9 +3355,9 @@
          {
           "do": "toast",
           "text": {
-           "my": "",
+           "my": "ဖုန်းက လော့ခ်ချထားတယ်။ Inventory ထဲက Phyo ရဲ့ ဖုန်းကို စစ်ဆေးပြီး passcode ထည့်ပါ။",
            "en": "The phone is locked. Inspect Phyo's phone in your inventory and enter the passcode.",
-           "ja": ""
+           "ja": "スマートフォンはロックされている。持ち物のPhyoのスマートフォンを調べてパスコードを入力しよう。"
           }
          }
         ],
@@ -3568,16 +3392,22 @@
        "cond": "!knife_found",
        "then": [
         {
-         "do": "dialogue",
-         "id": "knife_found"
-        },
-        {
-         "do": "give",
-         "item": "EV_KNIFE"
-        },
-        {
-         "do": "flag",
-         "set": "knife_found"
+         "do": "puzzle",
+         "id": "trash",
+         "then": [
+          {
+           "do": "dialogue",
+           "id": "knife_found"
+          },
+          {
+           "do": "give",
+           "item": "EV_KNIFE"
+          },
+          {
+           "do": "flag",
+           "set": "knife_found"
+          }
+         ]
         }
        ],
        "else": [
@@ -3710,19 +3540,35 @@
     "en": "Victim's Bag",
     "ja": "被害者のバッグ"
    },
-   "bg": "img/bag_full.jpg",
+   "bg": "img/bag_full_photo.jpg",
    "bgs": [
     {
-     "when": "key_found & phone_found",
+     "when": "key_found & phone_found & photo_found",
      "bg": "img/bag_empty.jpg"
     },
     {
-     "when": "key_found",
+     "when": "key_found & phone_found",
+     "bg": "img/bag_empty_photo.jpg"
+    },
+    {
+     "when": "key_found & photo_found",
      "bg": "img/bag_nokey.jpg"
     },
     {
-     "when": "phone_found",
+     "when": "key_found",
+     "bg": "img/bag_nokey_photo.JPEG"
+    },
+    {
+     "when": "phone_found & photo_found",
      "bg": "img/bag_nophone.jpg"
+    },
+    {
+     "when": "phone_found",
+     "bg": "img/bag_nophone_photo.jpg"
+    },
+    {
+     "when": "photo_found",
+     "bg": "img/bag_full.jpg"
     }
    ],
    "exit": {
@@ -3792,14 +3638,45 @@
       {
        "do": "toast",
        "text": {
-        "my": "",
+        "my": "လော့ခ်ချထားတယ် — စစ်ဆေးပြီး ၄ လုံးပါ passcode ထည့်ပါ။",
         "en": "Locked — inspect it and enter the 4-digit passcode.",
-        "ja": ""
+        "ja": "ロック中 — 調べて4桁のパスコードを入力しよう。"
        }
       },
       {
        "do": "flag",
        "set": "phone_found"
+      }
+     ]
+    },
+    {
+     "id": "photo_clue",
+     "label": {
+      "my": "ဓာတ်ပုံ",
+      "en": "Photo",
+      "ja": "写真"
+     },
+     "x": 64.8,
+     "y": 38.1,
+     "w": 10.6,
+     "h": 21.1,
+     "when": "!photo_found",
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "photo_found"
+      },
+      {
+       "do": "scare",
+       "id": "flicker"
+      },
+      {
+       "do": "give",
+       "item": "EV_PHOTO"
+      },
+      {
+       "do": "flag",
+       "set": "photo_found"
       }
      ]
     },
@@ -3814,7 +3691,7 @@
      "y": 15,
      "w": 50,
      "h": 75,
-     "when": "key_found & phone_found",
+     "when": "key_found & phone_found & photo_found",
      "click": [
       {
        "do": "toast",
@@ -3848,6 +3725,24 @@
     "edge": true
    },
    "objects": [
+    {
+     "id": "door",
+     "label": {
+      "my": "အထွက်တံခါး",
+      "en": "Exit Door",
+      "ja": "出口のドア"
+     },
+     "x": 35,
+     "y": 33,
+     "w": 12.5,
+     "h": 39,
+     "click": [
+      {
+       "do": "goto",
+       "scene": "hall1"
+      }
+     ]
+    },
     {
      "id": "broken_chair",
      "label": {
@@ -4010,14 +3905,14 @@
     {
      "id": "door",
      "label": {
-      "my": "ထွက်မည်",
-      "en": "Exit",
-      "ja": "出口"
+      "my": "အထွက်တံခါး",
+      "en": "Exit Door",
+      "ja": "出口のドア"
      },
-     "x": 65,
-     "y": 32,
-     "w": 12,
-     "h": 43,
+     "x": 64.8,
+     "y": 32.5,
+     "w": 12.6,
+     "h": 41.5,
      "click": [
       {
        "do": "goto",
@@ -4056,12 +3951,8 @@
      "h": 80,
      "click": [
       {
-       "do": "toast",
-       "text": {
-        "my": "ဒီ locker တွေ သော့ခတ်ထားတယ်။ ဘယ်ဘက်ကို စမ်းကြည့်ပါ။",
-        "en": "These lockers are locked. Try the lockers on the left.",
-        "ja": "このロッカーは施錠されている。左側を調べよう。"
-       }
+       "do": "goto",
+       "scene": "locker_row_other"
       }
      ]
     }
@@ -4088,9 +3979,9 @@
       "en": "Phyo's Locker",
       "ja": "フィヨのロッカー"
      },
-     "x": 47.7,
+     "x": 43,
      "y": 8,
-     "w": 11.7,
+     "w": 13,
      "h": 78,
      "click": [
       {
@@ -4155,6 +4046,44 @@
     }
    ]
   },
+  "locker_row_other": {
+   "title": "Locker Row",
+   "titles": {
+    "my": "Locker အတန်း",
+    "en": "Locker Row",
+    "ja": "ロッカーの列"
+   },
+   "bg": "img/locker_row.jpg",
+   "exit": {
+    "scene": "locker_room",
+    "label": "Leave",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "other_lockers",
+     "label": {
+      "my": "Lockers",
+      "en": "Lockers",
+      "ja": "ロッカー"
+     },
+     "x": 0,
+     "y": 5,
+     "w": 100,
+     "h": 80,
+     "click": [
+      {
+       "do": "toast",
+       "text": {
+        "my": "ဒီ locker တွေက Phyo ရဲ့ မဟုတ်ဘူး။",
+        "en": "These lockers aren't Phyo's.",
+        "ja": "これらはフィヨのロッカーではない。"
+       }
+      }
+     ]
+    }
+   ]
+  },
   "locker_open": {
    "title": "Phyo's Locker",
    "titles": {
@@ -4165,12 +4094,8 @@
    "bg": "img/locker_open.PNG",
    "bgs": [
     {
-     "when": "photo_found",
-     "bg": "img/locker_open_empty.jpg"
-    },
-    {
      "when": "sheet_collected",
-     "bg": "img/locker_open_photo.jpg"
+     "bg": "img/locker_open_empty.jpg"
     }
    ],
    "exit": {
@@ -4209,37 +4134,25 @@
       {
        "do": "flag",
        "set": "sheet_collected"
-      }
-     ]
-    },
-    {
-     "id": "locker_photo",
-     "label": {
-      "my": "",
-      "en": "Photo",
-      "ja": ""
-     },
-     "x": 40.5,
-     "y": 39,
-     "w": 10,
-     "h": 17,
-     "when": "sheet_collected & !photo_found",
-     "click": [
+      },
+      {
+       "do": "show",
+       "img": [
+        "items/EV_ASCII_SHEET_BACK.jpg"
+       ],
+       "text": {
+        "my": "စာရွက်ရဲ့ နောက်ဘက်မှာ တစ်ခုခု ရေးထားတယ်။ ဒီစာရွက်ကို လှည့်ကြည့်သင့်တယ်။",
+        "en": "There's something written on the other side. I should turn this paper over.",
+        "ja": "裏側にも何か書いてある。この紙をひっくり返してみよう。"
+       }
+      },
       {
        "do": "dialogue",
-       "id": "photo_found"
-      },
-      {
-       "do": "scare",
-       "id": "flicker"
-      },
-      {
-       "do": "give",
-       "item": "EV_PHOTO"
+       "id": "sheet_flip"
       },
       {
        "do": "flag",
-       "set": "photo_found"
+       "set": "sheet_flipped"
       }
      ]
     }
@@ -4607,50 +4520,6 @@
       {
        "do": "dialogue",
        "id": "deduction_ready_dlg"
-      },
-      {
-       "do": "dialogue",
-       "id": "board_intro"
-      },
-      {
-       "do": "puzzle",
-       "id": "detective_board",
-       "then": [
-        {
-         "do": "flag",
-         "set": "board_solved"
-        },
-        {
-         "do": "scare",
-         "id": "flash"
-        },
-        {
-         "do": "dialogue",
-         "id": "after_deduction"
-        },
-        {
-         "do": "flag",
-         "set": "after_deduction_done"
-        },
-        {
-         "do": "puzzle",
-         "id": "timeline",
-         "then": [
-          {
-           "do": "flag",
-           "set": "timeline_solved"
-          },
-          {
-           "do": "dialogue",
-           "id": "timeline_solved"
-          },
-          {
-           "do": "goto",
-           "scene": "ending_scene"
-          }
-         ]
-        }
-       ]
       }
      ]
     },

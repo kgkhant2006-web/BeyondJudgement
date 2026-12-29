@@ -16,6 +16,8 @@ public final class GameState {
     /** Interview options the player already asked, as "menu:index". */
     public Set<String> asked = new LinkedHashSet<>();
     public Set<String> used = new LinkedHashSet<>();            // items already used: hidden from the item bar, still listed in the notebook
+    /** Unfinished puzzle layouts, keyed by puzzle id; saved with the game. */
+    public Map<String, String> puzzleState = new LinkedHashMap<>();
     public String scene;
     /** Identifies this playthrough, so its ending is recorded only once. */
     public String runId = UUID.randomUUID().toString();
@@ -235,6 +237,7 @@ public final class GameState {
             if (g.visited == null) g.visited = new LinkedHashSet<>();
             if (g.asked == null) g.asked = new LinkedHashSet<>();
             if (g.used == null) g.used = new LinkedHashSet<>();
+            if (g.puzzleState == null) g.puzzleState = new LinkedHashMap<>();
             if (g.hintProgress == null) g.hintProgress = new LinkedHashMap<>();
             else {
                 Map<String, Integer> cleanHints = new LinkedHashMap<>();

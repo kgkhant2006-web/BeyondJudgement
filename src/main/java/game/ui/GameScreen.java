@@ -1483,6 +1483,8 @@ public final class GameScreen extends Screen implements Ui {
         if ("c3_lock".equals(id)) p = new Case3LockPuzzle(finish);
         else if ("c3_ledger".equals(id)) p = new Case3LedgerPuzzle(finish);
         else if ("key".equals(id)) p = new KeyPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("medreport".equals(id)) p = new Case1MedicalPuzzle(finish, st, onHintProgress);
+        else if ("trash".equals(id)) p = new Case1TrashPuzzle(finish, st, onHintProgress);
         else if ("ascii".equals(id)) p = new AsciiPuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("plan".equals(id)) p = new PlanPuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("phonelock".equals(id)) p = new PhoneLockPuzzle(finish, STORY, st, onHintProgress, caseId);

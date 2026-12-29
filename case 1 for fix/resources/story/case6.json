@@ -1,0 +1,5866 @@
+{
+ "start": "c6_home",
+ "chars": {
+  "detective": {
+   "name": "Detective",
+   "sprite": "chars/detective.png",
+   "face": "chars/face_detective.png"
+  },
+  "police": {
+   "name": "Partner",
+   "sprite": "chars/police.png",
+   "face": "chars/face_police.png"
+  },
+  "mya": {
+   "name": "Daw Mya Thida",
+   "sprite": "chars/C6_CHAR_01_Mya_Thida.png",
+   "face": "chars/c6_face_mya.png"
+  },
+  "naylin": {
+   "name": "Ko Nay Lin",
+   "sprite": "chars/C6_CHAR_02_Nay_Lin.png",
+   "face": "chars/c6_face_naylin.png"
+  },
+  "thandar": {
+   "name": "Ma Thandar",
+   "sprite": "chars/C6_CHAR_03_Thandar.png",
+   "face": "chars/c6_face_thandar.png"
+  },
+  "htet": {
+   "name": "U Htet Aung",
+   "sprite": "chars/C6_CHAR_04_Htet_Aung.png",
+   "face": "chars/c6_face_htet.png"
+  },
+  "minzaw": {
+   "name": "Ko Min Zaw",
+   "sprite": "chars/C6_CHAR_05_Min_Zaw.png",
+   "face": "chars/c6_face_minzaw.png"
+  }
+ },
+ "items": {
+  "ev_letter": {
+   "name": {
+    "my": "စွပ်စွဲစာ",
+    "en": "Accusation Letter",
+    "ja": ""
+   },
+   "img": "items/C6_EV_01_Accusation_Letter.png",
+   "desc": {
+    "my": "'စေတနာရှင်' ဟု လက်မှတ်။ အချိန်နှင့် အခန်း ဖော်ပြထား။",
+    "en": "Signed 'A Well-wisher'. Names a time and a room.",
+    "ja": ""
+   }
+  },
+  "ev_photo": {
+   "name": {
+    "my": "ဖြန့်ထားသော ဓာတ်ပုံ",
+    "en": "Circulated Photograph",
+    "ja": ""
+   },
+   "img": "items/C6_EV_02_Altered_Photo.png",
+   "desc": {
+    "my": "စားပွဲရှိ လူနှစ်ဦး၊ ၂၂:၁၅ တံဆိပ်။",
+    "en": "Two people at a table, stamped 22:15.",
+    "ja": ""
+   }
+  },
+  "ev_schedule": {
+   "name": {
+    "my": "ပွဲအစီအစဉ်",
+    "en": "Event Schedule",
+    "ja": ""
+   },
+   "img": "items/C6_EV_03_Event_Schedule.png",
+   "desc": {
+    "my": "၈:၀၀ လေလံ၊ ၉:၀၀ ပွဲပိတ်။",
+    "en": "Auction at 8:00, closing at 9:00.",
+    "ja": ""
+   }
+  },
+  "ev_register": {
+   "name": {
+    "my": "ဧည့်မှတ်ပုံတင်",
+    "en": "Visitor Register",
+    "ja": ""
+   },
+   "img": "items/C6_EV_04_Visitor_Register.png",
+   "desc": {
+    "my": "မတ် ၁၂ အဝင်အထွက်။",
+    "en": "Who came and went on 12 March.",
+    "ja": ""
+   }
+  },
+  "ev_photolog": {
+   "name": {
+    "my": "မူရင်းပုံ မှတ်တမ်း",
+    "en": "Original Photo Record",
+    "ja": ""
+   },
+   "img": "items/C6_EV_05_Original_Photo_Record.png",
+   "desc": {
+    "my": "IMG_0412၊ ၁၉:၄၁၊ လူ ၃ ဦး။",
+    "en": "IMG_0412, 19:41, three people.",
+    "ja": ""
+   }
+  },
+  "ev_note": {
+   "name": {
+    "my": "ချိန်းဆိုမှု မှတ်စု",
+    "en": "Appointment Note",
+    "ja": ""
+   },
+   "img": "items/C6_EV_06_Appointment_Note.png",
+   "desc": {
+    "my": "ဒိုင်ယာရီထဲက ကိုယ်ပိုင်မှတ်စု။",
+    "en": "Her private note from the diary.",
+    "ja": ""
+   }
+  },
+  "ev_agreement": {
+   "name": {
+    "my": "အိမ်ခြံ စာချုပ်",
+    "en": "Property Agreement",
+    "ja": ""
+   },
+   "img": "items/C6_EV_07_Property_Agreement.png",
+   "desc": {
+    "my": "မူကြမ်း ၃၊ မတ် ၂။ အပိုဒ် ၉။",
+    "en": "Draft 3, 2 March. See clause 9.",
+    "ja": ""
+   }
+  },
+  "ev_draft": {
+   "name": {
+    "my": "လက်ရေးမူကြမ်း",
+    "en": "Handwritten Draft",
+    "ja": ""
+   },
+   "img": "items/C6_EV_08_Handwritten_Draft.png",
+   "desc": {
+    "my": "စာရေးရန် ညွှန်ကြားချက်၊ မင်ပြာ။",
+    "en": "Instructions for the letter, in blue ink.",
+    "ja": ""
+   }
+  },
+  "ev_revision": {
+   "name": {
+    "my": "ပြင်ဆင်မှု မှတ်တမ်း",
+    "en": "Revision Record",
+    "ja": ""
+   },
+   "img": "items/C6_EV_09_Revision_Record.png",
+   "desc": {
+    "my": "တနင်္ဂနွေည၊ အသုံးပြုသူ 'thandar'။",
+    "en": "Sunday night, user 'thandar'.",
+    "ja": ""
+   }
+  },
+  "ev_label": {
+   "name": {
+    "my": "မှတ်တမ်းတံဆိပ်",
+    "en": "Archive Label",
+    "ja": ""
+   },
+   "img": "items/C6_EV_11_Archive_Label.png",
+   "desc": {
+    "my": "မျဉ်း ၅ ကြောင်း၊ VI - CL-9။ ဖောင်ဒေးရှင်း၏ မဟုတ်။",
+    "en": "Five strokes. VI - CL-9. Not the foundation's.",
+    "ja": ""
+   }
+  },
+  "ev_corr": {
+   "name": {
+    "my": "လွှဲပြောင်းရေး စာ",
+    "en": "Transfer Correspondence",
+    "ja": ""
+   },
+   "img": "items/C6_EV_10_Transfer_Correspondence.png",
+   "desc": {
+    "my": "မတ် ၁၄၊ မင်းဇော်မှ Golden Gate သို့။",
+    "en": "Min Zaw to Golden Gate, 14 March.",
+    "ja": ""
+   }
+  }
+ },
+ "notes": {
+  "c6_request": {
+   "text": {
+    "my": "စာနဲ့ဓာတ်ပုံ မမှန်ကြောင်း ဒေါ်မြသီတာ ဆိုပြီး တိတ်တဆိတ် စုံစမ်းပေးရန် တောင်းဆိုသည်။",
+    "en": "Daw Mya Thida says the letter and picture about her and Ko Nay Lin are false, and asks for a quiet inquiry.",
+    "ja": ""
+   },
+   "src": "Ch.1 · The request (Daw Mya Thida)"
+  },
+  "c6_claim": {
+   "text": {
+    "my": "မတ် ၁၂၊ ၇:၃၀ မှ ၁၀ နာရီကျော်အထိ အစည်းအဝေးခန်းတွင် နှစ်ယောက်တည်းဟု စာက စွပ်စွဲသည်။",
+    "en": "The letter claims she was alone with Ko Nay Lin in the meeting room from 7:30 until after ten on 12 March.",
+    "ja": ""
+   },
+   "src": "Ch.1 · What the letter claims"
+  },
+  "c6_auction": {
+   "text": {
+    "my": "အစီအစဉ်အရ ၈ နာရီ လေလံကို သူမ ဦးစီးပြီး ၉ နာရီ ပွဲပိတ်သည်။",
+    "en": "The printed schedule has her leading the auction at 8:00 and the evening closing at 9:00.",
+    "ja": ""
+   },
+   "src": "Ch.1 · First contradiction"
+  },
+  "c6_three_cups": {
+   "text": {
+    "my": "အစည်းအဝေးခန်းတွင် ခွက် ၃ လုံး၊ ဆွဲထားသော ကုလားထိုင် ၃ လုံး ရှိနေသည်။",
+    "en": "The meeting room still has three cups and three pulled chairs.",
+    "ja": ""
+   },
+   "src": "Ch.2 · Three cups (meeting room)"
+  },
+  "c6_clock": {
+   "text": {
+    "my": "ဧည့်ရိပ်သာ နာရီများကို နေ့စဉ် ချိန်ပြီး မှန်ကန်သည်။",
+    "en": "The guesthouse clocks are set daily and keep correct time.",
+    "ja": ""
+   },
+   "src": "Ch.2 · The lobby clock"
+  },
+  "c6_out": {
+   "text": {
+    "my": "ကိုနေလင်း ၉:၁၀ တွင် ထွက်၊ ကိုမင်းဇော် ၆:၄၅ တွင် ထွက်။",
+    "en": "Ko Nay Lin signed out at 9:10. Ko Min Zaw signed out at 6:45.",
+    "ja": ""
+   },
+   "src": "Ch.2 · Visitor register"
+  },
+  "c6_private": {
+   "text": {
+    "my": "သူမ၏ မှတ်စု - ၇:၃၀၊ နေလင်း၊ အစည်းအဝေးခန်း၊ အိမ်စာရွက်၊ သန္တာ မှတ်တမ်းယူရန်။ ဒိုင်ယာရီထဲသာ ရှိ။",
+    "en": "Her own note: 7:30, Nay Lin, meeting room, house papers, Thandar to take notes. Only her diary held it.",
+    "ja": ""
+   },
+   "src": "Ch.2 · A private appointment (Daw Mya Thida)"
+  },
+  "c6_reason": {
+   "text": {
+    "my": "ဖောင်ဒေးရှင်း ဘဏ်ကြွေးရှိသဖြင့် အိမ်ခြံစာချုပ်ကို နေလင်း စစ်ပေးရန် ခေါ်ခြင်းဖြစ်သည်။",
+    "en": "Nay Lin was asked to check a property agreement, because the foundation has a bank debt the donors do not know about.",
+    "ja": ""
+   },
+   "src": "Ch.2 · Why they met (Ko Nay Lin)"
+  },
+  "c6_diary": {
+   "text": {
+    "my": "ဒေါ်မြသီတာ၏ ဒိုင်ယာရီနှင့် ဖိုင်များကို မသန္တာ ကိုင်သည်။",
+    "en": "Ma Thandar keeps Daw Mya Thida's diary and files.",
+    "ja": ""
+   },
+   "src": "Ch.2 · Who keeps the diary (Ma Thandar)"
+  },
+  "c6_th_denies": {
+   "text": {
+    "my": "၇ မှ ၈ နာရီ ညစာစားနေပြီး အစည်းအဝေးခန်း မဝင်ဟု သန္တာ ဆိုသည်။",
+    "en": "Ma Thandar says she was at dinner from 7:00 to 8:00 and never entered the meeting room.",
+    "ja": ""
+   },
+   "src": "Ch.2 · Thandar's account"
+  },
+  "c6_photos": {
+   "text": {
+    "my": "ဓာတ်ပုံ ဘယ်တော့မှ မပြင်ကြောင်း၊ ပုံကူးများ တနင်္လာနေ့ ပေးကြောင်း ဦးထက်အောင် ဆိုသည်။",
+    "en": "U Htet Aung says he never alters pictures, and sent the prints out on Monday.",
+    "ja": ""
+   },
+   "src": "Ch.2 · The photographer (U Htet Aung)"
+  },
+  "c6_mz_early": {
+   "text": {
+    "my": "တနင်္လာနေ့ကပင် 'အစည်းအဝေးခန်း' ကိစ္စ ကြားသည်ဟု မင်းဇော် ဆိုသည်။ စာက ဗုဒ္ဓဟူးမှ ဖြန့်သည်။",
+    "en": "Ko Min Zaw admits hearing about 'the meeting room' on Monday. The letter did not circulate until Wednesday.",
+    "ja": ""
+   },
+   "src": "Ch.2 · He knew early (Ko Min Zaw)"
+  },
+  "c6_card": {
+   "text": {
+    "my": "Golden Gate လက်ကမ်းစာပေါ် မင်းဇော် ကိုယ်တိုင် မင်ပြာဖြင့် ရေးထားသော စာတို။",
+    "en": "A Golden Gate leaflet with Ko Min Zaw's own handwritten note in blue ink: 'Say the word and I will help.'",
+    "ja": ""
+   },
+   "src": "Ch.2 · His handwriting (property leaflet)"
+  },
+  "c6_log": {
+   "text": {
+    "my": "မူရင်းပုံ ၇:၄၁ တွင် ရိုက်ထားပြီး သန္တာအပါ လူ ၃ ယောက် ပါသည်။",
+    "en": "The original IMG_0412 was taken at 7:41 PM and shows three people, Thandar among them.",
+    "ja": ""
+   },
+   "src": "Ch.3 · Original photograph (workroom)"
+  },
+  "c6_usb": {
+   "text": {
+    "my": "ပုံအပြည့်အစုံ ကော်ပီကို USB ဖြင့် သန္တာသို့သာ ပေးခဲ့သည်။",
+    "en": "The only full copy of the pictures went to Ma Thandar on a USB stick.",
+    "ja": ""
+   },
+   "src": "Ch.3 · Who got the files (U Htet Aung)"
+  },
+  "c6_payment": {
+   "text": {
+    "my": "Golden Gate က အခန်းပုံများအတွက် ဓာတ်ပုံဆရာကို ငွေပေးသည်။ လူမပါ၊ တန်ဖိုးဖြတ်ရန်။",
+    "en": "Golden Gate Property paid the photographer for pictures of the guesthouse rooms, for a valuation. No people in them.",
+    "ja": ""
+   },
+   "src": "Ch.3 · The envelope (workroom)"
+  },
+  "c6_crop": {
+   "text": {
+    "my": "ဖြန့်ထားသောပုံမှာ လူတစ်ဦး ဖြတ်ထုတ်ပြီး အချိန်ကို ၂၂:၁၅ ပြောင်းထားသည်။",
+    "en": "The circulated print is the original with one person cut off and the time changed to 22:15.",
+    "ja": ""
+   },
+   "src": "Ch.3 · The altered print"
+  },
+  "c6_revision": {
+   "text": {
+    "my": "စာနှင့် ဖြတ်ပုံကို တနင်္ဂနွေညက သန္တာ login ဖြင့် ရုံးကွန်ပျူတာတွင် ပြုလုပ်သည်။",
+    "en": "The letter and the cut picture were made on the office computer on Sunday night under Thandar's name.",
+    "ja": ""
+   },
+   "src": "Ch.3 · Office computer"
+  },
+  "c6_draft": {
+   "text": {
+    "my": "သန္တာ၏ လက်ရေးမဟုတ်သော မင်ပြာမူကြမ်းက ဘာရေးရမည်၊ 'ကောင်မလေး' ကို ဖြတ်ရန် ညွှန်ကြားသည်။",
+    "en": "A draft in blue ink, not Thandar's writing, tells someone what to write and to cut 'the girl' out.",
+    "ja": ""
+   },
+   "src": "Ch.3 · A torn-out draft"
+  },
+  "c6_clause": {
+   "text": {
+    "my": "သူမ၏ အကျင့်ကြောင့် နုတ်ထွက်လျှင် အိမ်လွှဲရမည်ဟူသော အပိုဒ် ၉ ကို ပွဲမတိုင်မီ ၁၀ ရက် (မတ် ၂) ကပင် ရေးထားသည်။",
+    "en": "Clause 9 hands the house over if the Chair resigns for her conduct. It was drafted on 2 March, ten days before the evening.",
+    "ja": ""
+   },
+   "src": "Ch.3 · Timeline contradiction"
+  },
+  "c6_timeline": {
+   "text": {
+    "my": "၄:၀၀ သန္တာဝင်၊ ၄:၅၅ နေလင်းဝင်၊ ၆:၀၀ မိန့်ခွန်း၊ ၇:၃၀ စာရွက်ဖတ်၊ ၇:၄၁ သုံးဦးပုံ၊ ၉:၁၀ နေလင်းထွက်။",
+    "en": "4:00 Thandar in, 4:55 Nay Lin in, 6:00 speeches, 7:30 papers, 7:41 photograph of three, 9:10 Nay Lin gone.",
+    "ja": ""
+   },
+   "src": "Ch.3 · Event timeline"
+  },
+  "c6_promise": {
+   "text": {
+    "my": "မင်းဇော်က လက်ထပ်ပြီး အိမ်ကို အတူစီမံမည်ဟု ကတိပေးကာ ဒိုင်ယာရီ၊ ပုံ ကူးခိုင်း၊ သူ့စကားကို ရိုက်ခိုင်းသည်ဟု သန္တာ ဆိုသည်။",
+    "en": "Ma Thandar says Ko Min Zaw promised to marry her and manage the house together, and asked her to copy the diary and pictures and type his words.",
+    "ja": ""
+   },
+   "src": "Ch.4 · The promise (Ma Thandar)"
+  },
+  "c6_corr": {
+   "text": {
+    "my": "မတ် ၁၄ တွင် ဗုဒ္ဓဟူးနေ့ သတင်းပေါက်မည်၊ သောကြာ အပိုဒ် ၉ လက်မှတ်ထိုးမည်ဟု မင်းဇော် ရေးပို့သည်။",
+    "en": "On 14 March Min Zaw told Golden Gate the story would reach donors on Wednesday and she would sign clause 9 by Friday.",
+    "ja": ""
+   },
+   "src": "Ch.4 · His letter to the buyer"
+  },
+  "c6_altered": {
+   "text": {
+    "my": "အပိုဒ် ၉ ကို မတ် ၂ တွင် ထည့်သည်။ အကျင့်ကြောင့် နုတ်ထွက်ရန် လိုပြီး သောကြာ လက်မှတ်ထိုးမည်ဟု ဝယ်သူကို ပြောထားသည်။",
+    "en": "Clause 9 was added on 2 March. It needs her to resign over her conduct, and the buyer was told she would sign by Friday.",
+    "ja": ""
+   },
+   "src": "Ch.4 · The agreement reconstructed"
+  },
+  "c6_mz_hand": {
+   "text": {
+    "my": "မူကြမ်းမှာ မင်းဇော်၏ လက်ရေးဖြစ်ကြောင်း သန္တာ သက်သေခံပြီး လက်ကမ်းစာပေါ် စာနှင့် ကိုက်ညီသည်။",
+    "en": "Thandar identifies the draft as Min Zaw's, and it matches the note on his leaflet.",
+    "ja": ""
+   },
+   "src": "Ch.4 · Handwriting matched"
+  },
+  "c6_postmark": {
+   "text": {
+    "my": "အလှူရှင်များဆီ စာများကို မတ် ၁၆ ဗုဒ္ဓဟူးနေ့ စာတိုက်မှ ပို့သည်။",
+    "en": "The letters to donors were posted on Wednesday 16 March.",
+    "ja": ""
+   },
+   "src": "Ch.1 · The envelope (Daw Mya Thida)"
+  },
+  "c6_diary_page": {
+   "text": {
+    "my": "မတ် ၁၂ ဒိုင်ယာရီစာမျက်နှာ ထောင့်ညစ်နေသည်။ တစ်ယောက်ယောက် ခဏခဏ ဖွင့်ထားသည်။",
+    "en": "The diary page for 12 March is thumbed at the corner. Someone has opened it many times.",
+    "ja": ""
+   },
+   "src": "Ch.1 · The diary page (Daw Mya Thida)"
+  },
+  "c6_bank": {
+   "text": {
+    "my": "ဖောင်ဒေးရှင်း ဘဏ်ချေးငွေ ကြွေးကျန်ရှိကြောင်း အသိပေးစာ။ အလှူရှင်များ မသိ။",
+    "en": "A bank notice shows the foundation is behind on a loan. The donors have not been told.",
+    "ja": ""
+   },
+   "src": "Ch.2 · The bank notice (foundation)"
+  },
+  "c6_draft2": {
+   "text": {
+    "my": "ဖေဖော်ဝါရီ မူကြမ်း ၂ တွင် အပိုဒ် ၉ မပါ။",
+    "en": "Draft 2 of the agreement, from February, has no clause 9.",
+    "ja": ""
+   },
+   "src": "Ch.3 · The older draft (filing cabinet)"
+  },
+  "c6_label": {
+   "text": {
+    "my": "ဖိုင်တွဲပေါ်တွင် မှတ်တမ်းတံဆိပ် - မျဉ်းတို ၅ ကြောင်း၊ 'VI - CL-9'။ ဖောင်ဒေးရှင်း၏ ဖိုင်စနစ် မဟုတ်။",
+    "en": "A printed archive sticker on the folder: five short strokes, 'VI - CL-9'. It is not the foundation's filing.",
+    "ja": ""
+   },
+   "src": "Ch.3 · An archive label (filing cabinet)"
+  }
+ },
+ "reviewNeeds": "c6_ch5 & !completed_final_puzzle",
+ "reviewActs": [
+  {
+   "do": "goto",
+   "scene": "c6_station"
+  },
+  {
+   "do": "if",
+   "cond": "c6_board_done",
+   "then": [
+    {
+     "do": "dialogue",
+     "id": "verdict_ask"
+    },
+    {
+     "do": "choice",
+     "choices": [
+      {
+       "label": {
+        "my": "ကိုမင်းဇော် - မသန္တာမှတစ်ဆင့်၊ အပိုဒ် ၉ အတွက်။",
+        "en": "Ko Min Zaw, through Ma Thandar, to trigger clause 9.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "confront"
+        },
+        {
+         "do": "dialogue",
+         "id": "decide_ask"
+        },
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "သူ့မင်ပြာမူကြမ်းနဲ့ ဝယ်သူဆီ စာ။",
+            "en": "His draft in blue ink and his letter to the buyer.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "dialogue",
+             "id": "true_end"
+            },
+            {
+             "do": "if",
+             "cond": "!has:ev_label",
+             "then": [
+              {
+               "do": "give",
+               "item": "ev_label"
+              },
+              {
+               "do": "note",
+               "id": "c6_label"
+              }
+             ]
+            },
+            {
+             "do": "dialogue",
+             "id": "true_shadow"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ရုံးကွန်ပျူတာ မှတ်တမ်း။",
+            "en": "The office computer's revision record.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c6_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "e_rev"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ဧည့်မှတ်ပုံတင်။",
+            "en": "The visitor register.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c6_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "e_reg"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "မသန္တာ တစ်ယောက်တည်း - အရောင်းမှ အကျိုးရရန်။",
+        "en": "Ma Thandar alone, to gain from the sale.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c6_incomplete"
+        },
+        {
+         "do": "dialogue",
+         "id": "v_th"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ဦးထက်အောင် - ငွေအတွက် ပုံပြင်သည်။",
+        "en": "U Htet Aung, who altered the picture for pay.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c6_wrong"
+        },
+        {
+         "do": "dialogue",
+         "id": "v_ha"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ကိုနေလင်း - သူမကို ဖယ်ရှားရန်။",
+        "en": "Ko Nay Lin, to force her out.",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "completed_final_puzzle"
+        },
+        {
+         "do": "flag",
+         "set": "c6_wrong"
+        },
+        {
+         "do": "dialogue",
+         "id": "v_nl"
+        },
+        {
+         "do": "ending"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "do": "choice",
+     "choices": [
+      {
+       "label": {
+        "my": "စုံထောက်သင်ပုန်းကို လုပ်မယ်",
+        "en": "Work on the Detective Board",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "puzzle",
+         "id": "detective_board",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_board_done"
+          },
+          {
+           "do": "dialogue",
+           "id": "board_after"
+          },
+          {
+           "do": "dialogue",
+           "id": "verdict_ask"
+          },
+          {
+           "do": "choice",
+           "choices": [
+            {
+             "label": {
+              "my": "ကိုမင်းဇော် - မသန္တာမှတစ်ဆင့်၊ အပိုဒ် ၉ အတွက်။",
+              "en": "Ko Min Zaw, through Ma Thandar, to trigger clause 9.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "dialogue",
+               "id": "confront"
+              },
+              {
+               "do": "dialogue",
+               "id": "decide_ask"
+              },
+              {
+               "do": "choice",
+               "choices": [
+                {
+                 "label": {
+                  "my": "သူ့မင်ပြာမူကြမ်းနဲ့ ဝယ်သူဆီ စာ။",
+                  "en": "His draft in blue ink and his letter to the buyer.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "true_end"
+                  },
+                  {
+                   "do": "if",
+                   "cond": "!has:ev_label",
+                   "then": [
+                    {
+                     "do": "give",
+                     "item": "ev_label"
+                    },
+                    {
+                     "do": "note",
+                     "id": "c6_label"
+                    }
+                   ]
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "true_shadow"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "ရုံးကွန်ပျူတာ မှတ်တမ်း။",
+                  "en": "The office computer's revision record.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c6_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "e_rev"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "ဧည့်မှတ်ပုံတင်။",
+                  "en": "The visitor register.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c6_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "e_reg"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "မသန္တာ တစ်ယောက်တည်း - အရောင်းမှ အကျိုးရရန်။",
+              "en": "Ma Thandar alone, to gain from the sale.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c6_incomplete"
+              },
+              {
+               "do": "dialogue",
+               "id": "v_th"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ဦးထက်အောင် - ငွေအတွက် ပုံပြင်သည်။",
+              "en": "U Htet Aung, who altered the picture for pay.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c6_wrong"
+              },
+              {
+               "do": "dialogue",
+               "id": "v_ha"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            },
+            {
+             "label": {
+              "my": "ကိုနေလင်း - သူမကို ဖယ်ရှားရန်။",
+              "en": "Ko Nay Lin, to force her out.",
+              "ja": ""
+             },
+             "acts": [
+              {
+               "do": "flag",
+               "set": "completed_final_puzzle"
+              },
+              {
+               "do": "flag",
+               "set": "c6_wrong"
+              },
+              {
+               "do": "dialogue",
+               "id": "v_nl"
+              },
+              {
+               "do": "ending"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "ရှိသလောက်နဲ့ ပိတ်မယ်",
+        "en": "Close the case now with what I have",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "dialogue",
+         "id": "close_warn"
+        },
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "ပိတ်မယ်။",
+            "en": "Close it.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c6_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "v_close"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "မလုပ်သေးဘူး။",
+            "en": "Not yet.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "c6_waited"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": {
+        "my": "မလုပ်သေးဘူး",
+        "en": "Not yet",
+        "ja": ""
+       },
+       "acts": [
+        {
+         "do": "flag",
+         "set": "c6_waited"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "my": "ကတိအတုဖြင့် ယူသော ယုံကြည်မှုသည်လည်း ခိုးယူခြင်းပင်။",
+  "en": "TRUST THAT IS TAKEN BY A FALSE PROMISE IS STILL TAKEN.",
+  "ja": ""
+ },
+ "guide": [
+  {
+   "text": {
+    "my": "သူမအိမ်က စာ၊ ဓာတ်ပုံ၊ ပြက္ခဒိန် စစ်ပါ။",
+    "en": "Talk through the accusation: letter, photograph and calendar in her house.",
+    "ja": ""
+   },
+   "done": "c6_ch2"
+  },
+  {
+   "text": {
+    "my": "ဧည့်ရိပ်သာမှာ ငါးယောက်လုံးကို မေးပြီး မှတ်ပုံတင် ယူပါ။",
+    "en": "At the guesthouse, question all five and take the register.",
+    "ja": ""
+   },
+   "done": "c6_ch3"
+  },
+  {
+   "text": {
+    "my": "ရုံးခန်းနဲ့ အလုပ်ခန်းမှ မူရင်းရှာ၊ သင်ပုန်းမှာ အချိန်စီပါ။",
+    "en": "Find the originals, compare the two photographs at the workstation, and order the evening on the office board.",
+    "ja": ""
+   },
+   "done": "c6_ch4"
+  },
+  {
+   "text": {
+    "my": "သန္တာကို မူကြမ်းပြ၊ ဓာတ်ပုံဆရာကို ပုံပြ၊ ဒေါ်မြနဲ့ ယှဉ်ပြီး ရင်ဆိုင်ပါ။",
+    "en": "Show the draft to Ma Thandar, compare the agreement papers with Daw Mya Thida, then go to Ko Min Zaw.",
+    "ja": ""
+   },
+   "done": "c6_ch5"
+  },
+  {
+   "text": {
+    "my": "စခန်းက သင်ပုန်းကို ပြီးအောင် လုပ်ပါ။",
+    "en": "Finish the Detective Board at the station, then confront him.",
+    "ja": ""
+   },
+   "done": "completed_final_puzzle"
+  }
+ ],
+ "altEndings": [
+  {
+   "when": "c6_wrong",
+   "id": "false_conclusion",
+   "type": "wrong",
+   "headline": "A FALSE CONCLUSION",
+   "title": "CASE UNRESOLVED",
+   "hideCulprit": true,
+   "unansweredBoardCounts": true,
+   "finalWords": "An accusation without proof is one more letter from a well-wisher. The contradictions are still open.\nPlay the case again to find what they point to."
+  },
+  {
+   "when": "c6_incomplete",
+   "id": "hidden_part",
+   "type": "incomplete",
+   "headline": "THE HIDDEN PART",
+   "title": "CASE UNRESOLVED",
+   "hideCulprit": true,
+   "unansweredBoardCounts": true,
+   "finalWords": "The accusation looks weaker, but who made it, and why, is not proved. Part of it is still hidden."
+  }
+ ],
+ "dialogues": {
+  "ch1_end": [
+   [
+    "detective",
+    "စာအရ ၁၀ နာရီအထိ အခန်းထဲ။ အစီအစဉ်အရ ၈ နာရီမှာ လူ ၄၀ ရှေ့ ကျွန်းသေတ္တာ လေလံတင်နေတယ်။",
+    "The letter needs you in that room until ten. The schedule has you selling a teak chest to forty people at eight.",
+    ""
+   ],
+   [
+    "mya",
+    "ဒါဆို တစ်ယောက်ယောက် လုပ်ကြံတာပေါ့။",
+    "Then someone made this.",
+    ""
+   ],
+   [
+    "detective",
+    "အဲဒီညက အနားမှာ ရှိသူ။ ဧည့်ရိပ်သာက လူတွေကို တွေ့မယ်။ တံခါးက ထွက်ကြစို့။",
+    "Someone who was near you that evening. I will see the people at your guesthouse.",
+    ""
+   ]
+  ],
+  "ch2_end": [
+   [
+    "police",
+    "ဆရာ၊ စာထဲက ၇ နာရီခွဲနဲ့ အစည်းအဝေးခန်းကို ကြေညာခဲ့လား။",
+    "Sir, the letter says half past seven and the meeting room. Was that announced?",
+    ""
+   ],
+   [
+    "detective",
+    "မဟုတ်ဘူး။ ကိုယ်ပိုင်မှတ်စုထဲမှာပဲ ရှိတယ်။ စာရေးသူက ဒိုင်ယာရီ ဖတ်ဖူး၊ ဒါမှမဟုတ် ပြောပြခံရတယ်။",
+    "No. It was in one private note. Whoever wrote the letter had read her diary, or was told what was in it.",
+    ""
+   ],
+   [
+    "detective",
+    "အခု မူရင်းတွေ။ ရုံးခန်းနဲ့ ဓာတ်ပုံအလုပ်ခန်း - အပြင်လမ်းကနေ သွားမယ်။",
+    "Now the originals. The office and the photographer's workroom, both off the street outside.",
+    ""
+   ]
+  ],
+  "ch3_end": [
+   [
+    "detective",
+    "ဒီအပိုဒ်က အကျင့်ကြောင့် နုတ်ထွက်မှာကို စောင့်နေတာ။ စွပ်စွဲမှု မရှိခင် ၁၀ ရက်ကတည်းက ရေးထားတယ်။",
+    "This clause waits for her to resign over her conduct. It was written ten days before anyone accused her of anything.",
+    ""
+   ],
+   [
+    "police",
+    "ဒါဆို စာချုပ်နဲ့ ကိုက်အောင် အရှုပ်တော်ပုံ ဖန်တီးတာပေါ့။",
+    "So the scandal was made to fit the paper.",
+    ""
+   ],
+   [
+    "detective",
+    "ဧည့်ရိပ်သာ ပြန်ကြမယ်။ အတွင်းရေးမှူးကို ညင်ညင်သာသာ - အသုံးချခံရသူလည်း မှားနိုင်တယ်။",
+    "Back to the guesthouse. Gently with the secretary: a person can be used and still have done wrong.",
+    ""
+   ]
+  ],
+  "m_event": [
+   [
+    "mya",
+    "အလှူရှင်ကြိုဆို၊ ၆ နာရီ မိန့်ခွန်း၊ ၈ နာရီ လေလံ။ တစ်မိနစ်တောင် တစ်ယောက်တည်း မရှိဘူး။",
+    "Greeted donors, spoke at six, and led the auction at eight. I was hardly alone for a minute.",
+    ""
+   ]
+  ],
+  "m_private": [
+   [
+    "mya",
+    "လုပ်ဖော်ကိုင်ဖက်ပါ။ လူအများနဲ့ ပြောဖြစ်တာပဲ။",
+    "We are colleagues. I spoke to many people.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒါက အဖြေအပြည့်မဟုတ်ပါဘူး။",
+    "That is not quite an answer.",
+    ""
+   ]
+  ],
+  "m_admit": [
+   [
+    "mya",
+    "...ဟုတ်ပါတယ်။ ၇ နာရီခွဲ၊ စာချုပ်ဖတ်ဖို့။ သန္တာ မှတ်တမ်းယူရမှာ။ ဒိုင်ယာရီထဲ ရေးထားတယ်။",
+    "...Yes. Half past seven, to read an agreement. Thandar was to take notes. It is written in my diary.",
+    ""
+   ],
+   [
+    "mya",
+    "ဖောင်ဒေးရှင်း ဘဏ်ကြွေးရှိလို့ ဖုံးထားတာ။ အကြွေးကြားရင် အလှူရှင် ထွက်ကုန်မယ်။",
+    "I hid it because the foundation owes the bank, and donors walk away from debt.",
+    ""
+   ]
+  ],
+  "m_house": [
+   [
+    "mya",
+    "Golden Gate နှစ်ခါ ကမ်းလှမ်းဖူးတယ်။ မိသားစုမိတ်ဆွေအဖြစ် ကိုမင်းဇော် ယူလာတာ။",
+    "Golden Gate has asked twice. Ko Min Zaw brought the offers, as a friend of the family.",
+    ""
+   ]
+  ],
+  "m_sign": [
+   [
+    "mya",
+    "ရှိတယ်။ 'တိတ်တိတ်လေး ဖယ်ပေးရင် စကားတွေ ရပ်မယ်' တဲ့။ စာရွက်က သောကြာနေ့အတွက်။",
+    "Yes. 'Step aside quietly,' I was advised, 'and the talk will stop.' The paper is for Friday.",
+    ""
+   ]
+  ],
+  "n_room": [
+   [
+    "naylin",
+    "အလုပ်ကိစ္စပါ။ သူတစ်ပါးရဲ့ ကိစ္စ မပြောချင်ပါဘူး။",
+    "For work. I would rather not discuss another person's affairs.",
+    ""
+   ]
+  ],
+  "n_work": [
+   [
+    "naylin",
+    "လက်မှတ်မထိုးခင် အိမ်ခြံစာချုပ် ဖတ်ပေးဖို့ ခေါ်တာ။ သူမ မကြိုက်တဲ့ အကြောင်းတစ်ကြောင်း ရှိတယ်။",
+    "She asked me to read a property agreement before she signed anything. There was a line she did not like.",
+    ""
+   ],
+   [
+    "naylin",
+    "ဘဏ်ကြွေးကြောင့် နှုတ်ဆိတ်ခဲ့တာ။ ကျွန်တော့်လျှို့ဝှက်ချက် မဟုတ်ဘူး။",
+    "I kept quiet because of the bank debt. It was not my secret to tell.",
+    ""
+   ]
+  ],
+  "n_left": [
+   [
+    "naylin",
+    "ပွဲပိတ်ပြီး ၉:၁၀။ စာအုပ်လက်မှတ်ထိုးပြီး တက္ကစီ စီးတယ်။",
+    "After the closing. Ten past nine. I signed the book and took a taxi.",
+    ""
+   ]
+  ],
+  "n_third": [
+   [
+    "naylin",
+    "အငယ်တန်းဝန်ထမ်းကို အကြောင်းမရှိဘဲ နာမည်တပ်ပြီး အရှုပ်ထဲ မဆွဲချင်ဘူး။",
+    "I will not put a junior employee into a scandal by naming her without need.",
+    ""
+   ],
+   [
+    "detective",
+    "'သူမ' တဲ့။ ကျေးဇူးပါ။",
+    "'Her'. Thank you.",
+    ""
+   ]
+  ],
+  "n_three": [
+   [
+    "naylin",
+    "ဒါဆို သိပြီပေါ့။ မသန္တာ တစ်ချိန်လုံး ထိုင်ရေးနေခဲ့တယ်။",
+    "Then you know. Ma Thandar sat with us the whole time, writing.",
+    ""
+   ]
+  ],
+  "t_duty": [
+   [
+    "thandar",
+    "ဒိုင်ယာရီ၊ ဖိုင်၊ ဖိတ်စာ။ ၄ နှစ် လုပ်ခဲ့ပါပြီ။",
+    "Her diary, the files, the invitations. I have done it for four years.",
+    ""
+   ]
+  ],
+  "t_where": [
+   [
+    "thandar",
+    "၇ မှ ၈ အထိ အလှူရှင်တွေနဲ့ ညစာစား။ အစည်းအဝေးခန်း အနားတောင် မသွားဘူး။",
+    "At dinner with the donors, seven to eight. I did not go near the meeting room.",
+    ""
+   ]
+  ],
+  "t_who": [
+   [
+    "thandar",
+    "အချိန်ကို ကိုနေလင်း အသိဆုံးပဲ မဟုတ်လား။ ကျွန်မက ဒေါ်မြကို ကူချင်ရုံပါ။",
+    "Ko Nay Lin knows the time better than anyone, doesn't he? I only want to help Daw Mya.",
+    ""
+   ]
+  ],
+  "t_sunday": [
+   [
+    "thandar",
+    "တနင်္ဂနွေ? အင်းစိန် အဒေါ်အိမ်မှာ တစ်နေကုန်ပါ။",
+    "Sunday? I was at my aunt's in Insein all day.",
+    ""
+   ]
+  ],
+  "t_hand": [
+   [
+    "thandar",
+    "ဟုတ်ပါတယ်။ ကျွန်မစားပွဲမှာ ရေးပြီး သပ်သပ်ရပ်ရပ် ကူးခိုင်းတာ။ ကျွန်မကို 'ကောင်မလေး' တဲ့။",
+    "Yes. He wrote it at my own table and told me to copy it cleanly. He called me 'the girl' in it.",
+    ""
+   ]
+  ],
+  "t_safe": [
+   [
+    "thandar",
+    "သူမရဲ့ ကိုယ်ရေးစာမျက်နှာတွေ ပေးမိတယ်။ သူမရှေ့၊ ဘယ်သူ့ရှေ့မဆို ဝန်ခံပါမယ်။",
+    "I gave him her private pages. I will say that in front of her, and of anyone.",
+    ""
+   ]
+  ],
+  "h_alter": [
+   [
+    "htet",
+    "ဘယ်တော့မှ မပြင်ဘူး။ ၂၅ နှစ်။ ရိုက်၊ ကူး၊ အပ်တယ်။",
+    "Never. Twenty-five years. I shoot, I print, I hand over.",
+    ""
+   ],
+   [
+    "htet",
+    "ပုံကူးတွေ တနင်္လာနေ့ ပေးခဲ့တယ်။",
+    "The prints went out on Monday.",
+    ""
+   ]
+  ],
+  "h_time": [
+   [
+    "htet",
+    "ပွဲတိုင်း ဧည့်ခန်းနာရီနဲ့ ချိန်တယ်။",
+    "I set it by the lobby clock before every event.",
+    ""
+   ]
+  ],
+  "h_paid": [
+   [
+    "htet",
+    "...Golden Gate။ အခန်းပုံတွေအတွက်။ အခုပြောရင် ကြည့်မကောင်းလို့ မပြောတာ။",
+    "...Golden Gate. For pictures of the rooms. I did not mention it because it looks bad now.",
+    ""
+   ]
+  ],
+  "h_usb": [
+   [
+    "htet",
+    "မသန္တာ၊ USB နဲ့၊ စနေည မပြန်ခင်။ ဥက္ကဋ္ဌ စောစောလိုချင်တယ်လို့ ပြောတယ်။",
+    "Ma Thandar, on a USB stick, on Saturday night before I left. She said the Chair wanted them early.",
+    ""
+   ]
+  ],
+  "z_why": [
+   [
+    "minzaw",
+    "သူ့အဖေနဲ့ ကျွန်တော့်အဖေ မိတ်ဆွေ။ သူမ မပျက်စီးခင် ဖြေရှင်းချင်ရုံပါ။",
+    "Her late father and mine were friends. I only want this dispute settled before it ruins her.",
+    ""
+   ]
+  ],
+  "z_when": [
+   [
+    "minzaw",
+    "တနင်္လာ ထင်တယ်။ အစည်းအဝေးခန်း ကိစ္စ စကားသံ။ ရန်ကုန်က ကျဉ်းပါတယ်။",
+    "Monday, I think. Some talk about the meeting room. Yangon is small.",
+    ""
+   ],
+   [
+    "police",
+    "စာက ဗုဒ္ဓဟူးမှ ဖြန့်တာ ဆရာ။",
+    "The letter went out on Wednesday, sir.",
+    ""
+   ]
+  ],
+  "z_early": [
+   [
+    "minzaw",
+    "ညစာမစားခင် ၆:၄၅ ပြန်တယ်။ ဘာမှ မြင်နိုင်စရာ မရှိဘူး။",
+    "I left before dinner. Quarter to seven. I could not have seen any of it.",
+    ""
+   ]
+  ],
+  "z_gain": [
+   [
+    "minzaw",
+    "ဝန်ထုပ်ပါပဲ။ ခေါင်မိုးယိုတဲ့ အိမ်ဟောင်း။",
+    "A burden, frankly. An old house with a leaking roof.",
+    ""
+   ]
+  ],
+  "final_confront": [
+   [
+    "detective",
+    "ခင်ဗျားရဲ့ လက်ကမ်းစာပေါ်ရေးစာ၊ မင်ပြာမူကြမ်း၊ တနင်္လာရက်စွဲနဲ့ Golden Gate ဆီ စာ။ ရှင်းပြပါဦး။",
+    "Your leaflet note, a draft in blue ink, and a letter to Golden Gate dated Monday. I would like to hear about them.",
+    ""
+   ],
+   [
+    "minzaw",
+    "သူ့ login၊ သူ့ကွန်ပျူတာ၊ သူ ရိုက်တာ။ အဲဒီကောင်မလေးကို မေးပါ။",
+    "Her login, her computer, her typing. Ask the girl who did it.",
+    ""
+   ],
+   [
+    "detective",
+    "မေးပြီးပြီ။ ခင်ဗျားကတော့ ၆:၄၅ ပြန်လို့ ဘာမှ မမြင်ဘူး ဆိုတယ်။",
+    "I have asked her. And you left at 6:45, so you say you saw nothing.",
+    ""
+   ],
+   [
+    "minzaw",
+    "ဟုတ်တယ်။ အဲဒီအိမ်မှာ ဖြစ်သမျှ ကျွန်တော် မပါဘူး။",
+    "Exactly. Whatever happened in that house, happened without me.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒါဆို ဘယ်သူ ဘာလုပ်နိုင်ခဲ့ပြီး ဘယ်သူ ဖြစ်စေချင်ခဲ့လဲ အစီရင်ခံစာက ဆုံးဖြတ်ရမယ်။",
+    "Then the report will have to say who was able to do each thing, and who wanted it done.",
+    ""
+   ]
+  ],
+  "ch4_end": [
+   [
+    "police",
+    "စခန်းမှာ အစီရင်ခံစာ ရေးရအောင် ဆရာ။ ရှေ့လှေကားက လမ်းအတိုင်းပါ။",
+    "The report at the station, sir. It is down the street from the front steps.",
+    ""
+   ]
+  ],
+  "md_letter": [
+   [
+    "mya",
+    "အခါ ၄၀ ဖတ်ပြီးပြီ။ ၇ နာရီခွဲ ဆိုတာ ကြောက်စရာအကောင်းဆုံးပဲ။",
+    "I have read it forty times. The half past seven is the part that frightens me.",
+    ""
+   ]
+  ],
+  "md_photo": [
+   [
+    "mya",
+    "ကျွန်မအင်္ကျီ၊ ကျွန်မတို့ စားပွဲပါပဲ။ ဒါပေမဲ့ နှစ်ယောက်တည်း မဟုတ်ဘူး။",
+    "That is my blouse and that is our table. But we were not two.",
+    ""
+   ]
+  ],
+  "md_agree": [
+   [
+    "mya",
+    "အပိုဒ် ၉ က ပုံစံသက်သက်လို့ သူပြောခဲ့တာ။",
+    "He told me clause nine was a formality.",
+    ""
+   ]
+  ],
+  "nd_photo": [
+   [
+    "naylin",
+    "တတိယကုလားထိုင် ဘယ်ရောက်လဲ။ ဖြတ်ထားတာ။",
+    "Where is the third chair? This has been cut.",
+    ""
+   ]
+  ],
+  "nd_note": [
+   [
+    "naylin",
+    "သူ့လက်ရေး။ အလုပ်ချိန်းဆိုမှုမှန်း သိပြီပေါ့။",
+    "Her handwriting. So you know it was an appointment, not an escapade.",
+    ""
+   ]
+  ],
+  "nd_agree": [
+   [
+    "naylin",
+    "အပိုဒ် ၉။ သူ မကြိုက်တဲ့ အကြောင်း။ ကျွန်တော်လည်း မကြိုက်ဘူး။",
+    "Clause nine. That is the line she did not like. Neither did I.",
+    ""
+   ]
+  ],
+  "td_photo": [
+   [
+    "thandar",
+    "အဲ... သူတို့အတွက် မကောင်းတဲ့ပုံပဲ။",
+    "That... is a terrible picture of them.",
+    ""
+   ],
+   [
+    "police",
+    "'သူတို့' တဲ့။ ဘယ်လိုရိုက်လဲ မမေးဘူးနော်။",
+    "Them. She did not ask how it was taken.",
+    ""
+   ]
+  ],
+  "td_log": [
+   [
+    "thandar",
+    "...ခဏ ဝင်မိတာ။ မေ့နေလို့။",
+    "...I stepped in for a minute. I had forgotten.",
+    ""
+   ],
+   [
+    "detective",
+    "မှတ်စုစာအုပ် ဖွင့်ပြီးတော့။",
+    "With your notebook open.",
+    ""
+   ]
+  ],
+  "td_rev": [
+   [
+    "thandar",
+    "ကျွန်မ password ကို တခြားသူ သိပါတယ်။",
+    "Other people know my password.",
+    ""
+   ],
+   [
+    "detective",
+    "ကူးခဲ့တဲ့ စာရွက် ရမှ ထပ်မေးမယ်။",
+    "I will ask again when I have the paper you copied from.",
+    ""
+   ]
+  ],
+  "td_draft2": [
+   [
+    "thandar",
+    "အဲဒီစာရွက်အကြောင်း ပြောပြီးပါပြီ။",
+    "I have told you about that paper.",
+    ""
+   ]
+  ],
+  "td_draft": [
+   [
+    "detective",
+    "ခင်ဗျား အမှိုက်ခြင်းထဲက။ ခင်ဗျားလက်ရေး မဟုတ်ဘူး။",
+    "This was in your waste basket. It is not your writing.",
+    ""
+   ],
+   [
+    "thandar",
+    "...ရောင်းပြီးရင် လက်ထပ်ပြီး ဒီအိမ်ကို အတူစီမံမယ်တဲ့။ ဒေါ်မြက အလှူရှင်တွေကို လိမ်နေလို့ ဖော်ထုတ်ရမယ်တဲ့။",
+    "...He said we would marry after the sale, and run this house together. He said she was deceiving the donors and someone had to show it.",
+    ""
+   ],
+   [
+    "thandar",
+    "ဒိုင်ယာရီနဲ့ ပုံ ကူးပေးတယ်။ သူ့စကား ရိုက်ပေးတယ်။ ပြီး ဒါကို စာတိုက်ပို့ခိုင်းတယ်။ မပို့ခဲ့ဘူး။",
+    "I copied the diary page and the pictures. I typed his words. Then he gave me this to post for him. I did not post it.",
+    ""
+   ],
+   [
+    "detective",
+    "ကျေးဇူးပါ။ သူမရဲ့ဟာ ယူဖို့ ခင်ဗျားရဲ့ ယုံကြည်မှုကို ငှားသုံးတာ။",
+    "Thank you. He borrowed your trust to take hers.",
+    ""
+   ]
+  ],
+  "td_draft_early": [
+   [
+    "thandar",
+    "စာရွက်စုတ်ပါ။ အများကြီး ပစ်ဖြစ်တယ်။",
+    "A scrap of paper. I throw many away.",
+    ""
+   ]
+  ],
+  "hd_photo2": [
+   [
+    "htet",
+    "ဖြတ်ပြီး အချိန်ပြောင်းထားတာ။ ကျွန်တော် မဟုတ်ဘူး။",
+    "Cut and re-timed. Not by me.",
+    ""
+   ]
+  ],
+  "hd_photo": [
+   [
+    "htet",
+    "ကျွန်တော့်ပုံ၊ ဒါပေမဲ့ ဒီလိုမဟုတ်ဘူး။ ၂၂:၁၅ မရိုက်ဖူးဘူး၊ ၉:၂၀ ကတည်းက ပြန်သွားပြီ။",
+    "My picture, but not as I made it. My camera never stamped 22:15; I was gone by twenty past nine.",
+    ""
+   ],
+   [
+    "htet",
+    "ကျွန်တော့်စက်ထဲက မူရင်းနဲ့ ယှဉ်ကြည့်ပါ။",
+    "Put it beside the card original on my machine and look for yourself.",
+    ""
+   ]
+  ],
+  "hd_reg": [
+   [
+    "htet",
+    "၉:၂၀ ထွက်။ ကျွန်တော့်စာကြောင်းပါ။",
+    "Out at nine twenty. That is my line.",
+    ""
+   ]
+  ],
+  "zd_agree": [
+   [
+    "minzaw",
+    "သာမန်အပိုဒ်ပါ။ ရှေ့နေတွေ သတိကြီးတာ။",
+    "A standard clause. Lawyers like to be careful.",
+    ""
+   ],
+   [
+    "detective",
+    "မဖြစ်သေးတာကို ကြိုသတိထားတာပေါ့။",
+    "Careful of something that had not happened yet.",
+    ""
+   ]
+  ],
+  "zd_draft": [
+   [
+    "minzaw",
+    "မမြင်ဖူးဘူး။ မင်ပြာ ဘယ်သူမဆို သုံးတယ်။",
+    "I have never seen that. Anyone can use blue ink.",
+    ""
+   ]
+  ],
+  "zd_corr": [
+   [
+    "minzaw",
+    "...ဒါ ဘယ်ကရလဲ။",
+    "...Where did you get that?",
+    ""
+   ]
+  ],
+  "zd_reg": [
+   [
+    "minzaw",
+    "ဟုတ်တယ်။ ၆:၄၅ ပြန်ပြီ။",
+    "Exactly. Gone at a quarter to seven.",
+    ""
+   ]
+  ],
+  "zd_photo": [
+   [
+    "minzaw",
+    "ဝမ်းနည်းစရာပုံ။ သူ့ဘာသာ ပြောနေတာပဲ။",
+    "A sad picture. It speaks for itself.",
+    ""
+   ]
+  ],
+  "intro": [
+   [
+    "police",
+    "ဒေါ်မြသီတာ အိမ်ပါ ဆရာ။ တိတ်တဆိတ် ခေါ်တာ။ ယူနီဖောင်း မလိုဘူးတဲ့။ ကျွန်တော်က ခြွင်းချက်။",
+    "Daw Mya Thida's house, sir. She asked for you quietly. No uniforms at the gate, she said. I am the exception.",
+    ""
+   ],
+   [
+    "mya",
+    "အလှူရှင်တွေဆီ စာနဲ့ ဓာတ်ပုံ ပို့ထားတယ်။ လုပ်ငန်းဖက်နဲ့ မသင့်တဲ့ဆက်ဆံရေးရှိတယ်တဲ့။ မမှန်ပါဘူး။",
+    "Someone has sent my donors a letter and a photograph. It says I am carrying on with my business partner. It is not true.",
+    ""
+   ],
+   [
+    "mya",
+    "ယုံကြရင် ကျောင်းရန်ပုံငွေ ဆုံးမယ်။ တိတ်တိတ် နုတ်ထွက်ဖို့လည်း ပြောနေကြတယ်။",
+    "If they believe it, the foundation loses its school fund, and I am being told to step down quietly.",
+    ""
+   ],
+   [
+    "detective",
+    "ဒါဆို ပို့ထားတဲ့အရာတွေက အမှန်တကယ် ဘာပြသလဲ စကြည့်မယ်။",
+    "Then we begin with what they sent, and ask what each thing really shows.",
+    ""
+   ]
+  ],
+  "photo_again": [
+   [
+    "detective",
+    "ဘေးနှစ်ဖက် ကပ်ဖြတ်ထားတယ်။",
+    "Cropped close on both sides.",
+    ""
+   ]
+  ],
+  "photo_first": [
+   [
+    "detective",
+    "လူနှစ်ဦး၊ ခွက်နှစ်လုံး၊ ၂၂:၁၅။ ဘယ်ညာ အနားတွေ ကပ်လွန်းတယ်။",
+    "Two people and two cups, stamped 22:15. The left and right edges are very tight.",
+    ""
+   ]
+  ],
+  "cal_again": [
+   [
+    "detective",
+    "၁၂ ရက်က ကြိုပြည့်နေပြီ။",
+    "Saturday the twelfth is crowded enough without a secret meeting.",
+    ""
+   ]
+  ],
+  "cal_first": [
+   [
+    "detective",
+    "ညနေ အစီအစဉ် ကပ်ထားတယ်။ ၈ နာရီ လေလံ - ဒေါ်မြသီတာ ဦးစီး။",
+    "Her copy of the evening's schedule is pinned here. Auction at eight, led by Daw Mya Thida.",
+    ""
+   ]
+  ],
+  "door_wait": [
+   [
+    "detective",
+    "ပို့ထားတာတွေ မကြည့်မချင်း မသွားသေးဘူး။",
+    "Not before I have looked at what was sent.",
+    ""
+   ]
+  ],
+  "mt_home": [
+   [
+    "mya",
+    "လိုတာ ယူပါ။ ဒီအခန်းမှာ ဖုံးစရာ မရှိပါဘူး။",
+    "Take what you need from this room. I have nothing here to hide from you.",
+    ""
+   ]
+  ],
+  "p_home": [
+   [
+    "police",
+    "စားပွဲပေါ်က စာ၊ ဘေးက ဓာတ်ပုံ၊ ပြက္ခဒိန်ပါ ဆရာ။",
+    "Letter on the table, a print beside the chair, and her calendar, sir.",
+    ""
+   ]
+  ],
+  "off_wait": [
+   [
+    "police",
+    "မူရင်း မတောင်းခင် ရုံးခန်း ပိတ်ထားပါတယ် ဆရာ။",
+    "The office is shut until you ask to see originals, sir.",
+    ""
+   ]
+  ],
+  "work_wait": [
+   [
+    "detective",
+    "အံဆွဲ မဖွင့်ခင် ဓာတ်ပုံဆရာကို နားထောင်ဦးမယ်။",
+    "I will hear the photographer before I open his drawers.",
+    ""
+   ]
+  ],
+  "p_street": [
+   [
+    "police",
+    "ဘယ်ဘက် ဂိတ်က ရုံးခန်း၊ ညာဘက် လမ်းကြားက ဓာတ်ပုံခန်း။",
+    "Office by the left gate, the photographer down the right lane.",
+    ""
+   ]
+  ],
+  "lobby_intro": [
+   [
+    "police",
+    "ခေါ်ထားသူ အားလုံး ရောက်ပါပြီ။ ကျန်နှစ်ယောက် အလယ်တံခါးအထဲမှာ။",
+    "Everyone you asked for is here, sir. The other two are through the middle door.",
+    ""
+   ]
+  ],
+  "clock_again": [
+   [
+    "detective",
+    "မှန်ဆဲပဲ။",
+    "Still right.",
+    ""
+   ]
+  ],
+  "clock_first": [
+   [
+    "detective",
+    "ကျွန်တော့်နာရီနဲ့ ကိုက်တယ်။ မနက်တိုင်း ချိန်တယ်လို့ ကတ်ရေးထားတယ်။",
+    "It agrees with my watch. A card says it is set every morning.",
+    ""
+   ]
+  ],
+  "leaf_again": [
+   [
+    "detective",
+    "မင်ပြာ၊ သွက်လက်တဲ့ လက်ရေး။",
+    "Blue ink, a confident hand.",
+    ""
+   ]
+  ],
+  "leaf_first": [
+   [
+    "detective",
+    "Golden Gate Property။ အပေါ်မှာ မင်ပြာနဲ့ 'ပြောလိုက်ရုံပါ၊ ကူညီမယ်။ M.Z.'",
+    "Golden Gate Property. Someone has written across it in blue: 'Say the word and I will help. M.Z.'",
+    ""
+   ]
+  ],
+  "mt_lobby": [
+   [
+    "mya",
+    "ဒီအိမ်က အဖေ့အိမ်ပါ။ မေးစရာ ရှိတာ မေးပါ။",
+    "This house was my father's. Ask me what you must.",
+    ""
+   ]
+  ],
+  "th_lobby": [
+   [
+    "thandar",
+    "အတွင်းရေးမှူး သန္တာပါ။ ဖိုင်တွေ ယူလာပါတယ်။ ဒေါ်မြအတွက် ကူညီပါ့မယ်။",
+    "I am Thandar, the secretary. I have brought the files, sir. Anything to help Daw Mya.",
+    ""
+   ]
+  ],
+  "mz_lobby": [
+   [
+    "minzaw",
+    "အိမ်ခြံအကြံပေး၊ မိသားစုမိတ်ဆွေဟောင်း မင်းဇော်ပါ။ စိတ်မကောင်းစရာ။",
+    "Min Zaw, property consultant and an old friend of the family. A painful business.",
+    ""
+   ]
+  ],
+  "wallclock": [
+   [
+    "detective",
+    "တံခါးကရိုက်တဲ့ ပုံတိုင်းမှာ အလယ်မှာ ပါနေမယ်။",
+    "It hangs in the middle of any picture taken from the door.",
+    ""
+   ]
+  ],
+  "sideboard": [
+   [
+    "detective",
+    "ခွက်အပိုနဲ့ နေရာကတ်ဘူး။ သုံးထားတဲ့ ကတ်တစ်ခု - 'မှတ်တမ်း - သန္တာ'။",
+    "Spare cups and a box of place cards. The card for the secretary's seat has been used: 'Notes - Thandar'.",
+    ""
+   ]
+  ],
+  "nl_first": [
+   [
+    "naylin",
+    "နေလင်းပါ။ သူတစ်ပါး ကိုယ်ရေးကိစ္စ အနည်းဆုံးပြောပြီး မြန်မြန် ပြီးစေချင်ပါတယ်။",
+    "Nay Lin. I would like this finished quickly, and with as little said about anyone's private life as possible.",
+    ""
+   ]
+  ],
+  "ha_first": [
+   [
+    "htet",
+    "ထက်အောင်ပါ။ မင်္ဂလာ၊ အလှူ၊ အသုဘ ရိုက်တယ်။ အတင်းအဖျင်း မရိုက်ဘူး။",
+    "Htet Aung. I photograph weddings, donations, funerals. I do not photograph gossip.",
+    ""
+   ]
+  ],
+  "pc_again": [
+   [
+    "detective",
+    "တနင်္ဂနွေည၊ အတွင်းရေးမှူး နာမည်။",
+    "Sunday night, under the secretary's name.",
+    ""
+   ]
+  ],
+  "pc_first": [
+   [
+    "detective",
+    "ဖိုင်မှတ်တမ်း။ စာနဲ့ ဖြတ်ထားတဲ့ပုံ - နှစ်ခုလုံး တနင်္ဂနွေည။",
+    "The file history. The letter and a cut-down picture, both made on Sunday night.",
+    ""
+   ]
+  ],
+  "bin_again": [
+   [
+    "detective",
+    "လက်ဖက်ခြောက်ဖတ်ပဲ ကျန်တယ်။",
+    "Only tea leaves now.",
+    ""
+   ]
+  ],
+  "bin_first": [
+   [
+    "detective",
+    "မှတ်စုစာအုပ်က ဆုတ်ထားတဲ့ မင်ပြာစာမျက်နှာ။ စာရေးဖို့ ညွှန်ကြားချက်။",
+    "A page torn from a pad, in blue ink. Instructions for the letter.",
+    ""
+   ]
+  ],
+  "tl_done": [
+   [
+    "detective",
+    "ညနေအစဉ် စီပြီးပြီ။",
+    "The evening is in order.",
+    ""
+   ]
+  ],
+  "tl_solved": [
+   [
+    "detective",
+    "၇:၄၁ မှာ သုံးယောက်။ ၉:၁၀ မှာ တစ်ယောက် ပြန်ပြီ။ ၁၀ နာရီအတွက် နေရာ မရှိဘူး။",
+    "At 7:41 there are three of them. By 9:10 one has gone home. There is no room for ten o'clock.",
+    ""
+   ]
+  ],
+  "tl_early": [
+   [
+    "detective",
+    "မှတ်ပုံတင်၊ အစီအစဉ်၊ မှတ်စု၊ မူရင်းပုံ စုံမှ ဒီမှာ စီမယ်။",
+    "A good place to lay out the evening, once I have the register, schedule, note and original pictures.",
+    ""
+   ]
+  ],
+  "desk2": [
+   [
+    "detective",
+    "ဒိုင်ယာရီနဲ့ ပြက္ခဒိန်။ စနေ - 'M.T. 7:30 မှတ်တမ်းယူ'။ တနင်္ဂနွေ - 'M.Z. ည ၉'။",
+    "A diary with a ribbon, and a desk calendar. Saturday: 'M.T. 7:30 - I take notes'. Sunday: 'M.Z. 9 p.m.'",
+    ""
+   ]
+  ],
+  "lighttable": [
+   [
+    "detective",
+    "အရင်မင်္ဂလာပွဲ ဖလင်တွေ။ ဒီပွဲပုံတွေက ကွန်ပျူတာထဲမှာ။",
+    "Negatives from older weddings. Tonight's pictures are on the computer.",
+    ""
+   ]
+  ],
+  "env_again": [
+   [
+    "detective",
+    "အခန်းပုံ ပြေစာ။",
+    "A receipt for room photographs.",
+    ""
+   ]
+  ],
+  "env_first": [
+   [
+    "detective",
+    "Golden Gate ငွေနဲ့ ပြေစာ - 'တန်ဖိုးဖြတ်ရန် အခန်းဓာတ်ပုံ'။",
+    "Cash from Golden Gate, and a receipt: 'photographs of rooms, for valuation'.",
+    ""
+   ]
+  ],
+  "prints": [
+   [
+    "detective",
+    "မိန့်ခွန်း၊ ၈ နာရီ သူမ တူကိုင်ထားတဲ့ လေလံ၊ ပွဲပိတ်။ အစဉ်လိုက်ပဲ။",
+    "Speeches, the auction at eight with her holding the gavel, the closing. Every one in order.",
+    ""
+   ]
+  ],
+  "cameras": [
+   [
+    "detective",
+    "ကင်မရာတိုင်းမှာ ကတ်ကပ်ထား - 'နာရီချိန် ၁၂/၃၊ ၁၆:၀၀'။",
+    "Each camera has a date card taped to it: 'clock set 12/3, 16:00'.",
+    ""
+   ]
+  ],
+  "cmp_again": [
+   [
+    "detective",
+    "လူတစ်ယောက်၊ ခွက်တစ်လုံး၊ အချိန်။ ဒါတွေ ဖယ်ထားတာ။",
+    "A person, a cup, and the time. That is what was taken out.",
+    ""
+   ]
+  ],
+  "cmp_done_photo": [
+   [
+    "detective",
+    "ပုံက အစစ်၊ ပြောနေတာက အတု။",
+    "The picture is real. What it says is not.",
+    ""
+   ]
+  ],
+  "cmp_early": [
+   [
+    "detective",
+    "ဖြန့်ထားတဲ့ပုံနဲ့ ကင်မရာမူရင်း နှစ်ခုလုံး လိုတယ်။",
+    "I need the circulated print and the camera's original side by side.",
+    ""
+   ]
+  ],
+  "diary_again": [
+   [
+    "detective",
+    "ထောင့်ပွန်းနေတုန်း။",
+    "The same worn corner.",
+    ""
+   ]
+  ],
+  "diary_first": [
+   [
+    "detective",
+    "စနေနေ့ စာမျက်နှာ ထောင့်က တခြားစာမျက်နှာတွေထက် ပိုပွန်း ညစ်နေတယ်။",
+    "Saturday's page is soft and grey at the corner, far more than the pages around it.",
+    ""
+   ]
+  ],
+  "env6_again": [
+   [
+    "detective",
+    "ဗုဒ္ဓဟူး တံဆိပ်။",
+    "Wednesday's postmark.",
+    ""
+   ]
+  ],
+  "env6_first": [
+   [
+    "detective",
+    "အလှူရှင်တစ်ဦးက ပြန်ပို့ထားတာ။ ၁၆ ရက် ဗုဒ္ဓဟူးနေ့ ပို့ထားတယ်။",
+    "A donor sent her own copy back. Posted Wednesday the sixteenth.",
+    ""
+   ]
+  ],
+  "family": [
+   [
+    "mya",
+    "အဖေ၊ အမေနဲ့ ဧည့်ရိပ်သာရှေ့က ကျွန်မ။ အဲဒီအိမ်က ကျောင်းစရိတ် ပေးခဲ့တာ။",
+    "My father, my mother, and me in front of the guesthouse. That house paid for my schooling.",
+    ""
+   ]
+  ],
+  "bank_again": [
+   [
+    "detective",
+    "သုံးလ နောက်ကျ။",
+    "Three months behind.",
+    ""
+   ]
+  ],
+  "bank_first": [
+   [
+    "detective",
+    "ချေးငွေ သုံးလ နောက်ကျနေတယ်။ အလှူရှင်တွေ မြင်မှာ ကြောက်တာ ဒါပဲ။",
+    "Three months behind on the loan. This is what she was afraid the donors would see.",
+    ""
+   ]
+  ],
+  "bank_closed": [
+   [
+    "mya",
+    "ဖောင်ဒေးရှင်း ကိစ္စပါ။ ခေါက်ထားပါရစေ။",
+    "That is foundation business. Please leave it folded.",
+    ""
+   ]
+  ],
+  "letter_again": [
+   [
+    "detective",
+    "အချိန်၊ အခန်း ပါပြီး နာမည် မပါ။",
+    "A time, a room, and no name.",
+    ""
+   ]
+  ],
+  "letter_first": [
+   [
+    "detective",
+    "'၇:၃၀ မှ ၁၀ ကျော်'။ နာရီ သိပ်တိကျတဲ့ စေတနာရှင်ပဲ။",
+    "'From 7:30 until after ten.' A well-wisher with a very exact watch.",
+    ""
+   ]
+  ],
+  "times": [
+   [
+    "detective",
+    "'၇:၃၀' က တိကျတယ်။ '၁၀ ကျော်' က ဝိုးတဝါး။ တစ်ခုက ကူးယူ၊ တစ်ခုက ဖြည့်ထား။",
+    "'7:30' is exact. 'After ten' is vague. One was copied from somewhere, the other was supplied.",
+    ""
+   ]
+  ],
+  "signature": [
+   [
+    "police",
+    "'စေတနာရှင်'၊ စက်နဲ့ ရိုက်ထားတာ ဆရာ။ လက်ရေး ပြစရာ မလိုဘူး။",
+    "'A Well-wisher', sir, and typed. Nobody had to show their handwriting.",
+    ""
+   ]
+  ],
+  "reg_again": [
+   [
+    "detective",
+    "နေလင်း ၉:၁၀ ထွက်။",
+    "Nay Lin, out at 9:10.",
+    ""
+   ]
+  ],
+  "reg_first": [
+   [
+    "detective",
+    "ဧည့်တိုင်း ကိုယ်တိုင်ရေးထားတဲ့ အဝင်အထွက်။",
+    "Every guest's arrival and departure, in their own writing.",
+    ""
+   ]
+  ],
+  "keys": [
+   [
+    "detective",
+    "သော့အားလုံး ဒီမှာ ရှိတယ်။ အဲဒီည အခန်း ဘယ်သူမှ မယူဘူး။",
+    "All the room keys hang here. No guest room was taken that night.",
+    ""
+   ]
+  ],
+  "bell": [
+   [
+    "detective",
+    "ခေါင်းလောင်းအောက်က ကတ် - 'ထွက်ရင် လက်မှတ်ထိုးပါ။ ၁၀ နာရီ တံခါးပိတ်မည်။'",
+    "A card under the bell: 'Please sign out. The door is locked at ten.'",
+    ""
+   ]
+  ],
+  "cups_again": [
+   [
+    "detective",
+    "သုံးလုံး။",
+    "Three.",
+    ""
+   ]
+  ],
+  "cups_first": [
+   [
+    "detective",
+    "ခွက် ၃ လုံး၊ ကုလားထိုင် ၃ လုံး ဆွဲထား။ စနေနေ့ကတည်းက မရှင်းရသေးဘူး။",
+    "Three cups, three chairs pulled out. The room has not been cleared since Saturday.",
+    ""
+   ]
+  ],
+  "placecard": [
+   [
+    "detective",
+    "'မှတ်တမ်း - သန္တာ'၊ တတိယ ကုလားထိုင်မှာ။",
+    "'Notes - Thandar', set at the third chair.",
+    ""
+   ]
+  ],
+  "notepad": [
+   [
+    "detective",
+    "အပေါ်စာရွက်တွေ ဆုတ်ထားတယ်။ ဖိရာထဲမှာ 'အပိုဒ်' နဲ့ ၉ ကြီးကြီး ထင်ကျန်တယ်။",
+    "The top sheets are torn off. The pressed marks read 'clause' and a large 9.",
+    ""
+   ]
+  ],
+  "cab_again": [
+   [
+    "detective",
+    "အရင် မူကြမ်းတွေမှာ အပိုဒ် ၉ မပါ။",
+    "Older drafts have no clause nine.",
+    ""
+   ]
+  ],
+  "cab_first": [
+   [
+    "detective",
+    "စာချုပ် မူကြမ်း ၃၊ မတ် ၂။ အပိုဒ် ၉ အသစ် - အကျင့်ကြောင့် နုတ်ထွက်ရင် အိမ် Golden Gate သို့။",
+    "Property agreement, draft three, 2 March. Clause nine is new: she resigns over conduct, the house goes to Golden Gate.",
+    ""
+   ]
+  ],
+  "d2_again": [
+   [
+    "detective",
+    "အပိုဒ် ၈ ခု။",
+    "Eight clauses.",
+    ""
+   ]
+  ],
+  "d2_first": [
+   [
+    "detective",
+    "ဖေဖော်ဝါရီ မူကြမ်းက အပိုဒ် ၈ မှာ ဆုံးတယ်။",
+    "February's draft stops at clause eight.",
+    ""
+   ]
+  ],
+  "label_again": [
+   [
+    "detective",
+    "မျဉ်း ငါးကြောင်း။",
+    "Five strokes.",
+    ""
+   ]
+  ],
+  "label_first": [
+   [
+    "detective",
+    "မျဉ်းတို ၅ ကြောင်းနဲ့ 'VI - CL-9'။ သန္တာ့ဖိုင်တွေက လက်ရေးနဲ့။ ဒါက တခြားသူ ရိုက်ထားတာ။",
+    "Five short strokes and 'VI - CL-9'. Ma Thandar's folders are labelled by hand. This one was printed by someone else.",
+    ""
+   ]
+  ],
+  "clause9": [
+   [
+    "detective",
+    "အကျင့်ကြောင့် နုတ်ထွက်ရင် အိမ်ပါ လိုက်သွားမယ်။",
+    "Resignation over conduct. The house follows.",
+    ""
+   ]
+  ],
+  "prepared": [
+   [
+    "detective",
+    "'M. Zaw ပြင်ဆင်သည်'၊ မင်ပြာနဲ့ လက်မှတ်။",
+    "'Prepared by M. Zaw', signed in blue ink.",
+    ""
+   ]
+  ],
+  "chair_line": [
+   [
+    "detective",
+    "ဗလာပဲ။ သောကြာနေ့ မတိုင်ခင် ဖြည့်စေချင်သူ ရှိတယ်။",
+    "Still empty. Someone needs her to fill it by Friday.",
+    ""
+   ]
+  ],
+  "mon_again": [
+   [
+    "detective",
+    "၁၉:၄၁ တွင် လူ ၃ ဦး။",
+    "Three people at 19:41.",
+    ""
+   ]
+  ],
+  "mon_first": [
+   [
+    "detective",
+    "မပြင်ရသေးတဲ့ ကင်မရာကတ်။ IMG_0412 - တူညီတဲ့စားပွဲ၊ ရေးနေတဲ့ တတိယလူ။",
+    "The camera card, unaltered. IMG_0412: the same table, the same cups, and a third person writing.",
+    ""
+   ]
+  ],
+  "usb": [
+   [
+    "detective",
+    "USB အပိုနဲ့ စာတို - 'အစုံကူးပြီး စနေည - အတွင်းရေးမှူးအတွက်'။",
+    "A spare stick with a slip: 'full set copied Sat. night - for the secretary'.",
+    ""
+   ]
+  ],
+  "true_end": [
+   [
+    "detective",
+    "မသင့်သော ဆက်ဆံရေး မရှိဘူး။ အရှုပ်တော်ပုံ ရှာနေတဲ့ အပိုဒ်ရှိပြီး ခင်ဗျား ဖန်တီးတာ။",
+    "There was no affair. There was a clause looking for a scandal, and you built one.",
+    ""
+   ],
+   [
+    "minzaw",
+    "...ဘဏ်က သိမ်းမှာပဲ အိမ်ကို။",
+    "...She would have lost the house to the bank anyway.",
+    ""
+   ],
+   [
+    "detective",
+    "အဲဒါ သူမ ဆုံးဖြတ်ခွင့်။ အမျိုးသမီးတစ်ယောက်ရဲ့ ယုံကြည်မှုကို ငှားပြီး နောက်တစ်ယောက်ရဲ့ နာမည်ကို ယူတယ်။",
+    "That was hers to decide. You borrowed one woman's trust to take another's name.",
+    ""
+   ],
+   [
+    "mya",
+    "အကြွေးအကြောင်း ကိုယ်တိုင်ပြောမယ်။ ခက်ပေမဲ့ မှန်တာ ကျွန်မဆီက ကြားပါစေ။",
+    "I will tell the donors about the debt myself. Let them hear one true hard thing from me.",
+    ""
+   ],
+   [
+    "thandar",
+    "ကျွန်မလည်း လုပ်ခဲ့တာ ပြောပါ့မယ်။",
+    "And I will tell them what I did.",
+    ""
+   ],
+   [
+    "mya",
+    "ပြောပြီးတဲ့အထိ နေပါ။ ယုံကြည်မှုက တစ်ရက်တည်း ပြန်မရဘူး။",
+    "Then stay until it is told. Trust is not given back in one day.",
+    ""
+   ]
+  ],
+  "true_shadow": [
+   [
+    "police",
+    "ဒီတံဆိပ် သူ့ဖိုင်ပေါ်မှာလည်း ပါတယ် ဆရာ။ မျဉ်းငါးကြောင်း၊ 'VI - CL-9'။",
+    "This sticker was on his folder too, sir. Five little strokes. 'VI - CL-9'.",
+    ""
+   ],
+   [
+    "minzaw",
+    "ကျွန်တော် ရိုက်တာ မဟုတ်ဘူး။ ဝယ်သူ စာအိတ်နဲ့ ပါလာတာ။",
+    "I did not print that. It came with the buyer's envelope.",
+    ""
+   ],
+   [
+    "detective",
+    "အပိုဒ် ၉ က ကျွန်တော်တို့ အမှု။ တခြားတစ်ယောက်က နံပါတ်တပ်ထားတယ်။",
+    "Clause nine is our case. Somebody else has numbered it.",
+    ""
+   ],
+   [
+    "detective",
+    "သိမ်းထား။ ဘယ်သူလုပ်လဲ မပြောင်းဘူး။ နောက်မေးမယ့်မေးခွန်းကိုတော့ ပြောင်းနိုင်တယ်။",
+    "Keep it. It does not change who did this. It may change what we ask next.",
+    ""
+   ]
+  ],
+  "decide_ask": [
+   [
+    "detective",
+    "သူ ငြင်းတယ်။ ဘယ်သက်သေ ချပြမလဲ။",
+    "He denies it. Which proof do I put in front of him?",
+    ""
+   ]
+  ],
+  "e_rev": [
+   [
+    "detective",
+    "မှတ်တမ်းက သန္တာ့ login ကိုပြတယ်။ သူ့အပိုင်းနဲ့ အကြောင်းရင်း မသက်သေရသေး။",
+    "The record names Ma Thandar's login, not him. His part and his motive stay unproved.",
+    ""
+   ],
+   [
+    "police",
+    "တချို့ ဖုံးနေသေးတယ် ဆရာ။ ဖိုင် ပြန်ဖွင့်လို့ရတယ်။",
+    "Part of it is still hidden, sir. We can open the file again.",
+    ""
+   ]
+  ],
+  "e_reg": [
+   [
+    "detective",
+    "အချိန်ကို ရှင်းပေမဲ့ လူကို မဟုတ်။ သူ ၆:၄၅ ပြန်ပြီ။ ဇာတ်လမ်းဆောက်သူ မသက်သေရသေး။",
+    "It clears the hour, not the man: he had gone by 6:45. Who built the story is still unproved.",
+    ""
+   ],
+   [
+    "police",
+    "တချို့ ဖုံးနေသေးတယ် ဆရာ။ ဖိုင် ပြန်ဖွင့်လို့ရတယ်။",
+    "Part of it is still hidden, sir. We can open the file again.",
+    ""
+   ]
+  ],
+  "verdict_ask": [
+   [
+    "detective",
+    "စွပ်စွဲချက်ကို ဘယ်သူ ဘာအတွက် ဆောက်ခဲ့သလဲ။",
+    "Who built the accusation, and for what?",
+    ""
+   ]
+  ],
+  "confront": [
+   [
+    "detective",
+    "ကိုမင်းဇော်။ အပိုဒ် ၉ က မတ် ၂ ကတည်းက အဆင်သင့်။ လိုတာက သူမရဲ့ 'အကျင့်' ပဲ။",
+    "Ko Min Zaw. Clause nine was ready on the second of March. All it lacked was her conduct.",
+    ""
+   ],
+   [
+    "minzaw",
+    "သူ့အတွင်းရေးမှူး login၊ သူ ရိုက်တာ။ ကျွန်တော် ဘယ်မှာ ပါလို့လဲ။",
+    "Her secretary's login, her secretary's typing. Where am I in any of it?",
+    ""
+   ]
+  ],
+  "v_th": [
+   [
+    "detective",
+    "သူ့ login က ဖိုင်လုပ်ပေမဲ့ တခြားသူရေးတဲ့ အပိုဒ်နဲ့ လက်ရေးကို မရှင်းနိုင်ဘူး။ ကြံစည်သူ မသက်သေရ။",
+    "Her login made the files, but that does not explain a clause written by another, or a draft in another hand. Who designed it is unproved.",
+    ""
+   ],
+   [
+    "police",
+    "တချို့ ဖုံးနေသေးတယ် ဆရာ။ ဖိုင် ပြန်ဖွင့်လို့ရတယ်။",
+    "Part of it is still hidden, sir. We can open the file again.",
+    ""
+   ]
+  ],
+  "v_ha": [
+   [
+    "police",
+    "ဆရာ၊ သူ့ငွေက အခန်းပုံအတွက်။ ပုံကို ရုံးကွန်ပျူတာမှာ ဖြတ်တာ။",
+    "Sir, he was paid for empty rooms, and the picture was cut on the office computer.",
+    ""
+   ],
+   [
+    "police",
+    "စာ၊ အပိုဒ်၊ မူကြမ်း မဖြေရှင်းရသေးဘူး ဆရာ။ ပြန်စစ်ရအောင်။",
+    "The letter, the clause and the draft are still unanswered, sir. Let us go through it again.",
+    ""
+   ]
+  ],
+  "v_nl": [
+   [
+    "police",
+    "ဆရာ၊ သူ ဘာမှ မရဘူး။ အပိုဒ် ၉ ကို သတိပေးဖို့ ရောက်တာ။",
+    "Sir, he gains nothing. He was there to warn her about clause nine.",
+    ""
+   ],
+   [
+    "police",
+    "စာ၊ အပိုဒ်၊ မူကြမ်း မဖြေရှင်းရသေးဘူး ဆရာ။ ပြန်စစ်ရအောင်။",
+    "The letter, the clause and the draft are still unanswered, sir. Let us go through it again.",
+    ""
+   ]
+  ],
+  "board_after": [
+   [
+    "detective",
+    "ငါးခု ဆက်ပြီ။ အခု သူ့ကို ရင်ဆိုင်မယ်။",
+    "Five joined. Now I say it to his face.",
+    ""
+   ]
+  ],
+  "close_warn": [
+   [
+    "police",
+    "သင်ပုန်းပေါ် ဘာမှ မဆက်ရသေးဘူး - ပုံ၊ အချိန်၊ အိမ်၊ လူ။",
+    "Nothing on the board is joined yet, sir: not the picture, the hour, the house, or the man.",
+    ""
+   ]
+  ],
+  "v_close": [
+   [
+    "detective",
+    "သူမကို ယုံတယ်။ ယုံတာနဲ့ ပြတာ မတူဘူး - စွပ်စွဲချက်နဲ့ အိမ်ရဲ့ ဆက်စပ်မှု၊ လုပ်သူ မသက်သေရသေး။",
+    "I believe her. Believing is not showing: the link between the accusation and the house, and who made it, are unproved.",
+    ""
+   ],
+   [
+    "police",
+    "တချို့ ဖုံးနေသေးတယ် ဆရာ။ ဖိုင် ပြန်ဖွင့်လို့ရတယ်။",
+    "Part of it is still hidden, sir. We can open the file again.",
+    ""
+   ]
+  ],
+  "station_intro": [
+   [
+    "detective",
+    "ဆက်စရာ ငါးခု - ချိန်းဆိုမှု၊ ပုံ၊ အချိန်၊ အိမ်၊ နောက်ကွယ်က လက်။",
+    "Five things to join. Meeting, picture, hour, house, and the hand behind them.",
+    ""
+   ]
+  ],
+  "p_st": [
+   [
+    "police",
+    "မှတ်စုထဲမှာ အခန်းလိုက် အကုန်ရှိပါတယ် ဆရာ။",
+    "Your notebook has all of it, sir, chapter by chapter.",
+    ""
+   ]
+  ],
+  "cmp_done": [
+   [
+    "mya",
+    "ထည့်၊ ရက်စွဲ၊ စောင့်။ လက်မှတ် မထိုးဘူး။",
+    "Added, dated, waiting. I will not sign it.",
+    ""
+   ]
+  ],
+  "cmp_solved": [
+   [
+    "mya",
+    "အရှုပ်တော်ပုံက သော့၊ အိမ်က သော့ခလောက်ပေါ့။",
+    "So the scandal was the key, and the house was the lock.",
+    ""
+   ]
+  ]
+ },
+ "menus": {
+  "mya": {
+   "title": {
+    "my": "ဒေါ်မြသီတာ",
+    "en": "Daw Mya Thida",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ပွဲမှာ ဘာလုပ်ခဲ့လဲ။",
+      "en": "What did you do at the event?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_event"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ကိုနေလင်းနဲ့ သီးသန့်တွေ့ခဲ့လား။",
+      "en": "Did you meet Ko Nay Lin privately?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_private"
+      }
+     ],
+     "when": "!has:ev_register"
+    },
+    {
+     "label": {
+      "my": "၉:၁၀ အထိ ရှိတယ်လို့ စာအုပ်ပြတယ်။ ဘာကြောင့် တွေ့လဲ။",
+      "en": "The register shows he stayed till 9:10. Why did you meet?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_admit"
+      },
+      {
+       "do": "if",
+       "cond": "!has:ev_note",
+       "then": [
+        {
+         "do": "give",
+         "item": "ev_note"
+        },
+        {
+         "do": "note",
+         "id": "c6_private"
+        }
+       ]
+      },
+      {
+       "do": "if",
+       "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+          "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has:ev_register"
+    },
+    {
+     "label": {
+      "my": "ဒီအိမ်ကို ဘယ်သူ လိုချင်လဲ။",
+      "en": "Who wants this house?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_house"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဗုဒ္ဓဟူးနောက် လက်မှတ်ထိုးခိုင်းသူ ရှိလား။",
+      "en": "Has anyone asked you to sign anything since Wednesday?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "m_sign"
+      }
+     ],
+     "when": "c6_ch3"
+    },
+    {
+     "label": {
+      "my": "စာရွက်တွေ အတူ ယှဉ်ကြည့်ကြစို့။",
+      "en": "Compare the agreement papers with me.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_altered",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cmp_done"
+        }
+       ],
+       "else": [
+        {
+         "do": "puzzle",
+         "id": "c6_compare",
+         "then": [
+          {
+           "do": "note",
+           "id": "c6_altered"
+          },
+          {
+           "do": "dialogue",
+           "id": "cmp_solved"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "when": "has:ev_corr & has:ev_agreement & has:ev_revision"
+    }
+   ]
+  },
+  "naylin": {
+   "title": {
+    "my": "ကိုနေလင်း",
+    "en": "Ko Nay Lin",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "အစည်းအဝေးခန်းထဲ ရောက်ခဲ့လား။",
+      "en": "Were you in the meeting room?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_room"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဘာကိစ္စ လုပ်နေခဲ့လဲ။",
+      "en": "What were you working on?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_work"
+      },
+      {
+       "do": "note",
+       "id": "c6_reason"
+      },
+      {
+       "do": "if",
+       "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+          "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ],
+     "when": "has:ev_note"
+    },
+    {
+     "label": {
+      "my": "ဘယ်အချိန် ပြန်လဲ။",
+      "en": "When did you leave?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_left"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ခင်ဗျားတို့နဲ့ အခြား ဘယ်သူရှိလဲ။",
+      "en": "Who else was with you both?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_third"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "မူရင်းပုံမှာ လူ ၃ ယောက်ပါတယ်။",
+      "en": "The original shows three people.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "n_three"
+      }
+     ],
+     "when": "has:ev_photolog"
+    }
+   ]
+  },
+  "thandar": {
+   "title": {
+    "my": "မသန္တာ",
+    "en": "Ma Thandar",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "တာဝန်က ဘာလဲ။",
+      "en": "What are your duties?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_duty"
+      },
+      {
+       "do": "note",
+       "id": "c6_diary"
+      },
+      {
+       "do": "if",
+       "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+          "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "၇ နာရီခွဲမှာ ဘယ်မှာလဲ။",
+      "en": "Where were you at half past seven?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_where"
+      },
+      {
+       "do": "note",
+       "id": "c6_th_denies"
+      },
+      {
+       "do": "if",
+       "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+          "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "စာကို ဘယ်သူ လုပ်နိုင်လဲ။",
+      "en": "Who could have made the letter?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_who"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "တနင်္ဂနွေနေ့ ရုံးကွန်ပျူတာ သုံးလား။",
+      "en": "Did you use the office computer on Sunday?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_sunday"
+      }
+     ],
+     "when": "has:ev_revision & !has_note:c6_promise"
+    },
+    {
+     "label": {
+      "my": "ဒီမူကြမ်းက မင်းဇော် လက်ရေးလား။",
+      "en": "Is this draft in Min Zaw's hand?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_hand"
+      },
+      {
+       "do": "note",
+       "id": "c6_mz_hand"
+      }
+     ],
+     "when": "has_note:c6_promise"
+    },
+    {
+     "label": {
+      "my": "အကျိုးရသူက ခင်ဗျား မဟုတ်ဘူး။",
+      "en": "You are not the one who gains.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "t_safe"
+      }
+     ],
+     "when": "has_note:c6_promise"
+    }
+   ]
+  },
+  "htet": {
+   "title": {
+    "my": "ဦးထက်အောင်",
+    "en": "U Htet Aung",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ပုံတစ်ပုံမှ ပြင်ခဲ့လား။",
+      "en": "Did you alter any photograph?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_alter"
+      },
+      {
+       "do": "note",
+       "id": "c6_photos"
+      },
+      {
+       "do": "if",
+       "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+          "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ကင်မရာ အချိန် မှန်လား။",
+      "en": "Is your camera's time correct?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_time"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဖောင်ဒေးရှင်းအပြင် ငွေပေးသူ ရှိလား။",
+      "en": "Did anyone pay you besides the foundation?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_paid"
+      }
+     ],
+     "when": "has_note:c6_payment"
+    },
+    {
+     "label": {
+      "my": "ပုံအစုံကို ဘယ်သူ ယူလဲ။",
+      "en": "Who received the full set?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "h_usb"
+      },
+      {
+       "do": "note",
+       "id": "c6_usb"
+      }
+     ],
+     "when": "has:ev_photolog"
+    }
+   ]
+  },
+  "minzaw": {
+   "title": {
+    "my": "ကိုမင်းဇော်",
+    "en": "Ko Min Zaw",
+    "ja": ""
+   },
+   "options": [
+    {
+     "label": {
+      "my": "ဘာကြောင့် ပါဝင်ရလဲ။",
+      "en": "Why are you involved?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_why"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ဒီကိစ္စ ဘယ်တော့ ကြားလဲ။",
+      "en": "When did you hear about this?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_when"
+      },
+      {
+       "do": "note",
+       "id": "c6_mz_early"
+      },
+      {
+       "do": "if",
+       "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_ch3"
+        },
+        {
+         "do": "dialogue",
+         "id": "ch2_end"
+        },
+        {
+         "do": "toast",
+         "text": {
+          "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+          "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+          "ja": ""
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "ပွဲတစ်ခုလုံး ရှိခဲ့လား။",
+      "en": "Were you at the whole event?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_early"
+      }
+     ]
+    },
+    {
+     "label": {
+      "my": "သူမ နုတ်ထွက်ရင် ဘာရမလဲ။",
+      "en": "What does your firm get if she resigns?",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "z_gain"
+      }
+     ],
+     "when": "has:ev_agreement"
+    },
+    {
+     "label": {
+      "my": "သူနဲ့ သက်သေတွေ တစ်ခုချင်း ဖြတ်ကြည့်မယ်။",
+      "en": "Go through the evidence with him.",
+      "ja": ""
+     },
+     "acts": [
+      {
+       "do": "dialogue",
+       "id": "final_confront"
+      },
+      {
+       "do": "flag",
+       "set": "c6_ch5"
+      },
+      {
+       "do": "dialogue",
+       "id": "ch4_end"
+      },
+      {
+       "do": "toast",
+       "text": {
+        "my": "အခန်း ၀၅ - နောက်ဆုံး ကောက်ချက်",
+        "en": "CHAPTER 05 - THE FINAL DEDUCTION",
+        "ja": ""
+       }
+      }
+     ],
+     "when": "has:ev_corr & has_note:c6_altered & has_note:c6_mz_hand & has_note:c6_usb & !c6_ch5"
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "c6_home": {
+   "bg": "img/C6_BG_01_Mya_Thida_Residence.png",
+   "music": "ambient",
+   "title": "Daw Mya Thida's House",
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "intro"
+    },
+    {
+     "do": "note",
+     "id": "c6_request"
+    },
+    {
+     "do": "toast",
+     "text": {
+      "my": "အခန်း ၀၁ - စွပ်စွဲချက်",
+      "en": "CHAPTER 01 - THE ACCUSATION",
+      "ja": ""
+     }
+    }
+   ],
+   "objects": [
+    {
+     "id": "open_letter",
+     "x": 45.8,
+     "y": 69.6,
+     "w": 8.8,
+     "h": 7.4,
+     "label": {
+      "my": "စားပွဲပေါ်က စာကို ကြည့်ရန်",
+      "en": "The Letter on the Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_letter"
+      }
+     ]
+    },
+    {
+     "id": "photo",
+     "x": 21.2,
+     "y": 51.9,
+     "w": 8.3,
+     "h": 10.4,
+     "label": {
+      "my": "ဘေးစားပွဲက ဓာတ်ပုံ",
+      "en": "Photograph on the Side Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_photo",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "photo_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "photo_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_photo"
+        },
+        {
+         "do": "if",
+         "cond": "!c6_ch2 & has:ev_letter & has:ev_photo & has:ev_schedule & has_note:c6_request",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - ပတ်သက်သူများ",
+            "en": "CHAPTER 02 - THE PEOPLE INVOLVED",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "calendar",
+     "x": 76.7,
+     "y": 26.7,
+     "w": 10.8,
+     "h": 17.8,
+     "label": {
+      "my": "အစည်းအဝေး ပြက္ခဒိန်",
+      "en": "Meeting Calendar",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_schedule",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cal_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "cal_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_schedule"
+        },
+        {
+         "do": "note",
+         "id": "c6_auction"
+        },
+        {
+         "do": "if",
+         "cond": "!c6_ch2 & has:ev_letter & has:ev_photo & has:ev_schedule & has_note:c6_request",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - ပတ်သက်သူများ",
+            "en": "CHAPTER 02 - THE PEOPLE INVOLVED",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "open_desk",
+     "x": 73.3,
+     "y": 61.5,
+     "w": 17.5,
+     "h": 11.1,
+     "label": {
+      "my": "စာရေးစားပွဲ",
+      "en": "Writing Desk",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_desk"
+      }
+     ]
+    },
+    {
+     "id": "door",
+     "x": 92.5,
+     "y": 23.0,
+     "w": 6.7,
+     "h": 48.1,
+     "label": {
+      "my": "ဧည့်ရိပ်သာသို့",
+      "en": "To the Guesthouse",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c6_ch2",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "goto",
+         "scene": "c6_exterior"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "door_wait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mya",
+     "char": "mya",
+     "img": "chars/C6_CHAR_01_Mya_Thida.png",
+     "cx": 39,
+     "by": 98,
+     "size": 55,
+     "label": {
+      "my": "ဒေါ်မြသီတာ",
+      "en": "Daw Mya Thida",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "mt_home"
+      }
+     ]
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/police.png",
+     "cx": 66,
+     "by": 98,
+     "size": 52,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "p_home"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_exterior": {
+   "bg": "img/C6_BG_02_Guesthouse_Exterior.png",
+   "music": "ambient",
+   "title": "Guesthouse Street",
+   "objects": [
+    {
+     "id": "front",
+     "x": 44.6,
+     "y": 55.6,
+     "w": 10.8,
+     "h": 23.0,
+     "label": {
+      "my": "ရှေ့တံခါး",
+      "en": "Front Door",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_lobby"
+      }
+     ]
+    },
+    {
+     "id": "to_office",
+     "x": 6.2,
+     "y": 55.6,
+     "w": 7.9,
+     "h": 25.9,
+     "label": {
+      "my": "ရုံးခန်း ဝင်ပေါက်",
+      "en": "Gate to the Foundation Office",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c6_ch3",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "goto",
+         "scene": "c6_office"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "off_wait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "to_work",
+     "x": 83.8,
+     "y": 54.1,
+     "w": 12.5,
+     "h": 27.4,
+     "label": {
+      "my": "ဓာတ်ပုံခန်း လမ်းကြား",
+      "en": "Lane to the Photographer's Workroom",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c6_ch3",
+       "then": [
+        {
+         "do": "sfx",
+         "id": "creak"
+        },
+        {
+         "do": "goto",
+         "scene": "c6_workroom"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "work_wait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "to_station",
+     "x": 0.0,
+     "y": 87.4,
+     "w": 18.8,
+     "h": 12.2,
+     "label": {
+      "my": "စခန်းသို့",
+      "en": "To the Station (Investigation Room)",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "c6_station"
+      }
+     ],
+     "when": "c6_ch5"
+    },
+    {
+     "id": "to_home",
+     "x": 81.2,
+     "y": 87.4,
+     "w": 18.5,
+     "h": 12.2,
+     "label": {
+      "my": "ဒေါ်မြ အိမ်သို့",
+      "en": "Back to Daw Mya Thida's House",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "goto",
+       "scene": "c6_home"
+      }
+     ]
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/police.png",
+     "cx": 34,
+     "by": 98,
+     "size": 46,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "p_street"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_lobby": {
+   "bg": "img/C6_BG_03_Guesthouse_Lobby.png",
+   "music": "ambient",
+   "title": "Guesthouse Lobby",
+   "exit": {
+    "scene": "c6_exterior",
+    "label": "Street",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "lobby_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "open_reg",
+     "x": 19.6,
+     "y": 54.1,
+     "w": 14.6,
+     "h": 9.6,
+     "label": {
+      "my": "ဧည့်ခံ စားပွဲ",
+      "en": "Registration Desk",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_reg"
+      }
+     ]
+    },
+    {
+     "id": "clock",
+     "x": 37.1,
+     "y": 25.9,
+     "w": 4.2,
+     "h": 42.6,
+     "label": {
+      "my": "ဧည့်ခန်း နာရီ",
+      "en": "Lobby Clock",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_clock",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "clock_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "clock_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_clock"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "leaflet",
+     "x": 77.5,
+     "y": 74.8,
+     "w": 5.8,
+     "h": 4.4,
+     "label": {
+      "my": "စားပွဲနိမ့်ပေါ်က လက်ကမ်းစာ",
+      "en": "Leaflet on the Low Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_card",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "leaf_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "leaf_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_card"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "to_meeting",
+     "x": 44.6,
+     "y": 25.9,
+     "w": 10.4,
+     "h": 42.6,
+     "label": {
+      "my": "အစည်းအဝေးခန်းသို့",
+      "en": "To the Meeting Room",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "creak"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_meeting"
+      }
+     ]
+    },
+    {
+     "id": "mya",
+     "char": "mya",
+     "img": "chars/C6_CHAR_01_Mya_Thida.png",
+     "cx": 11,
+     "by": 98,
+     "size": 52,
+     "label": {
+      "my": "ဒေါ်မြသီတာ",
+      "en": "Daw Mya Thida",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c6_met_mt",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_met_mt"
+        },
+        {
+         "do": "dialogue",
+         "id": "mt_lobby"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "mya"
+      }
+     ],
+     "drops": {
+      "ev_letter": [
+       {
+        "do": "dialogue",
+        "id": "md_letter"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "md_photo"
+       }
+      ],
+      "ev_agreement": [
+       {
+        "do": "dialogue",
+        "id": "md_agree"
+       }
+      ]
+     }
+    },
+    {
+     "id": "thandar",
+     "char": "thandar",
+     "img": "chars/C6_CHAR_03_Thandar.png",
+     "cx": 61,
+     "by": 98,
+     "size": 52,
+     "label": {
+      "my": "မသန္တာ",
+      "en": "Ma Thandar",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c6_met_th",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_met_th"
+        },
+        {
+         "do": "dialogue",
+         "id": "th_lobby"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "thandar"
+      }
+     ],
+     "drops": {
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "td_photo"
+       }
+      ],
+      "ev_photolog": [
+       {
+        "do": "dialogue",
+        "id": "td_log"
+       }
+      ],
+      "ev_revision": [
+       {
+        "do": "dialogue",
+        "id": "td_rev"
+       }
+      ],
+      "ev_draft": [
+       {
+        "do": "if",
+        "cond": "has_note:c6_promise",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "td_draft2"
+         }
+        ],
+        "else": [
+         {
+          "do": "if",
+          "cond": "c6_ch4 & has:ev_revision",
+          "then": [
+           {
+            "do": "dialogue",
+            "id": "td_draft"
+           },
+           {
+            "do": "note",
+            "id": "c6_promise"
+           },
+           {
+            "do": "give",
+            "item": "ev_corr"
+           },
+           {
+            "do": "note",
+            "id": "c6_corr"
+           }
+          ],
+          "else": [
+           {
+            "do": "dialogue",
+            "id": "td_draft_early"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "minzaw",
+     "char": "minzaw",
+     "img": "chars/C6_CHAR_05_Min_Zaw.png",
+     "cx": 90,
+     "by": 98,
+     "size": 55,
+     "label": {
+      "my": "ကိုမင်းဇော်",
+      "en": "Ko Min Zaw",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c6_met_mz",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_met_mz"
+        },
+        {
+         "do": "dialogue",
+         "id": "mz_lobby"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "minzaw"
+      }
+     ],
+     "drops": {
+      "ev_agreement": [
+       {
+        "do": "dialogue",
+        "id": "zd_agree"
+       }
+      ],
+      "ev_draft": [
+       {
+        "do": "dialogue",
+        "id": "zd_draft"
+       }
+      ],
+      "ev_corr": [
+       {
+        "do": "dialogue",
+        "id": "zd_corr"
+       }
+      ],
+      "ev_register": [
+       {
+        "do": "dialogue",
+        "id": "zd_reg"
+       }
+      ],
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "zd_photo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c6_meeting": {
+   "bg": "img/C6_BG_04_Guesthouse_Meeting_Room.png",
+   "music": "ambient",
+   "title": "Meeting Room",
+   "exit": {
+    "scene": "c6_lobby",
+    "label": "Lobby",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "open_table",
+     "x": 25.4,
+     "y": 61.5,
+     "w": 49.2,
+     "h": 11.9,
+     "label": {
+      "my": "အစည်းအဝေး စားပွဲ",
+      "en": "Meeting Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_table"
+      }
+     ]
+    },
+    {
+     "id": "wallclock",
+     "x": 46.7,
+     "y": 14.1,
+     "w": 7.1,
+     "h": 12.6,
+     "label": {
+      "my": "တိုင်ကပ်နာရီ",
+      "en": "Wall Clock",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "wallclock"
+      }
+     ]
+    },
+    {
+     "id": "sideboard",
+     "x": 3.8,
+     "y": 52.6,
+     "w": 15.4,
+     "h": 23.0,
+     "label": {
+      "my": "ဘေးတန်းဗီရို",
+      "en": "Sideboard",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "sideboard"
+      }
+     ]
+    },
+    {
+     "id": "naylin",
+     "char": "naylin",
+     "img": "chars/C6_CHAR_02_Nay_Lin.png",
+     "cx": 26,
+     "by": 98,
+     "size": 55,
+     "label": {
+      "my": "ကိုနေလင်း",
+      "en": "Ko Nay Lin",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c6_met_nl",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_met_nl"
+        },
+        {
+         "do": "dialogue",
+         "id": "nl_first"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "naylin"
+      }
+     ],
+     "drops": {
+      "ev_photo": [
+       {
+        "do": "dialogue",
+        "id": "nd_photo"
+       }
+      ],
+      "ev_note": [
+       {
+        "do": "dialogue",
+        "id": "nd_note"
+       }
+      ],
+      "ev_agreement": [
+       {
+        "do": "dialogue",
+        "id": "nd_agree"
+       }
+      ]
+     }
+    },
+    {
+     "id": "htet",
+     "char": "htet",
+     "img": "chars/C6_CHAR_04_Htet_Aung.png",
+     "cx": 84,
+     "by": 98,
+     "size": 55,
+     "label": {
+      "my": "ဦးထက်အောင်",
+      "en": "U Htet Aung",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "!c6_met_ha",
+       "then": [
+        {
+         "do": "flag",
+         "set": "c6_met_ha"
+        },
+        {
+         "do": "dialogue",
+         "id": "ha_first"
+        }
+       ]
+      },
+      {
+       "do": "menu",
+       "id": "htet"
+      }
+     ],
+     "drops": {
+      "ev_photo": [
+       {
+        "do": "if",
+        "cond": "has_note:c6_crop",
+        "then": [
+         {
+          "do": "dialogue",
+          "id": "hd_photo2"
+         }
+        ],
+        "else": [
+         {
+          "do": "dialogue",
+          "id": "hd_photo"
+         }
+        ]
+       }
+      ],
+      "ev_register": [
+       {
+        "do": "dialogue",
+        "id": "hd_reg"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "c6_office": {
+   "bg": "img/C6_BG_05_Foundation_Office.png",
+   "music": "ambient",
+   "title": "Foundation Office",
+   "exit": {
+    "scene": "c6_exterior",
+    "label": "Street",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "computer",
+     "x": 40.8,
+     "y": 48.9,
+     "w": 10.0,
+     "h": 17.0,
+     "label": {
+      "my": "ရုံးကွန်ပျူတာ",
+      "en": "Office Computer",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_revision",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "pc_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "pc_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_revision"
+        },
+        {
+         "do": "note",
+         "id": "c6_revision"
+        },
+        {
+         "do": "if",
+         "cond": "c6_ch3 & !c6_ch4 & has_note:c6_crop & has:ev_photolog & has:ev_revision & has:ev_draft & has_note:c6_clause & has_note:c6_timeline",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch4"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch3_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၄ - ငှားယူခံ ကတိ",
+            "en": "CHAPTER 04 - THE BORROWED PROMISE",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "open_cab",
+     "x": 79.2,
+     "y": 32.6,
+     "w": 10.4,
+     "h": 41.5,
+     "label": {
+      "my": "ဖိုင်ဗီရို",
+      "en": "Filing Cabinet",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_cab"
+      }
+     ]
+    },
+    {
+     "id": "bin",
+     "x": 63.8,
+     "y": 72.6,
+     "w": 5.8,
+     "h": 13.3,
+     "label": {
+      "my": "အမှိုက်ခြင်း",
+      "en": "Waste Basket",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_draft",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "bin_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "bin_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_draft"
+        },
+        {
+         "do": "note",
+         "id": "c6_draft"
+        },
+        {
+         "do": "if",
+         "cond": "c6_ch3 & !c6_ch4 & has_note:c6_crop & has:ev_photolog & has:ev_revision & has:ev_draft & has_note:c6_clause & has_note:c6_timeline",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch4"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch3_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၄ - ငှားယူခံ ကတိ",
+            "en": "CHAPTER 04 - THE BORROWED PROMISE",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pinboard",
+     "x": 12.9,
+     "y": 19.3,
+     "w": 17.5,
+     "h": 25.2,
+     "label": {
+      "my": "ကြော်ငြာသင်ပုန်း",
+      "en": "Notice Board",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_timeline",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "tl_done"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "has:ev_register & has:ev_schedule & has:ev_note & has:ev_photolog",
+         "then": [
+          {
+           "do": "puzzle",
+           "id": "timeline",
+           "then": [
+            {
+             "do": "note",
+             "id": "c6_timeline"
+            },
+            {
+             "do": "dialogue",
+             "id": "tl_solved"
+            },
+            {
+             "do": "if",
+             "cond": "c6_ch3 & !c6_ch4 & has_note:c6_crop & has:ev_photolog & has:ev_revision & has:ev_draft & has_note:c6_clause & has_note:c6_timeline",
+             "then": [
+              {
+               "do": "flag",
+               "set": "c6_ch4"
+              },
+              {
+               "do": "dialogue",
+               "id": "ch3_end"
+              },
+              {
+               "do": "toast",
+               "text": {
+                "my": "အခန်း ၀၄ - ငှားယူခံ ကတိ",
+                "en": "CHAPTER 04 - THE BORROWED PROMISE",
+                "ja": ""
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "tl_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "desk2",
+     "x": 9.6,
+     "y": 55.6,
+     "w": 12.5,
+     "h": 7.4,
+     "label": {
+      "my": "အတွင်းရေးမှူး စားပွဲ",
+      "en": "Secretary's Desk",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "desk2"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_workroom": {
+   "bg": "img/C6_BG_06_Photographer_Workroom.png",
+   "music": "ambient",
+   "title": "Photographer's Workroom",
+   "exit": {
+    "scene": "c6_exterior",
+    "label": "Street",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "open_station",
+     "x": 79.6,
+     "y": 45.9,
+     "w": 11.2,
+     "h": 17.8,
+     "label": {
+      "my": "ဓာတ်ပုံ စက်",
+      "en": "Photo Workstation",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_station"
+      }
+     ]
+    },
+    {
+     "id": "lighttable",
+     "x": 38.3,
+     "y": 63.0,
+     "w": 22.5,
+     "h": 5.2,
+     "label": {
+      "my": "မီးစားပွဲ",
+      "en": "Light Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "lighttable"
+      }
+     ]
+    },
+    {
+     "id": "envelope",
+     "x": 75.4,
+     "y": 66.7,
+     "w": 7.5,
+     "h": 7.4,
+     "label": {
+      "my": "အံဆွဲထဲက စာအိတ်",
+      "en": "Envelope in the Drawer",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_payment",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "env_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "env_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_payment"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "prints",
+     "x": 28.3,
+     "y": 16.3,
+     "w": 42.9,
+     "h": 14.8,
+     "label": {
+      "my": "အခြောက်လှန်းပုံများ",
+      "en": "Drying Prints",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "prints"
+      }
+     ]
+    },
+    {
+     "id": "cameras",
+     "x": 4.6,
+     "y": 21.5,
+     "w": 19.2,
+     "h": 30.4,
+     "label": {
+      "my": "ကင်မရာစင်",
+      "en": "Camera Shelf",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "cameras"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_station": {
+   "bg": "img/BG_05_Investigation_Room.png",
+   "music": "ambient",
+   "title": "Investigation Room",
+   "exit": {
+    "scene": "c6_exterior",
+    "label": "Back to the guesthouse",
+    "edge": true
+   },
+   "onFirstEnter": [
+    {
+     "do": "dialogue",
+     "id": "station_intro"
+    }
+   ],
+   "objects": [
+    {
+     "id": "corkboard",
+     "x": 39.5,
+     "y": 31,
+     "w": 21.5,
+     "h": 25,
+     "label": {
+      "my": "သက်သေ သင်ပုန်း",
+      "en": "Evidence Board",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "c6_board_done",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "verdict_ask"
+        },
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "ကိုမင်းဇော် - မသန္တာမှတစ်ဆင့်၊ အပိုဒ် ၉ အတွက်။",
+            "en": "Ko Min Zaw, through Ma Thandar, to trigger clause 9.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "dialogue",
+             "id": "confront"
+            },
+            {
+             "do": "dialogue",
+             "id": "decide_ask"
+            },
+            {
+             "do": "choice",
+             "choices": [
+              {
+               "label": {
+                "my": "သူ့မင်ပြာမူကြမ်းနဲ့ ဝယ်သူဆီ စာ။",
+                "en": "His draft in blue ink and his letter to the buyer.",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "completed_final_puzzle"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "true_end"
+                },
+                {
+                 "do": "if",
+                 "cond": "!has:ev_label",
+                 "then": [
+                  {
+                   "do": "give",
+                   "item": "ev_label"
+                  },
+                  {
+                   "do": "note",
+                   "id": "c6_label"
+                  }
+                 ]
+                },
+                {
+                 "do": "dialogue",
+                 "id": "true_shadow"
+                },
+                {
+                 "do": "ending"
+                }
+               ]
+              },
+              {
+               "label": {
+                "my": "ရုံးကွန်ပျူတာ မှတ်တမ်း။",
+                "en": "The office computer's revision record.",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "completed_final_puzzle"
+                },
+                {
+                 "do": "flag",
+                 "set": "c6_incomplete"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "e_rev"
+                },
+                {
+                 "do": "ending"
+                }
+               ]
+              },
+              {
+               "label": {
+                "my": "ဧည့်မှတ်ပုံတင်။",
+                "en": "The visitor register.",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "completed_final_puzzle"
+                },
+                {
+                 "do": "flag",
+                 "set": "c6_incomplete"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "e_reg"
+                },
+                {
+                 "do": "ending"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "မသန္တာ တစ်ယောက်တည်း - အရောင်းမှ အကျိုးရရန်။",
+            "en": "Ma Thandar alone, to gain from the sale.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c6_incomplete"
+            },
+            {
+             "do": "dialogue",
+             "id": "v_th"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ဦးထက်အောင် - ငွေအတွက် ပုံပြင်သည်။",
+            "en": "U Htet Aung, who altered the picture for pay.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c6_wrong"
+            },
+            {
+             "do": "dialogue",
+             "id": "v_ha"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ကိုနေလင်း - သူမကို ဖယ်ရှားရန်။",
+            "en": "Ko Nay Lin, to force her out.",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "completed_final_puzzle"
+            },
+            {
+             "do": "flag",
+             "set": "c6_wrong"
+            },
+            {
+             "do": "dialogue",
+             "id": "v_nl"
+            },
+            {
+             "do": "ending"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "choice",
+         "choices": [
+          {
+           "label": {
+            "my": "စုံထောက်သင်ပုန်းကို လုပ်မယ်",
+            "en": "Work on the Detective Board",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "puzzle",
+             "id": "detective_board",
+             "then": [
+              {
+               "do": "flag",
+               "set": "c6_board_done"
+              },
+              {
+               "do": "dialogue",
+               "id": "board_after"
+              },
+              {
+               "do": "dialogue",
+               "id": "verdict_ask"
+              },
+              {
+               "do": "choice",
+               "choices": [
+                {
+                 "label": {
+                  "my": "ကိုမင်းဇော် - မသန္တာမှတစ်ဆင့်၊ အပိုဒ် ၉ အတွက်။",
+                  "en": "Ko Min Zaw, through Ma Thandar, to trigger clause 9.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "dialogue",
+                   "id": "confront"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "decide_ask"
+                  },
+                  {
+                   "do": "choice",
+                   "choices": [
+                    {
+                     "label": {
+                      "my": "သူ့မင်ပြာမူကြမ်းနဲ့ ဝယ်သူဆီ စာ။",
+                      "en": "His draft in blue ink and his letter to the buyer.",
+                      "ja": ""
+                     },
+                     "acts": [
+                      {
+                       "do": "flag",
+                       "set": "completed_final_puzzle"
+                      },
+                      {
+                       "do": "dialogue",
+                       "id": "true_end"
+                      },
+                      {
+                       "do": "if",
+                       "cond": "!has:ev_label",
+                       "then": [
+                        {
+                         "do": "give",
+                         "item": "ev_label"
+                        },
+                        {
+                         "do": "note",
+                         "id": "c6_label"
+                        }
+                       ]
+                      },
+                      {
+                       "do": "dialogue",
+                       "id": "true_shadow"
+                      },
+                      {
+                       "do": "ending"
+                      }
+                     ]
+                    },
+                    {
+                     "label": {
+                      "my": "ရုံးကွန်ပျူတာ မှတ်တမ်း။",
+                      "en": "The office computer's revision record.",
+                      "ja": ""
+                     },
+                     "acts": [
+                      {
+                       "do": "flag",
+                       "set": "completed_final_puzzle"
+                      },
+                      {
+                       "do": "flag",
+                       "set": "c6_incomplete"
+                      },
+                      {
+                       "do": "dialogue",
+                       "id": "e_rev"
+                      },
+                      {
+                       "do": "ending"
+                      }
+                     ]
+                    },
+                    {
+                     "label": {
+                      "my": "ဧည့်မှတ်ပုံတင်။",
+                      "en": "The visitor register.",
+                      "ja": ""
+                     },
+                     "acts": [
+                      {
+                       "do": "flag",
+                       "set": "completed_final_puzzle"
+                      },
+                      {
+                       "do": "flag",
+                       "set": "c6_incomplete"
+                      },
+                      {
+                       "do": "dialogue",
+                       "id": "e_reg"
+                      },
+                      {
+                       "do": "ending"
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "မသန္တာ တစ်ယောက်တည်း - အရောင်းမှ အကျိုးရရန်။",
+                  "en": "Ma Thandar alone, to gain from the sale.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c6_incomplete"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "v_th"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "ဦးထက်အောင် - ငွေအတွက် ပုံပြင်သည်။",
+                  "en": "U Htet Aung, who altered the picture for pay.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c6_wrong"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "v_ha"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                },
+                {
+                 "label": {
+                  "my": "ကိုနေလင်း - သူမကို ဖယ်ရှားရန်။",
+                  "en": "Ko Nay Lin, to force her out.",
+                  "ja": ""
+                 },
+                 "acts": [
+                  {
+                   "do": "flag",
+                   "set": "completed_final_puzzle"
+                  },
+                  {
+                   "do": "flag",
+                   "set": "c6_wrong"
+                  },
+                  {
+                   "do": "dialogue",
+                   "id": "v_nl"
+                  },
+                  {
+                   "do": "ending"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "ရှိသလောက်နဲ့ ပိတ်မယ်",
+            "en": "Close the case now with what I have",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "dialogue",
+             "id": "close_warn"
+            },
+            {
+             "do": "choice",
+             "choices": [
+              {
+               "label": {
+                "my": "ပိတ်မယ်။",
+                "en": "Close it.",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "completed_final_puzzle"
+                },
+                {
+                 "do": "flag",
+                 "set": "c6_incomplete"
+                },
+                {
+                 "do": "dialogue",
+                 "id": "v_close"
+                },
+                {
+                 "do": "ending"
+                }
+               ]
+              },
+              {
+               "label": {
+                "my": "မလုပ်သေးဘူး။",
+                "en": "Not yet.",
+                "ja": ""
+               },
+               "acts": [
+                {
+                 "do": "flag",
+                 "set": "c6_waited"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": {
+            "my": "မလုပ်သေးဘူး",
+            "en": "Not yet",
+            "ja": ""
+           },
+           "acts": [
+            {
+             "do": "flag",
+             "set": "c6_waited"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "police",
+     "char": "police",
+     "img": "chars/police.png",
+     "cx": 78,
+     "by": 98,
+     "size": 55,
+     "label": {
+      "my": "လက်ထောက်",
+      "en": "Partner",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "p_st"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_desk": {
+   "bg": "img/C6_SUB_01_Residence_Desk.png",
+   "music": "ambient",
+   "title": "Writing Desk",
+   "exit": {
+    "scene": "c6_home",
+    "label": "Back to the room",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "diary",
+     "x": 12.1,
+     "y": 22.2,
+     "w": 24.6,
+     "h": 50.4,
+     "label": {
+      "my": "ချိန်းဆိုမှု ဒိုင်ယာရီ",
+      "en": "Appointment Diary",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_diary_page",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "diary_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "diary_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_diary_page"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "envelope",
+     "x": 42.5,
+     "y": 20.7,
+     "w": 20.0,
+     "h": 23.0,
+     "label": {
+      "my": "အလှူရှင်ဆီက စာအိတ်",
+      "en": "Donor's Envelope",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_postmark",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "env6_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "env6_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_postmark"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "family",
+     "x": 42.5,
+     "y": 53.3,
+     "w": 16.7,
+     "h": 31.9,
+     "label": {
+      "my": "မိသားစု ဓာတ်ပုံ",
+      "en": "Family Photograph",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "family"
+      }
+     ]
+    },
+    {
+     "id": "bank",
+     "x": 67.1,
+     "y": 27.4,
+     "w": 21.2,
+     "h": 48.1,
+     "label": {
+      "my": "ခေါက်ထားတဲ့ ဘဏ်စာ",
+      "en": "Folded Bank Letter",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_note",
+       "then": [
+        {
+         "do": "if",
+         "cond": "has_note:c6_bank",
+         "then": [
+          {
+           "do": "dialogue",
+           "id": "bank_again"
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "bank_first"
+          },
+          {
+           "do": "note",
+           "id": "c6_bank"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "bank_closed"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_letter": {
+   "bg": "img/C6_SUB_02_Accusation_Letter_Closeup.png",
+   "music": "ambient",
+   "title": "The Letter",
+   "exit": {
+    "scene": "c6_home",
+    "label": "Back to the room",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "letter",
+     "x": 27.1,
+     "y": 7.4,
+     "w": 45.8,
+     "h": 25.9,
+     "label": {
+      "my": "စာကို ဖတ်ပြီး သိမ်းရန်",
+      "en": "Read and Keep the Letter",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_letter",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "letter_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "letter_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_letter"
+        },
+        {
+         "do": "note",
+         "id": "c6_claim"
+        },
+        {
+         "do": "if",
+         "cond": "!c6_ch2 & has:ev_letter & has:ev_photo & has:ev_schedule & has_note:c6_request",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch2"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch1_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၂ - ပတ်သက်သူများ",
+            "en": "CHAPTER 02 - THE PEOPLE INVOLVED",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "times",
+     "x": 30.4,
+     "y": 34.1,
+     "w": 39.2,
+     "h": 14.8,
+     "label": {
+      "my": "အချိန်ပါ စာကြောင်း",
+      "en": "The Lines About Time",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "times"
+      }
+     ]
+    },
+    {
+     "id": "signature",
+     "x": 47.9,
+     "y": 76.3,
+     "w": 18.8,
+     "h": 9.6,
+     "label": {
+      "my": "လက်မှတ်",
+      "en": "The Signature",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "signature"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_reg": {
+   "bg": "img/C6_SUB_03_Guesthouse_Registration_Desk.png",
+   "music": "ambient",
+   "title": "Registration Desk",
+   "exit": {
+    "scene": "c6_lobby",
+    "label": "Back to the lobby",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "register",
+     "x": 22.9,
+     "y": 19.3,
+     "w": 52.1,
+     "h": 60.0,
+     "label": {
+      "my": "ဧည့်မှတ်ပုံတင်",
+      "en": "Visitor Register",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_register",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "reg_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "reg_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_register"
+        },
+        {
+         "do": "note",
+         "id": "c6_out"
+        },
+        {
+         "do": "if",
+         "cond": "c6_ch2 & !c6_ch3 & has_note:c6_private & has_note:c6_reason & has_note:c6_diary & has_note:c6_th_denies & has_note:c6_photos & has_note:c6_mz_early & has:ev_register",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch3"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch2_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၃ - မူရင်း မှတ်တမ်းများ",
+            "en": "CHAPTER 03 - THE ORIGINAL RECORDS",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "x": 4.2,
+     "y": 14.8,
+     "w": 15.0,
+     "h": 44.4,
+     "label": {
+      "my": "အခန်းသော့ ကတ်ပြား",
+      "en": "Room Key Board",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "keys"
+      }
+     ]
+    },
+    {
+     "id": "bell",
+     "x": 82.1,
+     "y": 17.0,
+     "w": 9.6,
+     "h": 17.0,
+     "label": {
+      "my": "ခေါင်းလောင်းနဲ့ ကတ်",
+      "en": "Desk Bell and Card",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_table": {
+   "bg": "img/C6_SUB_04_Meeting_Table.png",
+   "music": "ambient",
+   "title": "Meeting Table",
+   "exit": {
+    "scene": "c6_meeting",
+    "label": "Back to the meeting room",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "cups",
+     "x": 19.6,
+     "y": 16.3,
+     "w": 66.2,
+     "h": 25.2,
+     "label": {
+      "my": "စားပွဲပေါ်က ခွက်များ",
+      "en": "Cups on the Table",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_three_cups",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cups_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "cups_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_three_cups"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "placecard",
+     "x": 40.8,
+     "y": 78.5,
+     "w": 18.8,
+     "h": 9.6,
+     "label": {
+      "my": "နေရာကတ်",
+      "en": "Place Card",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "placecard"
+      }
+     ]
+    },
+    {
+     "id": "notepad",
+     "x": 13.3,
+     "y": 49.6,
+     "w": 24.6,
+     "h": 37.8,
+     "label": {
+      "my": "မှတ်စုစာအုပ်",
+      "en": "Note Pad",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "notepad"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_cab": {
+   "bg": "img/C6_SUB_05_Foundation_Filing_Cabinet.png",
+   "music": "ambient",
+   "title": "Filing Cabinet",
+   "exit": {
+    "scene": "c6_office",
+    "label": "Back to the office",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "cabinet",
+     "x": 19.2,
+     "y": 24.4,
+     "w": 17.5,
+     "h": 48.1,
+     "label": {
+      "my": "ဖိုင်တွဲ - မူကြမ်း ၃",
+      "en": "Folder: Draft 3",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_agreement",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cab_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "cab_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_agreement"
+        },
+        {
+         "do": "note",
+         "id": "c6_clause"
+        },
+        {
+         "do": "if",
+         "cond": "c6_ch3 & !c6_ch4 & has_note:c6_crop & has:ev_photolog & has:ev_revision & has:ev_draft & has_note:c6_clause & has_note:c6_timeline",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch4"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch3_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၄ - ငှားယူခံ ကတိ",
+            "en": "CHAPTER 04 - THE BORROWED PROMISE",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "draft2",
+     "x": 42.5,
+     "y": 27.4,
+     "w": 17.5,
+     "h": 45.2,
+     "label": {
+      "my": "ဖိုင်တွဲ - မူကြမ်း ၂",
+      "en": "Folder: Draft 2",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_draft2",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "d2_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "d2_first"
+        },
+        {
+         "do": "note",
+         "id": "c6_draft2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sticker",
+     "x": 68.8,
+     "y": 59.3,
+     "w": 12.1,
+     "h": 8.9,
+     "label": {
+      "my": "တတိယဖိုင်တွဲက တံဆိပ်",
+      "en": "Sticker on the Third Folder",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_label",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "label_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "label_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_label"
+        },
+        {
+         "do": "note",
+         "id": "c6_label"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "open_agreement",
+     "x": 19.2,
+     "y": 22.2,
+     "w": 9.6,
+     "h": 7.4,
+     "label": {
+      "my": "လက်မှတ်စာမျက်နှာ ဖွင့်ရန်",
+      "en": "Open the Signature Page",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "sfx",
+       "id": "page"
+      },
+      {
+       "do": "goto",
+       "scene": "c6_sub_agreement"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_agreement": {
+   "bg": "img/C6_SUB_07_Property_Agreement_Closeup.png",
+   "music": "ambient",
+   "title": "Property Agreement",
+   "exit": {
+    "scene": "c6_sub_cab",
+    "label": "Back to the cabinet",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "clause9",
+     "x": 27.9,
+     "y": 47.4,
+     "w": 44.6,
+     "h": 23.7,
+     "label": {
+      "my": "အပိုဒ် ၉",
+      "en": "Clause 9",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "clause9"
+      }
+     ]
+    },
+    {
+     "id": "prepared",
+     "x": 53.3,
+     "y": 80.0,
+     "w": 17.9,
+     "h": 10.4,
+     "label": {
+      "my": "ပြင်ဆင်သူ",
+      "en": "Who Prepared It",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "prepared"
+      }
+     ]
+    },
+    {
+     "id": "chair_line",
+     "x": 29.2,
+     "y": 83.0,
+     "w": 19.6,
+     "h": 7.4,
+     "label": {
+      "my": "ဥက္ကဋ္ဌ လက်မှတ်နေရာ",
+      "en": "The Chair's Signature Line",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "chair_line"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_sub_station": {
+   "bg": "img/C6_SUB_06_Photographer_Workstation.png",
+   "music": "ambient",
+   "title": "Workstation",
+   "exit": {
+    "scene": "c6_workroom",
+    "label": "Back to the workroom",
+    "edge": true
+   },
+   "objects": [
+    {
+     "id": "monitor",
+     "x": 29.2,
+     "y": 13.3,
+     "w": 41.7,
+     "h": 48.1,
+     "label": {
+      "my": "ဖန်သားပြင်ပေါ်က မူရင်း",
+      "en": "Original on the Screen",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has:ev_photolog",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "mon_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "dialogue",
+         "id": "mon_first"
+        },
+        {
+         "do": "sfx",
+         "id": "page"
+        },
+        {
+         "do": "give",
+         "item": "ev_photolog"
+        },
+        {
+         "do": "note",
+         "id": "c6_log"
+        },
+        {
+         "do": "if",
+         "cond": "c6_ch3 & !c6_ch4 & has_note:c6_crop & has:ev_photolog & has:ev_revision & has:ev_draft & has_note:c6_clause & has_note:c6_timeline",
+         "then": [
+          {
+           "do": "flag",
+           "set": "c6_ch4"
+          },
+          {
+           "do": "dialogue",
+           "id": "ch3_end"
+          },
+          {
+           "do": "toast",
+           "text": {
+            "my": "အခန်း ၀၄ - ငှားယူခံ ကတိ",
+            "en": "CHAPTER 04 - THE BORROWED PROMISE",
+            "ja": ""
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "compare_print",
+     "x": 5.8,
+     "y": 35.6,
+     "w": 16.7,
+     "h": 48.9,
+     "label": {
+      "my": "ဖြန့်ထားတဲ့ပုံနဲ့ ယှဉ်ရန်",
+      "en": "Compare With the Circulated Print",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "if",
+       "cond": "has_note:c6_crop",
+       "then": [
+        {
+         "do": "dialogue",
+         "id": "cmp_again"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "cond": "has:ev_photo & has:ev_photolog",
+         "then": [
+          {
+           "do": "puzzle",
+           "id": "c6_photo",
+           "then": [
+            {
+             "do": "note",
+             "id": "c6_crop"
+            },
+            {
+             "do": "dialogue",
+             "id": "cmp_done_photo"
+            },
+            {
+             "do": "if",
+             "cond": "c6_ch3 & !c6_ch4 & has_note:c6_crop & has:ev_photolog & has:ev_revision & has:ev_draft & has_note:c6_clause & has_note:c6_timeline",
+             "then": [
+              {
+               "do": "flag",
+               "set": "c6_ch4"
+              },
+              {
+               "do": "dialogue",
+               "id": "ch3_end"
+              },
+              {
+               "do": "toast",
+               "text": {
+                "my": "အခန်း ၀၄ - ငှားယူခံ ကတိ",
+                "en": "CHAPTER 04 - THE BORROWED PROMISE",
+                "ja": ""
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "dialogue",
+           "id": "cmp_early"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "usb",
+     "x": 77.1,
+     "y": 71.9,
+     "w": 13.8,
+     "h": 7.4,
+     "label": {
+      "my": "USB နဲ့ စာတို",
+      "en": "USB Stick and Slip",
+      "ja": ""
+     },
+     "click": [
+      {
+       "do": "dialogue",
+       "id": "usb"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "puzzles": {
+  "c6_photo": {
+   "type": "spot",
+   "hintScope": "puzzle_photo",
+   "title": {
+    "my": "ဓာတ်ပုံ နှစ်ပုံ",
+    "en": "TWO PICTURES",
+    "ja": ""
+   },
+   "help": {
+    "my": "ဖြန့်ပုံမှာ ပျောက်သွား ပြောင်းသွားတာတွေကို မူရင်းပေါ်မှာ နှိပ်ပါ။",
+    "en": "Click, on the camera original, everything the circulated print lost or changed.",
+    "ja": ""
+   },
+   "solved": {
+    "my": "လူ၊ ခွက်၊ အချိန် - အားလုံး ပြောင်းထားတယ်။",
+    "en": "A person, her cup, and the hour were all changed.",
+    "ja": ""
+   },
+   "left": "img/C6_PZ_photo_original.png",
+   "right": "img/C6_PZ_photo_altered.png",
+   "leftLabel": {
+    "my": "ကင်မရာ မူရင်း",
+    "en": "Camera original",
+    "ja": ""
+   },
+   "rightLabel": {
+    "my": "ဖြန့်ထားသော ပုံ",
+    "en": "Circulated print",
+    "ja": ""
+   },
+   "spots": [
+    {
+     "x": 63,
+     "y": 20,
+     "w": 22,
+     "h": 49,
+     "label": {
+      "my": "တတိယလူ ဖြတ်ထုတ်ခံရ",
+      "en": "A third person has been cut away",
+      "ja": ""
+     }
+    },
+    {
+     "x": 71,
+     "y": 69.5,
+     "w": 11,
+     "h": 10,
+     "label": {
+      "my": "သူ့ခွက်ပါ ပျောက်",
+      "en": "Her cup went with her",
+      "ja": ""
+     }
+    },
+    {
+     "x": 67,
+     "y": 88,
+     "w": 19,
+     "h": 11,
+     "label": {
+      "my": "အချိန် ပြောင်းထား",
+      "en": "The time was changed",
+      "ja": ""
+     }
+    }
+   ]
+  },
+  "c6_compare": {
+   "type": "choices",
+   "hintScope": "puzzle_method",
+   "title": {
+    "my": "စာချုပ် ပြန်ဆက်ခြင်း",
+    "en": "THE AGREEMENT, REBUILT",
+    "ja": ""
+   },
+   "help": {
+    "my": "စာချုပ်၊ စာ၊ ပြင်ဆင်မှုမှတ်တမ်း သုံးပါ။ တိုင်တိုင်မှာ အဖြေတစ်ခု။",
+    "en": "Use the agreement, the correspondence and the revision record. One answer in each column.",
+    "ja": ""
+   },
+   "solved": {
+    "my": "အပိုဒ်က အရင်၊ အရှုပ်တော်ပုံက နောက်မှ။",
+    "en": "The clause came first. The scandal was made to fit it.",
+    "ja": ""
+   },
+   "columns": [
+    {
+     "head": {
+      "my": "မူကြမ်း ၃ မှာ အသစ်က",
+      "en": "What is new in draft 3?",
+      "ja": ""
+     },
+     "answer": 2,
+     "options": [
+      {
+       "my": "ဈေး ပိုမြင့်",
+       "en": "A higher price",
+       "ja": ""
+      },
+      {
+       "my": "မန်နေဂျာ လစာ",
+       "en": "A new manager's salary",
+       "ja": ""
+      },
+      {
+       "my": "အကျင့်ဆိုင်ရာ အပိုဒ် ၉",
+       "en": "Clause 9 on conduct",
+       "ja": ""
+      },
+      {
+       "my": "ပြင်ဆင်စရိတ်",
+       "en": "A repair budget",
+       "ja": ""
+      }
+     ]
+    },
+    {
+     "head": {
+      "my": "ဘယ်တော့ ရေးလဲ",
+      "en": "When was it written?",
+      "ja": ""
+     },
+     "answer": 0,
+     "options": [
+      {
+       "my": "မတ် ၂၊ ပွဲမတိုင်မီ",
+       "en": "2 March, before the evening",
+       "ja": ""
+      },
+      {
+       "my": "မတ် ၁၃၊ တနင်္ဂနွေည",
+       "en": "13 March, Sunday night",
+       "ja": ""
+      },
+      {
+       "my": "မတ် ၁၄၊ ပြီးမှ",
+       "en": "14 March, after it",
+       "ja": ""
+      },
+      {
+       "my": "မတ် ၁၆၊ စာနဲ့အတူ",
+       "en": "16 March, with the letters",
+       "ja": ""
+      }
+     ]
+    },
+    {
+     "head": {
+      "my": "ဘာက စတင်စေလဲ",
+      "en": "What sets it off?",
+      "ja": ""
+     },
+     "answer": 1,
+     "options": [
+      {
+       "my": "ချေးငွေ နောက်ကျခြင်း",
+       "en": "Late loan payments",
+       "ja": ""
+      },
+      {
+       "my": "အကျင့်ကြောင့် သူမနုတ်ထွက်ခြင်း",
+       "en": "Her resigning over conduct",
+       "ja": ""
+      },
+      {
+       "my": "အလှူရှင် မဲ",
+       "en": "A donors' vote",
+       "ja": ""
+      },
+      {
+       "my": "ခေါင်မိုး ပျက်ခြင်း",
+       "en": "The roof failing",
+       "ja": ""
+      }
+     ]
+    },
+    {
+     "head": {
+      "my": "လက်မှတ် မျှော်နေသူ",
+      "en": "Who expects her signature?",
+      "ja": ""
+     },
+     "answer": 3,
+     "options": [
+      {
+       "my": "ဘဏ်",
+       "en": "The bank",
+       "ja": ""
+      },
+      {
+       "my": "အလှူရှင်များ",
+       "en": "The donors",
+       "ja": ""
+      },
+      {
+       "my": "ကိုနေလင်း",
+       "en": "Ko Nay Lin",
+       "ja": ""
+      },
+      {
+       "my": "မင်းဇော်ပြောထားသော Golden Gate",
+       "en": "Golden Gate, told by Min Zaw",
+       "ja": ""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,637 @@
+[
+  {
+    "id": "scene_entrance",
+    "scope": "scene",
+    "scene": "entrance",
+    "title": {
+      "my": "ကျောင်းရှေ့ဝင်ပေါက်",
+      "en": "School Entrance",
+      "ja": "学校入口"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "အိမ်သာကို သွားမယ် ကို ရွေးပြီး အခင်းနေရာကို စတင်စစ်ဆေးပါ။",
+          "en": "Choose Go to the toilet to start at the crime scene.",
+          "ja": "「トイレへ行く」を選んで現場から調べよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မျက်နှာပြင်ပေါ်ရှိ လူတွေကို နှိပ်ပြီး စကားပြောနိုင်ပါတယ်။",
+          "en": "You can also click the people on screen to talk.",
+          "ja": "画面の人物をクリックして話すこともできる。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_toilet_in",
+    "scope": "scene",
+    "scene": "toilet_in",
+    "title": {
+      "my": "အိမ်သာ",
+      "en": "School Toilet",
+      "ja": "学校のトイレ"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "အခန်းများ (Stalls) ကို နှိပ်ပြီး ညာဘက်နောက်ဆုံးအခန်းကို ဝင်ကြည့်ပါ။",
+          "en": "Click Stalls and enter the last stall on the right.",
+          "ja": "「個室」をクリックして右奥の個室へ。"
+        }
+      },
+      {
+        "text": {
+          "my": "အိတ်ကို နှိပ်ပြီး သော့နဲ့ ဖုန်းကို ယူပါ။",
+          "en": "Click the bag to take the locker key and the locked phone.",
+          "ja": "バッグを開けて鍵とロックされたスマホを取ろう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_toilet_stalls",
+    "scope": "scene",
+    "scene": "toilet_stalls",
+    "title": {
+      "my": "အိမ်သာအခန်းများ",
+      "en": "Restroom Stalls",
+      "ja": "個室"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ညာဘက်အခန်း ၃ က ဖြစ်စဉ်နေရာပါ။",
+          "en": "Stall 3 on the right is the crime scene.",
+          "ja": "右の個室3が事件現場だ。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_toilet_body",
+    "scope": "scene",
+    "scene": "toilet_body",
+    "title": {
+      "my": "ဖြစ်စဉ်နေရာ",
+      "en": "Crime Scene",
+      "ja": "事件現場"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "အလောင်း၊ အမှိုက်ပုံးနဲ့ ညာဘက်နံရံတို့ကို စစ်ဆေးပါ။ နံရံပေါ်မှာ ခြေရာရှိတယ်။",
+          "en": "Check the body, the trash can and the right-hand wall. There are footprints on the wall.",
+          "ja": "遺体、ゴミ箱、右側の壁を調べよう。壁に足跡がある。"
+        }
+      },
+      {
+        "text": {
+          "my": "သင့်အိတ်ထဲက လော့ခ်ချထားတဲ့ ဖုန်းကို စစ်ဆေးပြီး passcode ထည့်ပါ။ ဆေးစစ်ချက်ကို ရဲအရာရှိဆီ ယူသွားပါ။",
+          "en": "Inspect the locked phone from your inventory and enter the passcode. Give the medical report to the police officer.",
+          "ja": "持ち物のロックされたスマホを調べてパスコードを入力しよう。診断書は警察官へ渡そう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_window",
+    "scope": "scene",
+    "scene": "window",
+    "title": {
+      "my": "အိမ်သာပြတင်းပေါက်",
+      "en": "Toilet Window",
+      "ja": "トイレの窓"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "သံချောင်းကို ယူပြီး Storage Room က ခုံကျိုးနဲ့ ကွက်တိစစ်ပါ။",
+          "en": "Take the metal rod and match it against the broken chair in the Storage Room.",
+          "ja": "金属棒を取り、倉庫の壊れた椅子と照合しよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_bag_view",
+    "scope": "scene",
+    "scene": "bag_view",
+    "title": {
+      "my": "သေဆုံးသူရဲ့ အိတ်",
+      "en": "Victim's Bag",
+      "ja": "被害者のバッグ"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "အိတ်ထဲက Locker သော့နဲ့ ဖုန်းကို ယူပါ။ ဘေးအိတ်ကပ်ထဲမှာ ထည့်ထားတဲ့ ဓာတ်ပုံ သဲလွန်စကို သေချာရှာပါ။",
+          "en": "Take the locker key and the phone from the bag. Then search Phyo's locker.",
+          "ja": "バッグからロッカーの鍵とスマホを取ろう。脇ポケットに挟まれた写真の手がかりも確認しよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဓာတ်ပုံနောက်ကျောက ရက်စွဲကို ကြည့်ပါ။ ဘယ်နေ့က စပြီး 'together' ဖြစ်ခဲ့တာလဲ။",
+          "en": "Turn the photo from Phyo's locker over. The day they became 'together' matters: day first, then month.",
+          "ja": "ロッカーの写真の裏を見よう。「一緒」になった日を、日・月の順で考えよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_hall1",
+    "scope": "scene",
+    "scene": "hall1",
+    "title": {
+      "my": "ကျောင်း ၁ ထပ်",
+      "en": "School 1F",
+      "ja": "1階"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ဒီထပ်မှာ အိမ်သာ၊ Storage Room နဲ့ စာသင်ခန်းအဟောင်း ရှိတယ်။",
+          "en": "On this floor: the Toilet, the Storage Room and the Old Classroom.",
+          "ja": "この階にはトイレ、倉庫、旧教室がある。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဓာတ်လှေကားနဲ့ ၂ ထပ်ကို သွားပြီး Classroom နဲ့ School Office ကို ရှာပါ။",
+          "en": "Use the elevator to reach 2F for the Classroom and School Office.",
+          "ja": "エレベーターで2階へ行き、教室と職員室を訪ねよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_hall2",
+    "scope": "scene",
+    "scene": "hall2",
+    "title": {
+      "my": "ကျောင်း ၂ ထပ်",
+      "en": "School 2F",
+      "ja": "2階"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "၂ ထပ်မှာ Locker Room၊ Classroom နဲ့ School Office ရှိတယ်။",
+          "en": "2F has the Locker Room, the Classroom and the School Office.",
+          "ja": "2階にはロッカー室、教室、職員室がある。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_storeroom",
+    "scope": "scene",
+    "scene": "storeroom",
+    "title": {
+      "my": "Storage Room",
+      "en": "Storage Room",
+      "ja": "倉庫"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ခုံကျိုးကို အနီးကပ်ကြည့်ပြီး သံချောင်းနဲ့ ကွက်တိစစ်ပါ။ ကြမ်းပြင်ပေါ်က ပိုက်ဆံအိတ်ကိုလည်း ယူပါ။",
+          "en": "Look closely at the broken chair, match the rod to it, and pick up the wallet on the floor.",
+          "ja": "壊れた椅子を詳しく見て金属棒と照合し、床の財布も拾おう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_storeroom_zoom",
+    "scope": "scene",
+    "scene": "storeroom_zoom",
+    "title": {
+      "my": "ခုံကျိုး",
+      "en": "Broken Chair",
+      "ja": "壊れた椅子"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "EV_CHAIR_LEG ကို ခုံကျိုးပေါ် ဆွဲချပါ။",
+          "en": "Drag the chair leg (metal rod) onto the broken chair.",
+          "ja": "椅子の脚（金属棒）を壊れた椅子にドラッグしよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_locker_room",
+    "scope": "scene",
+    "scene": "locker_room",
+    "title": {
+      "my": "Locker Room",
+      "en": "Locker Room",
+      "ja": "ロッカー室"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "Locker တန်းထဲကို ဝင်ပြီး Phyo ရဲ့ Locker ကို ရှာပါ။",
+          "en": "Go into the locker row and find Phyo's locker.",
+          "ja": "ロッカーの並びへ進み、フィヨのロッカーを探そう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_locker_row",
+    "scope": "scene",
+    "scene": "locker_row",
+    "title": {
+      "my": "Locker တန်း",
+      "en": "Locker Row",
+      "ja": "ロッカー並び"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "EV_LOCKER_KEY ကို Phyo ရဲ့ Locker ပေါ် ဆွဲချပြီး သော့ဖွင့်ပါ။",
+          "en": "Drag the locker key onto Phyo's locker to unlock it.",
+          "ja": "ロッカーの鍵をフィヨのロッカーにドラッグして開けよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_locker_open",
+    "scope": "scene",
+    "scene": "locker_open",
+    "title": {
+      "my": "Phyo ရဲ့ Locker",
+      "en": "Phyo's Locker",
+      "ja": "フィヨのロッカー"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "Locker ထဲက ASCII Cheat Sheet ကို ယူပြီး Evidence Panel မှာ နှိပ်ကာ လှည့်ကြည့်ပါ။",
+          "en": "Take the ASCII cheat sheet and inspect it in the Evidence Panel to flip it.",
+          "ja": "ASCIIチートシートを取り、証拠パネルで開いて裏返そう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_office",
+    "scope": "scene",
+    "scene": "office",
+    "title": {
+      "my": "ရုံးခန်း",
+      "en": "School Office",
+      "ja": "職員室"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "EV_KNIFE ကို ကျောင်းအုပ်ကြီးဆီ ဆွဲချပါ။ ပြီးရင် မေးခွန်းတွေ မေးပါ။",
+          "en": "Drag the knife onto the headmaster, then ask your questions.",
+          "ja": "ナイフを校長にドラッグし、それから質問しよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_classroom",
+    "scope": "scene",
+    "scene": "classroom",
+    "title": {
+      "my": "စာသင်ခန်း",
+      "en": "Classroom",
+      "ja": "教室"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "NPC တွေကို နှိပ်ပြီး စကားပြောပါ။ ပိုက်ဆံအိတ်ကို Hein Tay Zar ဆီ ဆွဲချပါ။",
+          "en": "Click each person to talk. Drag the wallet onto Hein Tay Zar.",
+          "ja": "各人物をクリックして話し、財布はヘイン・テイ・ザーへドラッグしよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "အစီအစဉ်စာရွက်ကို ဖြေရှင်းပြီးရင် သံသယရှိသူ ၃ ဦးကို menu ကနေ စွပ်စွဲပါ။ ပြီးမှ Detective Board ဖြေပြီး Kaung Khant Kyaw ရဲ့ လှုပ်ရှားမှုအချိန်ဇယားကို စီပါ။",
+          "en": "After the plan paper is solved, confront the three suspects from their menus. Then finish the Detective Board and sort Kaung Khant Kyaw's movement timeline.",
+          "ja": "計画メモを解いたら、3人の容疑者をメニューから告発しよう。次に探偵ボードを仕上げ、カウン・カン・チョーの行動タイムラインを並べよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "scene_disused_classroom",
+    "scope": "scene",
+    "scene": "disused_classroom",
+    "title": {
+      "my": "စာသင်ခန်းအဟောင်း",
+      "en": "Old Classroom",
+      "ja": "旧教室"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "စာရွက်ပေါ်က code တွေကို ဖြေရှင်းဖို့ သက်သေတွေနဲ့ စကားတွေ အားလုံး စုံပါစေ။",
+          "en": "Gather all evidence and statements before decoding the plan paper.",
+          "ja": "計画メモを解く前に、証拠と証言をすべて揃えよう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "puzzle_key_overview",
+    "scope": "puzzle_key",
+    "title": {
+      "my": "Locker သော့ဖွင့်ခြင်း",
+      "en": "Locker Key Puzzle",
+      "ja": "ロッカーの鍵パズル"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "သော့ကို နှိပ်ပြီး သော့ပေါက်ထဲ ထည့်ပါ။ ပြီးရင် နှိပ်ပြီး လှည့်ပါ။",
+          "en": "Click the key to insert it into the lock, then click again to turn it.",
+          "ja": "鍵をクリックして差し込み、もう一度クリックして回そう。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "puzzle_ascii_overview",
+    "scope": "puzzle_ascii",
+    "title": {
+      "my": "ASCII ကုဒ်ဖြေခြင်း",
+      "en": "ASCII Decode Puzzle",
+      "ja": "ASCII解読パズル"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ASCII table ကို ကြည့်ပြီး hex တစ်ခုချင်းစီကို စာလုံးတစ်လုံးစီ ပြောင်းပါ။ 49=I, 6c=l, 6f=o, 76=v, 65=e, 79=y, 75=u, 20=space",
+          "en": "Use the ASCII table to convert each hex code into a letter: 49=I, 6c=l, 6f=o, 76=v, 65=e, 79=y, 75=u, 20=space.",
+          "ja": "ASCII表で各16進コードを文字に変換：49=I, 6c=l, 6f=o, 76=v, 65=e, 79=y, 75=u, 20=space。"
+        }
+      },
+      {
+        "text": {
+          "my": "အဖြေက I love you (စာလုံးအကြီးအသေးမရွေး)။",
+          "en": "The answer is I love you (case-insensitive).",
+          "ja": "答えは I love you（大文字小文字は問わない）。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "puzzle_plan_overview",
+    "scope": "puzzle_plan",
+    "title": {
+      "my": "အစီအစဉ်စာရွက်",
+      "en": "Coded Plan Paper",
+      "ja": "暗号化された計画メモ"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "code:1–4 က လူသုံးယောက်နဲ့ နာမည်တစ်ခု၊ code:5–6 က နေရာနှစ်ခု (storage room, toilet)။",
+          "en": "code:1–4 are four names; code:5–6 are two places (storage room, toilet).",
+          "ja": "code:1〜4 は4人の名前、code:5〜6 は2つの場所（storage room、toilet）。"
+        }
+      },
+      {
+        "text": {
+          "my": "Aye Myat Kyi Phyu, Phyo Ei Zin, Jue Nadi Lwin, Nann Khin, storage room, toilet",
+          "en": "Aye Myat Kyi Phyu, Phyo Ei Zin, Jue Nadi Lwin, Nann Khin, storage room, toilet.",
+          "ja": "Aye Myat Kyi Phyu, Phyo Ei Zin, Jue Nadi Lwin, Nann Khin, storage room, toilet。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "puzzle_phonelock",
+    "scope": "puzzle_phonelock",
+    "title": {
+      "my": "ဖုန်း Passcode",
+      "en": "Phone Passcode",
+      "ja": "スマホのパスコード"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ဓာတ်ပုံနောက်ကျောက ရက်စွဲကို ကြည့်ပါ။ ဘယ်နေ့က စပြီး 'together' ဖြစ်ခဲ့တာလဲ။",
+          "en": "Turn the photo from Phyo's locker over. The day they became 'together' matters: day first, then month.",
+          "ja": "ロッカーの写真の裏を見よう。「一緒」になった日を、日・月の順で考えよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဓာတ်ပုံနောက်ကျောက ရက်စွဲကို ကြည့်ပါ။ ဘယ်နေ့က စပြီး 'together' ဖြစ်ခဲ့တာလဲ။",
+          "en": "Turn the photo from Phyo's locker over. The day they became 'together' matters: day first, then month.",
+          "ja": "ロッカーの写真の裏を見よう。「一緒」になった日を、日・月の順で考えよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "DDMM ဆိုတာ Day 12, Month 04 — passcode က 1204 ဖြစ်တယ်။",
+          "en": "DDMM means day 12, month 04 — the passcode is 1204.",
+          "ja": "DDMMは日12・月04 — パスコードは1204。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "puzzle_timeline",
+    "scope": "puzzle_timeline",
+    "title": {
+      "my": "Kaung Khant Kyaw ရဲ့ လှုပ်ရှားမှု",
+      "en": "Kaung Khant Kyaw's Movement",
+      "ja": "カウン・カン・チョーの行動"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "အချိန်တွေကို စီပါ — 2:30 PM ရုံးခန်းဝင်တာ၊ 2:45 PM Panda message၊ 2:50 PM Phyo ဖုန်းခေါ်တာ၊ 2:50–3:00 PM ရွှေ့လျားချိန်၊ 3:00 PM အစီအစဉ်၊ 3:00 PM နောက်ပိုင်း festival မှာ မရှိ။",
+          "en": "Order by the times: 2:30 PM office entry, 2:45 PM Panda's message, 2:50 PM Phyo's call, 2:50–3:00 PM the movement window, 3:00 PM the plan, after 3:00 PM not at the festival.",
+          "ja": "時刻順に並べよう：2:30 PM 事務室に入る、2:45 PM パンダのメッセージ、2:50 PM フィヨからの電話、2:50–3:00 PM 移動できる時間、3:00 PM 計画、3:00 PM以降 祭りにいない。"
+        }
+      },
+      {
+        "text": {
+          "my": "အဖြေမှန်အစီအစဉ် — 2:30 → 2:45 → 2:50 → 2:50–3:00 → 3:00 → After 3:00",
+          "en": "Correct order: 2:30 PM → 2:45 PM → 2:50 PM → 2:50–3:00 PM → 3:00 PM → After 3:00 PM.",
+          "ja": "正しい順番：2:30 PM → 2:45 PM → 2:50 PM → 2:50–3:00 PM → 3:00 PM → After 3:00 PM。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "board_q1_real_murder_weapon",
+    "scope": "detective_board_q1_real_murder_weapon",
+    "title": {
+      "my": "မေးခွန်း ၁ — တကယ့်လူသတ်လက်နက်",
+      "en": "Q1 — The real murder weapon",
+      "ja": "問1 — 本当の凶器"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "သေဆုံးရခြင်း အကြောင်းရင်းနဲ့ ပြတင်းပေါက်နားက သံချောင်းအကြောင်း မှတ်စုတွေကို ရွေးပါ။",
+          "en": "Pick the notes about the cause of death and the bloodstained rod by the window.",
+          "ja": "死因と窓のそばの金属棒についてのメモを選ぼう。"
+        }
+      },
+      {
+        "text": {
+          "my": "NOTE_02 နဲ့ NOTE_03",
+          "en": "NOTE_02 and NOTE_03.",
+          "ja": "NOTE_02 と NOTE_03。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "board_q2_framing_nann_khin",
+    "scope": "detective_board_q2_framing_nann_khin",
+    "title": {
+      "my": "မေးခွန်း ၂ — Nann Khin ကို ချောက်ချခြင်း",
+      "en": "Q2 — Framing Nann Khin",
+      "ja": "問2 — ナン・キンを陥れる"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ဓားကို ဘယ်သူ ငှားခဲ့တယ်၊ ဘယ်လို ပျောက်သွားတယ်၊ အစီအစဉ်စာရွက်က ဘာပြောတယ်ဆိုတာ မှတ်စုတွေကို ရွေးပါ။",
+          "en": "Pick the notes about who borrowed the knife, how it went missing, and what the plan paper says.",
+          "ja": "誰がナイフを借り、どう消え、計画メモが何を言うかのメモを選ぼう。"
+        }
+      },
+      {
+        "text": {
+          "my": "NOTE_05, NOTE_09, NOTE_10",
+          "en": "NOTE_05, NOTE_09, NOTE_10.",
+          "ja": "NOTE_05、NOTE_09、NOTE_10。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "board_q3_locked_room_slip1",
+    "scope": "detective_board_q3_locked_room_slip1",
+    "title": {
+      "my": "မေးခွန်း ၃ — Lock ချမှုနှင့် နှုတ်ကျွံချက် #၁",
+      "en": "Q3 — Locked room & slip-up #1",
+      "ja": "問3 — 施錠と口の滑り①"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "နံရံခြေရာနဲ့ lock ချထားတာကို မပြောဘဲ သိနေတဲ့သူ အကြောင်း မှတ်စုတွေကို ရွေးပါ။",
+          "en": "Pick the notes about the wall footprints and the person who knew about the lock without being told.",
+          "ja": "壁の足跡と、言われずに施錠を知っていた人物のメモを選ぼう。"
+        }
+      },
+      {
+        "text": {
+          "my": "NOTE_01 နဲ့ NOTE_11",
+          "en": "NOTE_01 and NOTE_11.",
+          "ja": "NOTE_01 と NOTE_11。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "board_q4_framing_hein_slip2",
+    "scope": "detective_board_q4_framing_hein_slip2",
+    "title": {
+      "my": "မေးခွန်း ၄ — Hein Tay Zar ကို ချောက်ချမှုနှင့် နှုတ်ကျွံချက် #၂",
+      "en": "Q4 — Framing Hein Tay Zar & slip-up #2",
+      "ja": "問4 — ハイン・テイ・ザーを陥れる罠と口の滑り②"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ခြိမ်းခြောက်ချက်၊ ပိုက်ဆံအိတ်နဲ့ အိတ်အကြောင်း မပြောဘဲ သိနေသူအကြောင်း မှတ်စုတွေကို ရွေးပါ။",
+          "en": "Pick the notes about the threat, the wallet, and the person who knew about the wallet without being told.",
+          "ja": "脅し、財布、そして言われずに財布のことを知っていた人物のメモを選ぼう。"
+        }
+      },
+      {
+        "text": {
+          "my": "NOTE_06, NOTE_07, NOTE_12",
+          "en": "NOTE_06, NOTE_07, NOTE_12.",
+          "ja": "NOTE_06、NOTE_07、NOTE_12。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "board_q5_kaung_traps",
+    "scope": "detective_board_q5_kaung_traps",
+    "title": {
+      "my": "မေးခွန်း ၅ — Kaung Khant Kyaw နှင့် ဆက်စပ်နေသော သဲလွန်စများ",
+      "en": "Q5 — Clues tied to Kaung Khant Kyaw",
+      "ja": "問5 — カウン・カン・チョーと繋がる手がかり"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "ASCII cheat sheet နဲ့ စာသင်ခန်းအဟောင်း သော့မခတ်မိရခြင်း အကြောင်း မှတ်စုတွေကို ရွေးပါ။",
+          "en": "Pick the notes about the ASCII cheat sheet and why the old classroom was left unlocked.",
+          "ja": "ASCIIチートシートと旧教室の鍵が開いていた理由のメモを選ぼう。"
+        }
+      },
+      {
+        "text": {
+          "my": "NOTE_04 နဲ့ NOTE_08",
+          "en": "NOTE_04 and NOTE_08.",
+          "ja": "NOTE_04 と NOTE_08。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "case_overview",
+    "scope": "case",
+    "title": {
+      "my": "အမှုအကျဉ်းချုပ်",
+      "en": "Case overview",
+      "ja": "事件の概要"
+    },
+    "tiers": [
+      {
+        "text": {
+          "my": "အခင်းနေရာ၊ အခန်းတွေနဲ့ အိတ်ကို စစ်ပါ။ ဓာတ်ပုံ သဲလွန်စကိုရှာပြီး Phyo ရဲ့ ဖုန်းကို passcode ၄ လုံးနဲ့ ဖွင့်ပါ။",
+          "en": "Search the crime scene, the stalls, the bag and the locker. Find the photo clue and unlock Phyo's phone with the 4-digit passcode.",
+          "ja": "現場、個室、バッグを調べよう。写真の手がかりを見つけ、4桁のパスコードでフィヨのスマホを解除しよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "ဆေးစစ်ချက်ကို ရဲအရာရှိဆီ၊ ဓားကို ကျောင်းအုပ်ကြီးဆီ၊ ပိုက်ဆံအိတ်ကို Hein Tay Zar ဆီ ယူသွားပြီး လူတွေကို စစ်မေးပါ။",
+          "en": "Give the medical report to the police, the knife to the headmaster and the wallet to Hein Tay Zar; interview everyone.",
+          "ja": "診断書を警察に、ナイフを校長に、財布をヘイン・テイ・ザーに渡し、全員に聞き込みしよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "အစီအစဉ်စာရွက်ကို ဖြေရှင်းပြီး သံသယရှိသူ ၃ ဦးကို စွပ်စွဲကာ Detective Board ကို ဖြေပြီးမှ Kaung Khant Kyaw ရဲ့ လှုပ်ရှားမှုအချိန်ဇယားကို ပြန်တည်ဆောက်ပါ။",
+          "en": "Solve the plan paper, confront the three suspects, finish the Detective Board, then reconstruct Kaung Khant Kyaw's movement on the timeline.",
+          "ja": "計画メモを解き、3人の容疑者を告発し、探偵ボードを仕上げてから、カウン・カン・チョーの行動タイムラインを再現しよう。"
+        }
+      },
+      {
+        "text": {
+          "my": "မှတ်စုစာအုပ် (NOTE_01–NOTE_12) ကို စုဆောင်းပြီး Detective Board မှာ မှတ်စုတွေကို ဆွဲချပါ။",
+          "en": "Collect NOTE_01–NOTE_12 and drag the right notes onto the Detective Board.",
+          "ja": "NOTE_01〜NOTE_12 を集め、探偵ボードに正しいメモをドラッグしよう。"
+        }
+      }
+    ]
+  }
+]
