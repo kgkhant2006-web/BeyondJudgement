@@ -4,32 +4,38 @@
     "detective": {
       "name": "Detective",
       "sprite": "chars/c3_detective.png",
-      "face": "chars/c3_face_detective.png"
+      "face": "chars/c3_face_detective.png",
+      "facing": "right"
     },
     "aye": {
       "name": "Ma Aye",
       "sprite": "chars/c3_aye.png",
-      "face": "chars/c3_face_aye.png"
+      "face": "chars/c3_face_aye.png",
+      "facing": "right"
     },
     "headmaster": {
       "name": "U Thein Zaw",
       "sprite": "chars/c3_headmaster.png",
-      "face": "chars/c3_face_headmaster.png"
+      "face": "chars/c3_face_headmaster.png",
+      "facing": "left"
     },
     "police": {
       "name": "Police Officer",
       "sprite": "chars/c3_police.png",
-      "face": "chars/c3_face_police.png"
+      "face": "chars/c3_face_police.png",
+      "facing": "left"
     },
     "kaung": {
       "name": "Ko Kaung",
       "sprite": "chars/c3_kaung.png",
-      "face": "chars/c3_face_kaung.png"
+      "face": "chars/c3_face_kaung.png",
+      "facing": "left"
     },
     "thet": {
       "name": "Ma Thet",
       "sprite": "chars/c3_thet.png",
-      "face": "chars/c3_face_thet.png"
+      "face": "chars/c3_face_thet.png",
+      "facing": "right"
     },
     "hnin": {
       "name": "Ma Hnin Wai",

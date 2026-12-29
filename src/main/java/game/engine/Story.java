@@ -90,7 +90,8 @@ public final class Story {
     public static final class Exit { public String scene, label; public Boolean edge; public boolean both; }
 
     public static final class Step { public Text text; public String done; }
-    public static final class Chr { public String name, sprite, face; }
+    /** facing: which way the sprite art looks by default ("left"/"right"); dialogue stages mirror it to face the speaker. */
+    public static final class Chr { public String name, sprite, face, facing; }
 
     public static final class Item {
         public Text name, desc;

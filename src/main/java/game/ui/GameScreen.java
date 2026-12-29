@@ -67,6 +67,7 @@ public final class GameScreen extends Screen implements Ui {
     private final HBox invBar = new HBox(8);         // item bar: horizontal, top centre
     private final Pane edgeLayer = new Pane();       // left-edge "Leave" strip for rooms without a door
     private final CaseWeather weather = new CaseWeather(App.W, App.H);
+    private final Case2Rain case2Rain = new Case2Rain(App.W, App.H);
     private final Pane fxBase = new Pane();          // vignette + film grain
     private final Pane fxTop = new Pane();           // elevator + jump scares
     private final List<Animation> fxTimers = new ArrayList<>();
@@ -209,7 +210,7 @@ public final class GameScreen extends Screen implements Ui {
         transitionCard.getChildren().addAll(ruleTop, transitionTitle, ruleBottom);
         transitionLayer.getChildren().addAll(transitionVeil, transitionCard);
 
-        getChildren().addAll(bg, dim, objLayer, weather, stage, fxBase, edgeLayer, hoverLabel, hud, invBar, editorLayer, dlgLayer, overlay, fxTop, dragLayer, toastLabel, transitionLayer);
+        getChildren().addAll(bg, case2Rain, dim, objLayer, weather, stage, fxBase, edgeLayer, hoverLabel, hud, invBar, editorLayer, dlgLayer, overlay, fxTop, dragLayer, toastLabel, transitionLayer);
         installEditor();
 
         clock = new Timeline(new KeyFrame(Duration.seconds(1), e -> tick()));
@@ -1139,13 +1140,19 @@ public final class GameScreen extends Screen implements Ui {
         for (int i = 0; i < sp.size(); i++) {
             String id = sp.get(i);
             boolean right = sp.size() == 2 ? i == 1 : !"detective".equals(id);
-            javafx.scene.image.Image im = Fx.img(STORY.chars.get(id).sprite);
+            Story.Chr chr = STORY.chars.get(id);
+            boolean case3 = "case3".equals(caseId);
+            javafx.scene.image.Image im = case3 ? Case3Sprites.dialogueSprite(chr.sprite) : Fx.img(chr.sprite);
             ImageView v = new ImageView(im);
             v.setPreserveRatio(true);
             // half body only: head, chest and arms (the lower half would be hidden behind the dialogue box anyway)
             v.setViewport(new Rectangle2D(0, 0, im.getWidth(), im.getHeight() * HALF));
             v.setFitHeight(HALF_H);
             v.setFitWidth(HALF_W);
+            if (case3 && chr.facing != null) {
+                String want = right ? "left" : "right";
+                v.setScaleX(want.equalsIgnoreCase(chr.facing) ? 1 : -1);
+            }
             double w = v.getBoundsInLocal().getWidth();
             double h = v.getBoundsInLocal().getHeight();
             double cx = right ? App.W - 300 : 300;
@@ -1176,7 +1183,7 @@ public final class GameScreen extends Screen implements Ui {
         if (v != null && c.sprite != null) {
             String path = c.sprite;
             if (l.mood != null) { String p = c.sprite.replace(".png", "_" + l.mood + ".png"); if (Fx.exists(p)) path = p; }
-            javafx.scene.image.Image im = Fx.img(path);
+            javafx.scene.image.Image im = "case3".equals(caseId) ? Case3Sprites.dialogueSprite(path) : Fx.img(path);
             if (im != null && v.getImage() != im) {
                 v.setImage(im);
                 v.setViewport(new Rectangle2D(0, 0, im.getWidth(), im.getHeight() * HALF));
@@ -1732,15 +1739,20 @@ public final class GameScreen extends Screen implements Ui {
         if (clock != null) clock.stop();
         if (toastAnim != null) toastAnim.stop();
         if (dust != null) dust.stop();
+        case2Rain.leave();
     }
 
     /** A tiny camera push-in when a new scene appears, so rooms feel alive instead of swapping stills. */
     private void zoomBg() {
         bg.setScaleX(1.018);
         bg.setScaleY(1.018);
+        case2Rain.setScaleX(1.018);
+        case2Rain.setScaleY(1.018);
         Timeline t = new Timeline(new KeyFrame(Duration.millis(1100),
                 new KeyValue(bg.scaleXProperty(), 1, Interpolator.EASE_OUT),
-                new KeyValue(bg.scaleYProperty(), 1, Interpolator.EASE_OUT)));
+                new KeyValue(bg.scaleYProperty(), 1, Interpolator.EASE_OUT),
+                new KeyValue(case2Rain.scaleXProperty(), 1, Interpolator.EASE_OUT),
+                new KeyValue(case2Rain.scaleYProperty(), 1, Interpolator.EASE_OUT)));
         t.play();
     }
 
@@ -1753,6 +1765,7 @@ public final class GameScreen extends Screen implements Ui {
             bgPath = path;
             bg.setImage(Fx.bg(path));
         }
+        if ("case2".equals(caseId)) case2Rain.show(path);
         if (fade) {
             bg.setOpacity(0);
             FadeTransition f = new FadeTransition(Duration.millis(420), bg);
