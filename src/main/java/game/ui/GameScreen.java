@@ -13,6 +13,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -1234,8 +1235,8 @@ public final class GameScreen extends Screen implements Ui {
             final int idx = i;
             box.getChildren().add(optionButton(visible.get(i).label.get(lang), lang, visible.get(i).seen, () -> { closeMenu(); picked.accept(idx); }));
         }
-        box.getChildren().add(optionButton(L(lang, "ပြန်သွားမည်", "Goodbye", "さようなら"), lang, false, () -> { closeMenu(); picked.accept(-1); }));
-        presentList(box);
+        Button goodbye = optionButton(L(lang, "ပြန်သွားမည်", "Goodbye", "さようなら"), lang, false, () -> { closeMenu(); picked.accept(-1); });
+        presentList(box, goodbye);
     }
 
     @Override public void choice(List<Story.Choice> visible, IntConsumer picked) {
@@ -1246,7 +1247,7 @@ public final class GameScreen extends Screen implements Ui {
             final int idx = i;
             box.getChildren().add(optionButton(visible.get(i).label.get(lang), lang, false, () -> { closeMenu(); picked.accept(idx); }));
         }
-        presentList(box);
+        presentList(box, null);
     }
 
     /** A dossier-style answer card: dark card, gold left rule and diamond marker, colour-only hover. */
@@ -1292,20 +1293,54 @@ public final class GameScreen extends Screen implements Ui {
         return b;
     }
 
-    private void presentList(VBox box) {
+    /** Long question lists scroll in the middle while Goodbye stays pinned below, so the menu can always be closed. */
+    private void presentList(VBox box, Button footer) {
         menuOpen = true;
         closeOverlay();
         Pane shade = new Pane();
         shade.setPrefSize(App.W, App.H);
         shade.setStyle("-fx-background-color: rgba(0,0,0," + (pixel ? 0.68 : 0.52) + ");");
         shade.setOnMouseClicked(e -> e.consume());
-        box.setPrefWidth(860);
-        box.setMaxWidth(860);
-        box.setLayoutX((App.W - 860) / 2);
-        box.applyCss();
-        box.layout();
-        box.setLayoutY(Math.max(40, (App.H - box.prefHeight(-1)) / 2 - 16));
-        overlay.getChildren().addAll(shade, box);
+
+        final double width = 880;
+        box.setPrefWidth(width - 16);
+        box.setMinWidth(0);
+        box.setMaxWidth(width - 16);
+        box.setStyle("-fx-padding: 4 8 4 6;");
+
+        ScrollPane scroll = new ScrollPane(box);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scroll.setPrefWidth(width);
+        scroll.setMinWidth(width);
+        scroll.setMaxWidth(width);
+        scroll.setFocusTraversable(false);
+        scroll.setStyle("-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;"
+                + " -fx-background-insets: 0; -fx-border-color: transparent;");
+
+        VBox panel = new VBox(11);
+        panel.setPrefWidth(width);
+        panel.setMaxWidth(width);
+        panel.getChildren().add(scroll);
+        if (footer != null) panel.getChildren().add(footer);
+        panel.setLayoutX((App.W - width) / 2);
+        overlay.getChildren().addAll(shade, panel);
+        overlay.applyCss();
+        overlay.layout();
+
+        double footerH = footer == null ? 0 : footer.prefHeight(width) + 11;
+        double maxContentH = Math.max(140, App.H - 48 - footerH);
+        double contentH = box.prefHeight(width - 24) + 8;
+        double viewportH = Math.min(contentH, maxContentH);
+        scroll.setPrefViewportHeight(viewportH);
+        scroll.setMinHeight(viewportH);
+        scroll.setMaxHeight(viewportH);
+        overlay.applyCss();
+        overlay.layout();
+
+        double panelH = panel.prefHeight(width);
+        panel.setLayoutY(Math.max(24, (App.H - panelH) / 2));
         // No entrance animation on the question/answer boxes.
         updateHud();
     }
