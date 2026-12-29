@@ -2,8 +2,11 @@ package game.ui;
 
 import game.content.CaseDefinition;
 import game.content.CaseRegistry;
+import game.db.EndingStore;
 import game.db.SaveStore;
 import game.engine.GameState;
+import game.engine.history.CaseEndingRecord;
+import game.engine.history.EndingHistory;
 import game.engine.progression.CaseUnlockSystem;
 import javafx.animation.FadeTransition;
 import javafx.geometry.Pos;
@@ -44,6 +47,7 @@ public final class CaseScreen extends Screen {
     private final List<CaseDefinition> cases = CaseRegistry.get().all();
     private final Map<String, SaveStore.Progress> progressByCase = new HashMap<>();
     private Set<String> solved = new HashSet<>();
+    private Map<String, CaseEndingRecord> endings = new HashMap<>();
     private final AmbientDust dust;
 
     public CaseScreen() {
@@ -68,14 +72,19 @@ public final class CaseScreen extends Screen {
         office.setPrefWidth(190);
         office.setLayoutX(App.W - 190 - 70);
         office.setLayoutY(48);
+        Button history = Fx.button("Ending History", () -> App.show(new EndingHistoryScreen()));
+        history.setPrefWidth(260);
+        history.setLayoutX(App.W - 190 - 70 - 260 - 20);
+        history.setLayoutY(48);
         dust = new AmbientDust(App.W, App.H, 30, Color.rgb(255, 210, 150));
         dust.setOpacity(0.65);
         dust.start();
-        getChildren().addAll(bg, shade, dust, title, hint, contextLabel, office);
+        getChildren().addAll(bg, shade, dust, title, hint, contextLabel, office, history);
         Motion.slideFadeIn(title, -18, 0, 340, 40);
         Motion.slideFadeIn(hint, -12, 0, 320, 110);
         Motion.slideFadeIn(contextLabel, -12, 0, 320, 150);
         Motion.slideFadeIn(office, 16, 0, 300, 140);
+        Motion.slideFadeIn(history, 16, 0, 300, 140);
 
         // the case folders live in a horizontal scroll pane, so more cases fit without shrinking the cards
         int count = Math.max(1, cases.size());
@@ -106,12 +115,15 @@ public final class CaseScreen extends Screen {
         // Load progress before building the cards, so cards never show a stale lock/open state.
         final Map<String, SaveStore.Progress> loaded = new HashMap<>();
         final Set<String> closedFromDb = new HashSet<>();
+        final List<CaseEndingRecord> endingRows = new ArrayList<>();
         App.runOnBgAndWait(() -> {
             for (CaseDefinition def : cases) loaded.put(def.id, SaveStore.load(pid, def.id));
             closedFromDb.addAll(SaveStore.solvedCases(pid));
+            endingRows.addAll(EndingStore.all(pid));
         });
         progressByCase.putAll(loaded);
         solved = closedFromDb;
+        endings = EndingHistory.currentAll(endingRows);
         contextLabel.setText(UiText.fmt("%d / %d cases closed", solved.size(), cases.size()));
         buildCards();
     }
@@ -166,12 +178,28 @@ public final class CaseScreen extends Screen {
 
         VBox box = new VBox(14, no, name, rule, line);
         box.setPadding(new javafx.geometry.Insets(24));
+        CaseEndingRecord ending = endings.get(def.id);
+        boolean hasStatus = open || ending != null;
         Pane spacer = new Pane();
-        spacer.setPrefHeight(open ? 56 : 44);
+        spacer.setPrefHeight(hasStatus ? 0 : open ? 56 : 44);
+        if (hasStatus) VBox.setVgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
+        box.getChildren().add(spacer);
+        if (hasStatus) {
+            boolean done = solved.contains(def.id);
+            Label state = Fx.label(done ? "COMPLETED" : "NOT COMPLETED", 15, Color.web("#6b5f44"));
+            Label how = Fx.label("Ending: " + (ending == null ? "Unknown" : ending.endingTitle()), 16, Color.web("#1d1a14"));
+            how.setWrapText(true);
+            how.setMaxWidth(290);
+            VBox status = new VBox(2, state, how);
+            status.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+            box.getChildren().add(status);
+            line.setMaxHeight(150);          // a long description is cut here; the opened file shows all of it
+        }
         VBox stampBox = new VBox(stamp);
         stampBox.setAlignment(Pos.CENTER);
-        stampBox.setPadding(new javafx.geometry.Insets(28, 0, 0, 0));
-        box.getChildren().addAll(spacer, stampBox);
+        if (hasStatus) stampBox.setMinHeight(52);
+        else stampBox.setPadding(new javafx.geometry.Insets(28, 0, 0, 0));
+        box.getChildren().add(stampBox);
         box.setPrefSize(340, 440);
         box.setMaxSize(340, 440);
         final String shadow = " -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 12, 0.2, 4, 6);";
@@ -311,6 +339,16 @@ public final class CaseScreen extends Screen {
 
         String stampText = open ? (solved.contains(def.id) ? UiText.of("CLOSED") : UiText.of("OPEN"))
                 : locked ? UiText.of("LOCKED") : UiText.of("SOON");
+        CaseEndingRecord pixelEnding = endings.get(def.id);
+        if (open || pixelEnding != null) {
+            Label endingLine = new Label("ENDING: " + (pixelEnding == null ? "Unknown" : pixelEnding.endingTitle()));
+            endingLine.setFont(pixelFont(FontWeight.BOLD, 9.5));
+            endingLine.setTextFill(BODY);
+            endingLine.setLayoutX(22);
+            endingLine.setLayoutY(394);
+            endingLine.setMaxWidth(288);
+            body.getChildren().add(endingLine);
+        }
         Label stamp = new Label(stampText);
         stamp.setFont(pixelFont(FontWeight.BOLD, 21));
         stamp.setTextFill(open ? WHITE : Color.web("#a8a8a2"));
@@ -493,7 +531,9 @@ public final class CaseScreen extends Screen {
         if (open) {
             t = new Label(def.label() + "  -  " + def.title(Fx.lang()).toUpperCase());
             String status = progress.completed ? UiText.of("Closed") : UiText.of("Open");
-            meta = Fx.label(UiText.fmt("Status: %s", status), 18, Color.web("#6b5f44"));
+            CaseEndingRecord ending = endings.get(def.id);
+            meta = Fx.label(UiText.fmt("Status: %s", status) + "\nEnding: "
+                    + (ending == null ? "Unknown" : ending.endingTitle()), 18, Color.web("#6b5f44"));
             meta.setFont(Fx.ui(18));
             String desc = def.description(Fx.lang());
             body = Fx.label(desc, 20, Color.web("#1d1a14"));
@@ -618,7 +658,9 @@ public final class CaseScreen extends Screen {
         row.setAlignment(Pos.CENTER_LEFT);
         Label body;
         if (open) {
-            Label meta = new Label(UiText.fmt("STATUS: %s", progress.completed ? UiText.of("CLOSED") : UiText.of("OPEN")));
+            CaseEndingRecord ending = endings.get(def.id);
+            Label meta = new Label(UiText.fmt("STATUS: %s", progress.completed ? UiText.of("CLOSED") : UiText.of("OPEN"))
+                    + "   ENDING: " + (ending == null ? "Unknown" : ending.endingTitle()));
             meta.setFont(pixelFont(FontWeight.BOLD, 15));
             meta.setTextFill(MUTED);
             meta.setLayoutX(40);
@@ -708,7 +750,14 @@ public final class CaseScreen extends Screen {
                 // Clear synchronously before the new run starts writing saves, so the new game can never be wiped.
                 App.runOnBgAndWait(() -> SaveStore.clear(pid, def.id));
                 String[] intro = introFor(def);
-                App.show(new IntroScreen(intro, () -> App.show(new GameScreen(def.id, new GameState(), false))));
+                App.show(new IntroScreen(intro, () -> {
+                    if ("case1".equals(def.id)) {
+                        App.show(new Case1OpeningScreen(
+                                () -> App.show(new GameScreen(def.id, new GameState(), false))));
+                    } else {
+                        App.show(new GameScreen(def.id, new GameState(), false));
+                    }
+                }));
             }));
         }
     }

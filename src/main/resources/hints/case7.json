@@ -1,0 +1,387 @@
+[
+ {
+  "id": "c7_h1",
+  "title": {
+   "my": "The street",
+   "en": "The street",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ရှေ့တံခါးက ဝင်ပါ။",
+     "en": "Go in by the front door.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်း ၄ အလုပ်ခန်း ညာအောက်၊ အခန်း ၅ စခန်း ဘယ်အောက်။",
+     "en": "Chapter 4: the workshop is bottom right. Chapter 5: the station is bottom left.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_exterior"
+ },
+ {
+  "id": "c7_h2",
+  "title": {
+   "my": "Reception",
+   "en": "Reception",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဉာဏ်လင်းနဲ့ စကားပြော၊ စားပွဲက သော့စာအုပ် ယူပါ။",
+     "en": "Talk to Nyan Lin and open the desk for the key book.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "နောက်မှ သီရိနဲ့ ဉာဏ်လင်းကို ထပ်မေးပါ။",
+     "en": "Later: ask Ma Thiri, and ask Nyan Lin again.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_reception"
+ },
+ {
+  "id": "c7_h3",
+  "title": {
+   "my": "Office",
+   "en": "Office",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ညွှန်ကြားရေးမှူး၊ ပြီး သူ့စားပွဲ။",
+     "en": "The director, then his desk.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အခန်းအလိုက် စားပွဲ ပြောင်းတယ်။",
+     "en": "The desk changes as the chapters go on.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_office"
+ },
+ {
+  "id": "c7_h4",
+  "title": {
+   "my": "Meeting room",
+   "en": "Meeting room",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "စားပွဲ၊ မင်းသန့်၊ ပြီး ဖန်သားမှာ မှတ်တမ်းယှဉ်ပါ။",
+     "en": "Table first, then Min Thant, then lay the records side by side on the screen.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_meeting"
+ },
+ {
+  "id": "c7_h5",
+  "title": {
+   "my": "Records room",
+   "en": "Records room",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဗီရိုမှာ မိတ္တူ၊ စင်မှာ တစ်ခု၊ ပြီး စားပွဲမီး။",
+     "en": "Cabinet for the filed copy, shelf for the other, then the desk lamp.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "စင်ပေါ် မိတ္တူစာရင်း ဖတ်ပြီးမှ ထွက်ပါ။",
+     "en": "Do not leave before reading the copy ledger on the shelf.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_records"
+ },
+ {
+  "id": "c7_h6",
+  "title": {
+   "my": "Workshop",
+   "en": "Workshop",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "အကုန်မေးပြီး စားပွဲ ရှာပါ။",
+     "en": "Ask him everything, then search the desk.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "မပြီးသေးရင် - သီရိ (ဘယ်သူခိုင်း)၊ ဉာဏ်လင်း (မှတ်စု)၊ သော့စာအုပ် (ဂဏန်း)။",
+     "en": "Still stuck: Ma Thiri (who told her), Nyan Lin (notes), key book (heavy figures).",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_workplace"
+ },
+ {
+  "id": "c7_h7",
+  "title": {
+   "my": "Investigation room",
+   "en": "Investigation room",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "သင်ပုန်းကို နှိပ်ပါ - အစဉ်၊ ပြီး မေးခွန်းငါးခု။",
+     "en": "Click the board: events first, then the five questions.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "ညွှန်ကြားရေးမှူးပေါ် ဆွဲတင်ပါ - ကြိုသိခဲ့တဲ့ သက်သေနဲ့ ဖုံးထားတဲ့ သက်သေ။",
+     "en": "Drag onto the director: the proof of what he knew too early, and the proof of what he hid.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "ဆက်သွယ်မှုမှတ်တမ်းနဲ့ မူရင်းစာချုပ်။",
+     "en": "The communication log and the original agreement.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_station"
+ },
+ {
+  "id": "c7_h8",
+  "title": {
+   "my": "Looking closer",
+   "en": "Looking closer",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "သော့စာအုပ်၊ ပြီး ထူနေတဲ့ ဂဏန်း။",
+     "en": "Read the key book, then the heavy figures on it.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_sub_reception"
+ },
+ {
+  "id": "c7_h9",
+  "title": {
+   "my": "Looking closer",
+   "en": "Looking closer",
+   "ja": ""
+  },
+  "scope": "scene",
+  "tiers": [
+   {
+    "text": {
+     "my": "မှတ်တမ်းနဲ့ ထွက်ဆိုချက် နှစ်ခုလုံး အရေးကြီးတယ်။",
+     "en": "The log and the statements both matter.",
+     "ja": ""
+    }
+   }
+  ],
+  "scene": "c7_sub_work"
+ },
+ {
+  "id": "c7_pz_meet",
+  "title": {
+   "my": "Two accounts",
+   "en": "Two accounts",
+   "ja": ""
+  },
+  "scope": "puzzle_meet",
+  "tiers": [
+   {
+    "text": {
+     "my": "တနင်္လာ စာမှာ အချိန်ဖတ်ပါ။",
+     "en": "Read the Monday message for the time.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အင်္ဂါနေ့ ပြန်ရေးသူ စာရင်းမှာ ပါလား။",
+     "en": "Who wrote back on Tuesday, and is he on the sheet?",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_pz_doc",
+  "title": {
+   "my": "The agreement",
+   "en": "The agreement",
+   "ja": ""
+  },
+  "scope": "puzzle_history",
+  "tiers": [
+   {
+    "text": {
+     "my": "တစ်ကြောင်းချင်း ယှဉ်ပါ။",
+     "en": "Compare line by line.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "သုံးကြောင်း ကွဲတယ် - ရက်စွဲ၊ ခွင့်ပြုချက်၊ ငွေရသူ။",
+     "en": "Three lines differ: date, approval, payee.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_pz_time",
+  "title": {
+   "my": "Four days",
+   "en": "Four days",
+   "ja": ""
+  },
+  "scope": "puzzle_timeline",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာ၊ စာရွက်တို၊ စွပ်စွဲစာ၊ မှတ်တမ်းက အချိန်တွေ သုံးပါ။",
+     "en": "Use the messages, the slip, the letter and the log. Their times are written on them.",
+     "ja": ""
+    }
+   },
+   {
+    "text": {
+     "my": "အစည်းအဝေး ၁၀ နာရီ၊ ပြန်ရိုက်တာ အဲဒီနောက်၊ တံဆိပ်ဖတ်တာ နောက်ဆုံး။",
+     "en": "The meeting was at ten; the retyping came after it; the stamp was read last.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_hq1",
+  "title": {
+   "my": "Accused",
+   "en": "Accused",
+   "ja": ""
+  },
+  "scope": "detective_board_c7_q1_accused",
+  "tiers": [
+   {
+    "text": {
+     "my": "သူ့စကားနဲ့ ထွက်ဆိုချက်။",
+     "en": "What he says, and what the statements show.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_hq2",
+  "title": {
+   "my": "Manipulated",
+   "en": "Manipulated",
+   "ja": ""
+  },
+  "scope": "detective_board_c7_q2_manipulated",
+  "tiers": [
+   {
+    "text": {
+     "my": "အစည်းအဝေးနဲ့ စာချုပ်။",
+     "en": "The meeting and the agreement.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_hq3",
+  "title": {
+   "my": "Convincing",
+   "en": "Convincing",
+   "ja": ""
+  },
+  "scope": "detective_board_c7_q3_convincing",
+  "tiers": [
+   {
+    "text": {
+     "my": "စာအုပ်အစစ် ထပ်ရေး၊ မိတ္တူ ပြန်ရိုက်။",
+     "en": "A real book written over, a real copy retyped.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_hq4",
+  "title": {
+   "my": "Concealed",
+   "en": "Concealed",
+   "ja": ""
+  },
+  "scope": "detective_board_c7_q4_concealed",
+  "tiers": [
+   {
+    "text": {
+     "my": "သူ့မှတ်စုနဲ့ မူရင်းခွဲနည်း။",
+     "en": "His notes, and how to tell an original.",
+     "ja": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7_hq5",
+  "title": {
+   "my": "Who",
+   "en": "Who",
+   "ja": ""
+  },
+  "scope": "detective_board_c7_q5_culprit",
+  "tiers": [
+   {
+    "text": {
+     "my": "ဘယ်သူခိုင်း၊ မိတ္တူ ၃ ဘယ်သူယူ၊ ဘယ်သူ ကြိုသိ။",
+     "en": "Who gave the instruction, who took Copy 3, and who knew too early.",
+     "ja": ""
+    }
+   }
+  ]
+ }
+]

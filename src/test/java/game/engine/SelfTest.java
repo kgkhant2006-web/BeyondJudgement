@@ -112,6 +112,12 @@ public final class SelfTest {
         public void toast(String m) { log.add("[toast] " + m); }
         public void sceneChanged(Story.Scene s) { scene = s.id; }
         public void show(List<String> imgs, Runnable done) { log.add("[show] " + imgs); done.run(); }
+        @Override public void show(List<String> imgs, Text caption, Runnable done) {
+            log.add("[show] " + imgs + (caption == null ? "" : " | " + caption.en)); done.run();
+        }
+        @Override public void flip(String image, Text back, Runnable done) {
+            log.add("[flip] " + image + (back == null ? "" : " | " + back.en)); done.run();
+        }
         public void puzzle(String id, Consumer<Boolean> r) { log.add("[puzzle] " + id); r.accept(true); }
         public void ending() { ended = true; }
         public void refresh() { }
@@ -147,6 +153,14 @@ public final class SelfTest {
     }
     static void picks(Integer... p) { ui.menuPicks.addAll(Arrays.asList(p)); }
     static void hidden(String scene, String id) { check(!r.unlocked(obj(story, scene, id)), scene + "/" + id + " should still be locked"); }
+    static void inspect(String id) {
+        Story.Item it = story.items.get(id);
+        check(it != null && it.onInspect != null, "item " + id + " has an inspect hook");
+        if (it == null || it.onInspect == null) return;
+        if (it.inspectWhen != null) check(st.eval(it.inspectWhen), id + " should be inspectable");
+        r.runActs(it.onInspect);
+        check(!r.busy() || ui.ended, "runner stuck after inspecting " + id);
+    }
 
     public static void main(String[] args) throws Exception {
         try (InputStream in = SelfTest.class.getResourceAsStream("/story/case1.json")) { story = Story.load(in); }
@@ -155,56 +169,100 @@ public final class SelfTest {
         ui = new TestUi(); st = new GameState(); r = new Runner(story, st, ui);
         r.startNewGame(); check("entrance".equals(st.scene), "start scene");
         check(st.history.isEmpty(), "no back on first scene");
-        // toilet
-        ui.choicePicks.add(0); click("entrance", "go_inside"); check("toilet_in".equals(st.scene), "toilet after entrance");
+        // entrance -> crime scene
+        ui.choicePicks.add(0); click("entrance", "go_inside"); check("toilet_hall".equals(st.scene), "toilet hall after entrance");
+        check(st.flags.contains("map_unlocked"), "entrance intro sets map flag");
+        click("toilet_hall", "female"); check("toilet_in".equals(st.scene), "female toilet");
         click("toilet_in", "stalls"); click("toilet_stalls", "stall1"); check("toilet_empty".equals(st.scene), "wrong stall");
         st.back(); click("toilet_stalls", "stall3"); check("toilet_body".equals(st.scene), "right stall");
-        click("toilet_body", "body"); check(st.has("medical_report"), "report");
-        click("toilet_body", "trash_can"); check(st.has("knife"), "knife");
-        st.back(); st.back(); drop("toilet_in", "police", "medical_report"); check(st.hasNote("head_injury") && st.hasNote("abdominal"), "medical notes");
-        click("toilet_in", "bag"); click("bag_view", "phone"); click("bag_view", "key");
-        check(st.has("phone") && st.has("locker_key"), "bag items"); st.back();
-        st.back();  // toilet_in -> entrance
-        check("entrance".equals(st.scene), "back to entrance, was " + st.scene);
-        // hall 1
+        click("toilet_body", "body"); check(st.has("EV_Medical_Report") && st.flags.contains("body_inspected"), "report");
+        click("toilet_body", "trash_can"); check(st.has("EV_KNIFE") && st.flags.contains("knife_found"), "knife");
+        click("toilet_body", "wall_footprints"); check(st.hasNote("note_01") && st.flags.contains("footprint_found"), "footprints");
+        st.back(); st.back(); check("toilet_in".equals(st.scene), "back in toilet");
+        drop("toilet_in", "police", "EV_Medical_Report");
+        check(st.has("EV_AUTOPSY") && st.hasNote("note_02") && st.flags.contains("autopsy_received"), "autopsy");
+        check(st.used.contains("EV_Medical_Report"), "medical report consumed");
+        click("toilet_in", "bag");
+        click("bag_view", "victim_phone"); click("bag_view", "locker_key");
+        check(st.has("EV_LOCKED_PHONE") && st.has("EV_LOCKER_KEY") && st.flags.contains("phone_found") && st.flags.contains("key_found"), "bag items");
+        check(r.visible(obj(story, "bag_view", "empty_bag")), "empty bag visible after taking items");
+        st.back(); check("toilet_in".equals(st.scene), "back to toilet from bag");
+        st.back(); check("toilet_hall".equals(st.scene), "back to toilet hall");
+        click("toilet_hall", "window"); click("window", "rod");
+        check(st.has("EV_CHAIR_LEG") && st.flags.contains("chair_leg_found"), "rod");
+        st.back(); st.back(); check("entrance".equals(st.scene), "back to entrance, was " + st.scene);
+        // hall 1: storage room and old classroom
         ui.choicePicks.add(1); click("entrance", "go_inside"); check("hall1".equals(st.scene), "hall1");
-        click("hall1", "toilet"); click("toilet_hall", "female"); click("toilet_in", "stalls"); click("toilet_stalls", "stall3");
-        drop("toilet_body", "body", "phone"); check(st.hasNote("call_log") && st.has("call_log") && st.flags.contains("received_call_log"), "call log");
-        st.back(); st.back(); st.back(); st.back(); check("hall1".equals(st.scene), "back to hall1, was " + st.scene);
-        click("hall1", "toilet"); click("toilet_hall", "window"); click("window", "rod"); check(st.has("iron_stick"), "rod"); st.back(); st.back(); check("hall1".equals(st.scene), "hall1 after window");
-        click("hall1", "storage"); click("storeroom", "chair"); click("storeroom_zoom", "wallet"); check(st.has("wallet"), "wallet");
-        drop("storeroom_zoom", "chair", "iron_stick"); st.back(); st.back();
-        click("hall1", "elevator"); check("hall2".equals(st.scene), "hall2");
+        click("hall1", "to_storage"); click("storeroom", "broken_chair");
+        click("storeroom_zoom", "wallet_on_floor"); check(st.has("EV_WALLET"), "wallet");
+        drop("storeroom_zoom", "broken_chair", "EV_CHAIR_LEG");
+        check(st.hasNote("note_03") && st.flags.contains("chair_matched"), "chair matched");
+        st.back(); st.back(); check("hall1".equals(st.scene), "back to hall1 from storage");
+        click("hall1", "to_disused"); check("disused_classroom".equals(st.scene) && st.flags.contains("entered_disused"), "old classroom");
+        click("disused_classroom", "plan_paper"); check(st.has("EV_PLAN_PAPER"), "plan paper");
+        inspect("EV_PLAN_PAPER"); check(!st.flags.contains("paper_solved"), "plan locked before evidence complete");
+        st.back(); check("hall1".equals(st.scene), "back from old classroom");
+        click("hall1", "to_hall2"); check("hall2".equals(st.scene), "hall2");
         // locker
-        click("hall2", "lockers"); click("locker_room", "left"); drop("locker_row", "p_locker", "locker_key");
-        check("locker_open".equals(st.scene) && st.flags.contains("unlocked_locker"), "locker opened");
-        click("locker_open", "photo"); check(st.has("photo"), "photo");
+        click("hall2", "to_lockers"); click("locker_room", "left");
+        drop("locker_row", "phyo_locker", "EV_LOCKER_KEY");
+        check("locker_open".equals(st.scene) && st.flags.contains("locker_opened"), "locker opened");
+        check(ui.log.contains("[puzzle] key"), "key puzzle opened");
+        click("locker_open", "ascii_sheet"); check(st.has("EV_ASCII_SHEET") && st.flags.contains("sheet_collected"), "ascii sheet");
+        click("locker_open", "locker_photo"); check(st.has("EV_PHOTO") && st.flags.contains("photo_found"), "photo");
+        inspect("EV_PHOTO"); check(st.flags.contains("photo_flipped"), "photo flipped");
+        check(ui.log.stream().anyMatch(l -> l.contains("Click once more to flip the photo.")), "photo caption shown");
+        inspect("EV_LOCKED_PHONE");
+        check(st.hasNote("note_13") && st.flags.contains("phone_unlocked"), "phone unlocked");
+        check(st.has("EV_PHONE_LOG") && st.has("EV_UNKNOWN_PROFILE") && st.used.contains("EV_LOCKED_PHONE") && st.used.contains("EV_PHOTO"), "phone evidence");
+        check(ui.log.contains("[puzzle] phonelock"), "phone lock puzzle opened");
+        check(r.dropItem("EV_ASCII_SHEET", "EV_PHONE_LOG") && !st.flags.contains("ascii_decoded"), "sheet must be flipped first");
+        inspect("EV_ASCII_SHEET"); check(st.flags.contains("sheet_flipped"), "sheet flipped");
+        check(r.dropItem("EV_ASCII_SHEET", "EV_PHONE_LOG") && st.flags.contains("ascii_decoded") && st.hasNote("note_04"), "ascii decoded");
+        check(ui.log.contains("[puzzle] ascii"), "ascii puzzle opened");
+        check(st.used.contains("EV_ASCII_SHEET") && st.used.contains("EV_PHONE_LOG"), "ascii evidence used");
         st.back(); st.back(); st.back(); check("hall2".equals(st.scene), "back in hall2, was " + st.scene);
-        // office
-        click("hall2", "office"); picks(); click("office", "headmaster");
-        check(!st.flags.contains("knife_shown"), "headmaster needs the knife first");
-        picks(0, 1, -1); drop("office", "headmaster", "knife");
-        check(st.hasNote("n_knife") && st.flags.contains("unlocked_n"), "knife shown"); st.back();
-        // classroom
-        click("hall2", "classroom"); hidden("classroom", "thet"); hidden("classroom", "kaung"); hidden("classroom", "hein"); check(r.unlocked(obj(story, "classroom", "nang")), "nang unlocked");
-        picks(0, 1, -1); click("classroom", "aye");
-        check(st.hasNote("h_threatened") && st.hasNote("j_called_a"), "aye notes");
-        drop("classroom", "aye", "photo"); check(st.flags.contains("asked_a_about_k"), "T unlocked");
-        drop("classroom", "thet", "wallet"); check(st.hasNote("h_wallet") && st.flags.contains("wallet_shown"), "wallet note");
-        check(r.unlocked(obj(story, "classroom", "hein")), "hein unlocked after wallet + aye");
-        picks(0, 1, -1); click("classroom", "thet"); check(st.flags.contains("unlocked_kj") && st.hasNote("t_k_unsure"), "K and J unlocked");
-        picks(0, 1, -1); click("classroom", "kaung"); check(st.hasNote("k_not_home"), "k note");
-        picks(0, 1, -1); click("classroom", "jue"); check(st.hasNote("j_threat") && st.has("unknown_phone"), "j note + phone");
-        check(r.dropItem("call_log", "unknown_phone"), "unknown_phone combines with call_log");
-        check(st.hasNote("unknown_phone"), "unknown_phone note");
-        picks(0, 1, -1); click("classroom", "hein"); check(st.hasNote("h_k_encounter"), "h note");
-        picks(0, 1, -1); click("classroom", "nang"); check(st.hasNote("n_other"), "n note");
-        check(r.reviewReady(), "review should be ready; notes=" + st.notes.keySet());
-        r.startReview(); check("after_puzzle".equals(st.scene), "after puzzle, was " + st.scene);
-        check(st.has("deutsch_letter"), "letter obtained");
-        drop("after_puzzle", "kaung", "deutsch_letter"); check(st.hasNote("translator") && st.hasNote("nickname"), "translator + nickname");
-        click("after_puzzle", "detective"); check(st.flags.contains("detective_board_done"), "board done");
-        click("after_puzzle", "kaung"); check(ui.ended, "ending reached");
+        // office: knife + headmaster questions
+        click("hall2", "to_office"); check("office".equals(st.scene), "office");
+        picks(); click("office", "headmaster"); check(!st.flags.contains("knife_asked_headmaster"), "headmaster needs the knife first");
+        picks(0, 1, 2, -1); drop("office", "headmaster", "EV_KNIFE");
+        check(st.flags.contains("knife_asked_headmaster") && st.hasNote("note_05"), "knife shown");
+        check(st.flags.contains("hm_q0_done") && st.flags.contains("hm_q1_done") && st.flags.contains("hm_q2_done"), "headmaster questions");
+        st.back(); check("hall2".equals(st.scene), "back in hall2 from office");
+        // classroom interviews
+        click("hall2", "to_classroom"); check("classroom".equals(st.scene) && st.flags.contains("entered_classroom"), "classroom");
+        picks(0, 1, 2, -1); click("classroom", "aye");
+        check(st.flags.contains("amkp_q1_done") && st.flags.contains("amkp_q2_done") && st.flags.contains("amkp_q3_done") && st.hasNote("note_06"), "aye questions");
+        picks(0, 1, -1); click("classroom", "jue");
+        check(st.flags.contains("jnl_q2_done") && st.has("EV_FAKE_ACC"), "jue question gives fake account");
+        check(r.dropItem("EV_UNKNOWN_PROFILE", "EV_FAKE_ACC") && st.flags.contains("fake_acc_matched"), "fake account matched");
+        check(st.used.contains("EV_UNKNOWN_PROFILE") && st.used.contains("EV_FAKE_ACC"), "account evidence used");
+        picks(0, 1, 2, -1); click("classroom", "kaung");
+        check(st.flags.contains("kkk_q2_done") && st.flags.contains("kkk_q3_done"), "kaung questions");
+        picks(0, 1, -1); click("classroom", "hein");
+        check(st.flags.contains("htz_q2_done"), "hein questions");
+        drop("classroom", "hein", "EV_WALLET"); check(st.hasNote("note_07") && st.flags.contains("htz_wallet_shown"), "wallet note");
+        picks(0, 1, -1); click("classroom", "thet");
+        check(st.flags.contains("tpm_q2_done") && st.hasNote("note_08"), "thet note");
+        picks(0, 1, -1); click("classroom", "nang");
+        check(st.flags.contains("nk_q2_done") && st.hasNote("note_09"), "nang note");
+        st.back(); check("hall2".equals(st.scene), "back in hall2 from classroom");
+        // remaining headmaster question, then solve the plan
+        click("hall2", "to_office"); picks(3, -1); click("office", "headmaster");
+        check(st.flags.contains("hm_extra_done"), "headmaster alibi question");
+        st.back(); click("hall2", "to_hall1"); check("hall1".equals(st.scene), "elevator back to 1F");
+        click("hall1", "to_disused"); check("disused_classroom".equals(st.scene) && st.flags.contains("plan_notified"), "plan ready notification");
+        inspect("EV_PLAN_PAPER");
+        check("classroom".equals(st.scene) && st.flags.contains("paper_solved") && st.flags.contains("accusation_intro_done"), "plan solved into classroom");
+        check(st.hasNote("note_10") && st.used.contains("EV_PLAN_PAPER") && ui.log.contains("[puzzle] plan"), "plan note and puzzle");
+        for (int n = 1; n <= 10; n++) check(st.hasNote(String.format("note_%02d", n)), "note_" + String.format("%02d", n) + " collected");
+        check(r.visible(obj(story, "classroom", "accuse_suspects")), "accusation button visible");
+        click("classroom", "accuse_suspects");
+        check(ui.ended, "ending reached");
+        check(st.flags.contains("deduction_ready") && st.flags.contains("board_solved") && st.flags.contains("after_deduction_done") && st.flags.contains("timeline_solved") && st.flags.contains("case_done"), "final flags");
+        check(st.hasNote("note_11") && st.hasNote("note_12"), "accusation notes");
+        check(ui.log.contains("[puzzle] detective_board") && ui.log.contains("[puzzle] timeline"), "board and timeline puzzles opened");
+        check("ending_scene".equals(st.scene), "ending scene entered");
         game.content.CaseDefinition case1 = game.content.CaseRegistry.get().byId("case1");
         check(case1 != null, "case1 registered in story/cases.json");
 

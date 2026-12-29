@@ -47,6 +47,8 @@ public final class TimelinePuzzle extends Pane {
 
     private final String[] times;
     private final String[][] clues;
+    private final int[] tray;
+    private final String solvedText;
     private final Consumer<Boolean> finish;
     private final int[] inSlot = {-1, -1, -1, -1, -1, -1};
     private final boolean[] locked = new boolean[6];
@@ -59,13 +61,34 @@ public final class TimelinePuzzle extends Pane {
         this.finish = finish;
         boolean five = "case5".equals(caseId);
         boolean six = "case6".equals(caseId);
-        times = six ? TIMES_6 : five ? TIMES_5 : TIMES;
-        clues = six ? CLUES_6 : five ? CLUES_5 : CLUES;
+        // A story file may bring its own cards (case 7); cases 4-6 use the tables above.
+        Story.Puzzle data = story == null || story.puzzles == null ? null : story.puzzles.get("timeline");
+        if (data != null && data.cards != null) {
+            String lang = Fx.lang();
+            times = new String[data.cards.size()];
+            clues = new String[data.cards.size()][];
+            for (int i = 0; i < times.length; i++) {
+                Story.Card c = data.cards.get(i);
+                times[i] = c.time;
+                clues[i] = new String[]{c.text.get(lang), c.img};
+            }
+            tray = data.tray;
+            solvedText = data.solved.get(lang);
+        } else {
+            times = six ? TIMES_6 : five ? TIMES_5 : TIMES;
+            clues = six ? CLUES_6 : five ? CLUES_5 : CLUES;
+            tray = TRAY;
+            solvedText = five || six ? "Every clue agrees. The evening makes sense." : "Every clue agrees. The night makes sense.";
+        }
+        String titleText = data != null && data.cards != null ? data.title.get(Fx.lang())
+                : five || six ? "THE EVENING IN ORDER" : "THE NIGHT IN ORDER";
+        String helpText = data != null && data.cards != null ? data.help.get(Fx.lang())
+                : "Click a clue, then click its time. Click a placed clue to take it back.";
         setPrefSize(1280, 720);
         setStyle("-fx-background-color: rgba(0,0,0,0.94);");
         setOnMouseClicked(e -> e.consume());
-        Label title = centred(!five && !six ? "THE NIGHT IN ORDER" : "THE EVENING IN ORDER", 30, "#e6dfd0", 62);
-        Label help = centred("Click a clue, then click its time. Click a placed clue to take it back.", 17, "#c9bc9c", 108);
+        Label title = centred(titleText, 30, "#e6dfd0", 62);
+        Label help = centred(helpText, 17, "#c9bc9c", 108);
         message.setFont(Fx.serif(20));
         message.setPrefWidth(1280);
         message.setAlignment(Pos.CENTER);
@@ -146,7 +169,7 @@ public final class TimelinePuzzle extends Pane {
         } else {
             done = true;
             App.sfx("evidence");
-            say(times != TIMES ? "Every clue agrees. The evening makes sense." : "Every clue agrees. The night makes sense.", "#8fd08a");
+            say(solvedText, "#8fd08a");
             getChildren().stream()
                     .filter(n -> n instanceof Button b && "Check the order".equals(b.getText()))
                     .findFirst()
@@ -188,7 +211,7 @@ public final class TimelinePuzzle extends Pane {
             board.getChildren().addAll(time, p);
         }
         for (int pos = 0; pos < 6; pos++) {
-            int clue = TRAY[pos];
+            int clue = tray[pos];
             boolean used = false;
             for (int c : inSlot) used |= c == clue;
             if (!used) {

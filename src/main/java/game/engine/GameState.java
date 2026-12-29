@@ -17,6 +17,8 @@ public final class GameState {
     public Set<String> asked = new LinkedHashSet<>();
     public Set<String> used = new LinkedHashSet<>();            // items already used: hidden from the item bar, still listed in the notebook
     public String scene;
+    /** Identifies this playthrough, so its ending is recorded only once. */
+    public String runId = UUID.randomUUID().toString();
     public long playSeconds;
     /** How many times a hint was actually revealed (opening the hint menu does not count). */
     public int hintsUsed;
@@ -225,6 +227,7 @@ public final class GameState {
 
     private static GameState normalize(GameState g) {
         {
+            if (g.runId == null || g.runId.isBlank()) g.runId = UUID.randomUUID().toString();
             if (g.flags == null) g.flags = new LinkedHashSet<>();
             if (g.inventory == null) g.inventory = new LinkedHashSet<>();
             if (g.notes == null) g.notes = new LinkedHashMap<>();

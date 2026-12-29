@@ -30,6 +30,10 @@ public final class Story {
     /** Extra puzzles defined by the story (spot-the-difference, multiple-choice comparisons...). */
     public Map<String, Puzzle> puzzles;
 
+    /** Optional closing picture shown before the ending screen of the true ending: the next case's title card. */
+    public Teaser teaser;
+    public static final class Teaser { public String img, number, title; }
+
     public static Story load(InputStream in) {
         Story s = new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), Story.class);
         for (Map.Entry<String, Scene> e : s.scenes.entrySet()) e.getValue().id = e.getKey();
@@ -120,12 +124,14 @@ public final class Story {
         public List<String> img;
         public String title;                 // elevator: arrival title
         public int from, to;                 // elevator: floors
+        public String front, back;           // flip: optional front/back labels
     }
 
     public static final class Obj {
         public String id, img, when;
         public String unlock;              // visible from the start, but dark and not clickable until this condition is true
         public boolean hidden;             // no hover label / hand cursor: the player has to find it
+        public boolean button;             // drawn as a visible clickable button inside its box
         public Text label;
         @SerializedName("char") public String charId;
         public Double x, y, w, h;          // box in % of the screen (hotspots)

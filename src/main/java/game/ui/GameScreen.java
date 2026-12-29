@@ -532,7 +532,7 @@ public final class GameScreen extends Screen implements Ui {
         if (pixel && "corridor".equals(sc.id)) addCorridorState();
         for (Story.Obj o : sc.objects) {
             if (!runner.visible(o)) continue;
-            Node n = o.cx != null ? sprite(o) : o.x != null ? hotspot(o) : null;
+            Node n = o.button ? sceneButton(o) : o.cx != null ? sprite(o) : o.x != null ? hotspot(o) : null;
             if (n == null) continue;
             if (o.cx != null) objLayer.getChildren().add(groundShadow(n));
             Node shadeNode = null;
@@ -560,8 +560,14 @@ public final class GameScreen extends Screen implements Ui {
                 n.setOnMouseEntered(e -> { hover(obj, n); if (sh != null) sh.setVisible(true); });
                 n.setOnMouseExited(e -> { hoverLabel.setVisible(false); if (sh != null) sh.setVisible(false); });
             }
-            if (!o.hidden && !locked) Cursors.magnifier(n); else Cursors.arrow(n);
-            n.setOnMouseClicked(e -> { if (canAct() && !editor) { hoverLabel.setVisible(false); App.sfx("click"); runner.click(obj); } });
+            if (o.button && !locked) Cursors.hand(n);
+            else if (!o.hidden && !locked) Cursors.magnifier(n);
+            else Cursors.arrow(n);
+            if (o.button && n instanceof Button actionButton) {
+                actionButton.setOnAction(e -> { if (canAct() && !editor) { hoverLabel.setVisible(false); App.sfx("click"); runner.click(obj); } });
+            } else {
+                n.setOnMouseClicked(e -> { if (canAct() && !editor) { hoverLabel.setVisible(false); App.sfx("click"); runner.click(obj); } });
+            }
             objLayer.getChildren().add(n);
             objNodes.add(n);
             objData.add(o);
@@ -694,6 +700,24 @@ public final class GameScreen extends Screen implements Ui {
                 new javafx.scene.paint.Stop(0, Color.rgb(0, 0, 0, 0.5)), new javafx.scene.paint.Stop(1, Color.rgb(0, 0, 0, 0))));
         e.setMouseTransparent(true);
         return e;
+    }
+
+    private Node sceneButton(Story.Obj o) {
+        Button button = new Button(o.label == null ? "" : o.label.get(Fx.lang()));
+        button.setWrapText(true);
+        button.setFocusTraversable(false);
+        button.setFont(Fx.text(Fx.lang(), 15));
+        button.setStyle(Fx.cssFont(Fx.lang())
+                + "-fx-background-color: rgba(22, 10, 10, 0.68); -fx-text-fill: #ff6868; "
+                + "-fx-font-weight: bold; -fx-underline: true; -fx-border-color: #a03428; "
+                + "-fx-border-width: 1; -fx-background-radius: 4; -fx-border-radius: 4; "
+                + "-fx-padding: 4 10 4 10; -fx-alignment: center;");
+        button.setLayoutX(o.x * App.W / 100);
+        button.setLayoutY(o.y * App.H / 100);
+        button.setPrefSize(o.w * App.W / 100, o.h * App.H / 100);
+        button.setMinSize(o.w * App.W / 100, o.h * App.H / 100);
+        button.setMaxSize(o.w * App.W / 100, o.h * App.H / 100);
+        return button;
     }
 
     private Node hotspot(Story.Obj o) {
@@ -1294,8 +1318,15 @@ public final class GameScreen extends Screen implements Ui {
 
     // ------------------------------------------------------------------ viewer (evidence images, items)
     @Override public void show(List<String> images, Runnable done) { viewer(images, null, null, done); }
+    @Override public void show(List<String> images, game.engine.Text caption, Runnable done) {
+        viewer(images, null, caption == null ? null : caption.get(Fx.lang()), done, UiText.of("click anywhere to continue"));
+    }
 
     private void viewer(List<String> images, String title, String caption, Runnable done) {
+        viewer(images, title, caption, done, UiText.of("click anywhere to close"));
+    }
+
+    private void viewer(List<String> images, String title, String caption, Runnable done, String prompt) {
         closeOverlay();
         App.sfx("page");
         Pane shade = new Pane();
@@ -1304,8 +1335,9 @@ public final class GameScreen extends Screen implements Ui {
         HBox row = new HBox(24);
         row.setAlignment(Pos.CENTER);
         row.setPrefSize(App.W, App.H - 150);
-        double each = Math.min(560, (App.W - 160 - 24 * (images.size() - 1)) / Math.max(1, images.size()));
-        for (String p : images) {
+        final boolean twoSided = images.size() == 2 && Fx.exists(images.get(0)) && Fx.exists(images.get(1));
+        double each = twoSided ? 560 : Math.min(560, (App.W - 160 - 24 * (images.size() - 1)) / Math.max(1, images.size()));
+        for (String p : (twoSided ? images.subList(0, 1) : images)) {
             if (!Fx.exists(p)) continue;
             ImageView v = new ImageView(Fx.img(p));
             v.setPreserveRatio(true);
@@ -1332,7 +1364,7 @@ public final class GameScreen extends Screen implements Ui {
             c.setAlignment(Pos.CENTER);
             text.getChildren().add(c);
         }
-        text.getChildren().add(Fx.label(UiText.of("click anywhere to close"), 13, Color.web("#777777")));
+        text.getChildren().add(Fx.label(twoSided ? UiText.of("click the picture to flip it  \u00b7  click outside to close") : prompt, 13, Color.web("#777777")));
         overlay.getChildren().addAll(shade, row, text);
         Motion.slideFadeIn(shade, 0, 0, 180, 0);
         Motion.slideFadeIn(text, 0, 10, 220, 80);
@@ -1341,6 +1373,17 @@ public final class GameScreen extends Screen implements Ui {
         Cursors.hand(row);
         shade.setOnMouseClicked(e -> { e.consume(); closeViewer(); });
         row.setOnMouseClicked(e -> { e.consume(); closeViewer(); });
+        if (twoSided && !row.getChildren().isEmpty()) {
+            ImageView face = (ImageView) row.getChildren().get(0);
+            boolean[] back = {false};
+            row.setPickOnBounds(false);          // clicks beside the picture reach the shade and close it
+            face.setOnMouseClicked(e -> {
+                e.consume();
+                back[0] = !back[0];
+                face.setImage(Fx.img(images.get(back[0] ? 1 : 0)));
+                App.sfx("page");
+            });
+        }
         updateHud();
     }
 
@@ -1359,23 +1402,38 @@ public final class GameScreen extends Screen implements Ui {
         if ("detective_board".equals(id)) {
             puzzleOpen = true;
             updateHud();
-            App.AUDIO.playMusic(DEDUCTION_BOARD_MUSIC);   // the board has its own thinking theme
-            DetectiveBoardScreen board = new DetectiveBoardScreen(STORY, st, () -> {
-                puzzleOpen = false;
-                App.show(this);          // return to normal game scene
-                restoreSceneMusic();     // hand the audio back to the room (or to the ending that follows)
-                updateHud();
-                recordBoardCompletionIfNeeded();   // save board credit before any `then` actions can end the case
-                result.accept(true);     // solved -> run `then`
-            }, () -> save(false), caseId, () -> {
-                puzzleOpen = false;
-                updateHud();
-                save(false);
-                App.show(this);          // Back from the board: return without solving/advancing
-                restoreSceneMusic();
-                result.accept(false);    // cancel the puzzle branch (no `then` actions run)
+            // Let the dialogue/event finish before swapping the entire application screen.
+            // Construct the board first so a failed build cannot leave the player with audio only.
+            Platform.runLater(() -> {
+                try {
+                    DetectiveBoardScreen board = new DetectiveBoardScreen(STORY, st, () -> {
+                        puzzleOpen = false;
+                        App.show(this);          // return to normal game scene
+                        restoreSceneMusic();     // hand the audio back to the room (or to the ending that follows)
+                        updateHud();
+                        recordBoardCompletionIfNeeded();   // save board credit before any `then` actions can end the case
+                        result.accept(true);     // solved -> run `then`
+                    }, () -> save(false), caseId, () -> {
+                        puzzleOpen = false;
+                        updateHud();
+                        save(false);
+                        App.show(this);          // Back from the board: return without solving/advancing
+                        restoreSceneMusic();
+                        result.accept(false);    // cancel the puzzle branch (no `then` actions run)
+                    });
+                    App.show(board);
+                    Platform.runLater(() -> {
+                        if (App.current() == board) App.AUDIO.playMusic(DEDUCTION_BOARD_MUSIC);
+                    });
+                } catch (RuntimeException ex) {
+                    ex.printStackTrace();
+                    puzzleOpen = false;
+                    updateHud();
+                    restoreSceneMusic();
+                    toast(UiText.of("Could not open the Detective Board. Please try again."));
+                    result.accept(false);
+                }
             });
-            App.show(board);
             return;
         }
         final Pane[] holder = new Pane[1];
@@ -1390,8 +1448,13 @@ public final class GameScreen extends Screen implements Ui {
         if ("c3_lock".equals(id)) p = new Case3LockPuzzle(finish);
         else if ("c3_ledger".equals(id)) p = new Case3LedgerPuzzle(finish);
         else if ("key".equals(id)) p = new KeyPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("ascii".equals(id)) p = new AsciiPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("plan".equals(id)) p = new PlanPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("phonelock".equals(id)) p = new PhoneLockPuzzle(finish, STORY, st, onHintProgress, caseId);
+        else if ("timeline".equals(id)) p = "case1".equals(caseId)
+                ? new Case1TimelinePuzzle(finish, STORY, st, onHintProgress, caseId)
+                : new TimelinePuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("newspaper".equals(id)) p = new NewspaperPuzzle(finish, STORY, st, onHintProgress, caseId);
-        else if ("timeline".equals(id)) p = new TimelinePuzzle(finish, STORY, st, onHintProgress, caseId);
         else if ("c5_method".equals(id)) p = new MethodPuzzle(finish, STORY, st, onHintProgress, caseId);
         else if (STORY.puzzles != null && STORY.puzzles.containsKey(id) && "spot".equals(STORY.puzzles.get(id).type))
             p = new SpotPuzzle(finish, STORY, st, onHintProgress, caseId, id);
@@ -1537,7 +1600,10 @@ public final class GameScreen extends Screen implements Ui {
         final List<String> items = new ArrayList<>(st.inventory), notes = new ArrayList<>(st.notes.keySet());
         final game.engine.career.ScoreBreakdown breakdown = game.engine.career.ScoreCalculator.score(st, caseId);
         if (alt != null && "wrong".equals(alt.type)) {
-            App.runOnBgAndWait(() -> SaveStore.clear(pid, caseId));
+            App.runOnBgAndWait(() -> {
+                game.engine.history.EndingHistory.record(pid, caseDef, alt, st);
+                SaveStore.clear(pid, caseId);
+            });
             App.show(new EndingScreen(STORY.ending, shown, null));
             return;
         }
@@ -1546,10 +1612,13 @@ public final class GameScreen extends Screen implements Ui {
                 new game.engine.career.CareerService.CompletionOutcome[1];
         App.runOnBgAndWait(() -> {
             SaveStore.complete(pid, caseId, json);
+            game.engine.history.EndingHistory.record(pid, caseDef, alt, st);
             SaveStore.clues(pid, caseId, items, notes);
             outcome[0] = game.engine.career.CareerService.recordCaseCompletion(pid, caseId, breakdown);
         });
-        App.show(new EndingScreen(STORY.ending, shown, outcome[0]));
+        Runnable results = () -> App.show(new EndingScreen(STORY.ending, shown, outcome[0]));
+        if (alt == null && STORY.teaser != null) App.show(new TeaserScreen(STORY.teaser, results));
+        else results.run();
     }
 
     /** Records a completed Detective Board once per playthrough, unlocking board achievements immediately. */

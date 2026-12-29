@@ -158,7 +158,7 @@ public final class Case4Test {
             for (String n : q.requiredNoteIds) check(story.notes.containsKey(n), "board note exists " + n + " for " + q.id);
             check(DetectiveBoardScreen.flagFor(q).equals("detective_board_" + q.id), "board flag " + q.id);
         }
-        check(DetectiveBoardScreen.questionList("case1").size() == 4, "case1 board list unchanged");
+        check(DetectiveBoardScreen.questionList("case1").size() == 5, "case1 board has five questions");
         check(DetectiveBoardScreen.questionList("case2").size() == 4, "case2 board list unchanged");
 
         // ---------------------------------------------------------------- walkthrough

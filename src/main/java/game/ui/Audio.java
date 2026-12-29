@@ -42,7 +42,12 @@ public final class Audio {
     }
 
     /** Per-sound trim: the tiny UI click needs a little extra presence over background music. */
-    private static double sfxGain(String name) { return "click".equals(name) ? 1.6 : 1.0; }
+    private static double sfxGain(String name) {
+        if ("click".equals(name)) return 1.6;
+        if ("phone_ring".equals(name)) return 1.35;
+        if ("phone_pickup".equals(name)) return 1.25;
+        return 1.0;
+    }
 
     /** Load and cache clips ahead of time so the first click on the main menu has no load delay. */
     public void preload(String... names) {
@@ -105,6 +110,18 @@ public final class Audio {
             music = null;
         }
         musicName = "";
+    }
+
+    /** Stop a specific cached sound effect (e.g. a ringing phone) without touching other audio. */
+    public void stopSfx(String name) {
+        try {
+            if (name == null || !SAFE.matcher(name).matches()) return;
+            AudioClip clip = clips.get(name);
+            if (clip != null) clip.stop();
+            if (name.equals(lastSfxName)) { lastSfxName = ""; lastSfxAt = 0; }
+        } catch (Throwable t) {
+            System.err.println("[Audio] " + t);
+        }
     }
 
     public void shutdown() {

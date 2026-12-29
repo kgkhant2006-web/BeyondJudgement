@@ -107,4 +107,20 @@ CREATE TABLE IF NOT EXISTS career_achievements (
     FOREIGN KEY (profile_id) REFERENCES profile(profile_id) ON DELETE CASCADE
 );
 
+-- Endings the player reached, one row per finished playthrough (added without a schema version change).
+CREATE TABLE IF NOT EXISTS case_ending_history (
+    ending_record_id INTEGER PRIMARY KEY,
+    profile_id       INTEGER NOT NULL,
+    case_id          INTEGER NOT NULL,
+    run_key          TEXT NOT NULL,
+    ending_id        TEXT NOT NULL,
+    ending_title     TEXT NOT NULL,
+    ending_type      TEXT NOT NULL,
+    completed        INTEGER NOT NULL DEFAULT 1,
+    completed_at     TEXT NOT NULL,
+    UNIQUE (profile_id, case_id, run_key),
+    FOREIGN KEY (profile_id) REFERENCES profile(profile_id) ON DELETE CASCADE,
+    FOREIGN KEY (case_id) REFERENCES cases(case_id) ON DELETE CASCADE
+);
+
 INSERT OR IGNORE INTO profile(profile_id, name) VALUES (1, '');

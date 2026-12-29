@@ -213,8 +213,9 @@ public final class Runner {
             }
             case "remove" -> { st.inventory.remove(a.item); ui.refresh(); next.run(); }
             case "note" -> {
-                if (!st.notes.containsKey(a.id)) {
-                    st.notes.put(a.id, false);
+                String noteId = a.id != null ? a.id : a.item;
+                if (noteId != null && !st.notes.containsKey(noteId)) {
+                    st.notes.put(noteId, false);
                     ui.toast(L("မှတ်စုစာအုပ် အပ်ဒိတ်ဖြစ်ပြီ", "Notebook updated", "ノートを更新しました"));
                     ui.sfx("page");
                 }
@@ -228,11 +229,12 @@ public final class Runner {
             }
             case "toast" -> { ui.toast(a.text == null ? "" : a.text.get(lang())); next.run(); }
             case "popup" -> ui.popup(a.heading == null ? "" : a.heading.get(lang()), a.text == null ? "" : a.text.get(lang()), next);
-            case "show" -> ui.show(a.img, next);
+            case "show" -> ui.show(a.img, a.text, next);
+            case "flip" -> ui.flip(a.img == null || a.img.isEmpty() ? null : a.img.get(0), a.text, next);
             case "if" -> run(st.eval(a.cond) ? a.then : a.otherwise, who, next);
             case "sfx" -> { ui.sfx(a.id); next.run(); }
             case "puzzle" -> ui.puzzle(a.id, ok -> {
-                if (ok) run(a.then, who, next); else next.run();
+                if (ok) run(a.then, who, next); else done.run();
             });
             case "ending" -> { st.flags.add("case_done"); ui.ending(); }
             default -> { ui.toast(L("မသိသော လုပ်ဆောင်ချက်: ", "Unknown action: ", "不明なアクション: ") + a.op); next.run(); }

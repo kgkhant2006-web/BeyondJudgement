@@ -109,13 +109,14 @@ public final class CareerSystemTest {
         } catch (Exception ignored) { }
     }
 
-    private static final String Q1 = "q1_how_kaung_got_knife";
-    private static final String Q2 = "q2_why_metal_rod_near_window";
-    private static final String Q3 = "q3_why_k_lied_leaving_early";
-    private static final String Q4 = "q4_who_is_panda";
-    private static final String[] QUESTIONS = {Q1, Q2, Q3, Q4};
-    private static final int[] REQUIRED = {2, 3, 3, 6};
-    private static final int TOTAL_REQUIRED = 14;
+    private static final String Q1 = "q1_real_murder_weapon";
+    private static final String Q2 = "q2_framing_nann_khin";
+    private static final String Q3 = "q3_locked_room_slip1";
+    private static final String Q4 = "q4_framing_hein_slip2";
+    private static final String Q5 = "q5_kaung_traps";
+    private static final String[] QUESTIONS = {Q1, Q2, Q3, Q4, Q5};
+    private static final int[] REQUIRED = {2, 3, 2, 3, 1};
+    private static final int TOTAL_REQUIRED = 11;
 
     /** Game state of a perfect case1 deduction board: every question correct on its very first attempt. */
     private static GameState perfectBoard() {
@@ -323,11 +324,11 @@ public final class CareerSystemTest {
         check(c1.completed && c1.status.equals("COMPLETED") && c1.clickable(), "case1 slot is completed & clickable");
         check(c1.record != null && c1.record.bestScore == 89 && "B".equals(c1.record.grade), "case1 slot shows saved score/grade");
         check(c1.record.hintsUsed == 1 && c1.record.totalHints == ScoreCalculator.totalHints("case1"), "case1 hint usage recorded");
-        check(c1.record.correctFirstAttempts == 12 && c1.record.totalRequiredPlacements == 14,
+        check(c1.record.correctFirstAttempts == 9 && c1.record.totalRequiredPlacements == 11,
                 "case1 first-attempt stats recorded, got " + c1.record.correctFirstAttempts + "/" + c1.record.totalRequiredPlacements);
-        check(c1.record.solvedQuestions == 4 && c1.record.totalQuestions == 4 && c1.record.wrongRounds == 1
+        check(c1.record.solvedQuestions == 5 && c1.record.totalQuestions == 5 && c1.record.wrongRounds == 1
                 && c1.record.scoringVersion == 2, "case1 solved/wrong-round stats recorded");
-        check(Math.abs(c1.record.deductionAccuracy - 12.0 / 14.0) < 1e-9, "deduction accuracy stored");
+        check(Math.abs(c1.record.deductionAccuracy - 9.0 / 11.0) < 1e-9, "deduction accuracy stored");
         check(c1.record.completedAt != null && !c1.record.completedAt.isBlank(), "completion date recorded");
         CareerSnapshot.CaseSlot c2 = s.caseSlots.get(1);
         check(!c2.completed && c2.record == null && c2.status.equals("NOT COMPLETED"), "case2 unlocked but not completed");
@@ -427,8 +428,8 @@ public final class CareerSystemTest {
                 "five flawless of six total boards");
         // A guarded GameState double-call must not double count the same board.
         GameState st = perfectBoard();
-        CareerService.BoardOutcome once = CareerService.recordBoardCompletion(Db.PROFILE, "case1", st, 4);
-        CareerService.BoardOutcome twice = CareerService.recordBoardCompletion(Db.PROFILE, "case1", st, 4);
+        CareerService.BoardOutcome once = CareerService.recordBoardCompletion(Db.PROFILE, "case1", st, QUESTIONS.length);
+        CareerService.BoardOutcome twice = CareerService.recordBoardCompletion(Db.PROFILE, "case1", st, QUESTIONS.length);
         check(once.recorded() && !twice.recorded(), "same GameState board completion recorded once");
         check(CareerStore.loadStats(Db.PROFILE).flawlessBoards == 6, "duplicate board call did not increment");
     }
@@ -602,7 +603,7 @@ public final class CareerSystemTest {
         check(kept.bestScore == 100 && "S".equals(kept.grade), "best score/grade kept 100 S");
         check(kept.hintsUsed == 0 && kept.totalHints == ScoreCalculator.totalHints("case1"),
                 "best hint record kept (0 hints)");
-        check(kept.correctFirstAttempts == 14 && kept.totalRequiredPlacements == 14 && Math.abs(kept.deductionAccuracy - 1.0) < 1e-9,
+        check(kept.correctFirstAttempts == 11 && kept.totalRequiredPlacements == 11 && Math.abs(kept.deductionAccuracy - 1.0) < 1e-9,
                 "best first-attempt deduction stats kept");
         check(kept.completions == completionsBefore + 1, "completions still increments on worse replay");
         check(kept.completedAt != null && kept.completedAt.equals(completedAtBefore), "first completion date kept");
@@ -642,8 +643,8 @@ public final class CareerSystemTest {
         check(s.completedCases == 1 && s.rank == Rank.ROOKIE, "rank/count persisted after restart");
         CareerSnapshot.CaseSlot c1 = s.caseSlots.get(0);
         check(c1.completed && c1.record.bestScore == 100 && "S".equals(c1.record.grade), "case record persisted after restart");
-        check(c1.record.hintsUsed == 0 && c1.record.correctFirstAttempts == 14, "score details persisted after restart");
-        check(c1.record.solvedQuestions == 4 && c1.record.totalQuestions == 4 && c1.record.wrongRounds == 0
+        check(c1.record.hintsUsed == 0 && c1.record.correctFirstAttempts == 11, "score details persisted after restart");
+        check(c1.record.solvedQuestions == 5 && c1.record.totalQuestions == 5 && c1.record.wrongRounds == 0
                 && c1.record.scoringVersion == 2 && Math.abs(c1.record.deductionScore - 50.0) < 1e-9,
                 "solved/wrong-round scoring details persisted after restart");
         check(s.stats.flawlessBoards == 1 && s.stats.boardsCompleted == 1, "board stats persisted after restart");
@@ -664,7 +665,7 @@ public final class CareerSystemTest {
             check(fb.completedCases == 1 && fb.rank == Rank.ROOKIE, "JSON fallback preserves completed count/rank");
             check(fb.caseSlots.get(0).completed && fb.caseSlots.get(0).record.bestScore == 100
                     && "S".equals(fb.caseSlots.get(0).record.grade), "JSON fallback preserves best case record");
-            check(fb.caseSlots.get(0).record.solvedQuestions == 4 && fb.caseSlots.get(0).record.totalQuestions == 4
+            check(fb.caseSlots.get(0).record.solvedQuestions == 5 && fb.caseSlots.get(0).record.totalQuestions == 5
                     && fb.caseSlots.get(0).record.wrongRounds == 0 && fb.caseSlots.get(0).record.scoringVersion == 2,
                     "JSON fallback preserves solved/wrong-round scoring details");
             check(fb.stats.flawlessBoards == 1 && fb.stats.boardsCompleted == 1, "JSON fallback preserves board stats");
@@ -738,8 +739,8 @@ public final class CareerSystemTest {
         check(Math.abs(sc.deductionScore() - expectedDeduction) < 1e-9, "DeductionScore uses base + question shares");
         check(sc.finalScore() == (int) Math.round(expectedHint + expectedDeduction), "FinalScore = round(hint + deduction)");
         check(sc.hintsUsed() == 1 && sc.totalHints() == total, "hint counts recorded");
-        check(sc.correctFirstAttempts() == 12 && sc.totalRequiredPlacements() == 14, "first-attempt counts recorded");
-        check(sc.solvedQuestions() == 4 && sc.totalQuestions() == 4 && sc.wrongRounds() == 1,
+        check(sc.correctFirstAttempts() == 9 && sc.totalRequiredPlacements() == 11, "first-attempt counts recorded");
+        check(sc.solvedQuestions() == 5 && sc.totalQuestions() == 5 && sc.wrongRounds() == 1,
                 "solved/wrong-round counts recorded");
         check(!sc.flawlessDeduction() && !sc.perfect(), "wrong round loses perfect/flawless bonus");
         check(sc.grade() == Grade.B, "score 89 -> B");
@@ -763,44 +764,44 @@ public final class CareerSystemTest {
         ScoreBreakdown aw = ScoreCalculator.score(allWrong, "case1");
         check(aw.correctFirstAttempts() == 0 && Math.abs(aw.deductionScore() - 10.0) < 1e-9,
                 "all unsolved => base 10 deduction");
-        check(aw.solvedQuestions() == 0 && aw.totalQuestions() == 4 && aw.wrongRounds() == 4,
+        check(aw.solvedQuestions() == 0 && aw.totalQuestions() == 5 && aw.wrongRounds() == 5,
                 "all unsolved stats recorded");
         check(aw.finalScore() == 60 && aw.grade() == Grade.C, "zero hints, base deduction only -> 60 C");
 
-        // Wrong-round allowance: max(3, n_q). Q1 has 2 notes (allowance 3); Q4 has 6 notes (allowance 6).
+        // Wrong-round allowance: max(3, n_q). Q1 has 2 notes (allowance 3); Q4 has 3 notes (allowance 3).
         check(ScoreCalculator.allowedWrongRounds(2) == 3 && ScoreCalculator.allowedWrongRounds(3) == 3
                 && ScoreCalculator.allowedWrongRounds(6) == 6, "allowedWrongRounds = max(3, n_q)");
-        ScoreBreakdown withinQ1 = ScoreCalculator.score(boardWithWrongRounds(3, 0, 0, 0), "case1");
+        ScoreBreakdown withinQ1 = ScoreCalculator.score(boardWithWrongRounds(3, 0, 0, 0, 0), "case1");
         check(Math.abs(withinQ1.deductionScore() - 40.0) < 1e-9 && withinQ1.wrongRounds() == 3,
                 "3 wrong rounds on a 2-note question still earns its full share");
         check(withinQ1.finalScore() == 90 && withinQ1.grade() == Grade.A, "full shares without perfect bonus -> 90 A");
 
-        ScoreBreakdown overQ1 = ScoreCalculator.score(boardWithWrongRounds(4, 0, 0, 0), "case1");
-        double expectedOverQ1Ded = 10.0 + (15.0 * 2 + 30.0 * 12) / 14.0;
+        ScoreBreakdown overQ1 = ScoreCalculator.score(boardWithWrongRounds(4, 0, 0, 0, 0), "case1");
+        double expectedOverQ1Ded = 10.0 + (15.0 * 2 + 30.0 * 9) / 11.0;
         check(Math.abs(overQ1.deductionScore() - expectedOverQ1Ded) < 1e-9,
                 "4 wrong rounds on Q1 drops only Q1 to half share, got " + overQ1.deductionScore());
-        check(overQ1.finalScore() == 88 && overQ1.grade() == Grade.B, "note-weighted half share -> 88 B");
+        check(overQ1.finalScore() == 87 && overQ1.grade() == Grade.B, "note-weighted half share -> 87 B");
 
-        ScoreBreakdown withinQ4 = ScoreCalculator.score(boardWithWrongRounds(0, 0, 0, 6), "case1");
-        check(Math.abs(withinQ4.deductionScore() - 40.0) < 1e-9, "6 wrong rounds on 6-note Q4 still earns full share");
+        ScoreBreakdown withinQ4 = ScoreCalculator.score(boardWithWrongRounds(0, 0, 0, 3, 0), "case1");
+        check(Math.abs(withinQ4.deductionScore() - 40.0) < 1e-9, "3 wrong rounds on 3-note Q4 still earns full share");
 
-        ScoreBreakdown overQ4 = ScoreCalculator.score(boardWithWrongRounds(0, 0, 0, 7), "case1");
-        double expectedOverQ4Ded = 10.0 + (30.0 * 8 + 15.0 * 6) / 14.0;
+        ScoreBreakdown overQ4 = ScoreCalculator.score(boardWithWrongRounds(0, 0, 0, 4, 0), "case1");
+        double expectedOverQ4Ded = 10.0 + (30.0 * 8 + 15.0 * 3) / 11.0;
         check(Math.abs(overQ4.deductionScore() - expectedOverQ4Ded) < 1e-9,
-                "7 wrong rounds on Q4 drops only Q4 to half share, got " + overQ4.deductionScore());
-        check(overQ4.finalScore() == 84 && overQ4.grade() == Grade.B, "large-question half share -> 84 B");
+                "4 wrong rounds on Q4 drops only Q4 to half share, got " + overQ4.deductionScore());
+        check(overQ4.finalScore() == 86 && overQ4.grade() == Grade.B, "large-question half share -> 86 B");
 
         // Never-solved question earns zero question marks, but solved questions keep their shares + base.
         GameState unsolved = new GameState();
         unsolved.recordBoardSubmission(Q1, REQUIRED[0], false);
         for (int i = 1; i < QUESTIONS.length; i++) unsolved.recordBoardSubmission(QUESTIONS[i], REQUIRED[i], true);
         ScoreBreakdown un = ScoreCalculator.score(unsolved, "case1");
-        double expectedUnsolvedDed = 10.0 + (30.0 * 12) / 14.0;
-        check(un.solvedQuestions() == 3 && un.totalQuestions() == 4 && un.wrongRounds() == 1,
+        double expectedUnsolvedDed = 10.0 + (30.0 * 9) / 11.0;
+        check(un.solvedQuestions() == 4 && un.totalQuestions() == 5 && un.wrongRounds() == 1,
                 "unsolved question tracked separately");
         check(Math.abs(un.deductionScore() - expectedUnsolvedDed) < 1e-9,
                 "never-solved question earns 0, solved questions keep shares");
-        check(un.finalScore() == 86 && un.grade() == Grade.B, "unsolved Q1 with zero hints -> 86 B");
+        check(un.finalScore() == 85 && un.grade() == Grade.B, "unsolved Q1 with zero hints -> 85 B");
 
         // Legacy GameState JSON saved before wrong-round tracking is inferred safely.
         GameState legacySolved = GameState.fromJson("{\"flags\":[\"detective_board_" + Q1 + "\"],"

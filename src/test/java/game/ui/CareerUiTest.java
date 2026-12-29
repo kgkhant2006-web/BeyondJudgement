@@ -232,9 +232,9 @@ public final class CareerUiTest {
 
     // ------------------------------------------------------------------ gameplay helpers
     private static final String[] QUESTIONS = {
-            "q1_how_kaung_got_knife", "q2_why_metal_rod_near_window",
-            "q3_why_k_lied_leaving_early", "q4_who_is_panda"};
-    private static final int[] REQUIRED = {2, 3, 3, 6};
+            "q1_real_murder_weapon", "q2_framing_nann_khin", "q3_locked_room_slip1",
+            "q4_framing_hein_slip2", "q5_kaung_traps"};
+    private static final int[] REQUIRED = {2, 3, 2, 3, 1};
 
     private static GameState perfectBoardState() {
         GameState st = new GameState();
@@ -351,7 +351,7 @@ public final class CareerUiTest {
         });
 
         // ---------- 2. Play three cases (board flawless + S grades) ----------
-        CareerService.BoardOutcome board1 = CareerService.recordBoardCompletion(Db.PROFILE, "case1", perfectBoardState(), 4);
+        CareerService.BoardOutcome board1 = CareerService.recordBoardCompletion(Db.PROFILE, "case1", perfectBoardState(), 5);
         check(board1.recorded() && board1.flawless()
                         && board1.newlyUnlocked().contains(Achievement.FLAWLESS_LOGIC),
                 "flawless board unlocks FLAWLESS LOGIC before case completion");
@@ -434,7 +434,7 @@ public final class CareerUiTest {
             check(hasLabel(c1, "GRADE S"), "case1 card shows GRADE S");
             check(hasLabel(c1, "HINTS 0/"), "case1 card shows hints 0/total");
             check(hasLabel(c1, "DEDUCTION 50.0/50"), "case1 card shows full deduction 50.0/50");
-            check(hasLabel(c1, "SOLVED 4/4") && hasLabel(c1, "WRONG 0"), "case1 card shows solved/wrong-round stats");
+            check(hasLabel(c1, "SOLVED 5/5") && hasLabel(c1, "WRONG 0"), "case1 card shows solved/wrong-round stats");
             Node c2 = findById(dash, "case-card-case2");
             check(hasLabel(c2, "SCORE 100") && hasLabel(c2, "GRADE S"), "case2 card score/grade");
             check(hasLabel(c2, "DEDUCTION 50.0/50") && hasLabel(c2, "NO BOARD"), "case2 card records no board");
@@ -463,7 +463,7 @@ public final class CareerUiTest {
                 check(hasLabel(panel, "HINT SCORE") && hasLabel(panel, "50.0 / 50"), "report hint score 50.0 / 50");
                 check(hasLabel(panel, "DEDUCTION SCORE") && hasLabel(panel, "50.0 / 50"), "report deduction score 50.0 / 50");
                 check(hasLabel(panel, "Hints used: 0 of "), "report hints used 0 of total");
-                check(hasLabel(panel, "Solved 4 / 4 questions") && hasLabel(panel, "first-try 100%  (14 / 14 notes)"),
+                check(hasLabel(panel, "Solved 5 / 5 questions") && hasLabel(panel, "first-try 100%  (11 / 11 notes)"),
                         "report solved/wrong-round and first-try details");
                 check(hasLabel(panel, "TOTAL 100 = HINT 50 + DEDUCTION 50"), "report explains 50/50 split");
                 check(hasLabel(panel, "Best record kept"), "report notes best record preserved");

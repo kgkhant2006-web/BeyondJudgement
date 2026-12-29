@@ -69,8 +69,8 @@ public final class ProgressionSystemTest {
         check(!SaveStore.isAgeConfirmed(Db.PROFILE), "fresh profile has not confirmed age yet");
         check(count("cases") == 12, "12 cases seeded, got " + count("cases"));
         Set<String> expectedTables = Set.of("profile", "cases", "clues", "player_progress", "player_clues", "player_notes",
-                "career_case_records", "career_stats", "career_achievements");
-        check(tableNames().equals(expectedTables), "fresh save has the 6 base + 3 career tables, got " + tableNames());
+                "career_case_records", "career_stats", "career_achievements", "case_ending_history");
+        check(tableNames().equals(expectedTables), "fresh save has the 6 base + 3 career tables + ending history, got " + tableNames());
         check(!tableExists("achievements") && !tableExists("player_achievements")
                         && !tableExists("case_achievements") && !tableExists("player_case_achievements"),
                 "obsolete achievement tables are not created");

@@ -327,6 +327,13 @@ public final class UiText {
         put("\u25BC Back", "\u25BC Back", "\u25BC 戻る");
         put("Goodbye", "Goodbye", "さようなら");
         put("click anywhere to close", "click anywhere to close", "どこかをクリックして閉じる");
+        put("click anywhere to continue", "click anywhere to continue", "どこかをクリックして続ける");
+        put("click the picture to flip it  \u00b7  click outside to close",
+                "click the picture to flip it  \u00b7  click outside to close",
+                "画像をクリックで裏返す  \u00b7  外側をクリックで閉じる");
+        put("Could not open the Detective Board. Please try again.",
+                "Could not open the Detective Board. Please try again.",
+                "探偵ボードを開けませんでした。もう一度お試しください。");
         put("Hotspot hints ON", "Hotspot hints ON", "ホットスポットヒント ON");
         put("Hotspot hints OFF", "Hotspot hints OFF", "ホットスポットヒント OFF");
         put("Leave", "Leave", "出て行く");

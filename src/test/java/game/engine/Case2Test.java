@@ -101,7 +101,7 @@ public final class Case2Test {
         // board: all questions' notes must be in the notebook
         for (var q : DetectiveBoardScreen.questionList("case2")) for (String n : q.requiredNoteIds) check(note(n), "board note " + n + " in " + q.id);
         check(DetectiveBoardScreen.questionList("case2").size() == 4, "four board questions");
-        check(DetectiveBoardScreen.questionList("case1").size() == 4 && !DetectiveBoardScreen.questionList("case1").get(0).id.equals(DetectiveBoardScreen.questionList("case2").get(0).id), "case 1 questions untouched");
+        check(DetectiveBoardScreen.questionList("case1").size() == 5 && !DetectiveBoardScreen.questionList("case1").get(0).id.equals(DetectiveBoardScreen.questionList("case2").get(0).id), "case 1 has its own five-question board");
         check(r.reviewReady(), "REVIEW becomes available"); r.startReview();
         check(ui.log.contains("[puzzle] detective_board") && ui.ended && st.flags.contains("case_done") && st.flags.contains("detective_board_done"), "board then ending");
 

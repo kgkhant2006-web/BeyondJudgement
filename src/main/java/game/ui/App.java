@@ -2,6 +2,7 @@ package game.ui;
 
 import game.db.Db;
 import game.db.SaveStore;
+import game.engine.GameState;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.animation.Interpolator;
@@ -88,8 +89,45 @@ public final class App extends Application {
         stage.setOnCloseRequest(e -> shutdown());
         stage.show();
         fit.run();
-        BG.execute(Db::init);                       // open (or create) the local save file while the intro plays
-        show(new IntroScreen(IntroScreen.GAME, App::enterGame));
+        final String testCase = System.getProperty("bj.testCase");
+        if (testCase != null && !testCase.isBlank()) {
+            // Case test launchers open their case directly, skipping intro/office and using their own save folder.
+            BG.execute(() -> {
+                Db.init();
+                Platform.runLater(() -> openTestCase(testCase));
+            });
+        } else {
+            BG.execute(Db::init);                   // open (or create) the local save file while the intro plays
+            show(new IntroScreen(IntroScreen.GAME, App::enterGame));
+        }
+    }
+
+    /** Direct entry used by the case test launchers ({@code -Dbj.testCase=case7}; {@code -Dbj.testNew=true} starts over). */
+    private static void openTestCase(String caseId) {
+        if (!Db.isReady()) { showDbError(Db.lastError()); return; }
+        final Settings[] settings = new Settings[1];
+        final String[] name = new String[1], avatar = new String[1];
+        final boolean[] ageConfirmed = new boolean[1];
+        final GameState[] loaded = new GameState[1];
+        runOnBgAndWait(() -> {
+            settings[0] = Settings.fromJson(SaveStore.getSettings(Session.pid));
+            name[0] = SaveStore.getName(Session.pid);
+            avatar[0] = SaveStore.getAvatar(Session.pid);
+            ageConfirmed[0] = SaveStore.isAgeConfirmed(Session.pid);
+            boolean fresh = "true".equalsIgnoreCase(System.getProperty("bj.testNew"));
+            SaveStore.Progress progress = fresh ? null : SaveStore.load(Session.pid, caseId);
+            GameState state = progress == null || !progress.hasSave() ? null : GameState.tryFromJson(progress.saveJson);
+            if (state != null && state.flags.contains("case_done")) state = null;
+            if (state == null) SaveStore.clear(Session.pid, caseId);
+            loaded[0] = state;
+        });
+        Session.settings = settings[0];
+        Session.name = name[0];
+        Session.avatar = avatar[0];
+        Session.ageConfirmed = ageConfirmed[0];
+        applySettings();
+        if (loaded[0] != null) show(new GameScreen(caseId, loaded[0], true));
+        else show(new GameScreen(caseId, new GameState(), false));
     }
 
     public static void show(Screen s) {

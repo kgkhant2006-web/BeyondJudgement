@@ -158,19 +158,15 @@
     "id": "case7",
     "number": 7,
     "file": "/story/case7.json",
-    "title": "Classified File",
-    "description": "A new case is on its way.",
-    "available": false,
-    "titleI18n": {
-      "my": "လျှို့ဝှက်ဖိုင်",
-      "en": "Classified File",
-      "ja": "機密ファイル"
-    },
-    "descriptionI18n": {
-      "my": "အမှုအသစ်တစ်ခု မကြာမီရောက်လာပါလိမ့်မယ်။",
-      "en": "A new case is on its way.",
-      "ja": "新しい事件がまもなくやってくる。"
-    }
+    "title": "The Price of a Lie",
+    "description": "A manuscript has leaked and a director has already named the man. The papers are real. Are they true?",
+    "available": true,
+    "finalWords": "Every paper he showed was real. He chose the hours, the date and the name.\nAn accusation is a kind of speech, and someone has to live inside it.",
+    "endingHeadline": "THE TRUTH REVEALED",
+    "killerName": "U Kyaw Zin",
+    "killerAsset": "chars/c7_face_kyawzin.png",
+    "killerAlias": "THE PRICE OF A LIE",
+    "killerTag": "RESPONSIBLE"
   },
   {
     "id": "case8",
