@@ -277,6 +277,7 @@ public final class PlanPuzzle extends Pane {
         reveal.getStyleClass().add("btn-red");
         reveal.setPrefWidth(200);
         reveal.setPrefHeight(46);
+        Motion.tactile(reveal);
         box.getChildren().add(reveal);
     }
 
@@ -296,6 +297,7 @@ public final class PlanPuzzle extends Pane {
                     "code " + ANSWERS.length + " ခုထဲက " + right + " ခု မှန်တယ်။ ကျန်တာတွေ မကိုက်ညီသေးဘူး။",
                     right + " of " + ANSWERS.length + " codes fit. The rest do not match the plan.",
                     ANSWERS.length + "個中" + right + "個が一致しました。ほかは計画と一致しません。"));
+            Motion.shakeX(wrong, 5, 300);
         }
     }
 
@@ -320,7 +322,11 @@ public final class PlanPuzzle extends Pane {
         ok.getStyleClass().add("btn-red");
         ok.setPrefWidth(200);
         ok.setPrefHeight(46);
+        Motion.tactile(ok);
         box.getChildren().addAll(heading, l, ok);
+        Motion.slideFadeIn(heading, 0, -8, 220, 0);
+        Motion.popIn(l, 260, 0.92);
+        Motion.slideFadeIn(ok, 0, 8, 220, 130);
     }
 
     /** List-cell that keeps the combo readable on the pale paper. */

@@ -93,6 +93,7 @@ public final class KeyPuzzle extends Pane {
 
         close.setLayoutX(App.W - 130);
         close.setLayoutY(20);
+        Motion.tactile(close);
 
         getChildren().addAll(view, hint, close, title);
         if (story != null && st != null) {
@@ -104,6 +105,7 @@ public final class KeyPuzzle extends Pane {
             Button hints = HintPanel.embeddedButton(this, "puzzle_key", cid, story, st, onHintProgress);
             hints.setPrefWidth(120); hints.setPrefHeight(34);
             hints.setLayoutX(App.W - 265); hints.setLayoutY(20);
+            Motion.tactile(hints);
             getChildren().add(hints);
         }
 
@@ -192,6 +194,7 @@ public final class KeyPuzzle extends Pane {
             hint.setText(
                     "Drag to the RIGHT to turn the key."
             );
+            Motion.slideFadeIn(hint, 0, 5, 180, 0);
         });
 
         insertDelay.play();
@@ -245,6 +248,8 @@ public final class KeyPuzzle extends Pane {
         show(LAST);
 
         hint.setText("Locker unlocked!");
+        Motion.popIn(hint, 240, 1.07);
+        Motion.pulse(view, 1.03, 360);
 
         App.sfx("evidence");
 

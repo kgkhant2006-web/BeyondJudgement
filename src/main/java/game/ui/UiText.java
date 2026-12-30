@@ -333,8 +333,6 @@ public final class UiText {
         put("Could not open the Detective Board. Please try again.",
                 "Could not open the Detective Board. Please try again.",
                 "探偵ボードを開けませんでした。もう一度お試しください。");
-        put("Hotspot hints ON", "Hotspot hints ON", "ホットスポットヒント ON");
-        put("Hotspot hints OFF", "Hotspot hints OFF", "ホットスポットヒント OFF");
         put("Leave", "Leave", "出て行く");
         put("Going up to the ", "Going up to the ", "上へ行きます ");
         put("Going down to the ", "Going down to the ", "下へ行きます ");

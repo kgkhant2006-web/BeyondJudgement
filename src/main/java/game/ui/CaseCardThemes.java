@@ -73,6 +73,7 @@ public final class CaseCardThemes {
         s.setAlignment(Pos.CENTER);
         s.setTextAlignment(TextAlignment.CENTER);
         StackPane holder = new StackPane(s);
+        holder.setId("case-file-stamp");
         holder.setLayoutX(268);
         holder.setLayoutY(508);
         holder.setPrefSize(136, 52);

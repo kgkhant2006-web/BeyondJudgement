@@ -16,6 +16,7 @@ public abstract class Screen extends Pane {
     private StackPane modalHost;
     private boolean modalEsc;
     private Runnable modalClosed;
+    private Timeline modalAnim;
 
     protected Screen() {
         setPrefSize(App.W, App.H);
@@ -46,13 +47,14 @@ public abstract class Screen extends Pane {
         modalHost.setOnMousePressed(e -> e.consume());
         getChildren().add(modalHost);
         content.setOpacity(0);
-        Timeline enter = new Timeline(new KeyFrame(Duration.millis(200),
+        modalAnim = new Timeline(new KeyFrame(Duration.millis(200),
                 new KeyValue(content.opacityProperty(), 1, Interpolator.EASE_OUT)));
-        enter.play();
+        modalAnim.play();
     }
 
     public void closeModal() {
         if (modalHost == null) return;
+        if (modalAnim != null) { modalAnim.stop(); modalAnim = null; }
         getChildren().remove(modalHost);
         modalHost = null;
         Runnable r = modalClosed;

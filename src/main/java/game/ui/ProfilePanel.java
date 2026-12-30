@@ -5,6 +5,11 @@ import game.engine.ProfileRules;
 import game.engine.career.CareerService;
 import game.engine.career.CareerSnapshot;
 import game.engine.career.Rank;
+import javafx.animation.Animation;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -21,6 +26,7 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +70,8 @@ public final class ProfilePanel {
     private final Label uploadHint = new Label("PHOTO");
     private final String[] chosenAvatar;
     private final List<String> pendingCustom = new ArrayList<>();
+    private final List<Animation> anims = new ArrayList<>();
+    private Animation progressAnim;
     private Pane cropOverlay;
     private boolean committed;
     private boolean closed;
@@ -88,6 +96,7 @@ public final class ProfilePanel {
         if (nameMsg != null) {
             App.sfx("error");
             setNameStatus(nameMsg, true);
+            track(Motion.shakeX(nameField, 5, 240));
             nameField.requestFocus();
             return;
         }
@@ -125,9 +134,16 @@ public final class ProfilePanel {
     /** Called when the modal finishes closing (DONE, X or Escape). Discards unconfirmed edits. */
     public void closed() {
         closed = true;
+        Motion.stopAll(anims);
+        anims.clear();
+        progressAnim = null;
         if (committed) return;
         for (String v : pendingCustom) PlayerAvatar.deleteCustom(v);
         pendingCustom.clear();
+    }
+
+    private void track(Animation a) {
+        if (a != null) anims.add(a);
     }
 
     /** Closes the crop dialog on Escape if it is open. Returns true when it was open. */
@@ -165,6 +181,8 @@ public final class ProfilePanel {
         x.setLayoutX(1016);
         x.setLayoutY(14);
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
+        Motion.tactile(x);
+        Motion.tactile(done);
 
         Pane sheet = new Pane();
         sheet.setId("profile-sheet");
@@ -217,6 +235,8 @@ public final class ProfilePanel {
             thumbTips[i] = tip;
             Tooltip.install(t, tip);
             t.setOnMouseClicked(e -> { App.sfx("click"); selectAvatar(PlayerAvatar.DEFAULTS[idx][0]); });
+            t.setOnMouseEntered(e -> Motion.glide(t, 0, -2, 120));
+            t.setOnMouseExited(e -> Motion.glide(t, 0, 0, 170));
             thumbs[i] = t;
             sheet.getChildren().add(t);
         }
@@ -249,17 +269,21 @@ public final class ProfilePanel {
             App.sfx("click");
             selectAvatar(latest);
         });
+        uploadSlot.setOnMouseEntered(e -> Motion.glide(uploadSlot, 0, -2, 120));
+        uploadSlot.setOnMouseExited(e -> Motion.glide(uploadSlot, 0, 0, 170));
         sheet.getChildren().add(uploadSlot);
 
         Button upload = Fx.compactButton("UPLOAD PHOTO", 14, this::uploadImage);
         upload.setId("profile-upload");
         upload.setLayoutX(40); upload.setLayoutY(362);
         upload.setPrefSize(160, 40);
+        Motion.tactile(upload);
 
         Button follow = Fx.compactButton("RANK PORTRAIT", 14, () -> selectAvatar(""));
         follow.setId("profile-rank-portrait");
         follow.setLayoutX(212); follow.setLayoutY(362);
         follow.setPrefSize(178, 40);
+        Motion.tactile(follow);
         Tooltip.install(follow, new Tooltip("Follow your current rank portrait"));
 
         avatarStatus.setId("profile-avatar-status");
@@ -314,6 +338,7 @@ public final class ProfilePanel {
         saveNameBtn.setId("profile-save-name");
         saveNameBtn.setLayoutX(810); saveNameBtn.setLayoutY(62);
         saveNameBtn.setPrefSize(146, 46);
+        Motion.tactile(saveNameBtn);
 
         nameStatus.setId("profile-name-status");
         nameStatus.setFont(Fx.ui(FontWeight.BOLD, 13));
@@ -372,6 +397,9 @@ public final class ProfilePanel {
                 levelTag, levelLabel, emblem, rankName, track, progressFill, progressText, nextRankText);
         root.getChildren().addAll(title, done, x, sheet);
         updateNameCount();
+        track(Motion.enterPanel(sheet, 16, 0.985, 320, 20));
+        track(Motion.slideFadeIn(title, -12, 0, 260, 20));
+        track(Motion.slideFadeIn(done, 10, 0, 260, 90));
     }
 
     // ---------------------------------------------------------------- data
@@ -406,7 +434,11 @@ public final class ProfilePanel {
                     + s.nextRank.displayName);
         }
         double p = Math.max(0, Math.min(1, s.careerProgress));
-        progressFill.setWidth((TRACK_W - 2) * p);
+        if (progressAnim != null) progressAnim.stop();
+        progressAnim = new Timeline(new KeyFrame(Duration.millis(520),
+                new KeyValue(progressFill.widthProperty(), (TRACK_W - 2) * p, Interpolator.EASE_OUT)));
+        track(progressAnim);
+        progressAnim.play();
         refreshAvatarUi();
     }
 
@@ -435,6 +467,7 @@ public final class ProfilePanel {
         if (nameMsg != null) {
             App.sfx("error");
             setNameStatus(nameMsg, true);
+            track(Motion.shakeX(nameField, 5, 240));
             return;
         }
         String n = ProfileRules.cleanName(raw);
@@ -464,18 +497,39 @@ public final class ProfilePanel {
         if (wanted != null && wanted.ordinal() > currentRank.ordinal()) {
             App.sfx("error");
             setAvatarStatus("Reach " + wanted.displayName + " to use this portrait.", true);
+            int idx = defaultAvatarIndex(v);
+            if (idx >= 0) track(Motion.shakeX(thumbs[idx], 5, 260));
             return;
         }
         String old = chosenAvatar[0];
         setAvatarStatus("", false);
         if (v.equals(old)) {
             refreshAvatarUi();
+            animateAvatarSelection(v);
             return;
         }
         chosenAvatar[0] = v;
         String saved = Session.avatar == null ? "" : Session.avatar;
         if (!v.equals(saved)) setAvatarStatus("Portrait selected — click DONE to save.", false);
         refreshAvatarUi();
+        animateAvatarSelection(v);
+    }
+
+    private int defaultAvatarIndex(String value) {
+        if (value == null) return -1;
+        for (int i = 0; i < PlayerAvatar.DEFAULTS.length; i++) {
+            if (value.equals(PlayerAvatar.DEFAULTS[i][0])) return i;
+        }
+        return -1;
+    }
+
+    private void animateAvatarSelection(String value) {
+        track(Motion.pulse(portrait, 1.035, 260));
+        int idx = defaultAvatarIndex(value);
+        if (idx >= 0) track(Motion.pulse(thumbs[idx], 1.10, 230));
+        else if (value != null && !value.isEmpty() && value.equals(PlayerAvatar.latestUpload())) {
+            track(Motion.pulse(uploadSlot, 1.10, 230));
+        }
     }
 
     private void refreshAvatarUi() {
@@ -530,6 +584,7 @@ public final class ProfilePanel {
     private void setAvatarStatus(String msg, boolean error) {
         avatarStatus.setText(msg == null ? "" : msg);
         avatarStatus.setTextFill(error ? ERR : INK_SOFT);
+        if (error && msg != null && !msg.isEmpty()) track(Motion.shakeX(avatarStatus, 3, 220));
     }
 
     private void uploadImage() {

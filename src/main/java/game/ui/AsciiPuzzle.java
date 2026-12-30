@@ -248,7 +248,10 @@ public final class AsciiPuzzle extends Pane {
                 final int idx = slots.size();
                 tf.textProperty().addListener((obs, oldV, newV) -> {
                     boolean firstEntry = (oldV == null || oldV.isEmpty()) && newV != null && !newV.isEmpty();
-                    if (firstEntry && idx + 1 < slots.size()) slots.get(idx + 1).requestFocus();
+                    if (firstEntry) {
+                        Motion.pulse(tf, 1.08, 160);
+                        if (idx + 1 < slots.size()) slots.get(idx + 1).requestFocus();
+                    }
                 });
                 tf.focusedProperty().addListener((obs, wasFocused, focused) -> {
                     if (focused && !tf.getText().isEmpty()) tf.selectAll();
@@ -272,10 +275,12 @@ public final class AsciiPuzzle extends Pane {
         Button clear = Fx.button(localized("ဖျက်မယ်", "Clear inputs", "入力を消去"), this::clearInputs);
         clear.setPrefWidth(160);
         clear.setPrefHeight(46);
+        Motion.tactile(clear);
         Button decode = Fx.button(localized("အဖြေစစ်မယ်", "Decode", "解読する"), () -> check());
         decode.getStyleClass().add("btn-red");
         decode.setPrefWidth(180);
         decode.setPrefHeight(46);
+        Motion.tactile(decode);
         HBox actions = new HBox(12, clear, decode);
         actions.setAlignment(Pos.CENTER);
         box.getChildren().add(actions);
@@ -312,6 +317,7 @@ public final class AsciiPuzzle extends Pane {
                     "မမှန်သေးပါ။ ASCII ဇယားကိုကြည့်ပြီး hex code တစ်ခုချင်းစီကို စစ်ပါ။",
                     "Not quite - check each hex code in the ASCII table.",
                     "まだ正解ではありません。ASCII表で各16進コードを確認してください。"));
+            Motion.shakeX(wrong, 5, 300);
         }
     }
 
@@ -331,7 +337,10 @@ public final class AsciiPuzzle extends Pane {
         box.getChildren().add(l);
         Button ok = Fx.button("Continue", () -> finish.accept(true));
         ok.getStyleClass().add("btn-red");
+        Motion.tactile(ok);
         box.getChildren().add(ok);
+        Motion.popIn(l, 260, 0.9);
+        Motion.slideFadeIn(ok, 0, 8, 220, 120);
     }
 
     private static List<String> getStyleClass(javafx.scene.Node n) {

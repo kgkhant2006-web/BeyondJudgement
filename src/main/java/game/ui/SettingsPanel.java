@@ -1,5 +1,6 @@
 package game.ui;
 
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -11,6 +12,12 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.RadialGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.shape.Circle;
+
+import java.util.List;
 
 /** Settings: Gameplay / Audio / Display / Language. Everything is English except the language names. */
 public final class SettingsPanel {
@@ -35,6 +42,7 @@ public final class SettingsPanel {
         x.setLayoutX(940);
         x.setLayoutY(14);
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
+        Motion.tactile(x);
         HBox tabs = new HBox(24);
         tabs.setLayoutX(44);
         tabs.setLayoutY(100);
@@ -42,7 +50,23 @@ public final class SettingsPanel {
         body.setLayoutX(44);
         body.setLayoutY(160);
         body.setPrefWidth(912);
-        box.getChildren().addAll(title, x, tabs, body);
+
+        // Quiet lamp-like glow in the top-right of the panel header.
+        Circle glow = new Circle(860, 40, 260);
+        glow.setMouseTransparent(true);
+        glow.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.rgb(255, 216, 150, 0.20)),
+                new Stop(0.5, Color.rgb(255, 190, 108, 0.07)),
+                new Stop(1, Color.rgb(255, 168, 76, 0))));
+        box.getChildren().addAll(glow, title, x, tabs, body);
+        Timeline glowBreath = Motion.breatheOpacity(glow, 0.30, 0.68, 2800, 0);
+        if (glowBreath != null) {
+            glowBreath.stop();
+            Motion.bindToScene(box, glowBreath);
+        }
+        Motion.playScoped(box, Motion.panelRise(box, 14, 0.985, 260),
+                Motion.slideFadeIn(title, -12, 0, 260, 20),
+                Motion.slideFadeIn(x, 10, 0, 240, 40));
 
         String[] names = {"GENERAL", "AUDIO", "LANGUAGE"};
         int[] cur = {0};
@@ -56,6 +80,7 @@ public final class SettingsPanel {
                 b.setFocusTraversable(false);
                 Cursors.handButton(b);
                 b.setOnAction(e -> { App.sfx("click"); cur[0] = idx; draw[0].run(); });
+                Motion.tactile(b);
                 tabs.getChildren().add(b);
             }
             body.getChildren().clear();
@@ -75,6 +100,10 @@ public final class SettingsPanel {
                 default -> body.getChildren().add(seg(UiText.of("Dialogue language"), new String[][]{{"en", UiText.of("English")}, {"my", "မြန်မာ"}, {"ja", "日本語"}},
                         () -> s.lang, v -> s.lang = v, draw[0]));
             }
+            List<Timeline> tabIn = Motion.staggerIn(tabs.getChildren(), 0, 7, 180, 35, 0);
+            List<Timeline> rowIn = Motion.staggerIn(body.getChildren(), 0, 9, 230, 45, 25);
+            Motion.playScoped(box, tabIn.toArray(new javafx.animation.Animation[0]));
+            Motion.playScoped(box, rowIn.toArray(new javafx.animation.Animation[0]));
         };
         draw[0].run();
         return box;
@@ -86,6 +115,7 @@ public final class SettingsPanel {
         del.getStyleClass().addAll("btn", "btn-red");
         del.setFocusTraversable(false);
         Cursors.handButton(del);
+        Motion.tactile(del);
         del.setOnAction(e -> { App.sfx("click"); showWipeConfirm(box); });
         HBox r = row(UiText.of("Start over"), new HBox());
         r.getChildren().set(1, new HBox(8, del));
@@ -130,6 +160,7 @@ public final class SettingsPanel {
         for (Button b : new Button[]{export, wipe, cancel}) {
             b.setFocusTraversable(false);
             Cursors.handButton(b);
+            Motion.tactile(b);
         }
         export.getStyleClass().add("btn");
         wipe.getStyleClass().addAll("btn", "btn-red");
@@ -158,13 +189,15 @@ public final class SettingsPanel {
         card.getChildren().addAll(title, body, actions);
         shade.getChildren().add(card);
         box.getChildren().add(shade);
+        Motion.playScoped(shade, Motion.slideFadeIn(shade, 0, 0, 180, 0),
+                Motion.enterPanel(card, 14, 0.975, 240, 20));
     }
 
     /** Export / import the whole save (progress, notes, settings) as one file. */
     private static HBox backupRow() {
         Button exp = new Button(UiText.of("Export"));
         Button imp = new Button(UiText.of("Import"));
-        for (Button b : new Button[]{exp, imp}) { b.getStyleClass().add("btn"); b.setFocusTraversable(false); Cursors.handButton(b); }
+        for (Button b : new Button[]{exp, imp}) { b.getStyleClass().add("btn"); b.setFocusTraversable(false); Cursors.handButton(b); Motion.tactile(b); }
         exp.setOnAction(e -> { App.sfx("click"); exportBackup(); });
         imp.setOnAction(e -> { App.sfx("click"); importBackup(); });
         HBox r = row(UiText.of("Backup your save"), new HBox());
@@ -242,6 +275,7 @@ public final class SettingsPanel {
             if (o[0].equals(get.get())) b.getStyleClass().add("btn-on");
             b.setFocusTraversable(false);
             Cursors.handButton(b);
+            Motion.tactile(b);
             b.setOnAction(e -> { App.sfx("click"); set.set(o[0]); redraw.run(); });
             opts.getChildren().add(b);
         }

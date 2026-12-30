@@ -6,40 +6,38 @@
   <component name="ChangeListManager">
     <list default="true" id="564c4da0-695c-4186-a2b8-9d2577dfa7a1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/db/Db.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/db/Db.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CareerNotifications.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CareerNotifications.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AsciiPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AsciiPuzzle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Case1TimelinePuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Case1TimelinePuzzle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CaseCardThemes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CaseCardThemes.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/IntroScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/IntroScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/KeyPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/KeyPuzzle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Motion.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Motion.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/PhoneLockPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/PhoneLockPuzzle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/PlanPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/PlanPuzzle.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Screen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Screen.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/UiText.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/UiText.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/CareerSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/CareerSystemTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_avatar.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/db/Db.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/db/Db.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ui.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ui.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/AchievementDashboardScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/AchievementDashboardScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/CareerNotifications.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/CareerNotifications.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/CaseScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/CaseScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/EndingScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/EndingScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/GameScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/GameScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/IntroScreen$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/IntroScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/IntroScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/KeyPuzzle.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/KeyPuzzle.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/Motion.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/Motion.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/NameScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/NameScreen.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/OfficeScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/OfficeScreen.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/ProfilePanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/ProfilePanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/Screen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/Screen.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/SettingsPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/SettingsPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/ui.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/ui.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

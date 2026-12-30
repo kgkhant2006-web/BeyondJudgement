@@ -65,6 +65,7 @@ public final class OfficeScreen extends Screen {
     private ProfilePanel profilePanel;
     private AmbientDust dust;
     private MenuParallax parallax;
+    private MenuLens lens;
 
     public OfficeScreen() {
         App.AUDIO.playMusic("menu_theme");   // looping main-menu theme
@@ -83,7 +84,7 @@ public final class OfficeScreen extends Screen {
         // Raised props: coffee mug, note, photos, key, pen, wax seal and stamps.
         Pane propsLayer = backgroundLayer();
         propsLayer.getChildren().add(layerImage(propsArt));
-        // warm lamp breathing glow layered over the lamp head
+        // warm lamp glow layered over the lamp head: one quiet, slow breath
         Circle lampHalo = new Circle(LAMP_X, LAMP_Y, 250);
         lampHalo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
                 new Stop(0, Color.rgb(255, 216, 150, 0.22)),
@@ -101,37 +102,53 @@ public final class OfficeScreen extends Screen {
         boardLayer.getChildren().addAll(lampHalo, lampCore);
         Timeline lampFlicker = new Timeline(
                 new KeyFrame(Duration.ZERO,
-                        new KeyValue(lampHalo.opacityProperty(), 0.56, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.58, Interpolator.EASE_BOTH)),
+                        new KeyValue(lampHalo.opacityProperty(), 0.62, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.64, Interpolator.EASE_BOTH)),
                 new KeyFrame(Duration.millis(1700),
-                        new KeyValue(lampHalo.opacityProperty(), 0.92, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.95, Interpolator.EASE_BOTH)),
+                        new KeyValue(lampHalo.opacityProperty(), 0.82, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.86, Interpolator.EASE_BOTH)),
                 new KeyFrame(Duration.millis(2150),
-                        new KeyValue(lampHalo.opacityProperty(), 0.72, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.74, Interpolator.EASE_BOTH)),
+                        new KeyValue(lampHalo.opacityProperty(), 0.70, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.73, Interpolator.EASE_BOTH)),
                 new KeyFrame(Duration.millis(4000),
-                        new KeyValue(lampHalo.opacityProperty(), 1.0, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 1.0, Interpolator.EASE_BOTH)),
+                        new KeyValue(lampHalo.opacityProperty(), 0.86, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.88, Interpolator.EASE_BOTH)),
                 new KeyFrame(Duration.millis(5800),
-                        new KeyValue(lampHalo.opacityProperty(), 0.78, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.82, Interpolator.EASE_BOTH)));
+                        new KeyValue(lampHalo.opacityProperty(), 0.72, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.75, Interpolator.EASE_BOTH)));
         lampFlicker.setAutoReverse(true);
         lampFlicker.setCycleCount(Animation.INDEFINITE);
         lampFlicker.play();
         anims.add(lampFlicker);
+        // A very slow drift of the warm lamp pool so the desk light feels alive.
+        Timeline lampDrift = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(lampHalo.translateXProperty(), 0),
+                        new KeyValue(lampHalo.translateYProperty(), 0),
+                        new KeyValue(lampCore.translateXProperty(), 0),
+                        new KeyValue(lampCore.translateYProperty(), 0)),
+                new KeyFrame(Duration.millis(5400),
+                        new KeyValue(lampHalo.translateXProperty(), 13, Interpolator.EASE_BOTH),
+                        new KeyValue(lampHalo.translateYProperty(), -5, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.translateXProperty(), 8, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.translateYProperty(), -3, Interpolator.EASE_BOTH)));
+        lampDrift.setAutoReverse(true);
+        lampDrift.setCycleCount(Animation.INDEFINITE);
+        lampDrift.play();
+        anims.add(lampDrift);
 
         // Near foreground: out-of-focus case folders crowding the lower corners.
         Pane fgLayer = backgroundLayer();
         fgLayer.getChildren().add(layerImage("img/menu/desk_near.png"));
 
         // Detective's magnifying glass: glides after the cursor and magnifies the desk under its lens.
-        MenuLens lens = new MenuLens(
+        lens = new MenuLens(
                 new Pane[]{deskLayer, boardLayer, propsLayer},
                 new Image[]{deskArt, boardArt, propsArt});
 
         // ---------- fixed cinematic atmosphere over the moving layers
-        dust = new AmbientDust(App.W, App.H, 46, Color.rgb(255, 205, 135));
-        dust.setOpacity(0.82);
+        dust = new AmbientDust(App.W, App.H, 40, Color.rgb(255, 205, 135));
+        dust.setOpacity(0.74);
         dust.start();
 
         Rectangle vignette = new Rectangle(App.W, App.H);
@@ -153,45 +170,28 @@ public final class OfficeScreen extends Screen {
                 new Stop(0, Color.rgb(6, 3, 2, 0)), new Stop(1, Color.rgb(6, 3, 2, 0.70))));
         bottomShade.setMouseTransparent(true);
 
-        // ---------- title block
-        Label kicker = new Label("A  DETECTIVE  MYSTERY");
-        kicker.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #c9a24a;");
-        kicker.setOpacity(0.92);
+        // ---------- title block (bureau archive lettering: brass kicker, ivory serif, burgundy ink)
+        Label kicker = ArchiveTheme.type("A  DETECTIVE  MYSTERY", 12, ArchiveTheme.BRASS, true);
+        kicker.setOpacity(0.95);
         Label title = new Label("BEYOND\nJUDGEMENT");
         title.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 61));
-        title.setTextFill(Color.web("#f4ecd9"));
-        title.setLineSpacing(-11);
-        DropShadow titleShadow = new DropShadow(16, 3, 5, Color.rgb(0, 0, 0, 0.80));
-        title.setEffect(titleShadow);
-        Timeline titleBreath = new Timeline(
-                new KeyFrame(Duration.ZERO, new KeyValue(titleShadow.radiusProperty(), 13.0, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.seconds(4.2), new KeyValue(titleShadow.radiusProperty(), 23.0, Interpolator.EASE_BOTH)));
-        titleBreath.setAutoReverse(true);
-        titleBreath.setCycleCount(Animation.INDEFINITE);
-        titleBreath.play();
-        anims.add(titleBreath);
+        title.setTextFill(ArchiveTheme.PAPER_LIGHT);
+        title.setLineSpacing(-26);
+        title.setEffect(new DropShadow(18, 3, 5, Color.rgb(0, 0, 0, 0.80)));
 
         Rectangle rule = new Rectangle(0, 2);
         rule.setFill(new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.web("#8e1b1b")),
-                new Stop(0.55, Color.web("#c9a24a")),
+                new Stop(0, ArchiveTheme.BURGUNDY_BRIGHT),
+                new Stop(0.55, ArchiveTheme.BRASS),
                 new Stop(1, Color.rgb(201, 162, 74, 0))));
-        rule.setOpacity(0.92);
-        Timeline ruleIn = new Timeline(new KeyFrame(Duration.millis(720),
+        rule.setOpacity(0.94);
+        Timeline ruleIn = new Timeline(new KeyFrame(Duration.millis(620),
                 new KeyValue(rule.widthProperty(), 320.0, Interpolator.EASE_OUT)));
         ruleIn.setDelay(Duration.millis(260));
         ruleIn.play();
         anims.add(ruleIn);
 
-        Label sub = Fx.label("T H E   W H I S P E R   P A T H", 15, Color.web("#d16a5e"));
-        sub.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 14.5));
-        Timeline subPulse = new Timeline(
-                new KeyFrame(Duration.ZERO, new KeyValue(sub.opacityProperty(), 0.76, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.seconds(2.8), new KeyValue(sub.opacityProperty(), 1.0, Interpolator.EASE_BOTH)));
-        subPulse.setAutoReverse(true);
-        subPulse.setCycleCount(Animation.INDEFINITE);
-        subPulse.play();
-        anims.add(subPulse);
+        Label sub = ArchiveTheme.type("T H E   W H I S P E R   P A T H", 14.5, ArchiveTheme.BURGUNDY_LIGHT, true);
 
         VBox head = new VBox();
         head.setSpacing(0);
@@ -201,7 +201,7 @@ public final class OfficeScreen extends Screen {
         head.setLayoutX(72);
         head.setLayoutY(50);
 
-        // ---------- minimal index-style menu
+        // ---------- archive index menu (file numbers + quiet dark-wood rows)
         String[] labels = {"START", "ACHIEVEMENT", "SETTINGS", "EXIT"};
         Runnable[] actions = {
                 () -> App.show(new CaseScreen()),
@@ -213,14 +213,20 @@ public final class OfficeScreen extends Screen {
         for (int i = 0; i < labels.length; i++) {
             Button b = Fx.menuItem(labels[i], actions[i]);
             b.getStyleClass().add("office-item");
+            Label index = ArchiveTheme.type(String.format("%02d", i + 1), 11, ArchiveTheme.BRASS, true);
+            index.setOpacity(0.72);
+            index.setMouseTransparent(true);
+            b.setGraphic(index);
+            b.setGraphicTextGap(15);
             b.setPrefSize(334, 46);
             b.setMinHeight(46);
             b.setMaxHeight(46);
             b.setMaxWidth(334);
-            b.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> animateShiftX(b, 7, 150));
+            b.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> animateShiftX(b, 5, 150));
             b.addEventHandler(MouseEvent.MOUSE_EXITED, e -> animateShiftX(b, 0, 220));
-            b.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> animateShiftX(b, 3, 70));
-            b.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> animateShiftX(b, 7, 130));
+            b.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> animateShiftX(b, 2, 70));
+            b.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> animateShiftX(b, 5, 130));
+            Motion.tactile(b);
             menu.getChildren().add(b);
         }
         menu.setLayoutX(72);
@@ -230,8 +236,8 @@ public final class OfficeScreen extends Screen {
         VBox credits = new VBox(3);
         credits.setAlignment(Pos.CENTER_LEFT);
         for (String c : CREDITS) {
-            Label cl = Fx.label(c, 13, Color.web("#bfae8d"));
-            cl.setOpacity(0.82);
+            Label cl = ArchiveTheme.type(c, 11.5, Color.web("#bfae8d"), false);
+            cl.setOpacity(0.78);
             credits.getChildren().add(cl);
         }
         credits.setLayoutX(72);
@@ -269,7 +275,8 @@ public final class OfficeScreen extends Screen {
                 refreshIdentity();
             });
         });
-        Motion.slideFadeIn(idCard, 16, 0, 360, 150);
+        Timeline idIn = Motion.slideFadeIn(idCard, 16, 0, 360, 150);
+        if (idIn != null) anims.add(idIn);
 
         Pane avatarFrame = new Pane();
         avatarFrame.setLayoutX(7);
@@ -290,7 +297,7 @@ public final class OfficeScreen extends Screen {
         idName.setText(whoName);
         idName.setId("office-name");
         idName.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 19));
-        idName.setTextFill(Color.web("#f1e8cc"));
+        idName.setTextFill(ArchiveTheme.PAPER_LIGHT);
         idName.setLayoutX(62);
         idName.setLayoutY(7);
         idName.setMaxWidth(196);
@@ -298,8 +305,8 @@ public final class OfficeScreen extends Screen {
 
         idRank.setText(Rank.ROOKIE.displayName);
         idRank.setId("office-rank");
-        idRank.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 11.5));
-        idRank.setTextFill(Color.web("#e2a35f"));
+        idRank.setFont(ArchiveTheme.typeFont(11.5, true));
+        idRank.setTextFill(ArchiveTheme.BRASS_LIGHT);
         idRank.setLayoutX(62);
         idRank.setLayoutY(29);
         idRank.setMaxWidth(196);
@@ -331,26 +338,14 @@ public final class OfficeScreen extends Screen {
             });
         });
 
-        // ---------- round "?" help badge with a soft pulsing brass halo (bottom-right)
-        Circle helpHalo = new Circle(App.W - 34 - 23, App.H - 34 - 23, 42);
+        // ---------- round "?" help badge with a fixed, soft brass halo (bottom-right)
+        Circle helpHalo = new Circle(App.W - 34 - 23, App.H - 34 - 23, 40);
         helpHalo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.rgb(255, 208, 122, 0.40)),
-                new Stop(0.55, Color.rgb(255, 192, 104, 0.12)),
+                new Stop(0, Color.rgb(255, 208, 122, 0.24)),
+                new Stop(0.55, Color.rgb(255, 192, 104, 0.08)),
                 new Stop(1, Color.rgb(255, 180, 90, 0))));
+        helpHalo.setOpacity(0.62);
         helpHalo.setMouseTransparent(true);
-        Timeline haloPulse = new Timeline(
-                new KeyFrame(Duration.ZERO,
-                        new KeyValue(helpHalo.opacityProperty(), 0.18, Interpolator.EASE_BOTH),
-                        new KeyValue(helpHalo.scaleXProperty(), 0.88, Interpolator.EASE_BOTH),
-                        new KeyValue(helpHalo.scaleYProperty(), 0.88, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.seconds(3.0),
-                        new KeyValue(helpHalo.opacityProperty(), 0.70, Interpolator.EASE_BOTH),
-                        new KeyValue(helpHalo.scaleXProperty(), 1.16, Interpolator.EASE_BOTH),
-                        new KeyValue(helpHalo.scaleYProperty(), 1.16, Interpolator.EASE_BOTH)));
-        haloPulse.setAutoReverse(true);
-        haloPulse.setCycleCount(Animation.INDEFINITE);
-        haloPulse.play();
-        anims.add(haloPulse);
 
         Button help = Fx.button("?", () -> showModal(HelpPanel.create(this::closeModal), true, null));
         help.setId("office-help");
@@ -366,10 +361,20 @@ public final class OfficeScreen extends Screen {
         help.setOnMousePressed(e -> animateTilt(help, 1.02, 3.0, 70));
         help.setOnMouseReleased(e -> animateTilt(help, 1.10, 10.0, 130));
 
-        Motion.slideFadeIn(head, -18, 0, 400, 40);
-        Motion.staggerIn(menu.getChildren(), -26, 0, 310, 70, 140);
-        Motion.slideFadeIn(credits, 0, 8, 340, 330);
-        Motion.slideFadeIn(help, 0, 12, 320, 360);
+        Timeline kickerIn = Motion.slideFadeIn(kicker, -10, 0, 280, 40);
+        Timeline titleIn = Motion.popIn(title, 520, 0.965, 100);
+        Timeline subIn = Motion.slideFadeIn(sub, -8, 0, 320, 280);
+        if (kickerIn != null) anims.add(kickerIn);
+        if (titleIn != null) anims.add(titleIn);
+        if (subIn != null) anims.add(subIn);
+        List<Timeline> menuIn = Motion.staggerIn(menu.getChildren(), -26, 0, 310, 70, 140);
+        for (Timeline t : menuIn) anims.add(t);
+        Timeline creditsIn = Motion.slideFadeIn(credits, 0, 8, 340, 330);
+        Timeline helpIn = Motion.slideFadeIn(help, 0, 12, 320, 360);
+        if (creditsIn != null) anims.add(creditsIn);
+        if (helpIn != null) anims.add(helpIn);
+        Timeline haloBreath = Motion.breatheOpacity(helpHalo, 0.45, 0.78, 2600, 0);
+        if (haloBreath != null) anims.add(haloBreath);
 
         getChildren().addAll(deskLayer, boardLayer, propsLayer, fgLayer, lens, dust,
                 vignette, leftShade, topShade, bottomShade,
@@ -507,10 +512,10 @@ public final class OfficeScreen extends Screen {
     }
 
     private static String idCardStyle(boolean hover) {
-        return "-fx-background-color: " + (hover ? "rgba(32, 21, 14, 0.92)" : "rgba(13, 8, 6, 0.70)") + "; " +
-                "-fx-border-color: " + (hover ? "#e8cf8a #c9a24a #c9a24a #e8cf8a" : "#b08d4f #574734 #574734 #b08d4f") + "; " +
-                "-fx-border-width: 1; -fx-background-radius: 7; -fx-border-radius: 7; " +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0," + (hover ? "0.70" : "0.46") + "), " + (hover ? "14" : "9") + ", 0.2, 2, 4);";
+        return "-fx-background-color: " + (hover ? "rgba(36, 24, 15, 0.95)" : "rgba(18, 11, 8, 0.86)") + "; " +
+                "-fx-border-color: " + (hover ? "#e8cf8a #c9a24a #c9a24a #8e1b1b" : "#b08d4f #6b5638 #6b5638 #7a1f24") + "; " +
+                "-fx-border-width: 1 1 1 3; -fx-background-radius: 5; -fx-border-radius: 5; " +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0," + (hover ? "0.64" : "0.42") + "), " + (hover ? "12" : "8") + ", 0.2, 2, 4);";
     }
 
     private static void applyIdentity(Label name, Label rank, ImageView avatar, ImageView emblem, Rank r, String n) {

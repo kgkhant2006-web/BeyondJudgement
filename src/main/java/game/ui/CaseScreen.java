@@ -8,8 +8,13 @@ import game.engine.GameState;
 import game.engine.history.CaseEndingRecord;
 import game.engine.history.EndingHistory;
 import game.engine.progression.CaseUnlockSystem;
-import javafx.animation.FadeTransition;
+import javafx.animation.Animation;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -48,6 +53,9 @@ public final class CaseScreen extends Screen {
     private Set<String> solved = new HashSet<>();
     private Map<String, CaseEndingRecord> endings = new HashMap<>();
     private final AmbientDust dust;
+    private final List<Animation> anims = new ArrayList<>();
+    private final List<Animation> detailAnims = new ArrayList<>();
+    private Node selectedCard;
 
     public CaseScreen() {
         App.AUDIO.playMusic("menu_theme");   // keep the menu theme playing over case selection
@@ -71,14 +79,15 @@ public final class CaseScreen extends Screen {
         office.setPrefWidth(190);
         office.setLayoutX(App.W - 190 - 70);
         office.setLayoutY(48);
+        Motion.tactile(office);
         dust = new AmbientDust(App.W, App.H, 30, Color.rgb(255, 210, 150));
         dust.setOpacity(0.65);
         dust.start();
         getChildren().addAll(bg, shade, dust, title, hint, contextLabel, office);
-        Motion.slideFadeIn(title, -18, 0, 340, 40);
-        Motion.slideFadeIn(hint, -12, 0, 320, 110);
-        Motion.slideFadeIn(contextLabel, -12, 0, 320, 150);
-        Motion.slideFadeIn(office, 16, 0, 300, 140);
+        addAnim(Motion.slideFadeIn(title, -18, 0, 340, 40));
+        addAnim(Motion.slideFadeIn(hint, -12, 0, 320, 110));
+        addAnim(Motion.slideFadeIn(contextLabel, -12, 0, 320, 150));
+        addAnim(Motion.slideFadeIn(office, 16, 0, 300, 140));
 
         // the case folders live in a horizontal scroll pane, so more cases fit without shrinking the cards
         int count = Math.max(1, cases.size());
@@ -126,10 +135,62 @@ public final class CaseScreen extends Screen {
         cardsPane.getChildren().clear();
         int i = 0;
         for (CaseDefinition def : cases) {
-            cardsPane.getChildren().add(card(def, CARD_X0 + i * CARD_GAP, 20, i));
+            Pane c = card(def, CARD_X0 + i * CARD_GAP, 20, i);
+            cardsPane.getChildren().add(c);
+            Node stamp = c.lookup("#case-file-stamp");
+            if (stamp != null) addAnim(Motion.popIn(stamp, 250, 0.82, 80 + i * 70 + 180));
             i++;
         }
-        Motion.staggerIn(cardsPane.getChildren(), 0, 26, 330, 70, 80);
+        for (Timeline t : Motion.staggerIn(cardsPane.getChildren(), 0, 26, 330, 70, 80)) addAnim(t);
+    }
+
+    private void addAnim(Animation a) {
+        if (a != null) anims.add(a);
+    }
+
+    private void addDetailAnim(Animation a) {
+        if (a != null) detailAnims.add(a);
+    }
+
+    private void clearDetailAnims() {
+        Motion.stopAll(detailAnims);
+        detailAnims.clear();
+    }
+
+    /** Opens the detail sheet while the chosen folder slides forward under the dimmed desk. */
+    private void openDetail(CaseDefinition def, Node card) {
+        if (selectedCard != null && selectedCard != card) resetSelectedCard();
+        clearDetailAnims();
+        detail.getChildren().clear();
+        selectedCard = card;
+        if (card != null) {
+            Motion.glide(card, 0, -10, 160);
+            scaleCard(card, 1.035);
+        }
+        showDetail(def);
+    }
+
+    private void clearDetail() {
+        clearDetailAnims();
+        detail.getChildren().clear();
+        resetSelectedCard();
+    }
+
+    private void resetSelectedCard() {
+        Node old = selectedCard;
+        selectedCard = null;
+        if (old == null) return;
+        Motion.glide(old, 0, 0, 200);
+        scaleCard(old, 1.0);
+    }
+
+    private void scaleCard(Node card, double scale) {
+        Timeline t = new Timeline(new KeyFrame(Duration.millis(160),
+                new KeyValue(card.scaleXProperty(), scale, Interpolator.EASE_OUT),
+                new KeyValue(card.scaleYProperty(), scale, Interpolator.EASE_OUT)));
+        t.setOnFinished(e -> anims.remove(t));
+        addAnim(t);
+        t.play();
     }
 
     /** One folder card, 340 x 440, driven by the case manifest and its unlock state. */
@@ -179,10 +240,10 @@ public final class CaseScreen extends Screen {
         box.setPickOnBounds(true);
         Cursors.hand(box);
         if (open) {
-            box.setOnMouseEntered(e -> box.setTranslateY(-8));
-            box.setOnMouseExited(e -> box.setTranslateY(0));
+            box.setOnMouseEntered(e -> { if (box != selectedCard) Motion.glide(box, 0, -8, 150); });
+            box.setOnMouseExited(e -> { if (box != selectedCard) Motion.glide(box, 0, 0, 200); });
         }
-        box.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); showDetail(def); });
+        box.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); openDetail(def, box); });
         return box;
     }
 
@@ -326,6 +387,7 @@ public final class CaseScreen extends Screen {
                 + "; -fx-border-width: 3; -fx-padding: 2 10 2 10; -fx-background-color: #080808;");
         stamp.setRotate(-5);
         HBox stampBox = new HBox(stamp);
+        stampBox.setId("case-file-stamp");
         stampBox.setAlignment(Pos.CENTER_RIGHT);
         stampBox.setPrefSize(134, 44);
         stampBox.setLayoutX(176);
@@ -341,12 +403,14 @@ public final class CaseScreen extends Screen {
             if (!open) return;
             body.setStyle(lit);
             shadow.setFill(Color.WHITE);
+            if (root != selectedCard) Motion.glide(root, 0, -8, 150);
         });
         root.setOnMouseExited(e -> {
             body.setStyle(base);
             shadow.setFill(open ? WHITE : Color.web("#74746f"));
+            if (root != selectedCard) Motion.glide(root, 0, 0, 200);
         });
-        root.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); showDetail(def); });
+        root.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); openDetail(def, root); });
         return root;
     }
 
@@ -472,23 +536,22 @@ public final class CaseScreen extends Screen {
     }
 
     private void showDetail(CaseDefinition def) {
+        clearDetailAnims();
         detail.getChildren().clear();
         if ("pixel_bw".equals(def.cardTheme)) { pixelDetail(def); return; }
         Rectangle backdrop = new Rectangle(App.W, App.H, Color.rgb(0, 0, 0, 0.60));
         Cursors.hand(backdrop);
-        backdrop.setOnMouseClicked(e -> { e.consume(); detail.getChildren().clear(); });
+        backdrop.setOnMouseClicked(e -> { e.consume(); clearDetail(); });
         detail.getChildren().add(backdrop);
-        Motion.slideFadeIn(backdrop, 0, 0, 180, 0);
+        addDetailAnim(Motion.slideFadeIn(backdrop, 0, 0, 180, 0));
         Pane back = new Pane();
         back.setStyle(PANEL);
         back.setLayoutX(110);
         back.setLayoutY(130);
         back.setPrefSize(1060, 460);
         back.setOnMouseClicked(e -> e.consume());
-        back.setOpacity(1);
-        back.setScaleX(1);
-        back.setScaleY(1);
         detail.getChildren().add(back);
+        addDetailAnim(Motion.enterPanel(back, 18, 0.978, 280, 20));
 
         CaseUnlockSystem.UnlockState us = CaseUnlockSystem.state(def, solved);
         boolean open = us.open();
@@ -538,15 +601,15 @@ public final class CaseScreen extends Screen {
             meta.setLayoutY(220);
             detail.getChildren().add(meta);
         }
-        row.getChildren().add(Fx.button(UiText.of("Close"), () -> detail.getChildren().clear()));
+        row.getChildren().add(Fx.button(UiText.of("Close"), this::clearDetail));
+        for (Node n : row.getChildren()) if (n instanceof Button b) Motion.tactile(b);
         row.setLayoutX(150);
         row.setLayoutY(515);
         detail.getChildren().add(row);
-        FadeTransition f = new FadeTransition(Duration.millis(150), detail);
-        f.setFromValue(0);
-        f.setToValue(1);
-        f.play();
-        Motion.slideFadeIn(row, 0, 12, 220, 50);
+        addDetailAnim(Motion.slideFadeIn(t, -10, 0, 240, 60));
+        if (meta != null) addDetailAnim(Motion.slideFadeIn(meta, -8, 0, 240, 90));
+        addDetailAnim(Motion.slideFadeIn(body, 0, 8, 260, 110));
+        addDetailAnim(Motion.slideFadeIn(row, 0, 12, 220, 150));
     }
 
     /** Detail modal for the black-and-white pixel card theme, matching the card's square mono treatment. */
@@ -557,9 +620,9 @@ public final class CaseScreen extends Screen {
 
         Rectangle backdrop = new Rectangle(App.W, App.H, Color.rgb(0, 0, 0, 0.72));
         Cursors.hand(backdrop);
-        backdrop.setOnMouseClicked(e -> { e.consume(); detail.getChildren().clear(); });
+        backdrop.setOnMouseClicked(e -> { e.consume(); clearDetail(); });
         detail.getChildren().add(backdrop);
-        Motion.slideFadeIn(backdrop, 0, 0, 180, 0);
+        addDetailAnim(Motion.slideFadeIn(backdrop, 0, 0, 180, 0));
 
         Rectangle shadow = new Rectangle(118, 138, 1060, 460);
         shadow.setFill(WHITE);
@@ -573,10 +636,9 @@ public final class CaseScreen extends Screen {
         back.setMaxSize(1060, 460);
         back.setStyle("-fx-background-color: #080808; -fx-border-color: #f4f4ee; -fx-border-width: 3;");
         back.setOnMouseClicked(e -> e.consume());
-        back.setOpacity(1);
-        back.setScaleX(1);
-        back.setScaleY(1);
         detail.getChildren().addAll(shadow, back);
+        addDetailAnim(Motion.slideFadeIn(shadow, 0, 0, 220, 20));
+        addDetailAnim(Motion.enterPanel(back, 18, 0.978, 280, 20));
 
         // Margin pixel dust, matching the card behind this modal.
         int[][] dust = {{1014, 30, 4, 4}, {1006, 30, 4, 4}, {30, 302, 2, 2}, {1020, 270, 3, 3},
@@ -654,7 +716,7 @@ public final class CaseScreen extends Screen {
             body.setLayoutY(176);
         }
         back.getChildren().add(body);
-        row.getChildren().add(pixelButton(UiText.of("CLOSE"), false, () -> detail.getChildren().clear()));
+        row.getChildren().add(pixelButton(UiText.of("CLOSE"), false, this::clearDetail));
         row.setLayoutX(40);
         row.setLayoutY(386);
         back.getChildren().add(row);
@@ -662,11 +724,7 @@ public final class CaseScreen extends Screen {
         addBarcode(back, 792, 400, Color.web("#8f8f89"), def.number);
         pixelCheckerStrip(back, 40, 446, 980, 4, 2, WHITE, Color.web("#42423f"));
 
-        FadeTransition f = new FadeTransition(Duration.millis(150), detail);
-        f.setFromValue(0);
-        f.setToValue(1);
-        f.play();
-        Motion.slideFadeIn(row, 0, 12, 220, 50);
+        addDetailAnim(Motion.slideFadeIn(row, 0, 12, 220, 170));
     }
 
     private static Label pixelDetailTitle(String text, double size, Color color) {
@@ -703,6 +761,7 @@ public final class CaseScreen extends Screen {
         b.setStyle(base + tail);
         b.setOnMouseEntered(e -> b.setStyle(hover + tail));
         b.setOnMouseExited(e -> b.setStyle(base + tail));
+        Motion.tactile(b);
         return b;
     }
 
@@ -747,10 +806,17 @@ public final class CaseScreen extends Screen {
     @Override public void key(KeyEvent e) {
         super.key(e);
         if (e.getCode() == KeyCode.ESCAPE) {
-            if (!detail.getChildren().isEmpty()) detail.getChildren().clear();
+            if (!detail.getChildren().isEmpty()) clearDetail();
             else App.show(new OfficeScreen());
         }
     }
 
-    @Override public void leave() { if (dust != null) dust.stop(); }
+    @Override public void leave() {
+        Motion.stopAll(anims);
+        anims.clear();
+        clearDetailAnims();
+        selectedCard = null;
+        detail.getChildren().clear();
+        if (dust != null) dust.stop();
+    }
 }

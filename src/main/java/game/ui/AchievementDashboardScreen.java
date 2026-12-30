@@ -76,6 +76,7 @@ public final class AchievementDashboardScreen extends Screen {
     private final Pane board = new Pane();
     /** Short entrance / shine animations on the current tab (stopped when the tab changes). */
     private final List<Animation> boardAnims = new ArrayList<>();
+    private AmbientDust dust;
     private final Label profileName = pixel("Detective", 18, INK, true);
     private final Label profileRank = pixel("ROOKIE", 12, STAMP, true);
     private final Label profileCases = pixel("0 / 12 CASES CLOSED", 11, INK_SOFT, false);
@@ -97,6 +98,10 @@ public final class AchievementDashboardScreen extends Screen {
         setId("achievement-dashboard");
         setStyle("-fx-background-color: #07080d;");
         buildBackdrop();
+        dust = new AmbientDust(App.W, App.H, 22, Color.rgb(225, 190, 120));
+        dust.setOpacity(0.34);
+        dust.start();
+        getChildren().add(dust);
         buildHeader();
         buildTabs();
         buildDesk();
@@ -233,8 +238,14 @@ public final class AchievementDashboardScreen extends Screen {
         back.setOnMouseExited(e -> back.setStyle(buttonStyle(false)));
         back.setOnAction(e -> { App.sfx("click"); App.show(new OfficeScreen()); });
         Cursors.handButton(back);
+        Motion.tactile(back);
 
         getChildren().addAll(title, subtitle, profile, back);
+        Motion.playScoped(this,
+                Motion.slideFadeIn(title, -14, 0, 300, 20),
+                Motion.slideFadeIn(subtitle, -10, 0, 260, 70),
+                Motion.slideFadeIn(profile, 12, 0, 300, 60),
+                Motion.slideFadeIn(back, 12, 0, 260, 100));
     }
 
     private Button tabButton(String text, Tab tab) {
@@ -245,6 +256,7 @@ public final class AchievementDashboardScreen extends Screen {
         b.setMaxHeight(44);
         b.setOnAction(e -> { App.sfx("click"); selectTab(tab); });
         Cursors.handButton(b);
+        Motion.tactile(b);
         return b;
     }
 
@@ -269,6 +281,9 @@ public final class AchievementDashboardScreen extends Screen {
         styleTab(tabRank, currentTab == Tab.RANK);
         styleTab(tabCases, currentTab == Tab.CASES);
         styleTab(tabBadges, currentTab == Tab.BADGES);
+        Motion.glide(tabRank, 0, currentTab == Tab.RANK ? -2 : 0, 150);
+        Motion.glide(tabCases, 0, currentTab == Tab.CASES ? -2 : 0, 150);
+        Motion.glide(tabBadges, 0, currentTab == Tab.BADGES ? -2 : 0, 150);
     }
 
     /** Manila folder tabs sticking out above the desk. Active tab is aged paper; the rest are dark leather folders. */
@@ -324,6 +339,12 @@ public final class AchievementDashboardScreen extends Screen {
     private void selectTab(Tab tab) {
         currentTab = tab;
         styleTabs();
+        Button active = switch (tab) {
+            case RANK -> tabRank;
+            case CASES -> tabCases;
+            case BADGES -> tabBadges;
+        };
+        Motion.pulse(active, 1.04, 170);
         renderTab();
     }
 
@@ -681,9 +702,9 @@ public final class AchievementDashboardScreen extends Screen {
         board.getChildren().add(ladder);
 
         // Entrance: the dossier and ledger land on the desk, then the rank ladder cascades in.
-        Motion.slideFadeIn(dossier, -24, 0, 320, 0);
-        Motion.slideFadeIn(ledger, 0, 16, 320, 90);
-        Motion.staggerIn(rankRows, 18, 0, 280, 70, 170);
+        playBoard(Motion.slideFadeIn(dossier, -24, 0, 320, 0));
+        playBoard(Motion.slideFadeIn(ledger, 0, 16, 320, 90));
+        for (Timeline t : Motion.staggerIn(rankRows, 18, 0, 280, 70, 170)) playBoard(t);
         // Life on the rank art: the portrait pops in and the emblem breathes.
         playBoard(pop(frame, 340, 0.92, 140));
         playBoard(breath(emblem, 620, 1.10, 2, 340));
@@ -705,13 +726,16 @@ public final class AchievementDashboardScreen extends Screen {
         List<CareerSnapshot.CaseSlot> slots = s.caseSlots;
         double cardW = 275, cardH = 144, gapX = 12, gapY = 10;
         double x0 = 20, y0 = 42;
+        List<Node> cards = new ArrayList<>();
         for (int i = 0; i < slots.size() && i < 12; i++) {
             int col = i % 4, row = i / 4;
             Pane card = caseCard(slots.get(i), cardW, cardH);
             card.setLayoutX(x0 + col * (cardW + gapX));
             card.setLayoutY(y0 + row * (cardH + gapY));
             board.getChildren().add(card);
+            cards.add(card);
         }
+        for (Timeline t : Motion.staggerLift(cards, 16, 280, 45, 25)) playBoard(t);
     }
 
     private Pane caseCard(CareerSnapshot.CaseSlot slot, double w, double h) {
@@ -742,8 +766,8 @@ public final class AchievementDashboardScreen extends Screen {
                     "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 10, 0.2, 3, 5);";
             card.setStyle(base);
             Cursors.hand(card);
-            card.setOnMouseEntered(e -> card.setStyle(hover));
-            card.setOnMouseExited(e -> card.setStyle(base));
+            card.setOnMouseEntered(e -> { card.setStyle(hover); Motion.glide(card, 0, -4, 130); });
+            card.setOnMouseExited(e -> { card.setStyle(base); Motion.glide(card, 0, 0, 180); });
             card.setOnMouseClicked(e -> { App.sfx("click"); openCaseReport(slot); });
 
             ImageView pin = themeImage("pin.png", 12, 14);
@@ -868,6 +892,8 @@ public final class AchievementDashboardScreen extends Screen {
         CaseDefinition def = CaseRegistry.get().byId(slot.caseId);
 
         Pane panel = new Pane();
+        List<Node> reveal = new ArrayList<>();
+        Label gradeStamp = null;
         panel.setId("case-report-panel");
         panel.setPrefSize(920, 584);
         panel.setMinSize(920, 584);
@@ -912,6 +938,10 @@ public final class AchievementDashboardScreen extends Screen {
         rule.setLayoutY(128);
 
         panel.getChildren().addAll(eyebrow, title, subtitle, rule);
+        reveal.add(eyebrow);
+        reveal.add(title);
+        reveal.add(subtitle);
+        reveal.add(rule);
 
         if (r.legacyUnscored) {
             Label legacy = pixel("LEGACY COMPLETION", 18, STAMP, true);
@@ -927,6 +957,8 @@ public final class AchievementDashboardScreen extends Screen {
             note.setLayoutX(46);
             note.setLayoutY(204);
             panel.getChildren().addAll(legacy, note);
+            reveal.add(legacy);
+            reveal.add(note);
         } else {
             // big grade stamp box
             Pane gradeBox = new Pane();
@@ -963,6 +995,8 @@ public final class AchievementDashboardScreen extends Screen {
             gradeSub.setLayoutY(180);
             gradeBox.getChildren().addAll(gradeCap, grade, gradeSub);
             panel.getChildren().add(gradeBox);
+            reveal.add(gradeBox);
+            gradeStamp = grade;
 
             Label scoreCap = pixel("FINAL SCORE", 12, STAMP, true);
             scoreCap.setLayoutX(278);
@@ -974,10 +1008,12 @@ public final class AchievementDashboardScreen extends Screen {
             score.setLayoutX(276);
             score.setLayoutY(178);
             panel.getChildren().addAll(scoreCap, score);
+            reveal.add(scoreCap);
+            reveal.add(score);
 
             boolean oldScoring = r.scoringVersion < 2;
             double hintMax = oldScoring ? 60.0 : 50.0, dedMax = oldScoring ? 40.0 : 50.0;
-            addReportRow(panel, 278, 258, "HINT SCORE", String.format("%.1f / %.0f", r.hintScore, hintMax),
+            addReportRow(panel, reveal, 278, 258, "HINT SCORE", String.format("%.1f / %.0f", r.hintScore, hintMax),
                     "Hints used: " + r.hintsUsed + " of " + r.totalHints + " available");
             String deductionDetail;
             if (r.totalRequiredPlacements <= 0) {
@@ -990,9 +1026,9 @@ public final class AchievementDashboardScreen extends Screen {
                         + r.wrongRounds + "  ·  first-try " + Math.round(r.deductionAccuracy * 100) + "%  ("
                         + r.correctFirstAttempts + " / " + r.totalRequiredPlacements + " notes)";
             }
-            addReportRow(panel, 278, 326, "DEDUCTION SCORE", String.format("%.1f / %.0f", r.deductionScore, dedMax),
+            addReportRow(panel, reveal, 278, 326, "DEDUCTION SCORE", String.format("%.1f / %.0f", r.deductionScore, dedMax),
                     deductionDetail);
-            addReportRow(panel, 278, 394, "COMPLETED", safe(r.completedAt),
+            addReportRow(panel, reveal, 278, 394, "COMPLETED", safe(r.completedAt),
                     "Best record kept  ·  completions: " + r.completions
                             + (r.updatedAt != null && !r.updatedAt.isBlank() ? "  ·  best updated " + r.updatedAt : ""));
         }
@@ -1004,7 +1040,9 @@ public final class AchievementDashboardScreen extends Screen {
         close.setStyle(buttonStyle(false));
         close.setOnMouseEntered(e -> close.setStyle(buttonStyle(true)));
         close.setOnMouseExited(e -> close.setStyle(buttonStyle(false)));
+        Motion.tactile(close);
         panel.getChildren().add(close);
+        reveal.add(close);
 
         boolean oldScoring = r.scoringVersion < 2;
         Label scoring = pixel(oldScoring ? "TOTAL 100 = HINT 60 + DEDUCTION 40"
@@ -1012,16 +1050,23 @@ public final class AchievementDashboardScreen extends Screen {
         scoring.setLayoutX(640);
         scoring.setLayoutY(534);
         panel.getChildren().add(scoring);
+        reveal.add(scoring);
 
         Label archive = pixel("BUREAU RECORDS  ·  ARCHIVE COPY", 9, INK_MUTED, false);
         archive.setLayoutX(710);
         archive.setLayoutY(26);
         panel.getChildren().add(archive);
+        reveal.add(archive);
 
         showModal(panel, true, null);
+        List<Animation> modalAnims = new ArrayList<>();
+        modalAnims.add(Motion.panelRise(panel, 14, 0.984, 240));
+        modalAnims.addAll(Motion.staggerIn(reveal, 0, 6, 180, 14, 30));
+        if (gradeStamp != null) modalAnims.add(Motion.popIn(gradeStamp, 300, 0.74, 170));
+        Motion.playScoped(panel, modalAnims.toArray(new Animation[0]));
     }
 
-    private static void addReportRow(Pane panel, double x, double y, String label, String value, String detail) {
+    private static void addReportRow(Pane panel, List<Node> reveal, double x, double y, String label, String value, String detail) {
         Label cap = pixel(label, 11, STAMP, true);
         cap.setLayoutX(x);
         cap.setLayoutY(y);
@@ -1034,6 +1079,9 @@ public final class AchievementDashboardScreen extends Screen {
         det.setWrapText(true);
         det.setMaxWidth(540);
         panel.getChildren().addAll(cap, val, det);
+        reveal.add(cap);
+        reveal.add(val);
+        reveal.add(det);
     }
 
     private static String safe(String s) {
@@ -1064,7 +1112,7 @@ public final class AchievementDashboardScreen extends Screen {
             board.getChildren().add(card);
             cards.add(card);
         }
-        Motion.staggerIn(cards, 0, 16, 300, 55, 30);
+        for (Timeline t : Motion.staggerIn(cards, 0, 16, 300, 55, 30)) playBoard(t);
     }
 
     private Pane badgeCard(CareerSnapshot.AchievementState st, double w, double h, double delay) {
@@ -1297,7 +1345,10 @@ public final class AchievementDashboardScreen extends Screen {
                 "-fx-border-color: " + (hover ? "#e8cf8a" : "#c9a24a") + " #3a2618 #3a2618 " + (hover ? "#e8cf8a" : "#8a6a2f") + ";";
     }
 
-    @Override public void leave() { stopBoardAnims(); }
+    @Override public void leave() {
+        stopBoardAnims();
+        if (dust != null) dust.stop();
+    }
 
     @Override public void key(KeyEvent e) {
         super.key(e);

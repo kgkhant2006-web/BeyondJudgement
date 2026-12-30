@@ -153,6 +153,7 @@ public final class PhoneLockPuzzle extends Pane {
         paper.getChildren().add(contentRoot);
 
         closeBtn = Fx.button("Close", () -> { if (!solved) finishOnce(false); });
+        Motion.tactile(closeBtn);
         closeBtn.getStyleClass().add("lp-top-btn");
         closeBtn.setPrefSize(112, 38);
         closeBtn.setMinSize(112, 38);
@@ -361,6 +362,7 @@ public final class PhoneLockPuzzle extends Pane {
                 : "-fx-font-family: 'Consolas'; -fx-font-size: 20px; -fx-font-weight: bold;";
         b.setStyle(base + font + " -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: hand;");
         b.setOnAction(e -> { App.sfx("click"); action.run(); });
+        Motion.tactile(b);
         return b;
     }
 
@@ -369,6 +371,7 @@ public final class PhoneLockPuzzle extends Pane {
         pin.append(d);
         errorLabel.setText(" ");
         updateDots();
+        bumpDot(pin.length() - 1, 1.45, 190);
     }
 
     private void clearPin() {
@@ -383,6 +386,7 @@ public final class PhoneLockPuzzle extends Pane {
         pin.setLength(pin.length() - 1);
         errorLabel.setText(" ");
         updateDots();
+        bumpDot(pin.length(), 1.28, 170);
     }
 
     private void updateDots() {
@@ -392,11 +396,16 @@ public final class PhoneLockPuzzle extends Pane {
         }
     }
 
+    private void bumpDot(int index, double scale, double millis) {
+        if (index >= 0 && index < dots.size()) Motion.pulse(dots.get(index), scale, millis);
+    }
+
     private void submit() {
         if (solved) return;
         if (pin.length() < 4) {
             App.sfx("error");
             errorLabel.setText("Enter all 4 digits.");
+            Motion.shakeX(errorLabel, 5, 280);
             shake();
             return;
         }
@@ -407,6 +416,7 @@ public final class PhoneLockPuzzle extends Pane {
         attempts++;
         App.sfx("error");
         errorLabel.setText("Incorrect passcode.");
+        Motion.shakeX(errorLabel, 5, 280);
         if (attempts == 1) {
             attemptHint.setText("Hint: inspect the photo from Phyo's locker and read the writing on its back.");
         } else {
@@ -516,6 +526,9 @@ public final class PhoneLockPuzzle extends Pane {
         ok.setLayoutX((880 - 210) / 2.0);
         ok.setLayoutY(452);
         contentRoot.getChildren().add(ok);
+        Motion.slideFadeIn(callPanel, -16, 0, 240, 0);
+        Motion.slideFadeIn(messagePanel, 16, 0, 240, 70);
+        Motion.slideFadeIn(ok, 0, 10, 220, 150);
     }
 
     private Pane recoveredPanel(double x, String tagText, String titleText) {

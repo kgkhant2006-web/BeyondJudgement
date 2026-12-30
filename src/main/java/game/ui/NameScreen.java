@@ -3,6 +3,8 @@ package game.ui;
 import game.db.SaveStore;
 import game.engine.ProfileRules;
 import game.engine.career.Rank;
+import javafx.animation.Animation;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -21,6 +23,9 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Shown once, on the very first start: the bureau intake card. The player types the name of the
@@ -47,6 +52,8 @@ public final class NameScreen extends Screen {
     private final String[] chosenAvatar;
     private final Runnable done;
     private final boolean existingProfile;
+    private final List<Animation> anims = new ArrayList<>();
+    private AmbientDust dust;
     private Pane cropOverlay;
 
     public NameScreen(Runnable done) {
@@ -142,6 +149,8 @@ public final class NameScreen extends Screen {
                     ? "Locked — reach " + thumbRank.displayName
                     : "Default portrait — " + PlayerAvatar.DEFAULTS[i][1]));
             t.setOnMouseClicked(e -> { App.sfx("click"); selectAvatar(PlayerAvatar.DEFAULTS[idx][0]); });
+            t.setOnMouseEntered(e -> Motion.glide(t, 0, -2, 120));
+            t.setOnMouseExited(e -> Motion.glide(t, 0, 0, 170));
             thumbs[i] = t;
             card.getChildren().add(t);
         }
@@ -150,6 +159,7 @@ public final class NameScreen extends Screen {
         upload.setId("name-upload");
         upload.setLayoutX(42); upload.setLayoutY(530);
         upload.setPrefSize(160, 34);
+        Motion.tactile(upload);
         card.getChildren().add(upload);
         avatarStatus.setId("name-avatar-status");
         avatarStatus.setFont(Fx.ui(FontWeight.BOLD, 13));
@@ -230,14 +240,45 @@ public final class NameScreen extends Screen {
         start.setStyle("-fx-font-size: 22px; -fx-padding: 12 24 12 24;");
         start.setLayoutX(466); start.setLayoutY(446);
         start.setPrefSize(400, 54);
+        Motion.tactile(start);
 
         card.getChildren().addAll(frame1, frame2, formTag, topRule, title, intro,
                 portraitTag, frame, pick, avatarStatus, divider,
                 nameTag, field, count, error, warning, ageConfirm, ageError, start);
-        getChildren().addAll(bg, shade, vignette, card);
+        dust = new AmbientDust(App.W, App.H, 26, Color.rgb(232, 198, 132));
+        dust.setOpacity(0.32);
+        dust.start();
+        getChildren().addAll(bg, shade, vignette, dust, card);
         refreshAvatarUi();
         updateCount();
+
+        track(Motion.enterPanel(card, 18, 0.985, 380, 20));
+        track(Motion.popIn(frame, 360, 0.96, 160));
+        for (Timeline t : Motion.staggerLift(List.of(thumbs), 8, 260, 35, 180)) {
+            track(t);
+            t.play();
+        }
+        track(Motion.slideFadeIn(start, 0, 8, 300, 220));
+
         Platform.runLater(existingProfile ? ageConfirm::requestFocus : field::requestFocus);
+    }
+
+    private void track(Animation a) {
+        if (a != null) anims.add(a);
+    }
+
+    private int defaultAvatarIndex(String value) {
+        if (value == null) return -1;
+        for (int i = 0; i < PlayerAvatar.DEFAULTS.length; i++) {
+            if (value.equals(PlayerAvatar.DEFAULTS[i][0])) return i;
+        }
+        return -1;
+    }
+
+    private void animateAvatarSelection(String value) {
+        int idx = defaultAvatarIndex(value);
+        if (idx >= 0) track(Motion.pulse(thumbs[idx], 1.10, 230));
+        track(Motion.pulse(preview, 1.035, 260));
     }
 
     private void selectAvatar(String value) {
@@ -246,16 +287,20 @@ public final class NameScreen extends Screen {
         if (wanted != null && wanted.ordinal() > Rank.ROOKIE.ordinal()) {
             App.sfx("error");
             setAvatarStatus("Reach " + wanted.displayName + " to use this portrait.", true);
+            int idx = defaultAvatarIndex(v);
+            if (idx >= 0) track(Motion.shakeX(thumbs[idx], 5, 260));
             return;
         }
         String old = chosenAvatar[0];
         if (v.equals(old)) {
             refreshAvatarUi();
+            animateAvatarSelection(v);
             return;
         }
         chosenAvatar[0] = v;
         if (PlayerAvatar.isCustom(old) && !old.equals(v)) PlayerAvatar.deleteCustom(old);
         refreshAvatarUi();
+        animateAvatarSelection(v);
     }
 
     private void uploadImage() {
@@ -286,6 +331,7 @@ public final class NameScreen extends Screen {
     private void setAvatarStatus(String msg, boolean error) {
         avatarStatus.setText(msg == null ? "" : msg);
         avatarStatus.setTextFill(error ? Color.web("#a02020") : INK_SOFT);
+        if (error && msg != null && !msg.isEmpty()) track(Motion.shakeX(avatarStatus, 3, 220));
     }
 
     private void refreshAvatarUi() {
@@ -329,6 +375,7 @@ public final class NameScreen extends Screen {
         if (nameMsg != null) {
             App.sfx("error");
             error.setText(nameMsg);
+            track(Motion.shakeX(field, 6, 250));
             field.requestFocus();
             return;
         }
@@ -336,6 +383,7 @@ public final class NameScreen extends Screen {
         if (ageMsg != null) {
             App.sfx("error");
             ageError.setText(ageMsg);
+            track(Motion.shakeX(ageConfirm, 5, 240));
             ageConfirm.requestFocus();
             return;
         }
@@ -373,5 +421,12 @@ public final class NameScreen extends Screen {
         }
         super.key(e);
         if (e.getCode() == KeyCode.ESCAPE) e.consume();      // no way around the name screen
+    }
+
+    @Override public void leave() {
+        Motion.stopAll(anims);
+        anims.clear();
+        if (dust != null) dust.stop();
+        removeCropOverlay();
     }
 }

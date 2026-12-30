@@ -1,29 +1,26 @@
 package game.ui;
 
-import javafx.animation.AnimationTimer;
+import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
+import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
-
-import java.util.Random;
 
 /**
  * Black intro animation. If a video exists (resources/video/intro.mp4 for the GAME intro, or the
@@ -42,7 +39,7 @@ public final class IntroScreen extends Screen {
     private final Runnable next;
     private Timeline timeline;
     private MediaPlayer player;
-    private AnimationTimer dust;
+    private AmbientDust dust;
     private boolean finished;
     /** case1_intro (IntroScreen.CASE video) can only be skipped via the Skip button. */
     private boolean requireSkipButton;
@@ -88,8 +85,6 @@ public final class IntroScreen extends Screen {
         buildAnimation(text);
     }
 
-
-
     /** Visible skip control; clicking it ends the intro immediately. */
     private void addSkipButton() {
         Button skip = new Button("Skip");
@@ -97,6 +92,7 @@ public final class IntroScreen extends Screen {
         skip.setFocusTraversable(false);
         skip.setStyle("-fx-font-size: 18px; -fx-padding: 8 22 8 22;");
         Cursors.handButton(skip);
+        Motion.tactile(skip);
         // finish() is idempotent, so the screen-wide click handler firing too is harmless.
         skip.setOnAction(e -> { App.sfx("click"); finish(); e.consume(); });
         // Top-right corner, above the video.
@@ -106,65 +102,54 @@ public final class IntroScreen extends Screen {
     }
 
     private void buildAnimation(String[] text) {
-        // drifting dust / "whispers"
-        Random rnd = new Random(7);
-        Circle[] specks = new Circle[46];
-        double[] speed = new double[specks.length];
-        for (int i = 0; i < specks.length; i++) {
-            Circle c = new Circle(1 + rnd.nextDouble() * 2.2, Color.rgb(200, 190, 170, 0.05 + rnd.nextDouble() * 0.18));
-            c.setLayoutX(rnd.nextDouble() * App.W);
-            c.setLayoutY(rnd.nextDouble() * App.H);
-            speed[i] = 4 + rnd.nextDouble() * 14;
-            specks[i] = c;
-            getChildren().add(c);
-        }
-        dust = new AnimationTimer() {
-            private long last;
-            @Override public void handle(long now) {
-                if (last == 0) { last = now; return; }
-                double dt = (now - last) / 1e9;
-                last = now;
-                for (int i = 0; i < specks.length; i++) {
-                    double y = specks[i].getLayoutY() - speed[i] * dt;
-                    if (y < -5) { y = App.H + 5; specks[i].setLayoutX(rnd.nextDouble() * App.W); }
-                    specks[i].setLayoutY(y);
-                }
-            }
-        };
+        // warm dust drifting up through the title card
+        dust = new AmbientDust(App.W, App.H, 34, Color.rgb(214, 176, 110));
+        dust.setOpacity(0.55);
         dust.start();
+        getChildren().add(dust);
 
-        Label small = centered(text[0], Fx.ui(18), Color.web("#9a9382"), 318);
-        Label title = centered(text[1], Fx.ui(86), Color.web("#e8e0cc"), 290);
-        title.setEffect(new DropShadow(28, Color.web("#8e1b1b")));
-        Label sub = centered(text[2], Fx.ui(26), Color.web("#b52222"), 400);
-        Rectangle line = new Rectangle(0, 2, Color.web("#8e1b1b"));
-        line.setLayoutY(386);
+        // title card: brass archive kicker, ivory serif title, burgundy rule + subtitle
+        Label small = centered(text[0], ArchiveTheme.typeFont(16, true), ArchiveTheme.BRASS, 262);
+        Label title = centered(text[1], Fx.ui(FontWeight.BOLD, 82), ArchiveTheme.PAPER_LIGHT, 292);
+        title.setEffect(new DropShadow(22, 0, 4, Color.rgb(0, 0, 0, 0.72)));
+        Rectangle line = new Rectangle(0, 2);
+        line.setFill(new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.rgb(201, 162, 74, 0)),
+                new Stop(0.2, ArchiveTheme.BRASS),
+                new Stop(0.8, ArchiveTheme.BRASS),
+                new Stop(1, Color.rgb(201, 162, 74, 0))));
+        line.setLayoutY(420);
         line.xProperty().bind(line.widthProperty().multiply(-0.5).add(App.W / 2));
-        Label hint = centered("click to skip", Fx.ui(13), Color.web("#555555"), 680);
-        getChildren().addAll(small, title, sub, line, hint);
-        small.setOpacity(0); title.setOpacity(0); sub.setOpacity(0);
+        Label sub = centered(text[2], Fx.ui(FontWeight.BOLD, 23), ArchiveTheme.BURGUNDY_LIGHT, 442);
+        Label hint = centered("click to skip", ArchiveTheme.typeFont(11.5, false), Color.web("#7d7464"), 682);
+        getChildren().addAll(small, title, line, sub, hint);
 
-        KeyFrame start = new KeyFrame(Duration.ZERO, new KeyValue(small.opacityProperty(), 0), new KeyValue(title.opacityProperty(), 0),
-                new KeyValue(sub.opacityProperty(), 0), new KeyValue(line.widthProperty(), 0), new KeyValue(opacityProperty(), 1));
-        timeline = new Timeline(start,
-                new KeyFrame(Duration.seconds(1.3), new KeyValue(small.opacityProperty(), 1)),
-                new KeyFrame(Duration.seconds(3.0), new KeyValue(small.opacityProperty(), 1)),
-                new KeyFrame(Duration.seconds(3.8), new KeyValue(small.opacityProperty(), 0)),
-                // the title flickers on, like a bad light bulb
-                new KeyFrame(Duration.seconds(4.4), new KeyValue(title.opacityProperty(), 0)),
-                new KeyFrame(Duration.seconds(4.5), new KeyValue(title.opacityProperty(), 0.9)),
-                new KeyFrame(Duration.seconds(4.6), new KeyValue(title.opacityProperty(), 0.1)),
-                new KeyFrame(Duration.seconds(4.75), new KeyValue(title.opacityProperty(), 0.7)),
-                new KeyFrame(Duration.seconds(4.85), new KeyValue(title.opacityProperty(), 0)),
-                new KeyFrame(Duration.seconds(5.1), new KeyValue(title.opacityProperty(), 0.5)),
-                new KeyFrame(Duration.seconds(5.25), new KeyValue(title.opacityProperty(), 0.15)),
-                new KeyFrame(Duration.seconds(5.9), new KeyValue(title.opacityProperty(), 1)),
-                new KeyFrame(Duration.seconds(5.9), new KeyValue(line.widthProperty(), 0)),
-                new KeyFrame(Duration.seconds(7.2), new KeyValue(line.widthProperty(), 560)),
-                new KeyFrame(Duration.seconds(6.3), new KeyValue(sub.opacityProperty(), 0)),
-                new KeyFrame(Duration.seconds(7.4), new KeyValue(sub.opacityProperty(), 1)),
-                new KeyFrame(Duration.seconds(9.4), new KeyValue(opacityProperty(), 1)),
-                new KeyFrame(Duration.seconds(10.4), new KeyValue(opacityProperty(), 0)));
+        small.setOpacity(0);
+        title.setOpacity(0);
+        sub.setOpacity(0);
+        hint.setOpacity(0);
+        line.setWidth(0);
+        timeline = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(small.opacityProperty(), 0),
+                        new KeyValue(title.opacityProperty(), 0),
+                        new KeyValue(sub.opacityProperty(), 0),
+                        new KeyValue(hint.opacityProperty(), 0),
+                        new KeyValue(line.widthProperty(), 0),
+                        new KeyValue(opacityProperty(), 1)),
+                new KeyFrame(Duration.millis(650), new KeyValue(small.opacityProperty(), 1, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(1100), new KeyValue(small.opacityProperty(), 1)),
+                new KeyFrame(Duration.millis(1450), new KeyValue(small.opacityProperty(), 0),
+                        new KeyValue(title.opacityProperty(), 0)),
+                new KeyFrame(Duration.millis(2250), new KeyValue(title.opacityProperty(), 1, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(1900), new KeyValue(line.widthProperty(), 0)),
+                new KeyFrame(Duration.millis(2750), new KeyValue(line.widthProperty(), 540, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(2200), new KeyValue(sub.opacityProperty(), 0)),
+                new KeyFrame(Duration.millis(2900), new KeyValue(sub.opacityProperty(), 1, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(3300), new KeyValue(hint.opacityProperty(), 0)),
+                new KeyFrame(Duration.millis(3900), new KeyValue(hint.opacityProperty(), 0.85, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(6800), new KeyValue(opacityProperty(), 1)),
+                new KeyFrame(Duration.millis(7600), new KeyValue(opacityProperty(), 0)));
         timeline.setOnFinished(e -> finish());
         timeline.play();
     }

@@ -148,6 +148,7 @@ public final class Case1TimelinePuzzle extends Pane {
         paper.getChildren().add(contentRoot);
 
         closeBtn = Fx.button("Close", () -> { if (!solved) finishOnce(false); });
+        Motion.tactile(closeBtn);
         closeBtn.getStyleClass().add("lp-top-btn");
         closeBtn.setPrefSize(112, 38);
         closeBtn.setMinSize(112, 38);
@@ -162,6 +163,7 @@ public final class Case1TimelinePuzzle extends Pane {
             game.content.CaseDefinition def = game.content.CaseRegistry.get().byId(caseId);
             String cid = def != null ? def.id : (game.content.CaseRegistry.defaultCase() == null ? "case1" : game.content.CaseRegistry.defaultCase().id);
             Button hints = HintPanel.embeddedButton(this, "puzzle_timeline", cid, story, st, onHintProgress);
+            Motion.tactile(hints);
             hints.getStyleClass().add("lp-top-btn");
             hints.setPrefSize(120, 38);
             hints.setMinSize(120, 38);
@@ -212,6 +214,7 @@ public final class Case1TimelinePuzzle extends Pane {
         wrong.setTextFill(Color.web("#9b1c1c"));
 
         Button check = Fx.button("Check timeline", this::check);
+        Motion.tactile(check);
         check.getStyleClass().add("btn-red");
         check.setPrefSize(190, 44);
         check.setMinSize(190, 44);
@@ -219,10 +222,10 @@ public final class Case1TimelinePuzzle extends Pane {
         check.setLayoutY(446);
 
         contentRoot.getChildren().addAll(title, instruction, cardsBox, wrong, check);
-        rebuildCards();
+        rebuildCards(-1, 0);
     }
 
-    private void rebuildCards() {
+    private void rebuildCards(int movedPos, int moveDir) {
         cardsBox.getChildren().clear();
         for (int pos = 0; pos < order.size(); pos++) {
             final int index = pos;
@@ -263,6 +266,9 @@ public final class Case1TimelinePuzzle extends Pane {
                     + "-fx-border-color: #b3a482; -fx-border-width: 1; -fx-background-radius: 3; -fx-border-radius: 3; "
                     + "-fx-effect: dropshadow(gaussian, rgba(35,24,10,0.22), 6, 0.2, 2, 3);");
             cardsBox.getChildren().add(card);
+            if (pos == movedPos) {
+                Motion.slideFadeIn(card, 0, moveDir > 0 ? -14 : 14, 190, 0);
+            }
         }
     }
 
@@ -278,6 +284,7 @@ public final class Case1TimelinePuzzle extends Pane {
                 + "-fx-font-family: 'Consolas'; -fx-font-size: 12px; -fx-font-weight: bold; "
                 + "-fx-background-radius: 4; -fx-border-radius: 4; -fx-padding: 0; -fx-cursor: hand;");
         b.setOnAction(e -> { if (!solved) { App.sfx("click"); action.run(); } });
+        Motion.tactile(b);
         return b;
     }
 
@@ -287,7 +294,7 @@ public final class Case1TimelinePuzzle extends Pane {
         if (to < 0 || to >= order.size()) return;
         Collections.swap(order, pos, to);
         wrong.setText(" ");
-        rebuildCards();
+        rebuildCards(to, delta);
     }
 
     private void check() {
@@ -304,6 +311,7 @@ public final class Case1TimelinePuzzle extends Pane {
         } else {
             App.sfx("error");
             wrong.setText(right + " of 6 events are in the right position. Recheck the times and the 2:50 call.");
+            Motion.shakeX(wrong, 6, 320);
         }
     }
 
@@ -344,6 +352,7 @@ public final class Case1TimelinePuzzle extends Pane {
         }
 
         Button ok = Fx.button("Continue", () -> finishOnce(true));
+        Motion.tactile(ok);
         ok.getStyleClass().add("btn-red");
         ok.setPrefWidth(210);
         ok.setPrefHeight(46);
@@ -360,5 +369,15 @@ public final class Case1TimelinePuzzle extends Pane {
         note.setTextFill(Color.web("#7a1f1f"));
 
         contentRoot.getChildren().addAll(title, sub, list, note, ok);
+        Motion.slideFadeIn(title, 0, -8, 220, 0);
+        Motion.slideFadeIn(sub, 0, -4, 200, 40);
+        Motion.popIn(list, 250, 0.97);
+        int rowDelay = 90;
+        for (javafx.scene.Node row : list.getChildren()) {
+            Motion.slideFadeIn(row, 14, 0, 190, rowDelay);
+            rowDelay += 35;
+        }
+        Motion.slideFadeIn(note, 0, 8, 220, 170);
+        Motion.popIn(ok, 220, 0.92);
     }
 }
