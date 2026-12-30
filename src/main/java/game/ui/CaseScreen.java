@@ -18,7 +18,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
@@ -144,74 +143,50 @@ public final class CaseScreen extends Screen {
         boolean open = us.open();
         boolean locked = us.locked();
         if ("pixel_bw".equals(def.cardTheme)) return pixelCard(def, x, y, open, locked, us);
+        return themedCard(def, x, y, open, locked);
+    }
 
-        Label no = Fx.label(def.label(), 17,
-                open ? Color.web("#6b5f44") : Color.web("#8a8470"));
-        no.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 18));
-        Label name = new Label(open ? def.title(Fx.lang())
-                : locked ? UiText.of("Locked") : UiText.of("Coming Soon"));
-        name.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 28));
-        name.setTextFill(open ? Color.web("#1d1a14") : Color.web("#8a8470"));
-        name.setWrapText(true);
-        name.setMaxWidth(290);
-        String lineText = open
+    /**
+     * Themed card built by {@link CaseCardThemes} (440 x 600) and scaled into the existing 340 x 440 card slot.
+     * Locked and coming-soon files use the sealed artwork, so no story details leak before release.
+     */
+    private Pane themedCard(CaseDefinition def, double x, double y, boolean open, boolean locked) {
+        CaseEndingRecord ending = endings.get(def.id);
+        String title = open ? def.title(Fx.lang())
+                : locked ? UiText.of("Locked") : UiText.of("Coming Soon");
+        String description = open
                 ? def.description(Fx.lang())
                 : locked ? UiText.unlockReason(def, solved.size())
                 : UiText.of("A new case is on its way. Stay tuned!");
-        Label line = Fx.label(lineText, 18, open ? Color.web("#3b3426") : Color.web("#8a8470"));
-        line.setFont(Fx.ui(18));
-        line.setWrapText(true);
-        line.setMaxWidth(290);
-        Rectangle rule = new Rectangle(290, 3, open ? Color.web("#1d1a14") : Color.web("#b3aa8c"));
-
-        String stampText;
+        String status = "";
+        String endingLine = "";
         if (open) {
-            stampText = solved.contains(def.id) ? UiText.of("CLOSED") : UiText.of("OPEN");
-        } else {
-            stampText = locked ? UiText.of("LOCKED") : UiText.of("SOON");
+            status = solved.contains(def.id) ? "COMPLETED" : "NOT COMPLETED";
+            endingLine = "Ending: " + (ending == null ? "Unknown" : ending.endingTitle());
         }
-        Label stamp = new Label(stampText);
-        stamp.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 24));
-        stamp.setTextFill(open ? Color.web("#a02020") : Color.web("#8a8470"));
-        stamp.setRotate(-6);
-        stamp.setStyle("-fx-border-color: " + (open ? "#a02020" : "#8a8470") + "; -fx-border-width: 3; -fx-padding: 2 12 2 12; -fx-background-radius: 4; -fx-border-radius: 4;");
+        String stamp = open
+                ? (solved.contains(def.id) ? UiText.of("CLOSED") : UiText.of("OPEN"))
+                : locked ? UiText.of("LOCKED") : UiText.of("SOON");
+        boolean myanmar = Fx.hasMyanmar(title) || Fx.hasMyanmar(description)
+                || Fx.hasMyanmar(stamp) || Fx.hasMyanmar(status) || Fx.hasMyanmar(endingLine);
 
-        VBox box = new VBox(14, no, name, rule, line);
-        box.setPadding(new javafx.geometry.Insets(24));
-        CaseEndingRecord ending = endings.get(def.id);
-        boolean hasStatus = open || ending != null;
-        Pane spacer = new Pane();
-        spacer.setPrefHeight(hasStatus ? 0 : open ? 56 : 44);
-        if (hasStatus) VBox.setVgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
-        box.getChildren().add(spacer);
-        if (hasStatus) {
-            boolean done = solved.contains(def.id);
-            Label state = Fx.label(done ? "COMPLETED" : "NOT COMPLETED", 15, Color.web("#6b5f44"));
-            Label how = Fx.label("Ending: " + (ending == null ? "Unknown" : ending.endingTitle()), 16, Color.web("#1d1a14"));
-            how.setWrapText(true);
-            how.setMaxWidth(290);
-            VBox status = new VBox(2, state, how);
-            status.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
-            box.getChildren().add(status);
-            line.setMaxHeight(150);          // a long description is cut here; the opened file shows all of it
-        }
-        VBox stampBox = new VBox(stamp);
-        stampBox.setAlignment(Pos.CENTER);
-        if (hasStatus) stampBox.setMinHeight(52);
-        else stampBox.setPadding(new javafx.geometry.Insets(28, 0, 0, 0));
-        box.getChildren().add(stampBox);
+        Pane art = CaseCardThemes.card(def.number, def.label(), title, description,
+                status, endingLine, stamp, !open, myanmar, null);
+        art.setMouseTransparent(true);
+        art.getTransforms().add(new javafx.scene.transform.Scale(340.0 / 440.0, 440.0 / 600.0, 0, 0));
+
+        Pane box = new Pane(art);
         box.setPrefSize(340, 440);
+        box.setMinSize(340, 440);
         box.setMaxSize(340, 440);
-        final String shadow = " -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 12, 0.2, 4, 6);";
-        final String base = "-fx-background-color: " + (open ? "#f1e8cc" : "#d6ceb0") + "; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" + shadow;
-        final String lit = "-fx-background-color: #fff6d8; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" + shadow;
-        box.setStyle(base);
         box.setLayoutX(x);
         box.setLayoutY(y);
-        box.setRotate(index % 2 == 0 ? -1.2 : 1.2);
+        box.setPickOnBounds(true);
         Cursors.hand(box);
-        box.setOnMouseEntered(e -> { if (open) box.setStyle(lit); });
-        box.setOnMouseExited(e -> box.setStyle(base));
+        if (open) {
+            box.setOnMouseEntered(e -> box.setTranslateY(-8));
+            box.setOnMouseExited(e -> box.setTranslateY(0));
+        }
         box.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); showDetail(def); });
         return box;
     }
