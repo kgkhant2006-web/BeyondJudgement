@@ -64,7 +64,6 @@ public final class SettingsPanel {
                 case 0 -> {
                     body.getChildren().add(seg(UiText.of("Fullscreen  (F11)"), new String[][]{{"off", UiText.of("Off")}, {"on", UiText.of("On")}},
                             () -> s.full ? "on" : "off", v -> { s.full = "on".equals(v); App.applySettings(); }, draw[0]));
-                    body.getChildren().add(howToPlayRow(box));
                     body.getChildren().add(backupRow());
                     body.getChildren().add(startOverRow(box));
                 }
@@ -81,24 +80,7 @@ public final class SettingsPanel {
         return box;
     }
 
-    /** Opens the How To Play card on top of this panel (its button closes it again). */
-    private static HBox howToPlayRow(Pane box) {
-        Button open = new Button(UiText.of("Open"));
-        open.getStyleClass().add("btn");
-        open.setFocusTraversable(false);
-        Cursors.handButton(open);
-        open.setOnAction(e -> {
-            App.sfx("click");
-            Pane[] card = new Pane[1];
-            card[0] = HowToPlayPanel.create("Back", () -> box.getChildren().remove(card[0]));
-            box.getChildren().add(card[0]);
-        });
-        HBox r = row(UiText.of("How to play"), new HBox());
-        r.getChildren().set(1, new HBox(8, open));
-        return r;
-    }
-
-    /** Destructive: wipe every save file and start the whole game again (behind a confirm card). */
+    /** Destructive: wipe the current save file and start the whole game again (backups are kept). */
     private static HBox startOverRow(Pane box) {
         Button del = new Button(UiText.of("Delete progress"));
         del.getStyleClass().addAll("btn", "btn-red");
@@ -128,14 +110,14 @@ public final class SettingsPanel {
         card.setMaxWidth(700);
         card.setMaxHeight(Region.USE_PREF_SIZE);
 
-        Label title = new Label(UiText.of("DELETE ALL PROGRESS?"));
+        Label title = new Label(UiText.of("DELETE CURRENT PROGRESS?"));
         title.setFont(Fx.serif(28));
         title.setTextFill(Color.web("#f1e8cc"));
         title.setMinHeight(Region.USE_PREF_SIZE);
 
-        Label body = Fx.label("Your detective, every solved case, your notebook, career records, ranks, badges "
-                + "and all automatic backups will be deleted, and the game will start again from the beginning.\n\n"
-                + "This cannot be undone. Export a backup first if you might want your progress back.",
+        Label body = Fx.label("Your detective, every solved case, your notebook, career records, ranks and badges "
+                + "will be deleted, and the game will start again from the beginning.\n\n"
+                + "Automatic backups in the backup folder are kept. This cannot be undone. Export a backup first if you might want your progress back.",
                 17, Color.web("#d8c89a"));
         body.setWrapText(true);
         body.setPrefWidth(636);
@@ -143,7 +125,7 @@ public final class SettingsPanel {
         body.setMinHeight(Region.USE_PREF_SIZE);
 
         Button export = new Button(UiText.of("Export first"));
-        Button wipe = new Button(UiText.of("Delete everything"));
+        Button wipe = new Button(UiText.of("Delete progress"));
         Button cancel = new Button(UiText.of("Cancel"));
         for (Button b : new Button[]{export, wipe, cancel}) {
             b.setFocusTraversable(false);

@@ -277,14 +277,13 @@ public final class OfficeScreen extends Screen {
         avatarFrame.setPrefSize(46, 44);
         avatarFrame.setMinSize(46, 44);
         avatarFrame.setMaxSize(46, 44);
-        avatarFrame.setStyle("-fx-background-color: rgba(10,6,4,0.86); -fx-border-color: #b08d4f; -fx-border-width: 1; -fx-background-radius: 5; -fx-border-radius: 5;");
         idAvatar.setId("office-avatar");
-        idAvatar.setFitWidth(40);
-        idAvatar.setFitHeight(40);
+        idAvatar.setFitWidth(44);
+        idAvatar.setFitHeight(44);
         idAvatar.setPreserveRatio(true);
-        idAvatar.setSmooth(false);
-        idAvatar.setLayoutX(3);
-        idAvatar.setLayoutY(2);
+        idAvatar.setSmooth(true);
+        idAvatar.setLayoutX(1);
+        idAvatar.setLayoutY(0);
         avatarFrame.getChildren().add(idAvatar);
         idCard.getChildren().add(avatarFrame);
 
@@ -309,7 +308,7 @@ public final class OfficeScreen extends Screen {
         idEmblem.setFitWidth(30);
         idEmblem.setFitHeight(30);
         idEmblem.setPreserveRatio(true);
-        idEmblem.setSmooth(false);
+        idEmblem.setSmooth(true);
         idEmblem.setLayoutX(263);
         idEmblem.setLayoutY(13);
         idCard.getChildren().addAll(idName, idRank, idEmblem);
@@ -522,7 +521,7 @@ public final class OfficeScreen extends Screen {
         name.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, nameSize));
         rank.setText(r.displayName);
         javafx.scene.image.Image chosen = PlayerAvatar.resolve(Session.avatar, r);
-        avatar.setSmooth(PlayerAvatar.isCustom(Session.avatar));
+        avatar.setSmooth(true);
         if (chosen != null) avatar.setImage(chosen);
         if (Fx.exists(r.iconAsset)) emblem.setImage(Fx.img(r.iconAsset));
     }

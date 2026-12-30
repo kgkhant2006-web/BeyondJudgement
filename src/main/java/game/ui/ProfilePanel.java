@@ -191,13 +191,10 @@ public final class ProfilePanel {
         Pane frame = new Pane();
         frame.setLayoutX(40); frame.setLayoutY(36);
         frame.setPrefSize(220, 220); frame.setMinSize(220, 220); frame.setMaxSize(220, 220);
-        frame.setStyle("-fx-background-color: #19120c; -fx-border-color: #c8a24a; -fx-border-width: 2; " +
-                "-fx-background-radius: 6; -fx-border-radius: 6; " +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 8, 0.2, 3, 4);");
         portrait.setId("profile-avatar");
-        portrait.setFitWidth(196); portrait.setFitHeight(196);
-        portrait.setPreserveRatio(true); portrait.setSmooth(false);
-        portrait.setLayoutX(12); portrait.setLayoutY(12);
+        portrait.setFitWidth(220); portrait.setFitHeight(220);
+        portrait.setPreserveRatio(true); portrait.setSmooth(true);
+        portrait.setLayoutX(0); portrait.setLayoutY(0);
         frame.getChildren().add(portrait);
 
         for (int i = 0; i < thumbs.length; i++) {
@@ -210,7 +207,7 @@ public final class ProfilePanel {
             t.setPrefSize(78, 78); t.setMinSize(78, 78); t.setMaxSize(78, 78);
             ImageView iv = new ImageView(Fx.exists(asset) ? Fx.img(asset) : null);
             iv.setFitWidth(64); iv.setFitHeight(64);
-            iv.setPreserveRatio(true); iv.setSmooth(false);
+            iv.setPreserveRatio(true); iv.setSmooth(true);
             iv.setLayoutX(7); iv.setLayoutY(7);
             iv.setMouseTransparent(true);
             thumbArt[i] = iv;
@@ -337,7 +334,7 @@ public final class ProfilePanel {
 
         emblem.setId("profile-rank-emblem");
         emblem.setFitWidth(58); emblem.setFitHeight(58);
-        emblem.setPreserveRatio(true); emblem.setSmooth(false);
+        emblem.setPreserveRatio(true); emblem.setSmooth(true);
         emblem.setLayoutX(898); emblem.setLayoutY(168);
         Tooltip.install(emblem, new Tooltip("Rank emblem"));
 
@@ -485,17 +482,15 @@ public final class ProfilePanel {
         String chosen = chosenAvatar[0];
         String effective = PlayerAvatar.effective(chosen, currentRank);
         Image img = PlayerAvatar.resolve(chosen, currentRank);
-        portrait.setSmooth(PlayerAvatar.isCustom(effective));
+        portrait.setSmooth(true);
         portrait.setImage(img);
         for (int i = 0; i < thumbs.length; i++) {
             boolean locked = !portraitUnlocked(i);
             boolean on = !locked && PlayerAvatar.DEFAULTS[i][0].equals(effective);
             thumbs[i].setStyle(on
-                    ? "-fx-background-color: #fff6d8; -fx-border-color: #8e1b1b; -fx-border-width: 3; " +
-                      "-fx-background-radius: 6; -fx-border-radius: 6; " +
-                      "-fx-effect: dropshadow(gaussian, rgba(142,27,27,0.55), 8, 0.3, 0, 0);"
-                    : "-fx-background-color: #19120c; -fx-border-color: #8a6a2f; -fx-border-width: 2; " +
-                      "-fx-background-radius: 6; -fx-border-radius: 6;");
+                    ? "-fx-background-color: transparent; " +
+                      "-fx-effect: dropshadow(gaussian, rgba(142,27,27,0.85), 10, 0.45, 0, 0);"
+                    : "-fx-background-color: transparent;");
             thumbs[i].setOpacity(locked ? 0.5 : 1);
             if (locked) Cursors.arrow(thumbs[i]); else Cursors.hand(thumbs[i]);
             if (thumbTips[i] != null) {

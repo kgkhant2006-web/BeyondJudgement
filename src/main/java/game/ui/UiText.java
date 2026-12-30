@@ -86,9 +86,8 @@ public final class UiText {
         put("How to play", "How to play", "遊び方");
         put("Delete progress", "Delete progress", "進行状況を削除");
         put("Start over", "Start over", "やり直す");
-        put("DELETE ALL PROGRESS?", "DELETE ALL PROGRESS?", "進行状況をすべて削除しますか？");
+        put("DELETE CURRENT PROGRESS?", "DELETE CURRENT PROGRESS?", "現在の進行状況を削除しますか？");
         put("Export first", "Export first", "まず書き出す");
-        put("Delete everything", "Delete everything", "すべて削除");
         put("Cancel", "Cancel", "キャンセル");
         put("Could not delete the save:\n", "Could not delete the save:\n", "セーブデータを削除できません:\n");
         put("Export", "Export", "書き出す");
@@ -106,9 +105,9 @@ public final class UiText {
         put("This cannot be undone. Export a backup first if you might want your progress back.",
                 "This cannot be undone. Export a backup first if you might want your progress back.",
                 "元に戻せません。進行状況を戻す可能性がある場合は、まずバックアップを書き出してください。");
-        put("Your detective, every solved case, your notebook, career records, ranks, badges and all automatic backups will be deleted, and the game will start again from the beginning.",
-                "Your detective, every solved case, your notebook, career records, ranks, badges and all automatic backups will be deleted, and the game will start again from the beginning.",
-                "あなたの探偵、解決したすべての事件、ノート、キャリア記録、ランク、バッジ、すべての自動バックアップが削除され、ゲームは最初からやり直されます。");
+        put("Your detective, every solved case, your notebook, career records, ranks and badges will be deleted, and the game will start again from the beginning.\n\nAutomatic backups in the backup folder are kept. This cannot be undone. Export a backup first if you might want your progress back.",
+                "Your detective, every solved case, your notebook, career records, ranks and badges will be deleted, and the game will start again from the beginning.\n\nAutomatic backups in the backup folder are kept. This cannot be undone. Export a backup first if you might want your progress back.",
+                "あなたの探偵、解決したすべての事件、ノート、キャリア記録、ランク、バッジが削除され、ゲームは最初からやり直されます。\n\nbackup フォルダーの自動バックアップは保持されます。元に戻せません。進行状況を戻す可能性がある場合は、まずバックアップを書き出してください。");
 
         // ---------- app ----------
         put("Beyond Judgement - The Whisper Path", "Beyond Judgement - The Whisper Path", "Beyond Judgement - 囁きの小道");

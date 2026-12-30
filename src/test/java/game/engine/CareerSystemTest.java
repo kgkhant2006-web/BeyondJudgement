@@ -223,8 +223,8 @@ public final class CareerSystemTest {
         Set<String> hashes = new HashSet<>();
         int images = 0;
         for (Rank r : Rank.values()) {
-            images += checkImage(r.avatarAsset, 96, 96, false, hashes);
-            images += checkImage(r.iconAsset, 64, 64, false, hashes);
+            images += checkImage(r.avatarAsset, 512, 512, false, hashes);
+            images += checkImage(r.iconAsset, 256, 256, false, hashes);
         }
         for (Achievement a : Achievement.values()) {
             images += checkImage(a.asset, 64, 64, true, hashes);

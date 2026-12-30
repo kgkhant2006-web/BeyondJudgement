@@ -18,9 +18,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Stream;
 
 /**
  * The local SQLite save file. Nothing to install and no login: the file is created on the first start
@@ -80,7 +78,7 @@ public final class Db {
     }
 
     /**
-     * Delete the whole local save: the database, the automatic backups, the career mirror and uploaded avatars.
+     * Delete the current save file only. The backup folder and any other local files are kept.
      * The caller must call init() afterwards to build a brand new save. Returns an error text, or null on success.
      */
     public static String wipeAll() {
@@ -88,21 +86,10 @@ public final class Db {
         try {
             ready = false;
             Files.deleteIfExists(file);
-            Files.deleteIfExists(dir.resolve("career_fallback.json"));
             Files.deleteIfExists(dir.resolve("import.tmp"));
-            deleteTree(dir.resolve("backup"));
-            deleteTree(dir.resolve("profile"));
             return null;
         } catch (Exception e) {
             return e.getMessage() == null ? e.toString() : e.getMessage();
-        }
-    }
-
-    /** Deletes a folder and everything inside it; a missing path is ignored. */
-    private static void deleteTree(Path root) throws IOException {
-        if (root == null || !Files.exists(root)) return;
-        try (Stream<Path> walk = Files.walk(root)) {
-            for (Path p : walk.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(p);
         }
     }
 

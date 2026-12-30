@@ -154,6 +154,16 @@ public final class CareerNotifications {
         return frame;
     }
 
+    /** Rank portrait/emblem art already has its own frame, so it is shown without a background box. */
+    private static ImageView plainArt(String asset, double fit) {
+        ImageView art = new ImageView(Fx.img(asset));
+        art.setFitWidth(fit);
+        art.setFitHeight(fit);
+        art.setPreserveRatio(true);
+        art.setSmooth(true);
+        return art;
+    }
+
     private static Pane achievementPanel(Achievement a) {
         HBox card = new HBox(14);
         card.setAlignment(Pos.CENTER_LEFT);
@@ -185,10 +195,10 @@ public final class CareerNotifications {
         card.setStyle(NOTICE_PAPER);
 
         if (rank.avatarAsset != null && Fx.exists(rank.avatarAsset)) {
-            card.getChildren().add(framedArt(rank.avatarAsset, 68, 78));
+            card.getChildren().add(plainArt(rank.avatarAsset, 72));
         }
         if (rank.iconAsset != null && Fx.exists(rank.iconAsset)) {
-            card.getChildren().add(framedArt(rank.iconAsset, 36, 46));
+            card.getChildren().add(plainArt(rank.iconAsset, 44));
         }
 
         Label kicker = pixelLabel("PROMOTION", 12, Color.web("#7a1f24"), true);

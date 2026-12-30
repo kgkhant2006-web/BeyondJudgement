@@ -193,14 +193,12 @@ public final class AchievementDashboardScreen extends Screen {
         avatarFrame.setLayoutX(10);
         avatarFrame.setLayoutY(8);
         avatarFrame.setPrefSize(64, 64);
-        avatarFrame.setStyle("-fx-background-color: #19120c; -fx-border-color: #8a6a2f; -fx-border-width: 2; " +
-                "-fx-background-radius: 5; -fx-border-radius: 5;");
-        profileAvatar.setFitWidth(56);
-        profileAvatar.setFitHeight(56);
+        profileAvatar.setFitWidth(64);
+        profileAvatar.setFitHeight(64);
         profileAvatar.setPreserveRatio(true);
-        profileAvatar.setSmooth(false);
-        profileAvatar.setLayoutX(2);
-        profileAvatar.setLayoutY(2);
+        profileAvatar.setSmooth(true);
+        profileAvatar.setLayoutX(0);
+        profileAvatar.setLayoutY(0);
         avatarFrame.getChildren().add(profileAvatar);
         profile.getChildren().add(avatarFrame);
 
@@ -336,7 +334,7 @@ public final class AchievementDashboardScreen extends Screen {
         profileRank.setText(rank.displayName);
         profileCases.setText(s.completedCases + " / " + s.totalCases + " CASES CLOSED");
         javafx.scene.image.Image chosenPortrait = PlayerAvatar.resolve(Session.avatar, rank);
-        profileAvatar.setSmooth(PlayerAvatar.isCustom(Session.avatar));
+        profileAvatar.setSmooth(true);
         if (chosenPortrait != null) profileAvatar.setImage(chosenPortrait);
         renderTab();
     }
@@ -415,19 +413,11 @@ public final class AchievementDashboardScreen extends Screen {
         frame.setLayoutX(24);
         frame.setLayoutY(68);
         frame.setPrefSize(166, 166);
-        frame.setStyle("-fx-background-color: #17110c; -fx-border-width: 2; " +
-                "-fx-border-color: #e8cf8a #5c3a1e #5c3a1e #c9a24a; -fx-background-radius: 6; -fx-border-radius: 6;");
-        ImageView avatar = sprite(rank.avatarAsset, 152);
+        ImageView avatar = sprite(rank.avatarAsset, 166);
         if (avatar != null) {
-            avatar.setLayoutX(5);
-            avatar.setLayoutY(5);
+            avatar.setLayoutX(0);
+            avatar.setLayoutY(0);
             frame.getChildren().add(avatar);
-        }
-        ImageView pin = themeImage("pin.png", 12, 14);
-        if (pin != null) {
-            pin.setLayoutX(76);
-            pin.setLayoutY(-6);
-            frame.getChildren().add(pin);
         }
         dossier.getChildren().addAll(kicker, frame);
 
@@ -1289,7 +1279,7 @@ public final class AchievementDashboardScreen extends Screen {
         v.setFitWidth(size);
         v.setFitHeight(size);
         v.setPreserveRatio(true);
-        v.setSmooth(false);
+        v.setSmooth(true);
         return v;
     }
 

@@ -71,19 +71,14 @@ public final class CaseScreen extends Screen {
         office.setPrefWidth(190);
         office.setLayoutX(App.W - 190 - 70);
         office.setLayoutY(48);
-        Button history = Fx.button("Ending History", () -> App.show(new EndingHistoryScreen()));
-        history.setPrefWidth(260);
-        history.setLayoutX(App.W - 190 - 70 - 260 - 20);
-        history.setLayoutY(48);
         dust = new AmbientDust(App.W, App.H, 30, Color.rgb(255, 210, 150));
         dust.setOpacity(0.65);
         dust.start();
-        getChildren().addAll(bg, shade, dust, title, hint, contextLabel, office, history);
+        getChildren().addAll(bg, shade, dust, title, hint, contextLabel, office);
         Motion.slideFadeIn(title, -18, 0, 340, 40);
         Motion.slideFadeIn(hint, -12, 0, 320, 110);
         Motion.slideFadeIn(contextLabel, -12, 0, 320, 150);
         Motion.slideFadeIn(office, 16, 0, 300, 140);
-        Motion.slideFadeIn(history, 16, 0, 300, 140);
 
         // the case folders live in a horizontal scroll pane, so more cases fit without shrinking the cards
         int count = Math.max(1, cases.size());

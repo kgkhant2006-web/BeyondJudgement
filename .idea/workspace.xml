@@ -6,168 +6,40 @@
   <component name="ChangeListManager">
     <list default="true" id="564c4da0-695c-4186-a2b8-9d2577dfa7a1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/GameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/GameState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Runner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Runner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Story.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Story.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/engine/Ui.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/engine/Ui.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Audio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Audio.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/db/Db.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/db/Db.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CareerNotifications.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CareerNotifications.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/DetectiveBoardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/DetectiveBoardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/TimelinePuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/TimelinePuzzle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/UiText.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/UiText.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_basoe_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_basoe_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_minhtet_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_partner_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_than_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_face_zawlin_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_minhtet_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_than.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_than.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_than_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_than_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_than_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_than_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_than_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_than_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_than_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_than_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c4_zawlin_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_collector.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_collector.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_collector_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_curator.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_curator.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_curator_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_collector_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_curator_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_guard_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_owner_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_face_restorer_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_guard.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_guard.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_guard_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_owner.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_owner.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_owner_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_angry.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_angry.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_nervous.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_nervous.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_sad.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_sad.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_surprised.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/c5_restorer_surprised.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_apartment_police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_apartment_police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_corridor_than.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_corridor_than.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_entrance_basoe.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_entrance_basoe.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_entrance_minhtet.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_entrance_minhtet.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_exterior_police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_exterior_police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_office_police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_office_police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_office_zawlin.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c4_office_zawlin.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_exterior_owner.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_exterior_owner.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_exterior_police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_exterior_police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_collector.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_collector.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_guard.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_guard.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_owner.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_owner.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_hall_police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_office_curator.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_office_curator.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_office_restorer.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_office_restorer.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_station_police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/lit/c5_station_police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/chars/police.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/chars/police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/db/schema.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hints/case1.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/hints/case1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/story/case1.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/story/case1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/story/cases.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/story/cases.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/detective_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/rookie_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/senior_detective_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/achievement/ranks/sergeant_icon.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/CareerSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/CareerSystemTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/Case2Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/Case2Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/Case4Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/Case4Test.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/HintSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/HintSystemTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/ProgressionSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/ProgressionSystemTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/engine/SelfTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/engine/SelfTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/game/ui/CareerUiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/game/ui/CareerUiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/chars/police.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/chars/police.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/db/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/db/schema.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/GameState$BoardQuestionStat.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/GameState$BoardQuestionStat.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/GameState.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/GameState.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Runner.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Runner.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Act.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Act.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$BgRule.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$BgRule.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Choice.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Choice.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Chr.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Chr.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Exit.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Exit.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Item.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Item.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Menu.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Menu.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Note.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Note.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Obj.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Obj.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Option.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Option.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Scene.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Scene.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story$Step.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story$Step.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Story.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Story.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/engine/Ui.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/engine/Ui.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/App.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/App.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/Audio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/Audio.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/detective_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/rookie_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/senior_detective_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/assets/achievement/ranks/sergeant_icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/db/Db.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/db/Db.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/AchievementDashboardScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/AchievementDashboardScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/CareerNotifications.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/CareerNotifications.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/game/ui/CaseScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/CaseScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/DetectiveBoardScreen$QuestionData.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/DetectiveBoardScreen$QuestionData.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/DetectiveBoardScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/DetectiveBoardScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/GameScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/GameScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/hints/case1.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/hints/case1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/story/case1.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/story/case1.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/story/cases.json" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/story/cases.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/NameScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/NameScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/OfficeScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/OfficeScreen.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/ProfilePanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/ProfilePanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/SettingsPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/SettingsPanel.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -186,27 +58,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.beyound-judgement [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Kaung&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Bull_Shii/Beyond-Judgement&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Launcher.executor": "Run",
+    "Maven.beyound-judgement [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Bull_Shii/Beyond-Judgement",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Test" />
