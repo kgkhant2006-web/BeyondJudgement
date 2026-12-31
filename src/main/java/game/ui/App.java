@@ -41,6 +41,10 @@ public final class App extends Application {
     /** Full-window black veil used for a short fade-out/fade-in between screens. */
     private static Pane veil;
     private static Timeline veilAnim;
+    /** Generation token: stale transition callbacks from superseded shows are ignored. */
+    private static int transitionSeq;
+    /** The screen currently being faded to (or already shown). */
+    private static Screen pending;
     private static boolean shuttingDown;
 
     @Override
@@ -131,19 +135,40 @@ public final class App extends Application {
     }
 
     public static void show(Screen s) {
+        if (s == null) return;
+        // Ignore a repeated show for the same screen that is already entered or already on its way in.
+        if (s == current && (s == entered || s == pending)) return;
         current = s;
         // Short fade-out of the old screen to black, swap, then fade-in of the new one (~0.4s total).
-        if (veil == null) { swapIn(s); return; }
+        if (veil == null) {
+            transitionSeq++;
+            pending = null;
+            if (veilAnim != null) { veilAnim.stop(); veilAnim = null; }
+            swapIn(s);
+            return;
+        }
+        if (stage != null && entered != null) App.sfx("page");
         if (veilAnim != null) veilAnim.stop();
+        final int seq = ++transitionSeq;
+        pending = s;
         veil.setMouseTransparent(false);            // no clicks mid-transition
-        veilAnim = new Timeline(
+        Timeline t = new Timeline(
                 new KeyFrame(Duration.millis(150), new KeyValue(veil.opacityProperty(), 1, Interpolator.EASE_IN)),
-                new KeyFrame(Duration.millis(150), e -> swapIn(s)));
-        veilAnim.play();
+                new KeyFrame(Duration.millis(150), e -> {
+                    if (seq != transitionSeq || pending != s) return;
+                    pending = null;
+                    swapIn(s, seq);
+                }));
+        veilAnim = t;
+        t.play();
     }
 
     /** Puts the screen in the view behind the black veil, then lets the veil fade away. */
     private static void swapIn(Screen s) {
+        swapIn(s, transitionSeq);
+    }
+
+    private static void swapIn(Screen s, int seq) {
         if (entered != null) entered.leave();
         entered = s;
         view.getChildren().setAll(s);
@@ -154,9 +179,11 @@ public final class App extends Application {
         if (veil == null) return;
         if (veilAnim != null) veilAnim.stop();
         veil.setMouseTransparent(true);
-        veilAnim = new Timeline(new KeyFrame(Duration.millis(240),
+        Timeline in = new Timeline(new KeyFrame(Duration.millis(240),
                 new KeyValue(veil.opacityProperty(), 0, Interpolator.EASE_OUT)));
-        veilAnim.play();
+        in.setOnFinished(e -> { if (veilAnim == in) veilAnim = null; });
+        veilAnim = in;
+        in.play();
     }
 
     public static Screen current() { return current; }

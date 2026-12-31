@@ -1,5 +1,8 @@
 package game.ui;
 
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -16,6 +19,7 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
 import javafx.scene.shape.Circle;
+import javafx.util.Duration;
 
 import java.util.List;
 
@@ -43,6 +47,8 @@ public final class SettingsPanel {
         x.setLayoutY(14);
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
         Motion.tactile(x);
+        x.setOnMouseEntered(e -> Motion.scaleTo(x, 1.14, 120));
+        x.setOnMouseExited(e -> Motion.scaleTo(x, 1.0, 180));
         HBox tabs = new HBox(24);
         tabs.setLayoutX(44);
         tabs.setLayoutY(100);
@@ -81,6 +87,7 @@ public final class SettingsPanel {
                 Cursors.handButton(b);
                 b.setOnAction(e -> { App.sfx("click"); cur[0] = idx; draw[0].run(); });
                 Motion.tactile(b);
+                Motion.hoverScale(b, 1.04, 120, 170);
                 tabs.getChildren().add(b);
             }
             body.getChildren().clear();
@@ -116,6 +123,7 @@ public final class SettingsPanel {
         del.setFocusTraversable(false);
         Cursors.handButton(del);
         Motion.tactile(del);
+        Motion.hoverScale(del, 1.035, 120, 170);
         del.setOnAction(e -> { App.sfx("click"); showWipeConfirm(box); });
         HBox r = row(UiText.of("Start over"), new HBox());
         r.getChildren().set(1, new HBox(8, del));
@@ -161,6 +169,7 @@ public final class SettingsPanel {
             b.setFocusTraversable(false);
             Cursors.handButton(b);
             Motion.tactile(b);
+            Motion.hoverScale(b, 1.035, 120, 170);
         }
         export.getStyleClass().add("btn");
         wipe.getStyleClass().addAll("btn", "btn-red");
@@ -169,11 +178,24 @@ public final class SettingsPanel {
         wipe.setPrefWidth(240);
         cancel.setPrefWidth(140);
 
+        boolean[] closing = {false};
+        Runnable closeShade = () -> {
+            if (closing[0]) return;
+            closing[0] = true;
+            Timeline out = new Timeline(new KeyFrame(Duration.millis(150),
+                    new KeyValue(shade.opacityProperty(), 0, Interpolator.EASE_IN),
+                    new KeyValue(card.scaleXProperty(), 0.975, Interpolator.EASE_IN),
+                    new KeyValue(card.scaleYProperty(), 0.975, Interpolator.EASE_IN),
+                    new KeyValue(card.translateYProperty(), 8, Interpolator.EASE_IN)));
+            out.setOnFinished(e -> box.getChildren().remove(shade));
+            out.play();
+        };
+
         export.setOnAction(e -> { App.sfx("click"); exportBackup(); });
-        cancel.setOnAction(e -> { App.sfx("click"); box.getChildren().remove(shade); });
+        cancel.setOnAction(e -> { App.sfx("click"); closeShade.run(); });
         wipe.setOnAction(e -> {
             App.sfx("click");
-            box.getChildren().remove(shade);
+            closeShade.run();
             App.BG.execute(() -> {
                 String err = game.db.Db.wipeAll();
                 javafx.application.Platform.runLater(() -> {
@@ -197,7 +219,13 @@ public final class SettingsPanel {
     private static HBox backupRow() {
         Button exp = new Button(UiText.of("Export"));
         Button imp = new Button(UiText.of("Import"));
-        for (Button b : new Button[]{exp, imp}) { b.getStyleClass().add("btn"); b.setFocusTraversable(false); Cursors.handButton(b); Motion.tactile(b); }
+        for (Button b : new Button[]{exp, imp}) {
+            b.getStyleClass().add("btn");
+            b.setFocusTraversable(false);
+            Cursors.handButton(b);
+            Motion.tactile(b);
+            Motion.hoverScale(b, 1.035, 120, 170);
+        }
         exp.setOnAction(e -> { App.sfx("click"); exportBackup(); });
         imp.setOnAction(e -> { App.sfx("click"); importBackup(); });
         HBox r = row(UiText.of("Backup your save"), new HBox());
@@ -276,6 +304,7 @@ public final class SettingsPanel {
             b.setFocusTraversable(false);
             Cursors.handButton(b);
             Motion.tactile(b);
+            Motion.hoverScale(b, 1.035, 120, 170);
             b.setOnAction(e -> { App.sfx("click"); set.set(o[0]); redraw.run(); });
             opts.getChildren().add(b);
         }
@@ -290,7 +319,13 @@ public final class SettingsPanel {
         Cursors.hand(sl);
         Label val = Fx.label(String.valueOf(value), 20, Color.WHITE);
         val.setPrefWidth(40);
-        sl.valueProperty().addListener((o, a, b) -> { int v = (int) Math.round(b.doubleValue()); val.setText(String.valueOf(v)); set.set(v); });
+        Motion.hoverScale(sl, 1.015, 120, 170);
+        sl.valueProperty().addListener((o, a, b) -> {
+            int v = (int) Math.round(b.doubleValue());
+            if (v != (int) Math.round(a.doubleValue())) Motion.pulse(val, 1.16, 140);
+            val.setText(String.valueOf(v));
+            set.set(v);
+        });
         HBox holder = new HBox(24, sl, val);
         holder.setAlignment(Pos.CENTER_LEFT);
         HBox r = row(label, new HBox());

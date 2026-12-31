@@ -9,6 +9,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
@@ -26,6 +27,8 @@ final class Motion {
     private static final WeakHashMap<Node, Timeline> RUNNING_PULSE = new WeakHashMap<>();
     private static final WeakHashMap<Node, double[]> PULSE_BASE = new WeakHashMap<>();
     private static final WeakHashMap<Node, Timeline> RUNNING_GLIDE = new WeakHashMap<>();
+    private static final WeakHashMap<Node, Timeline> RUNNING_SCALE = new WeakHashMap<>();
+    private static final WeakHashMap<Rectangle, Timeline> RUNNING_WIDTH = new WeakHashMap<>();
 
     private Motion() { }
 
@@ -100,6 +103,30 @@ final class Motion {
         return t;
     }
 
+    /** Fades a panel in while "unfolding" it vertically and lifting it into place, like an opened folder. */
+    static Timeline unfoldPanel(Node n, double fromScaleX, double fromScaleY, double dy,
+                                double millis, double delayMillis) {
+        if (n == null) return null;
+        double sx = n.getScaleX(), sy = n.getScaleY();
+        double ty = n.getTranslateY();
+        Timeline old = RUNNING_FADE.remove(n);
+        if (old != null) old.stop();
+        n.setOpacity(0);
+        n.setTranslateY(ty + dy);
+        n.setScaleX(sx * fromScaleX);
+        n.setScaleY(sy * fromScaleY);
+        Timeline t = new Timeline(new KeyFrame(Duration.millis(Math.max(80, millis)),
+                new KeyValue(n.opacityProperty(), 1, Interpolator.EASE_OUT),
+                new KeyValue(n.translateYProperty(), ty, Interpolator.EASE_OUT),
+                new KeyValue(n.scaleXProperty(), sx, Interpolator.EASE_OUT),
+                new KeyValue(n.scaleYProperty(), sy, Interpolator.EASE_OUT)));
+        if (delayMillis > 0) t.setDelay(Duration.millis(delayMillis));
+        RUNNING_FADE.put(n, t);
+        t.setOnFinished(e -> { if (RUNNING_FADE.get(n) == t) RUNNING_FADE.remove(n); });
+        t.play();
+        return t;
+    }
+
     /** Lifts and settles a panel without touching opacity, for content the modal host already fades in. */
     static Timeline panelRise(Node n, double dy, double fromScale, double millis) {
         if (n == null) return null;
@@ -134,6 +161,45 @@ final class Motion {
         return t;
     }
 
+    /** Eases a node to a new scale, replacing any earlier scale tween on the same node. */
+    static Timeline scaleTo(Node n, double scale, double millis) {
+        return scaleTo(n, scale, scale, millis);
+    }
+
+    static Timeline scaleTo(Node n, double scaleX, double scaleY, double millis) {
+        if (n == null) return null;
+        Timeline old = RUNNING_SCALE.remove(n);
+        if (old != null) old.stop();
+        Timeline t = new Timeline(new KeyFrame(Duration.millis(Math.max(40, millis)),
+                new KeyValue(n.scaleXProperty(), scaleX, Interpolator.EASE_OUT),
+                new KeyValue(n.scaleYProperty(), scaleY, Interpolator.EASE_OUT)));
+        RUNNING_SCALE.put(n, t);
+        t.setOnFinished(e -> { if (RUNNING_SCALE.get(n) == t) RUNNING_SCALE.remove(n); });
+        t.play();
+        return t;
+    }
+
+    /** Adds a reusable hover scale response without disturbing click/armed feedback on other controls. */
+    static void hoverScale(Node n, double scale, double inMillis, double outMillis) {
+        if (n == null) return;
+        n.setOnMouseEntered(e -> scaleTo(n, scale, inMillis));
+        n.setOnMouseExited(e -> scaleTo(n, 1.0, outMillis));
+    }
+
+    /** Animates a rectangle's width to a target value, replacing any earlier width tween on it. */
+    static Timeline widthTo(Rectangle r, double width, double millis, double delayMillis) {
+        if (r == null) return null;
+        Timeline old = RUNNING_WIDTH.remove(r);
+        if (old != null) old.stop();
+        Timeline t = new Timeline(new KeyFrame(Duration.millis(Math.max(80, millis)),
+                new KeyValue(r.widthProperty(), Math.max(0, width), Interpolator.EASE_OUT)));
+        if (delayMillis > 0) t.setDelay(Duration.millis(delayMillis));
+        RUNNING_WIDTH.put(r, t);
+        t.setOnFinished(e -> { if (RUNNING_WIDTH.get(r) == t) RUNNING_WIDTH.remove(r); });
+        t.play();
+        return t;
+    }
+
     /** Slow, endless opacity breath between two levels. Stop it when the screen or panel leaves. */
     static Timeline breatheOpacity(Node n, double low, double high, double millis, double delayMillis) {
         if (n == null) return null;
@@ -160,17 +226,34 @@ final class Motion {
         }
         if (host == null || started.isEmpty()) return;
         final boolean[] attached = {host.getScene() != null};
-        ChangeListener<Scene> listener = new ChangeListener<>() {
+        final ChangeListener<Scene>[] listenerHolder = new ChangeListener[1];
+        final Runnable[] cleanup = new Runnable[1];
+        cleanup[0] = () -> {
+            ChangeListener<Scene> l = listenerHolder[0];
+            if (l != null) host.sceneProperty().removeListener(l);
+        };
+        ChangeListener<Scene> sceneListener = new ChangeListener<>() {
             @Override public void changed(ObservableValue<? extends Scene> obs, Scene oldScene, Scene newScene) {
                 if (newScene != null) {
                     attached[0] = true;
                 } else if (attached[0]) {
                     for (Animation a : started) a.stop();
-                    host.sceneProperty().removeListener(this);
+                    cleanup[0].run();
                 }
             }
         };
-        host.sceneProperty().addListener(listener);
+        listenerHolder[0] = sceneListener;
+        host.sceneProperty().addListener(sceneListener);
+        // Detach the scene listener as soon as every animation in this batch has finished or been stopped.
+        final int[] running = {started.size()};
+        for (Animation a : started) {
+            a.statusProperty().addListener((obs, oldStatus, newStatus) -> {
+                if (newStatus == Animation.Status.STOPPED || newStatus == Animation.Status.PAUSED) {
+                    if (running[0] > 0) running[0]--;
+                    if (running[0] == 0) cleanup[0].run();
+                }
+            });
+        }
     }
 
     /** Keeps an ongoing ambient animation running only while the host is attached to a scene. */

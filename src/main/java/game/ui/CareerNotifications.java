@@ -3,20 +3,31 @@ package game.ui;
 import game.engine.career.Achievement;
 import game.engine.career.CareerService;
 import game.engine.career.Rank;
+import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
 import javafx.animation.ParallelTransition;
 import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.RadialGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
@@ -110,13 +121,23 @@ public final class CareerNotifications {
 
         FadeTransition fadeIn = new FadeTransition(Duration.millis(280), panel);
         fadeIn.setToValue(1);
-        TranslateTransition slideIn = new TranslateTransition(Duration.millis(320), panel);
+        TranslateTransition slideIn = new TranslateTransition(Duration.millis(340), panel);
         slideIn.setInterpolator(Interpolator.EASE_OUT);
         slideIn.setToX(0);
         ParallelTransition enter = new ParallelTransition(fadeIn, slideIn);
         enter.play();
 
-        PauseTransition hold = new PauseTransition(Duration.seconds(notice.promotion() ? 5.2 : 4.4));
+        // Reveal the badge art / rank transition / XP bar once the slip is on screen.
+        Object revealObj = panel.getProperties().get("noticeReveal");
+        List<Animation> reveal = new ArrayList<>();
+        if (revealObj instanceof List<?> raw) {
+            for (Object o : raw) if (o instanceof Animation an) {
+                reveal.add(an);
+                an.play();
+            }
+        }
+
+        PauseTransition hold = new PauseTransition(Duration.seconds(notice.promotion() ? 5.4 : 4.6));
         hold.setOnFinished(e -> {
             FadeTransition fadeOut = new FadeTransition(Duration.millis(280), panel);
             fadeOut.setToValue(0);
@@ -125,6 +146,7 @@ public final class CareerNotifications {
             slideOut.setToX(hiddenDx);
             ParallelTransition exit = new ParallelTransition(fadeOut, slideOut);
             exit.setOnFinished(ev -> {
+                for (Animation a : reveal) a.stop();
                 host.getChildren().remove(layer);
                 ACTIVE.remove(host);
                 showNext(host);
@@ -169,9 +191,30 @@ public final class CareerNotifications {
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(14, 18, 14, 14));
         card.setStyle(NOTICE_PAPER);
+        List<Animation> reveal = new ArrayList<>();
 
         if (a.asset != null && Fx.exists(a.asset)) {
-            card.getChildren().add(framedArt(a.asset, 60, 70));
+            StackPane frame = framedArt(a.asset, 60, 70);
+            if (a.rare) {
+                Circle halo = new Circle(42);
+                halo.setMouseTransparent(true);
+                halo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+                        new Stop(0, Color.rgb(255, 229, 150, 0.65)),
+                        new Stop(0.55, Color.rgb(232, 207, 138, 0.25)),
+                        new Stop(1, Color.rgb(232, 207, 138, 0))));
+                halo.setOpacity(0.4);
+                StackPane artWrap = new StackPane(halo, frame);
+                card.getChildren().add(artWrap);
+                Timeline glow = new Timeline(
+                        new KeyFrame(Duration.ZERO, new KeyValue(halo.opacityProperty(), 0.35)),
+                        new KeyFrame(Duration.millis(500), new KeyValue(halo.opacityProperty(), 0.92, Interpolator.EASE_OUT)),
+                        new KeyFrame(Duration.millis(1400), new KeyValue(halo.opacityProperty(), 0.45, Interpolator.EASE_BOTH)));
+                glow.setDelay(Duration.millis(180));
+                reveal.add(glow);
+            } else {
+                card.getChildren().add(frame);
+            }
+            reveal.add(Motion.popIn(frame, 360, 0.72, 140));
         }
 
         Label kicker = pixelLabel("ACHIEVEMENT UNLOCKED", 12, Color.web("#7a1f24"), true);
@@ -184,6 +227,8 @@ public final class CareerNotifications {
         VBox text = new VBox(3, kicker, title, desc, note);
         text.setAlignment(Pos.CENTER_LEFT);
         card.getChildren().add(text);
+        reveal.add(Motion.slideFadeIn(text, 8, 0, 260, 160));
+        card.getProperties().put("noticeReveal", reveal);
         return card;
     }
 
@@ -193,12 +238,52 @@ public final class CareerNotifications {
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(14, 18, 14, 14));
         card.setStyle(NOTICE_PAPER);
+        List<Animation> reveal = new ArrayList<>();
 
         if (rank.avatarAsset != null && Fx.exists(rank.avatarAsset)) {
-            card.getChildren().add(plainArt(rank.avatarAsset, 72));
+            ImageView avatar = plainArt(rank.avatarAsset, 72);
+            card.getChildren().add(avatar);
+            reveal.add(Motion.popIn(avatar, 340, 0.78, 120));
+        }
+
+        // Previous rank emblem fades back as the new emblem takes its place with a scale/glow reveal.
+        if (n.previousRank() != null && n.previousRank().iconAsset != null
+                && !n.previousRank().iconAsset.equals(rank.iconAsset)
+                && Fx.exists(n.previousRank().iconAsset)) {
+            ImageView oldEmblem = plainArt(n.previousRank().iconAsset, 32);
+            oldEmblem.setOpacity(0.55);
+            card.getChildren().add(oldEmblem);
+            Timeline oldOut = new Timeline(
+                    new KeyFrame(Duration.ZERO,
+                            new KeyValue(oldEmblem.opacityProperty(), 0.55),
+                            new KeyValue(oldEmblem.scaleXProperty(), 1.0),
+                            new KeyValue(oldEmblem.scaleYProperty(), 1.0)),
+                    new KeyFrame(Duration.millis(650),
+                            new KeyValue(oldEmblem.opacityProperty(), 0.30, Interpolator.EASE_BOTH),
+                            new KeyValue(oldEmblem.scaleXProperty(), 0.82, Interpolator.EASE_BOTH),
+                            new KeyValue(oldEmblem.scaleYProperty(), 0.82, Interpolator.EASE_BOTH)));
+            oldOut.setDelay(Duration.millis(420));
+            reveal.add(oldOut);
         }
         if (rank.iconAsset != null && Fx.exists(rank.iconAsset)) {
-            card.getChildren().add(plainArt(rank.iconAsset, 44));
+            ImageView emblem = plainArt(rank.iconAsset, 46);
+            Circle halo = new Circle(30);
+            halo.setMouseTransparent(true);
+            halo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+                    new Stop(0, Color.rgb(255, 229, 150, 0.75)),
+                    new Stop(0.55, Color.rgb(232, 207, 138, 0.28)),
+                    new Stop(1, Color.rgb(232, 207, 138, 0))));
+            halo.setOpacity(0);
+            StackPane emblemWrap = new StackPane(halo, emblem);
+            emblemWrap.setEffect(new DropShadow(10, Color.rgb(232, 207, 138, 0.65)));
+            card.getChildren().add(emblemWrap);
+            Timeline haloIn = new Timeline(
+                    new KeyFrame(Duration.ZERO, new KeyValue(halo.opacityProperty(), 0)),
+                    new KeyFrame(Duration.millis(420), new KeyValue(halo.opacityProperty(), 0.95, Interpolator.EASE_OUT)),
+                    new KeyFrame(Duration.millis(1400), new KeyValue(halo.opacityProperty(), 0.35, Interpolator.EASE_BOTH)));
+            haloIn.setDelay(Duration.millis(480));
+            reveal.add(haloIn);
+            reveal.add(Motion.popIn(emblem, 420, 0.55, 470));
         }
 
         Label kicker = pixelLabel("PROMOTION", 12, Color.web("#7a1f24"), true);
@@ -213,9 +298,36 @@ public final class CareerNotifications {
                 Color.web("#776447"), false);
         note.setWrapText(true);
         note.setMaxWidth(280);
-        VBox text = new VBox(3, kicker, title, desc, note);
+
+        // Animated career XP bar: grows from the previous rank threshold to the new rank threshold.
+        double xpW = 280;
+        double fromFrac = n.previousRank() == null ? 0 : n.previousRank().minCompleted / (double) Rank.TOTAL_CASES;
+        double toFrac = rank.minCompleted / (double) Rank.TOTAL_CASES;
+        if (toFrac <= fromFrac) toFrac = Math.min(1, fromFrac + 0.12);
+        Rectangle xpTrack = new Rectangle(xpW, 6);
+        xpTrack.setArcWidth(6);
+        xpTrack.setArcHeight(6);
+        xpTrack.setFill(Color.rgb(92, 74, 42, 0.35));
+        Rectangle xpFill = new Rectangle(xpW * fromFrac, 6);
+        xpFill.setArcWidth(6);
+        xpFill.setArcHeight(6);
+        xpFill.setFill(new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.web("#8a6a2f")), new Stop(1, Color.web("#f0d581"))));
+        StackPane xpBar = new StackPane(xpTrack, xpFill);
+        xpBar.setAlignment(Pos.CENTER_LEFT);
+        xpBar.setMinSize(xpW, 6);
+        xpBar.setPrefSize(xpW, 6);
+        xpBar.setMaxSize(xpW, 6);
+        VBox text = new VBox(3, kicker, title, desc, note, xpBar);
         text.setAlignment(Pos.CENTER_LEFT);
         card.getChildren().add(text);
+        reveal.add(Motion.slideFadeIn(text, 8, 0, 260, 150));
+        Timeline xpGrow = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(xpFill.widthProperty(), xpW * fromFrac)),
+                new KeyFrame(Duration.millis(900), new KeyValue(xpFill.widthProperty(), xpW * toFrac, Interpolator.EASE_OUT)));
+        xpGrow.setDelay(Duration.millis(320));
+        reveal.add(xpGrow);
+        card.getProperties().put("noticeReveal", reveal);
         return card;
     }
     private static Label pixelLabel(String text, double size, Color color, boolean bold) {

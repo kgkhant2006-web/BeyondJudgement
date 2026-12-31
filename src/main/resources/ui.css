@@ -2,16 +2,19 @@
 /* Card theme: cream paper cards with elegant serif text, on dark brown panels. */
 .button { -fx-background-radius: 6; -fx-border-radius: 6; }
 .btn { -fx-background-color: #f1e8cc; -fx-text-fill: #1d1a14; -fx-font-family: "Palatino Linotype"; -fx-font-weight: bold; -fx-font-size: 21px; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-padding: 9 22 9 22; -fx-background-radius: 6; -fx-border-radius: 6; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 8, 0.2, 3, 4); }
-.btn:hover { -fx-background-color: #fff6d8; }
+.btn:hover { -fx-background-color: #fff6d8; -fx-border-color: #e8cf8a; -fx-effect: dropshadow(gaussian, rgba(255,230,170,0.38), 11, 0.22, 0, 2); }
+.btn:pressed { -fx-background-color: #eadcae; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 4, 0.15, 1, 2); }
 .btn:disabled { -fx-opacity: 0.45; }
 .btn-on { -fx-background-color: #2b2316; -fx-text-fill: #f1e8cc; -fx-border-color: #2b2316; }
 .btn-on:hover { -fx-background-color: #3b2f1e; -fx-text-fill: #fff6d8; }
 .btn-red { -fx-background-color: #8e1b1b; -fx-text-fill: #fff6d8; -fx-border-color: #5a0f0f; -fx-padding: 10 28 10 28; -fx-font-size: 22px; }
-.btn-red:hover { -fx-background-color: #b52222; }
+.btn-red:hover { -fx-background-color: #b52222; -fx-border-color: #d8a05a; }
+.btn-red:pressed { -fx-background-color: #7d1717; }
 .menu-item { -fx-background-color: #f1e8cc; -fx-text-fill: #1d1a14; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-font-family: "Palatino Linotype"; -fx-font-weight: bold; -fx-font-size: 30px; -fx-padding: 10 30 10 30; -fx-alignment: CENTER_LEFT; -fx-background-radius: 6; -fx-border-radius: 6; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 8, 0.2, 3, 4); }
-.menu-item:hover { -fx-background-color: #fff6d8; }
+.menu-item:hover { -fx-background-color: #fff6d8; -fx-border-color: #e8cf8a; -fx-effect: dropshadow(gaussian, rgba(255,230,170,0.38), 11, 0.22, 0, 2); }
+.menu-item:pressed { -fx-background-color: #eadcae; }
 .tab-btn { -fx-background-color: transparent; -fx-text-fill: #a89a76; -fx-font-family: "Palatino Linotype"; -fx-font-weight: bold; -fx-font-size: 23px; -fx-padding: 4 6 4 6; -fx-border-color: transparent; -fx-border-width: 0 0 3 0; -fx-background-radius: 0; -fx-border-radius: 0; }
-.tab-btn:hover { -fx-text-fill: #fff6d8; }
+.tab-btn:hover { -fx-text-fill: #fff6d8; -fx-effect: dropshadow(gaussian, rgba(232,207,138,0.45), 8, 0.18, 0, 1); }
 .tab-on { -fx-text-fill: #f1e8cc; -fx-border-color: transparent transparent #f1e8cc transparent; }
 .panel { -fx-background-color: rgba(30,23,17,0.97); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 8, 0.2, 3, 4); }
 .panel-warm { -fx-background-color: rgba(30,23,17,0.97); -fx-border-color: #4a3d2c; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 8, 0.2, 3, 4); }
@@ -32,8 +35,10 @@
 .text-area .content { -fx-background-color: #10142c; -fx-background-radius: 5; }
 .text-area .scroll-pane { -fx-background-radius: 5; }
 .scroll-pane { -fx-background-color: transparent; }
-.slider .track { -fx-background-color: #3a3050; }
-.slider .thumb { -fx-background-color: #d9a441; }
+.slider .track { -fx-background-color: #3a3050; -fx-background-radius: 4; }
+.slider .thumb { -fx-background-color: #d9a441; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 4, 0.15, 1, 2); }
+.slider .thumb:hover { -fx-background-color: #f0c56a; -fx-effect: dropshadow(gaussian, rgba(240,197,106,0.65), 8, 0.22, 0, 0); }
+.slider .thumb:pressed { -fx-background-color: #b8862f; }
 .crop-slider .track { -fx-background-color: #4a3d2c; }
 .crop-slider .thumb { -fx-background-color: #c9a24a; }
 

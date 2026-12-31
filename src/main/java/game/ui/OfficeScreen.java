@@ -222,11 +222,10 @@ public final class OfficeScreen extends Screen {
             b.setMinHeight(46);
             b.setMaxHeight(46);
             b.setMaxWidth(334);
-            b.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> animateShiftX(b, 5, 150));
-            b.addEventHandler(MouseEvent.MOUSE_EXITED, e -> animateShiftX(b, 0, 220));
-            b.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> animateShiftX(b, 2, 70));
-            b.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> animateShiftX(b, 5, 130));
-            Motion.tactile(b);
+            b.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> animateShiftX(b, 5, 1.015, 150));
+            b.addEventHandler(MouseEvent.MOUSE_EXITED, e -> animateShiftX(b, 0, 1.0, 210));
+            b.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> animateShiftX(b, 2, 0.988, 70));
+            b.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> animateShiftX(b, 5, 1.015, 130));
             menu.getChildren().add(b);
         }
         menu.setLayoutX(72);
@@ -485,15 +484,20 @@ public final class OfficeScreen extends Screen {
         applyIdentity(idName, idRank, idAvatar, idEmblem, rank, name);
     }
 
-    /** Menu row hover: slide right a touch, eased, then glide back on exit. */
-    private void animateShiftX(Node node, double x, double ms) {
+    /** Menu row hover: slide right a touch and lift slightly, eased, then glide back on exit. */
+    private void animateShiftX(Node node, double x, double scale, double ms) {
         Object prev = node.getProperties().get("officeHover");
         if (prev instanceof Animation) ((Animation) prev).stop();
         Timeline t = new Timeline(new KeyFrame(Duration.millis(ms),
-                new KeyValue(node.translateXProperty(), x, Interpolator.EASE_OUT)));
+                new KeyValue(node.translateXProperty(), x, Interpolator.EASE_OUT),
+                new KeyValue(node.scaleXProperty(), scale, Interpolator.EASE_OUT),
+                new KeyValue(node.scaleYProperty(), scale, Interpolator.EASE_OUT)));
         node.getProperties().put("officeHover", t);
         hoverAnims.add(t);
-        t.setOnFinished(e -> hoverAnims.remove(t));
+        t.setOnFinished(e -> {
+            hoverAnims.remove(t);
+            if (node.getProperties().get("officeHover") == t) node.getProperties().remove("officeHover");
+        });
         t.play();
     }
 
@@ -507,7 +511,10 @@ public final class OfficeScreen extends Screen {
                 new KeyValue(node.rotateProperty(), rotate, Interpolator.EASE_OUT)));
         node.getProperties().put("officeHover", t);
         hoverAnims.add(t);
-        t.setOnFinished(e -> hoverAnims.remove(t));
+        t.setOnFinished(e -> {
+            hoverAnims.remove(t);
+            if (node.getProperties().get("officeHover") == t) node.getProperties().remove("officeHover");
+        });
         t.play();
     }
 

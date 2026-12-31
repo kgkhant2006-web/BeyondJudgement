@@ -234,8 +234,8 @@ public final class AchievementDashboardScreen extends Screen {
         back.setLayoutX(App.W - 48 - 124);
         back.setLayoutY(32);
         back.setStyle(buttonStyle(false));
-        back.setOnMouseEntered(e -> back.setStyle(buttonStyle(true)));
-        back.setOnMouseExited(e -> back.setStyle(buttonStyle(false)));
+        back.setOnMouseEntered(e -> { back.setStyle(buttonStyle(true)); Motion.scaleTo(back, 1.035, 120); });
+        back.setOnMouseExited(e -> { back.setStyle(buttonStyle(false)); Motion.scaleTo(back, 1.0, 170); });
         back.setOnAction(e -> { App.sfx("click"); App.show(new OfficeScreen()); });
         Cursors.handButton(back);
         Motion.tactile(back);
@@ -256,7 +256,6 @@ public final class AchievementDashboardScreen extends Screen {
         b.setMaxHeight(44);
         b.setOnAction(e -> { App.sfx("click"); selectTab(tab); });
         Cursors.handButton(b);
-        Motion.tactile(b);
         return b;
     }
 
@@ -274,7 +273,23 @@ public final class AchievementDashboardScreen extends Screen {
         tabBadges.setLayoutY(119);
         tabBadges.setPrefWidth(330);
         getChildren().addAll(tabRank, tabCases, tabBadges);
+        for (Button b : new Button[]{tabRank, tabCases, tabBadges}) {
+            b.setOnMouseEntered(e -> {
+                b.setStyle(tabStyle(isActiveTab(b), true));
+                Motion.scaleTo(b, 1.03, 120);
+            });
+            b.setOnMouseExited(e -> {
+                b.setStyle(tabStyle(isActiveTab(b), false));
+                Motion.scaleTo(b, 1.0, 170);
+            });
+        }
         styleTabs();
+    }
+
+    private boolean isActiveTab(Button b) {
+        return (b == tabRank && currentTab == Tab.RANK)
+                || (b == tabCases && currentTab == Tab.CASES)
+                || (b == tabBadges && currentTab == Tab.BADGES);
     }
 
     private void styleTabs() {
@@ -288,20 +303,26 @@ public final class AchievementDashboardScreen extends Screen {
 
     /** Manila folder tabs sticking out above the desk. Active tab is aged paper; the rest are dark leather folders. */
     private static void styleTab(Button b, boolean active) {
+        b.setStyle(tabStyle(active, false));
+    }
+
+    private static String tabStyle(boolean active, boolean hover) {
         if (active) {
-            b.setStyle("-fx-background-color: linear-gradient(to bottom, #efe4c9, #dccba5); " +
+            return "-fx-background-color: linear-gradient(to bottom, " + (hover ? "#fcf4df" : "#efe4c9")
+                    + ", #dccba5); " +
                     "-fx-text-fill: #281b10; -fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; " +
                     "-fx-font-size: 17px; -fx-padding: 4 14 4 14; " +
                     "-fx-background-radius: 7 7 0 0; -fx-border-radius: 7 7 0 0; " +
-                    "-fx-border-color: #e8cf8a #8a6a2f #c9a24a #8a6a2f; -fx-border-width: 2 2 3 2; " +
-                    "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 5, 0.1, 0, 2);");
-        } else {
-            b.setStyle("-fx-background-color: rgba(24, 18, 13, 0.95); " +
-                    "-fx-text-fill: #b9a67d; -fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; " +
-                    "-fx-font-size: 17px; -fx-padding: 4 14 4 14; " +
-                    "-fx-background-radius: 7 7 0 0; -fx-border-radius: 7 7 0 0; " +
-                    "-fx-border-color: #6b5636 #3a2c1c transparent #3a2c1c; -fx-border-width: 2 2 0 2;");
+                    "-fx-border-color: " + (hover ? "#fff0c2 #8a6a2f #c9a24a #8a6a2f" : "#e8cf8a #8a6a2f #c9a24a #8a6a2f")
+                    + "; -fx-border-width: 2 2 3 2; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 5, 0.1, 0, 2);";
         }
+        return "-fx-background-color: " + (hover ? "rgba(48, 36, 24, 0.98)" : "rgba(24, 18, 13, 0.95)") + "; " +
+                "-fx-text-fill: " + (hover ? "#f1e8cc" : "#b9a67d") + "; -fx-font-family: 'Palatino Linotype'; -fx-font-weight: bold; " +
+                "-fx-font-size: 17px; -fx-padding: 4 14 4 14; " +
+                "-fx-background-radius: 7 7 0 0; -fx-border-radius: 7 7 0 0; " +
+                "-fx-border-color: " + (hover ? "#c9a24a #6b5636 transparent #6b5636" : "#6b5636 #3a2c1c transparent #3a2c1c")
+                + "; -fx-border-width: 2 2 0 2;";
     }
 
     private void buildDesk() {
@@ -766,8 +787,8 @@ public final class AchievementDashboardScreen extends Screen {
                     "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 10, 0.2, 3, 5);";
             card.setStyle(base);
             Cursors.hand(card);
-            card.setOnMouseEntered(e -> { card.setStyle(hover); Motion.glide(card, 0, -4, 130); });
-            card.setOnMouseExited(e -> { card.setStyle(base); Motion.glide(card, 0, 0, 180); });
+            card.setOnMouseEntered(e -> { card.setStyle(hover); Motion.glide(card, 0, -4, 130); Motion.scaleTo(card, 1.018, 140); });
+            card.setOnMouseExited(e -> { card.setStyle(base); Motion.glide(card, 0, 0, 180); Motion.scaleTo(card, 1.0, 190); });
             card.setOnMouseClicked(e -> { App.sfx("click"); openCaseReport(slot); });
 
             ImageView pin = themeImage("pin.png", 12, 14);
@@ -1137,6 +1158,8 @@ public final class AchievementDashboardScreen extends Screen {
             highlight.setOpacity(0.55);
             card.getChildren().add(highlight);
 
+            if (a.rare) addRareEffects(card, delay);
+
             // dark medallion behind the full-colour badge art
             Pane medallion = new Pane();
             medallion.setLayoutX(13);
@@ -1144,6 +1167,11 @@ public final class AchievementDashboardScreen extends Screen {
             medallion.setPrefSize(70, 70);
             medallion.setStyle("-fx-background-color: #1a140e; -fx-border-color: #8a6a2f; -fx-border-width: 2; " +
                     "-fx-background-radius: 6; -fx-border-radius: 6;");
+            if (a.rare) {
+                javafx.scene.effect.DropShadow goldGlow = new javafx.scene.effect.DropShadow(16, Color.rgb(232, 207, 138, 0.70));
+                goldGlow.setSpread(0.18);
+                medallion.setEffect(goldGlow);
+            }
             Rectangle inner = new Rectangle(60, 60);
             inner.setX(3);
             inner.setY(3);
@@ -1247,7 +1275,82 @@ public final class AchievementDashboardScreen extends Screen {
         foot.setMaxWidth(w - 32);
 
         card.getChildren().addAll(title, desc, status, foot);
+
+        // Animated progress bar for locked badges: track + gold fill grows from empty.
+        if (!unlocked) {
+            double barW = w - 32;
+            Rectangle track = new Rectangle(barW, 5);
+            track.setArcWidth(5);
+            track.setArcHeight(5);
+            track.setLayoutX(16);
+            track.setLayoutY(208);
+            track.setFill(Color.rgb(20, 24, 34, 0.9));
+            track.setStroke(Color.rgb(201, 162, 74, 0.35));
+            track.setStrokeWidth(1);
+            Rectangle fill = new Rectangle(0, 5);
+            fill.setArcWidth(5);
+            fill.setArcHeight(5);
+            fill.setLayoutX(16);
+            fill.setLayoutY(208);
+            fill.setFill(new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
+                    new Stop(0, BRONZE), new Stop(1, GOLD_L)));
+            double frac = Math.max(0, Math.min(1, st.current / (double) st.target));
+            card.getChildren().addAll(track, fill);
+            Timeline barAnim = Motion.widthTo(fill, barW * frac, 420, Math.min(delay + 120, 320));
+            if (barAnim != null) boardAnims.add(barAnim);
+        }
+
+        // Hover: lift the card a hair and warm the border/glow without touching the locked look.
+        final String baseStyle = card.getStyle();
+        final String hoverStyle = unlocked
+                ? "-fx-background-color: #efe4c9; -fx-border-width: 2; " +
+                  "-fx-border-color: #fff0c2 #8a6a2f #8a6a2f #c9a24a; -fx-background-radius: 8; -fx-border-radius: 8; " +
+                  "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.62), 11, 0.2, 3, 4);"
+                : baseStyle;
+        card.setOnMouseEntered(e -> {
+            card.setStyle(hoverStyle);
+            Motion.scaleTo(card, 1.015, 140);
+        });
+        card.setOnMouseExited(e -> {
+            card.setStyle(baseStyle);
+            Motion.scaleTo(card, 1.0, 190);
+        });
         return card;
+    }
+
+    /** Rare unlocked badges get a soft golden halo and a few slow drifting motes. */
+    private void addRareEffects(Pane card, double delay) {
+        Circle halo = new Circle(48, 48, 46);
+        halo.setMouseTransparent(true);
+        halo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.rgb(255, 229, 150, 0.55)),
+                new Stop(0.55, Color.rgb(232, 207, 138, 0.20)),
+                new Stop(1, Color.rgb(232, 207, 138, 0))));
+        card.getChildren().add(halo);
+        Timeline haloBreath = Motion.breatheOpacity(halo, 0.35, 0.85, 1500 + (delay % 400), delay);
+        if (haloBreath != null) boardAnims.add(haloBreath);
+
+        double[][] motes = {{-2, 18, 1.8}, {86, 30, 1.5}, {72, 86, 1.9}, {8, 82, 1.4}};
+        for (int i = 0; i < motes.length; i++) {
+            Circle mote = new Circle(motes[i][0], motes[i][1], motes[i][2], Color.rgb(255, 236, 176, 0.85));
+            mote.setMouseTransparent(true);
+            card.getChildren().add(mote);
+            double drift = 7 + i * 2;
+            Timeline twinkle = new Timeline(
+                    new KeyFrame(Duration.ZERO,
+                            new KeyValue(mote.translateYProperty(), 0),
+                            new KeyValue(mote.opacityProperty(), 0.15)),
+                    new KeyFrame(Duration.millis(900 + i * 260),
+                            new KeyValue(mote.translateYProperty(), -drift, Interpolator.EASE_BOTH),
+                            new KeyValue(mote.opacityProperty(), 0.85, Interpolator.EASE_BOTH)),
+                    new KeyFrame(Duration.millis(1800 + i * 520),
+                            new KeyValue(mote.translateYProperty(), -drift * 1.8),
+                            new KeyValue(mote.opacityProperty(), 0.10)));
+            twinkle.setCycleCount(Animation.INDEFINITE);
+            twinkle.setDelay(Duration.millis(delay + 180 + i * 160));
+            boardAnims.add(twinkle);
+            twinkle.play();
+        }
     }
 
     // --------------------------------------------------------------- motion

@@ -16,13 +16,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -72,6 +75,7 @@ public final class ProfilePanel {
     private final List<String> pendingCustom = new ArrayList<>();
     private final List<Animation> anims = new ArrayList<>();
     private Animation progressAnim;
+    private Circle rankGlow;
     private Pane cropOverlay;
     private boolean committed;
     private boolean closed;
@@ -362,6 +366,24 @@ public final class ProfilePanel {
         emblem.setPreserveRatio(true); emblem.setSmooth(true);
         emblem.setLayoutX(898); emblem.setLayoutY(168);
         Tooltip.install(emblem, new Tooltip("Rank emblem"));
+        emblem.setOnMouseEntered(e -> {
+            Motion.scaleTo(emblem, 1.10, 140);
+            emblem.setEffect(new DropShadow(12, Color.rgb(201, 162, 74, 0.78)));
+        });
+        emblem.setOnMouseExited(e -> {
+            Motion.scaleTo(emblem, 1.0, 190);
+            emblem.setEffect(null);
+        });
+
+        // Soft golden halo behind the emblem, flashed once when the rank record finishes loading.
+        Circle rankGlow = new Circle(898 + 29, 168 + 29, 42);
+        rankGlow.setMouseTransparent(true);
+        rankGlow.setOpacity(0);
+        rankGlow.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.rgb(232, 207, 138, 0.60)),
+                new Stop(0.55, Color.rgb(201, 162, 74, 0.22)),
+                new Stop(1, Color.rgb(201, 162, 74, 0))));
+        this.rankGlow = rankGlow;
 
         rankName.setId("profile-rank-name");
         rankName.setFont(Fx.ui(FontWeight.BOLD, 21));
@@ -394,12 +416,18 @@ public final class ProfilePanel {
 
         sheet.getChildren().addAll(inner1, inner2, frame, upload, follow, avatarStatus,
                 nameTag, nameCount, nameField, saveNameBtn, nameStatus, rule,
-                levelTag, levelLabel, emblem, rankName, track, progressFill, progressText, nextRankText);
+                levelTag, levelLabel, rankGlow, emblem, rankName, track, progressFill, progressText, nextRankText);
         root.getChildren().addAll(title, done, x, sheet);
         updateNameCount();
         track(Motion.enterPanel(sheet, 16, 0.985, 320, 20));
         track(Motion.slideFadeIn(title, -12, 0, 260, 20));
         track(Motion.slideFadeIn(done, 10, 0, 260, 90));
+        track(Motion.slideFadeIn(emblem, 0, 8, 260, 130));
+        track(Motion.slideFadeIn(levelTag, -8, 0, 240, 130));
+        track(Motion.slideFadeIn(levelLabel, -8, 0, 260, 160));
+        track(Motion.slideFadeIn(rankName, -8, 0, 260, 190));
+        track(Motion.slideFadeIn(progressText, 0, 6, 260, 230));
+        track(Motion.slideFadeIn(nextRankText, 0, 6, 260, 260));
     }
 
     // ---------------------------------------------------------------- data
@@ -411,6 +439,7 @@ public final class ProfilePanel {
             catch (Exception e) { loaded = null; }
             final CareerSnapshot result = loaded;
             Platform.runLater(() -> {
+                if (closed) return;
                 if (result != null) applySnapshot(result);
                 else showLoadError();
             });
@@ -434,11 +463,36 @@ public final class ProfilePanel {
                     + s.nextRank.displayName);
         }
         double p = Math.max(0, Math.min(1, s.careerProgress));
-        if (progressAnim != null) progressAnim.stop();
-        progressAnim = new Timeline(new KeyFrame(Duration.millis(520),
-                new KeyValue(progressFill.widthProperty(), (TRACK_W - 2) * p, Interpolator.EASE_OUT)));
+        if (progressAnim != null) {
+            progressAnim.stop();
+            anims.remove(progressAnim);
+        }
+        progressAnim = Motion.widthTo(progressFill, (TRACK_W - 2) * p, 620, 110);
         track(progressAnim);
-        progressAnim.play();
+
+        // Reward beat when the rank record arrives: emblem pops in, a golden halo flashes, text settles.
+        track(Motion.popIn(emblem, 400, 0.80, 40));
+        if (rankGlow != null) {
+            rankGlow.setOpacity(0);
+            rankGlow.setScaleX(0.75);
+            rankGlow.setScaleY(0.75);
+            Timeline glow = new Timeline(
+                    new KeyFrame(Duration.ZERO,
+                            new KeyValue(rankGlow.opacityProperty(), 0),
+                            new KeyValue(rankGlow.scaleXProperty(), 0.75),
+                            new KeyValue(rankGlow.scaleYProperty(), 0.75)),
+                    new KeyFrame(Duration.millis(170),
+                            new KeyValue(rankGlow.opacityProperty(), 0.90, Interpolator.EASE_OUT),
+                            new KeyValue(rankGlow.scaleXProperty(), 1.04, Interpolator.EASE_OUT),
+                            new KeyValue(rankGlow.scaleYProperty(), 1.04, Interpolator.EASE_OUT)),
+                    new KeyFrame(Duration.millis(680),
+                            new KeyValue(rankGlow.opacityProperty(), 0, Interpolator.EASE_IN),
+                            new KeyValue(rankGlow.scaleXProperty(), 1.38, Interpolator.EASE_OUT),
+                            new KeyValue(rankGlow.scaleYProperty(), 1.38, Interpolator.EASE_OUT)));
+            track(glow);
+            glow.play();
+        }
+        track(Motion.pulse(levelLabel, 1.05, 360));
         refreshAvatarUi();
     }
 
@@ -631,8 +685,8 @@ public final class ProfilePanel {
                 "-fx-font-weight: bold; -fx-font-size: 16px; -fx-border-width: 2; " +
                 "-fx-border-color: #e8cf8a #3a2618 #3a2618 #e8cf8a; -fx-background-radius: 6; -fx-border-radius: 6;";
         b.setStyle(base);
-        b.setOnMouseEntered(e -> b.setStyle(hover));
-        b.setOnMouseExited(e -> b.setStyle(base));
+        b.setOnMouseEntered(e -> { b.setStyle(hover); Motion.scaleTo(b, 1.035, 130); });
+        b.setOnMouseExited(e -> { b.setStyle(base); Motion.scaleTo(b, 1.0, 180); });
         b.setOnAction(e -> { App.sfx("click"); action.run(); });
         return b;
     }

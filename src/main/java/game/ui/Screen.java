@@ -5,6 +5,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
@@ -13,10 +14,17 @@ import javafx.util.Duration;
 
 /** A full 1280x720 screen. The app scales it to the window. Also hosts one modal panel (settings, pause, ...). */
 public abstract class Screen extends Pane {
+    private static final double MODAL_OPEN_MS = 190;
+    private static final double MODAL_CLOSE_MS = 170;
+
+    /** The logical modal currently receiving input. Null as soon as closeModal() is called. */
     private StackPane modalHost;
     private boolean modalEsc;
     private Runnable modalClosed;
-    private Timeline modalAnim;
+    private Timeline modalOpenAnim;
+    /** A closed modal kept on screen for a few frames while it fades out; not logically modal anymore. */
+    private StackPane outgoingModal;
+    private Timeline outgoingAnim;
 
     protected Screen() {
         setPrefSize(App.W, App.H);
@@ -35,30 +43,91 @@ public abstract class Screen extends Pane {
     public boolean hasModal() { return modalHost != null; }
 
     public void showModal(Node content, boolean closeOnEsc, Runnable onClosed) {
-        closeModal();
+        if (content == null) return;
+        // A new modal replaces any old one immediately: close it (running its callback) and drop the old ghost.
+        if (modalHost != null) closeModal();
+        discardOutgoingModal();
+
         modalEsc = closeOnEsc;
         modalClosed = onClosed;
-        modalHost = new StackPane(content);
-        modalHost.setPrefSize(App.W, App.H);
-        modalHost.setMinSize(App.W, App.H);
-        modalHost.setMaxSize(App.W, App.H);
-        modalHost.setStyle("-fx-background-color: rgba(0,0,0,0.72);");
-        modalHost.setOnMouseClicked(e -> e.consume());
-        modalHost.setOnMousePressed(e -> e.consume());
-        getChildren().add(modalHost);
-        content.setOpacity(0);
-        modalAnim = new Timeline(new KeyFrame(Duration.millis(200),
-                new KeyValue(content.opacityProperty(), 1, Interpolator.EASE_OUT)));
-        modalAnim.play();
+        StackPane host = new StackPane(content);
+        host.setPrefSize(App.W, App.H);
+        host.setMinSize(App.W, App.H);
+        host.setMaxSize(App.W, App.H);
+        host.setStyle("-fx-background-color: rgba(0,0,0,0.72);");
+        host.setOnMouseClicked(e -> e.consume());
+        host.setOnMousePressed(e -> e.consume());
+        host.setOpacity(0);
+        getChildren().add(host);
+        modalHost = host;
+
+        Timeline open = new Timeline(new KeyFrame(Duration.millis(MODAL_OPEN_MS),
+                new KeyValue(host.opacityProperty(), 1, Interpolator.EASE_OUT)));
+        open.setOnFinished(e -> { if (modalOpenAnim == open) modalOpenAnim = null; });
+        modalOpenAnim = open;
+        open.play();
+        // The panel content rises and settles into place while the backdrop fades in.
+        Motion.panelRise(content, 14, 0.975, 220);
     }
 
     public void closeModal() {
         if (modalHost == null) return;
-        if (modalAnim != null) { modalAnim.stop(); modalAnim = null; }
-        getChildren().remove(modalHost);
+        StackPane host = modalHost;
         modalHost = null;
+        modalEsc = false;
+        if (modalOpenAnim != null) { modalOpenAnim.stop(); modalOpenAnim = null; }
+
         Runnable r = modalClosed;
         modalClosed = null;
+
+        // Clear lookup ids immediately so tests and UI code see the panel as gone the moment it closes,
+        // while the visual layer briefly fades/shrinks away.
+        clearIds(host);
+        host.setMouseTransparent(true);
+        discardOutgoingModal();
+        outgoingModal = host;
+        Timeline close = new Timeline(new KeyFrame(Duration.millis(MODAL_CLOSE_MS),
+                new KeyValue(host.opacityProperty(), 0, Interpolator.EASE_IN),
+                new KeyValue(host.scaleXProperty(), 0.985, Interpolator.EASE_IN),
+                new KeyValue(host.scaleYProperty(), 0.985, Interpolator.EASE_IN),
+                new KeyValue(host.translateYProperty(), 8, Interpolator.EASE_IN)));
+        close.setOnFinished(e -> {
+            if (outgoingModal == host) {
+                getChildren().remove(host);
+                outgoingModal = null;
+                outgoingAnim = null;
+            }
+        });
+        outgoingAnim = close;
+        close.play();
+
         if (r != null) r.run();
+    }
+
+    /** Removes the current modal without animating (used when a new modal replaces it or the screen is left). */
+    private void discardModalImmediate() {
+        if (modalOpenAnim != null) { modalOpenAnim.stop(); modalOpenAnim = null; }
+        if (modalHost != null) {
+            getChildren().remove(modalHost);
+            modalHost = null;
+        }
+        modalEsc = false;
+        modalClosed = null;
+    }
+
+    private void discardOutgoingModal() {
+        if (outgoingAnim != null) { outgoingAnim.stop(); outgoingAnim = null; }
+        if (outgoingModal != null) {
+            getChildren().remove(outgoingModal);
+            outgoingModal = null;
+        }
+    }
+
+    private static void clearIds(Node node) {
+        if (node == null) return;
+        node.setId(null);
+        if (node instanceof Parent parent) {
+            for (Node child : parent.getChildrenUnmodifiable()) clearIds(child);
+        }
     }
 }
