@@ -6,38 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="564c4da0-695c-4186-a2b8-9d2577dfa7a1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AchievementDashboardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/AsciiPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/AsciiPuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Case1TimelinePuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Case1TimelinePuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CaseCardThemes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CaseCardThemes.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/CaseScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/GameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/IntroScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/IntroScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/KeyPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/KeyPuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Motion.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Motion.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/NameScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/OfficeScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/PhoneLockPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/PhoneLockPuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/PlanPuzzle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/PlanPuzzle.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/ProfilePanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/Screen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/Screen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/SettingsPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/game/ui/UiText.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/game/ui/UiText.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/ui.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ui.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/AchievementDashboardScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/AchievementDashboardScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/CaseScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/CaseScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/EndingScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/EndingScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/GameScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/GameScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/IntroScreen$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/IntroScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/IntroScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/KeyPuzzle.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/KeyPuzzle.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/Motion.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/Motion.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/NameScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/NameScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/OfficeScreen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/OfficeScreen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/ProfilePanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/ProfilePanel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/Screen.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/Screen.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/game/ui/SettingsPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/game/ui/SettingsPanel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/ui.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/ui.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,27 +24,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Launcher.executor": "Run",
-    "Maven.beyound-judgement [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Bull_Shii/Beyond-Judgement",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.beyound-judgement [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Bull_Shii/Beyond-Judgement&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Test" />
