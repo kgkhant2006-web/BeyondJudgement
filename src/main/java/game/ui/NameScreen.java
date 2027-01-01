@@ -54,6 +54,7 @@ public final class NameScreen extends Screen {
     private final boolean existingProfile;
     private final List<Animation> anims = new ArrayList<>();
     private AmbientDust dust;
+    private FilmGrain grain;
     private Pane cropOverlay;
 
     public NameScreen(Runnable done) {
@@ -151,6 +152,7 @@ public final class NameScreen extends Screen {
             t.setOnMouseClicked(e -> { App.sfx("click"); selectAvatar(PlayerAvatar.DEFAULTS[idx][0]); });
             t.setOnMouseEntered(e -> Motion.glide(t, 0, -2, 120));
             t.setOnMouseExited(e -> Motion.glide(t, 0, 0, 170));
+            Motion.interactive(t, 1.045, 0.97, 120, 170);
             thumbs[i] = t;
             card.getChildren().add(t);
         }
@@ -160,6 +162,7 @@ public final class NameScreen extends Screen {
         upload.setLayoutX(42); upload.setLayoutY(530);
         upload.setPrefSize(160, 34);
         Motion.tactile(upload);
+        Motion.interactive(upload, 1.03, 0.97, 120, 170);
         card.getChildren().add(upload);
         avatarStatus.setId("name-avatar-status");
         avatarStatus.setFont(Fx.ui(FontWeight.BOLD, 13));
@@ -241,6 +244,7 @@ public final class NameScreen extends Screen {
         start.setLayoutX(466); start.setLayoutY(446);
         start.setPrefSize(400, 54);
         Motion.tactile(start);
+        Motion.interactive(start, 1.025, 0.97, 120, 170);
 
         card.getChildren().addAll(frame1, frame2, formTag, topRule, title, intro,
                 portraitTag, frame, pick, avatarStatus, divider,
@@ -248,7 +252,9 @@ public final class NameScreen extends Screen {
         dust = new AmbientDust(App.W, App.H, 26, Color.rgb(232, 198, 132));
         dust.setOpacity(0.32);
         dust.start();
-        getChildren().addAll(bg, shade, vignette, dust, card);
+        grain = FilmGrain.screen(App.W, App.H, 0.36);
+        grain.start();
+        getChildren().addAll(bg, shade, vignette, dust, card, grain);
         refreshAvatarUi();
         updateCount();
 
@@ -427,6 +433,7 @@ public final class NameScreen extends Screen {
         Motion.stopAll(anims);
         anims.clear();
         if (dust != null) dust.stop();
+        if (grain != null) grain.stop();
         removeCropOverlay();
     }
 }

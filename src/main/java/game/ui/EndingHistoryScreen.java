@@ -25,11 +25,12 @@ import java.util.Set;
 
 /** The detective's journal of closed files: which ending each case reached. Read-only. */
 public final class EndingHistoryScreen extends Screen {
-    private static final Color INK = Color.web("#1d1a14");
-    private static final Color FADED = Color.web("#6b5f44");
-    private static final Color RED = Color.web("#a02020");
+    private static final Color INK = Color.web("#e6dcc2");
+    private static final Color FADED = Color.web("#a89a76");
+    private static final Color RED = Color.web("#d05a52");
 
     private final VBox entries = new VBox(14);
+    private FilmGrain grain;
 
     public EndingHistoryScreen() {
         ImageView bg = new ImageView(Fx.bg("img/detective_office.jpg"));
@@ -49,18 +50,24 @@ public final class EndingHistoryScreen extends Screen {
         back.setPrefWidth(190);
         back.setLayoutX(App.W - 190 - 70);
         back.setLayoutY(48);
+        Motion.tactile(back);
+        Motion.interactive(back, 1.03, 0.97, 120, 170);
 
         entries.setPadding(new Insets(20, 30, 20, 30));
         entries.setPrefWidth(1110);
-        entries.setStyle("-fx-background-color: #f1e8cc;");
+        entries.setStyle("-fx-background-color: linear-gradient(to bottom, rgba(39,32,25,0.94), rgba(22,17,12,0.96) 60%, rgba(16,12,8,0.97)); " +
+                "-fx-border-color: #8a6a2f #3a2817 #3a2817 #5c4526; -fx-border-width: 2; -fx-background-radius: 8; -fx-border-radius: 8; " +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 16, 0.22, 4, 6);");
         ScrollPane page = new ScrollPane(entries);
         page.setLayoutX(70);
         page.setLayoutY(155);
         page.setPrefSize(1140, 530);
         page.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         page.setFocusTraversable(false);
-        page.setStyle("-fx-background: #f1e8cc; -fx-background-color: #f1e8cc;");
-        getChildren().addAll(bg, shade, title, hint, back, page);
+        page.setStyle("-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;");
+        grain = FilmGrain.screen(App.W, App.H, 0.38);
+        grain.start();
+        getChildren().addAll(bg, shade, OuterAtmosphere.vignette(), title, hint, back, page, grain);
 
         final int pid = Session.pid;
         App.BG.execute(() -> {
@@ -92,9 +99,13 @@ public final class EndingHistoryScreen extends Screen {
                     box.getChildren().add(text((r.completed() ? "Earlier:  " : "Attempt:  ") + r.endingTitle()
                             + "   (" + r.typeLabel() + ", " + r.completedAt() + ")", 14, FADED));
             box.setPadding(new Insets(0, 0, 10, 0));
-            box.setStyle("-fx-border-color: #c9bb93; -fx-border-width: 0 0 2 0;");
+            box.setStyle("-fx-border-color: transparent transparent #4a3d2c transparent; -fx-border-width: 0 0 2 0;");
             entries.getChildren().add(box);
         }
+    }
+
+    @Override public void leave() {
+        if (grain != null) grain.stop();
     }
 
     private static Label text(String s, double size, Color color) {

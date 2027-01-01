@@ -41,6 +41,8 @@ public final class DisclaimerScreen extends Screen {
         body.setStyle("-fx-text-alignment: center;");
         Button go = Fx.button("Continue", this::go);
         go.getStyleClass().add("btn-red");
+        Motion.tactile(go);
+        Motion.interactive(go, 1.035, 0.97, 120, 170);
         HBox row = new HBox(18, go);
         row.setAlignment(Pos.CENTER);
         VBox box = new VBox(26, title, body, row);
@@ -73,7 +75,11 @@ public final class DisclaimerScreen extends Screen {
             }
         };
         dust.start();
+        getChildren().add(OuterAtmosphere.vignette());
         getChildren().add(box);
+        grain = FilmGrain.screen(App.W, App.H, 0.34);
+        grain.start();
+        getChildren().add(grain);
         // the title flickers on like a bad bulb, then the text and the button fade in one by one
         title.setOpacity(0); body.setOpacity(0); row.setOpacity(0);
         title.setEffect(new javafx.scene.effect.DropShadow(24, Color.web("#8e1b1b")));
@@ -92,10 +98,12 @@ public final class DisclaimerScreen extends Screen {
     }
 
     private AnimationTimer dust;
+    private FilmGrain grain;
     private Timeline timeline;
 
     @Override public void leave() {
         if (dust != null) dust.stop();
+        if (grain != null) grain.stop();
         if (timeline != null) timeline.stop();
     }
 

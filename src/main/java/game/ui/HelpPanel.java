@@ -67,6 +67,8 @@ public final class HelpPanel {
         x.setLayoutX(PANEL_W - 58);
         x.setLayoutY(12);
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
+        Motion.tactile(x);
+        Motion.interactive(x, 1.12, 0.92, 120, 170);
 
         VBox content = new VBox(16);
         content.setFillWidth(true);
@@ -134,6 +136,8 @@ public final class HelpPanel {
         back.setLayoutX(PANEL_W - PAD - 180);
         back.setLayoutY(642);
         back.setOnAction(e -> { App.sfx("click"); onClose.run(); });
+        Motion.tactile(back);
+        Motion.interactive(back, 1.03, 0.97, 120, 170);
 
         box.getChildren().addAll(title, sub, x, scroll, escHint, back);
         return box;

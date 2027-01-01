@@ -42,7 +42,10 @@ import java.util.Set;
  * lock state comes from CaseUnlockSystem, so future cases appear without editing this class.
  */
 public final class CaseScreen extends Screen {
-    private static final String PANEL = "-fx-background-color: #f1e8cc; -fx-border-color: #c9bb93; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 14, 0.2, 4, 6);";
+    private static final String PANEL = "-fx-background-color: linear-gradient(to bottom, #272019, #19130e 58%, #120d09); " +
+            "-fx-border-color: #c9a24a #4a3520 #3a2817 #8a6a2f; -fx-border-width: 2; " +
+            "-fx-background-radius: 8; -fx-border-radius: 8; " +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.72), 18, 0.25, 4, 7);";
     private static final double CARD_GAP = 400, CARD_X0 = 70;
 
     private final Pane detail = new Pane();
@@ -54,6 +57,7 @@ public final class CaseScreen extends Screen {
     private Set<String> solved = new HashSet<>();
     private Map<String, CaseEndingRecord> endings = new HashMap<>();
     private final AmbientDust dust;
+    private FilmGrain grain;
     private final List<Animation> anims = new ArrayList<>();
     private final List<Animation> detailAnims = new ArrayList<>();
     private Node selectedCard;
@@ -83,14 +87,26 @@ public final class CaseScreen extends Screen {
         office.setLayoutX(App.W - 190 - 70);
         office.setLayoutY(48);
         Motion.tactile(office);
+        Motion.interactive(office, 1.03, 0.97, 120, 170);
         dust = new AmbientDust(App.W, App.H, 30, Color.rgb(255, 210, 150));
         dust.setOpacity(0.65);
         dust.start();
-        getChildren().addAll(bg, shade, dust, title, hint, contextLabel, office);
-        addAnim(Motion.slideFadeIn(title, -18, 0, 340, 40));
-        addAnim(Motion.slideFadeIn(hint, -12, 0, 320, 110));
-        addAnim(Motion.slideFadeIn(contextLabel, -12, 0, 320, 150));
-        addAnim(Motion.slideFadeIn(office, 16, 0, 300, 140));
+        Rectangle vignette = OuterAtmosphere.vignette();
+        grain = FilmGrain.screen(App.W, App.H, 0.42);
+        grain.start();
+
+        // Red archive stamp in the header: the whole shelf reads as classified bureau files.
+        Label classified = ArchiveTheme.stamp("CLASSIFIED  //  BUREAU ARCHIVE", 13);
+        classified.setLayoutX(420);
+        classified.setLayoutY(54);
+        classified.setOpacity(0.9);
+
+        getChildren().addAll(bg, shade, vignette, dust, title, hint, contextLabel, classified, office);
+        addAnim(Motion.slideFadeIn(title, -22, 0, 380, 50));
+        addAnim(Motion.slideFadeIn(hint, -14, 0, 340, 130));
+        addAnim(Motion.slideFadeIn(contextLabel, -14, 0, 340, 180));
+        addAnim(Motion.slideFadeIn(office, 18, 0, 320, 160));
+        addAnim(Motion.popIn(classified, 280, 0.84, 240));
 
         // the case folders live in a horizontal scroll pane, so more cases fit without shrinking the cards
         int count = Math.max(1, cases.size());
@@ -116,6 +132,7 @@ public final class CaseScreen extends Screen {
         getChildren().add(cardScroll);
 
         getChildren().add(detail);
+        getChildren().add(grain);          // subtle film grain over the whole shelf and detail folder
 
         final int pid = Session.pid;
         // Load progress before building the cards, so cards never show a stale lock/open state.
@@ -144,7 +161,7 @@ public final class CaseScreen extends Screen {
             if (stamp != null) addAnim(Motion.popIn(stamp, 250, 0.82, 80 + i * 70 + 180));
             i++;
         }
-        for (Timeline t : Motion.staggerIn(cardsPane.getChildren(), 0, 26, 330, 70, 80)) addAnim(t);
+        for (Timeline t : Motion.staggerIn(cardsPane.getChildren(), 0, 32, 360, 80, 90)) addAnim(t);
     }
 
     private void addAnim(Animation a) {
@@ -174,8 +191,9 @@ public final class CaseScreen extends Screen {
         if (card != null) {
             card.setEffect(cardGlow());
             Motion.glide(card, 0, -10, 160);
-            scaleCard(card, 1.06);
+            scaleCard(card, 1.055);
         }
+        App.sfx("page");                 // the paper folder opening
         showDetail(def);
     }
 
@@ -270,8 +288,8 @@ public final class CaseScreen extends Screen {
         if (open) {
             box.setOnMouseEntered(e -> {
                 if (box != selectedCard) {
-                    Motion.glide(box, 0, -8, 150);
-                    scaleCard(box, 1.022);
+                    Motion.glide(box, 0, -10, 150);
+                    scaleCard(box, 1.036);
                     box.setEffect(cardGlow());
                 }
             });
@@ -281,6 +299,12 @@ public final class CaseScreen extends Screen {
                     scaleCard(box, 1.0);
                     box.setEffect(null);
                 }
+            });
+            box.setOnMousePressed(e -> {
+                if (box != selectedCard) scaleCard(box, 1.01);
+            });
+            box.setOnMouseReleased(e -> {
+                if (box != selectedCard && box.isHover()) scaleCard(box, 1.036);
             });
         }
         box.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); openDetail(def, box); });
@@ -444,8 +468,8 @@ public final class CaseScreen extends Screen {
                 body.setStyle(lit);
                 shadow.setFill(Color.WHITE);
                 if (root != selectedCard) {
-                    Motion.glide(root, 0, -8, 150);
-                    scaleCard(root, 1.022);
+                    Motion.glide(root, 0, -10, 150);
+                    scaleCard(root, 1.036);
                 }
             }
         });
@@ -457,6 +481,10 @@ public final class CaseScreen extends Screen {
                 if (open) scaleCard(root, 1.0);
             }
         });
+        if (open) {
+            root.setOnMousePressed(e -> { if (root != selectedCard) scaleCard(root, 1.01); });
+            root.setOnMouseReleased(e -> { if (root != selectedCard && root.isHover()) scaleCard(root, 1.036); });
+        }
         root.setOnMouseClicked(e -> { App.sfx(open ? "click" : "error"); openDetail(def, root); });
         return root;
     }
@@ -586,11 +614,11 @@ public final class CaseScreen extends Screen {
         clearDetailAnims();
         detail.getChildren().clear();
         if ("pixel_bw".equals(def.cardTheme)) { pixelDetail(def); return; }
-        Rectangle backdrop = new Rectangle(App.W, App.H, Color.rgb(0, 0, 0, 0.60));
+        Rectangle backdrop = new Rectangle(App.W, App.H, Color.rgb(0, 0, 0, 0.66));
         Cursors.hand(backdrop);
-        backdrop.setOnMouseClicked(e -> { e.consume(); clearDetail(); });
+        backdrop.setOnMouseClicked(e -> { App.sfx("click"); e.consume(); clearDetail(); });
         detail.getChildren().add(backdrop);
-        addDetailAnim(Motion.slideFadeIn(backdrop, 0, 0, 180, 0));
+        addDetailAnim(Motion.slideFadeIn(backdrop, 0, 0, 200, 0));
         Pane back = new Pane();
         back.setStyle(PANEL);
         back.setLayoutX(110);
@@ -598,7 +626,15 @@ public final class CaseScreen extends Screen {
         back.setPrefSize(1060, 460);
         back.setOnMouseClicked(e -> e.consume());
         detail.getChildren().add(back);
-        addDetailAnim(Motion.unfoldPanel(back, 0.985, 0.84, 20, 300, 20));
+        addDetailAnim(Motion.unfoldPanel(back, 0.985, 0.82, 22, 330, 20));
+
+        // Red classified stamp in the corner of the opened folder.
+        Label classifiedStamp = ArchiveTheme.stamp("CLASSIFIED", 17);
+        classifiedStamp.setLayoutX(968);
+        classifiedStamp.setLayoutY(148);
+        classifiedStamp.setOpacity(0.92);
+        detail.getChildren().add(classifiedStamp);
+        addDetailAnim(Motion.popIn(classifiedStamp, 260, 0.82, 150));
 
         CaseUnlockSystem.UnlockState us = CaseUnlockSystem.state(def, solved);
         boolean open = us.open();
@@ -613,10 +649,10 @@ public final class CaseScreen extends Screen {
             String status = progress.completed ? UiText.of("Closed") : UiText.of("Open");
             CaseEndingRecord ending = endings.get(def.id);
             meta = Fx.label(UiText.fmt("Status: %s", status) + "\nEnding: "
-                    + (ending == null ? "Unknown" : ending.endingTitle()), 18, Color.web("#6b5f44"));
+                    + (ending == null ? "Unknown" : ending.endingTitle()), 18, Color.web("#c9b98a"));
             meta.setFont(Fx.ui(18));
             String desc = def.description(Fx.lang());
-            body = Fx.label(desc, 20, Color.web("#1d1a14"));
+            body = Fx.label(desc, 20, Color.web("#e6dcc2"));
             body.setFont(Fx.ui(20));
             if (progress.hasSave()) {
                 row.getChildren().add(Fx.button(UiText.of("Continue"), () -> play(def, true)));
@@ -631,10 +667,10 @@ public final class CaseScreen extends Screen {
             t = new Label(def.label() + (locked ? "  -  " + UiText.of("LOCKED") : "  -  " + UiText.of("COMING SOON")));
             body = Fx.label(locked
                     ? UiText.unlockReason(def, solved.size()) + "\n\n" + UiText.fmt("Cases closed: %d of %d", solved.size(), cases.size())
-                    : UiText.of("A new case is on its way. Stay tuned!"), 22, Color.web("#1d1a14"));
+                    : UiText.of("A new case is on its way. Stay tuned!"), 22, Color.web("#e6dcc2"));
         }
         t.setFont(Fx.ui(javafx.scene.text.FontWeight.BOLD, 32));
-        t.setTextFill(Color.web("#1d1a14"));
+        t.setTextFill(Color.web("#f1e8cc"));
         t.setLayoutX(150);
         t.setLayoutY(156);
         t.setMaxWidth(980);
@@ -649,7 +685,10 @@ public final class CaseScreen extends Screen {
             detail.getChildren().add(meta);
         }
         row.getChildren().add(Fx.button(UiText.of("Close"), this::clearDetail));
-        for (Node n : row.getChildren()) if (n instanceof Button b) Motion.tactile(b);
+        for (Node n : row.getChildren()) if (n instanceof Button b) {
+            Motion.tactile(b);
+            Motion.interactive(b, 1.03, 0.97, 120, 170);
+        }
         row.setLayoutX(150);
         row.setLayoutY(515);
         detail.getChildren().add(row);
@@ -685,7 +724,7 @@ public final class CaseScreen extends Screen {
         back.setOnMouseClicked(e -> e.consume());
         detail.getChildren().addAll(shadow, back);
         addDetailAnim(Motion.slideFadeIn(shadow, 0, 0, 220, 20));
-        addDetailAnim(Motion.unfoldPanel(back, 0.985, 0.84, 20, 300, 20));
+        addDetailAnim(Motion.unfoldPanel(back, 0.985, 0.82, 22, 330, 20));
 
         // Margin pixel dust, matching the card behind this modal.
         int[][] dust = {{1014, 30, 4, 4}, {1006, 30, 4, 4}, {30, 302, 2, 2}, {1020, 270, 3, 3},
@@ -809,6 +848,7 @@ public final class CaseScreen extends Screen {
         b.setOnMouseEntered(e -> b.setStyle(hover + tail));
         b.setOnMouseExited(e -> b.setStyle(base + tail));
         Motion.tactile(b);
+        Motion.interactive(b, 1.03, 0.97, 120, 170);
         return b;
     }
 
@@ -871,5 +911,6 @@ public final class CaseScreen extends Screen {
         detail.setTranslateY(0);
         detail.setMouseTransparent(false);
         if (dust != null) dust.stop();
+        if (grain != null) grain.stop();
     }
 }

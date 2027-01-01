@@ -118,6 +118,13 @@ public final class CareerNotifications {
         layer.setMouseTransparent(true);
         ACTIVE.put(host, layer);
         host.getChildren().add(layer);
+        // Paper slip entering + one stamp/chime accent when the icon and title reveal.
+        App.sfx("page");
+        boolean rare = notice.promotion()
+                || (notice.achievement() != null && notice.achievement().rare);
+        Timeline stampCue = new Timeline(new KeyFrame(Duration.millis(160),
+                e -> App.sfx(rare ? "ding" : "click")));
+        stampCue.play();
 
         FadeTransition fadeIn = new FadeTransition(Duration.millis(280), panel);
         fadeIn.setToValue(1);
@@ -157,10 +164,16 @@ public final class CareerNotifications {
     }
 
     private static final String NOTICE_PAPER =
-            "-fx-background-color: linear-gradient(to bottom, #f0e5ca, #dccba5); " +
-            "-fx-border-width: 2; -fx-border-color: #c9a24a #5c3a1e #5c3a1e #8a6a2f; " +
-            "-fx-background-radius: 8; -fx-border-radius: 8; " +
-            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 11, 0.2, 3, 4);";
+            "-fx-background-color: linear-gradient(to bottom, #241d16, #17120d 62%, #100c08); " +
+            "-fx-border-width: 2; -fx-border-color: #c9a24a #4a3520 #3a2817 #8a6a2f; " +
+            "-fx-background-radius: 6; -fx-border-radius: 6; " +
+            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.72), 13, 0.22, 3, 5);";
+
+    private static final String NOTICE_RARE =
+            "-fx-background-color: linear-gradient(to bottom, #2c2217, #1a130d 62%, #110c08); " +
+            "-fx-border-width: 2; -fx-border-color: #e8cf8a #6b4c26 #4a3219 #b8892f; " +
+            "-fx-background-radius: 6; -fx-border-radius: 6; " +
+            "-fx-effect: dropshadow(gaussian, rgba(232,207,138,0.32), 15, 0.22, 2, 4);";
 
     private static StackPane framedArt(String asset, double fit, double box) {
         ImageView art = new ImageView(Fx.img(asset));
@@ -172,7 +185,7 @@ public final class CareerNotifications {
         frame.setMinSize(box, box);
         frame.setPrefSize(box, box);
         frame.setMaxSize(box, box);
-        frame.setStyle("-fx-background-color: #19130d; -fx-border-color: #8a6a2f; -fx-border-width: 2; -fx-background-radius: 5; -fx-border-radius: 5;");
+        frame.setStyle("-fx-background-color: #12100c; -fx-border-color: #c9a24a #3a2817 #3a2817 #8a6a2f; -fx-border-width: 2; -fx-background-radius: 4; -fx-border-radius: 4;");
         return frame;
     }
 
@@ -190,7 +203,7 @@ public final class CareerNotifications {
         HBox card = new HBox(14);
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(14, 18, 14, 14));
-        card.setStyle(NOTICE_PAPER);
+        card.setStyle(a.rare ? NOTICE_RARE : NOTICE_PAPER);
         List<Animation> reveal = new ArrayList<>();
 
         if (a.asset != null && Fx.exists(a.asset)) {
@@ -217,17 +230,30 @@ public final class CareerNotifications {
             reveal.add(Motion.popIn(frame, 360, 0.72, 140));
         }
 
-        Label kicker = pixelLabel("ACHIEVEMENT UNLOCKED", 12, Color.web("#7a1f24"), true);
-        Label title = pixelLabel(a.title, 20, Color.web("#241a0f"), true);
+        Label kicker = pixelLabel("ACHIEVEMENT UNLOCKED", 12, Color.web(a.rare ? "#f0d581" : "#e8cf8a"), true);
+        Label title = pixelLabel(a.title, 20, Color.web("#f6eed7"), true);
         title.setWrapText(true);
-        Label desc = pixelLabel(a.description, 13, Color.web("#4a3a27"), false);
+        Label desc = pixelLabel(a.description, 13, Color.web("#c9bb9c"), false);
         desc.setWrapText(true);
         desc.setMaxWidth(300);
-        Label note = pixelLabel("BUREAU RECORDS  ·  BADGE ARCHIVED", 9, Color.web("#776447"), false);
+        Label note = pixelLabel("BUREAU RECORDS  ·  BADGE ARCHIVED", 9, Color.web("#8f7f63"), false);
         VBox text = new VBox(3, kicker, title, desc, note);
         text.setAlignment(Pos.CENTER_LEFT);
         card.getChildren().add(text);
         reveal.add(Motion.slideFadeIn(text, 8, 0, 260, 160));
+        if (a.rare) {
+            Timeline rareLift = new Timeline(
+                    new KeyFrame(Duration.ZERO,
+                            new KeyValue(card.scaleXProperty(), 1), new KeyValue(card.scaleYProperty(), 1)),
+                    new KeyFrame(Duration.millis(180),
+                            new KeyValue(card.scaleXProperty(), 1.022, Interpolator.EASE_OUT),
+                            new KeyValue(card.scaleYProperty(), 1.022, Interpolator.EASE_OUT)),
+                    new KeyFrame(Duration.millis(440),
+                            new KeyValue(card.scaleXProperty(), 1.0, Interpolator.EASE_BOTH),
+                            new KeyValue(card.scaleYProperty(), 1.0, Interpolator.EASE_BOTH)));
+            rareLift.setDelay(Duration.millis(130));
+            reveal.add(rareLift);
+        }
         card.getProperties().put("noticeReveal", reveal);
         return card;
     }
@@ -237,7 +263,7 @@ public final class CareerNotifications {
         HBox card = new HBox(12);
         card.setAlignment(Pos.CENTER_LEFT);
         card.setPadding(new Insets(14, 18, 14, 14));
-        card.setStyle(NOTICE_PAPER);
+        card.setStyle(NOTICE_RARE);
         List<Animation> reveal = new ArrayList<>();
 
         if (rank.avatarAsset != null && Fx.exists(rank.avatarAsset)) {
@@ -286,16 +312,16 @@ public final class CareerNotifications {
             reveal.add(Motion.popIn(emblem, 420, 0.55, 470));
         }
 
-        Label kicker = pixelLabel("PROMOTION", 12, Color.web("#7a1f24"), true);
-        Label title = pixelLabel("RANK UP — " + rank.displayName, 20, Color.web("#241a0f"), true);
+        Label kicker = pixelLabel("PROMOTION", 12, Color.web("#f0d581"), true);
+        Label title = pixelLabel("RANK UP — " + rank.displayName, 20, Color.web("#f6eed7"), true);
         title.setWrapText(true);
         String from = n.previousRank() == null ? "Your record earned a new rank." :
                 "Promoted from " + n.previousRank().displayName + " to " + rank.displayName + ".";
-        Label desc = pixelLabel(from, 13, Color.web("#4a3a27"), false);
+        Label desc = pixelLabel(from, 13, Color.web("#d8c89a"), false);
         desc.setWrapText(true);
         desc.setMaxWidth(280);
         Label note = pixelLabel("Careers " + rank.rangeLabel() + " · rank avatar and emblem updated", 11,
-                Color.web("#776447"), false);
+                Color.web("#a89a76"), false);
         note.setWrapText(true);
         note.setMaxWidth(280);
 
@@ -307,7 +333,7 @@ public final class CareerNotifications {
         Rectangle xpTrack = new Rectangle(xpW, 6);
         xpTrack.setArcWidth(6);
         xpTrack.setArcHeight(6);
-        xpTrack.setFill(Color.rgb(92, 74, 42, 0.35));
+        xpTrack.setFill(Color.rgb(201, 162, 74, 0.20));
         Rectangle xpFill = new Rectangle(xpW * fromFrac, 6);
         xpFill.setArcWidth(6);
         xpFill.setArcHeight(6);

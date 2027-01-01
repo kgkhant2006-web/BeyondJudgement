@@ -77,6 +77,7 @@ public final class AchievementDashboardScreen extends Screen {
     /** Short entrance / shine animations on the current tab (stopped when the tab changes). */
     private final List<Animation> boardAnims = new ArrayList<>();
     private AmbientDust dust;
+    private FilmGrain grain;
     private final Label profileName = pixel("Detective", 18, INK, true);
     private final Label profileRank = pixel("ROOKIE", 12, STAMP, true);
     private final Label profileCases = pixel("0 / 12 CASES CLOSED", 11, INK_SOFT, false);
@@ -111,6 +112,9 @@ public final class AchievementDashboardScreen extends Screen {
         footer.setLayoutX(50);
         footer.setLayoutY(696);
         getChildren().add(footer);
+        grain = FilmGrain.screen(App.W, App.H, 0.40);
+        grain.start();
+        getChildren().add(grain);
 
         if (preloaded != null) {
             applySnapshot(preloaded);
@@ -239,6 +243,7 @@ public final class AchievementDashboardScreen extends Screen {
         back.setOnAction(e -> { App.sfx("click"); App.show(new OfficeScreen()); });
         Cursors.handButton(back);
         Motion.tactile(back);
+        Motion.interactive(back, 1.035, 0.97, 120, 170);
 
         getChildren().addAll(title, subtitle, profile, back);
         Motion.playScoped(this,
@@ -282,6 +287,7 @@ public final class AchievementDashboardScreen extends Screen {
                 b.setStyle(tabStyle(isActiveTab(b), false));
                 Motion.scaleTo(b, 1.0, 170);
             });
+            Motion.interactive(b, 1.03, 0.97, 120, 170);
         }
         styleTabs();
     }
@@ -1062,6 +1068,7 @@ public final class AchievementDashboardScreen extends Screen {
         close.setOnMouseEntered(e -> close.setStyle(buttonStyle(true)));
         close.setOnMouseExited(e -> close.setStyle(buttonStyle(false)));
         Motion.tactile(close);
+        Motion.interactive(close, 1.03, 0.97, 120, 170);
         panel.getChildren().add(close);
         reveal.add(close);
 
@@ -1146,10 +1153,11 @@ public final class AchievementDashboardScreen extends Screen {
         card.setMaxSize(w, h);
 
         if (unlocked) {
-            addImage(card, "paper_badge.png", w, h);
-            card.setStyle("-fx-background-color: #e8dcc0; -fx-border-width: 2; " +
-                    "-fx-border-color: #c9a24a #5c3a1e #5c3a1e #8a6a2f; -fx-background-radius: 8; -fx-border-radius: 8; " +
-                    "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 7, 0.15, 2, 3);");
+            // Dark investigation-record card with a muted gold frame; the badge art stays full colour.
+            card.setStyle("-fx-background-color: linear-gradient(to bottom, #2c241a, #1a140e 62%, #120d09); " +
+                    "-fx-border-width: 2; " +
+                    "-fx-border-color: #c9a24a #4a3520 #3a2817 #8a6a2f; -fx-background-radius: 8; -fx-border-radius: 8; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.62), 9, 0.18, 2, 4);");
             Rectangle highlight = new Rectangle(w - 12, 2, GOLD_L);
             highlight.setArcWidth(2);
             highlight.setArcHeight(2);
@@ -1237,34 +1245,34 @@ public final class AchievementDashboardScreen extends Screen {
             card.getChildren().add(art);
         }
 
-        Label title = pixel(a.title, 15, unlocked ? INK : Color.web("#a6a08f"), true);
+        Label title = pixel(a.title, 15, unlocked ? IVORY : Color.web("#a6a08f"), true);
         title.setId("badge-title-" + a.code);
         title.setLayoutX(94);
         title.setLayoutY(20);
         title.setWrapText(true);
         title.setMaxWidth(w - 108);
 
-        Label desc = pixel(a.description, 11, unlocked ? INK_SOFT : Color.web("#8a8475"), false);
+        Label desc = pixel(a.description, 11, unlocked ? Color.web("#c9bb9c") : Color.web("#8a8475"), false);
         desc.setLayoutX(16);
         desc.setLayoutY(92);
         desc.setWrapText(true);
         desc.setMaxWidth(w - 32);
         desc.setLineSpacing(2);
 
-        Label status = pixel(unlocked ? "UNLOCKED" : "LOCKED", 12, unlocked ? STAMP : Color.web("#9f9988"), true);
+        Label status = pixel(unlocked ? "UNLOCKED" : "LOCKED", 12, unlocked ? GOLD_L : Color.web("#9f9988"), true);
         status.setId("badge-status-" + a.code);
         status.setLayoutX(16);
         status.setLayoutY(152);
         if (unlocked) {
-            status.setStyle("-fx-border-color: #7a1f24; -fx-border-width: 1; -fx-padding: 1 6 1 6; " +
-                    "-fx-background-color: rgba(122,31,36,0.06); -fx-background-radius: 4; -fx-border-radius: 4;");
+            status.setStyle("-fx-border-color: #8a6a2f; -fx-border-width: 1; -fx-padding: 1 6 1 6; " +
+                    "-fx-background-color: rgba(201,162,74,0.10); -fx-background-radius: 4; -fx-border-radius: 4;");
         }
 
         Label foot;
         if (unlocked) {
             foot = pixel(st.unlockedAt == null || st.unlockedAt.isBlank()
                     ? "Badge recorded in your career archive"
-                    : "Unlocked  " + st.unlockedAt, 10, INK_MUTED, false);
+                    : "Unlocked  " + st.unlockedAt, 10, Color.web("#a89a76"), false);
         } else {
             foot = pixel(st.progressText, 12, Color.web("#c2a26a"), true);
         }
@@ -1300,21 +1308,23 @@ public final class AchievementDashboardScreen extends Screen {
             if (barAnim != null) boardAnims.add(barAnim);
         }
 
-        // Hover: lift the card a hair and warm the border/glow without touching the locked look.
-        final String baseStyle = card.getStyle();
-        final String hoverStyle = unlocked
-                ? "-fx-background-color: #efe4c9; -fx-border-width: 2; " +
-                  "-fx-border-color: #fff0c2 #8a6a2f #8a6a2f #c9a24a; -fx-background-radius: 8; -fx-border-radius: 8; " +
-                  "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.62), 11, 0.2, 3, 4);"
-                : baseStyle;
-        card.setOnMouseEntered(e -> {
-            card.setStyle(hoverStyle);
-            Motion.scaleTo(card, 1.015, 140);
-        });
-        card.setOnMouseExited(e -> {
-            card.setStyle(baseStyle);
-            Motion.scaleTo(card, 1.0, 190);
-        });
+        // Hover: only unlocked record cards respond; locked records stay still and darkened.
+        if (unlocked) {
+            final String baseStyle = card.getStyle();
+            final String hoverStyle = "-fx-background-color: linear-gradient(to bottom, #3a2e20, #201810 62%, #130e09); " +
+                    "-fx-border-width: 2; " +
+                    "-fx-border-color: #f0d581 #6b5636 #5c4526 #c9a24a; -fx-background-radius: 8; -fx-border-radius: 8; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(232,207,138,0.38), 13, 0.22, 2, 4);";
+            card.setOnMouseEntered(e -> {
+                card.setStyle(hoverStyle);
+                Motion.scaleTo(card, 1.03, 140);
+            });
+            card.setOnMouseExited(e -> {
+                card.setStyle(baseStyle);
+                Motion.scaleTo(card, 1.0, 190);
+            });
+            Motion.interactive(card, 1.03, 0.985, 140, 190);
+        }
         return card;
     }
 
@@ -1451,6 +1461,7 @@ public final class AchievementDashboardScreen extends Screen {
     @Override public void leave() {
         stopBoardAnims();
         if (dust != null) dust.stop();
+        if (grain != null) grain.stop();
     }
 
     @Override public void key(KeyEvent e) {

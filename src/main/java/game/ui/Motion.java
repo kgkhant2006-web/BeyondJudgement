@@ -9,6 +9,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
@@ -179,11 +180,39 @@ final class Motion {
         return t;
     }
 
-    /** Adds a reusable hover scale response without disturbing click/armed feedback on other controls. */
+    /**
+     * Adds a reusable hover scale response without disturbing click/armed feedback on other controls.
+     * Uses event handlers (not on* properties), so existing click/hover handlers keep working.
+     */
     static void hoverScale(Node n, double scale, double inMillis, double outMillis) {
+        interactive(n, scale, scale * 0.97, inMillis, outMillis);
+    }
+
+    /**
+     * Reusable outer-UI interaction helper: hovers gently up, presses down, and eases back.
+     * Installed once per node; safe with existing onMouseClicked/onMouseEntered handlers and with
+     * disabled buttons. Uses the shared scale tween map so rapid enter/exit/press never stacks.
+     * Buttons that already use {@link #tactile(Button)} keep their armed press feedback instead.
+     */
+    static void interactive(Node n, double hoverScale, double pressScale, double inMillis, double outMillis) {
         if (n == null) return;
-        n.setOnMouseEntered(e -> scaleTo(n, scale, inMillis));
-        n.setOnMouseExited(e -> scaleTo(n, 1.0, outMillis));
+        if (Boolean.TRUE.equals(n.getProperties().get("motionInteractive"))) return;
+        n.getProperties().put("motionInteractive", Boolean.TRUE);
+        n.getProperties().put("motionHoverScale", hoverScale);
+        n.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> {
+            if (!n.isDisabled()) scaleTo(n, hoverScale, inMillis);
+        });
+        n.addEventHandler(MouseEvent.MOUSE_EXITED, e -> {
+            scaleTo(n, 1.0, outMillis);
+        });
+        if (Boolean.TRUE.equals(n.getProperties().get("motionTactile"))) return;
+        n.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
+            if (!n.isDisabled()) scaleTo(n, pressScale, 70);
+        });
+        n.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
+            if (!n.isDisabled() && n.isHover()) scaleTo(n, hoverScale, 130);
+            else scaleTo(n, 1.0, outMillis);
+        });
     }
 
     /** Animates a rectangle's width to a target value, replacing any earlier width tween on it. */
@@ -389,22 +418,15 @@ final class Motion {
     /** Small press-and-release response for a button, following its armed state (so releasing outside recovers). */
     static void tactile(javafx.scene.control.Button b) {
         if (b == null) return;
+        if (Boolean.TRUE.equals(b.getProperties().get("motionTactile"))) return;
+        b.getProperties().put("motionTactile", Boolean.TRUE);
         b.armedProperty().addListener((obs, was, armed) -> {
-            Timeline old = RUNNING_PULSE.remove(b);
-            if (old != null) old.stop();
-            PULSE_BASE.remove(b);
             if (armed) {
-                b.setScaleX(0.93);
-                b.setScaleY(0.93);
+                scaleTo(b, 0.94, 70);
             } else {
-                Timeline t = new Timeline(new KeyFrame(Duration.millis(130),
-                        new KeyValue(b.scaleXProperty(), 1.0, Interpolator.EASE_OUT),
-                        new KeyValue(b.scaleYProperty(), 1.0, Interpolator.EASE_OUT)));
-                RUNNING_PULSE.put(b, t);
-                t.setOnFinished(e -> {
-                    if (RUNNING_PULSE.get(b) == t) RUNNING_PULSE.remove(b);
-                });
-                t.play();
+                Object hover = b.getProperties().get("motionHoverScale");
+                double target = b.isHover() && hover instanceof Number num ? num.doubleValue() : 1.0;
+                scaleTo(b, target, 130);
             }
         });
     }

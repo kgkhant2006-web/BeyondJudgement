@@ -47,6 +47,13 @@ public final class App extends Application {
     private static Screen pending;
     private static boolean shuttingDown;
 
+    // Short cinematic transition styles for the outer shell (gameplay keeps the plain fade).
+    private static final int T_FADE = 0;
+    private static final int T_ZOOM = 1;
+    private static final int T_SLIDE_RIGHT = 2;
+    private static final int T_SLIDE_LEFT = 3;
+    private static final int T_DOC_OPEN = 4;
+
     @Override
     public void start(Stage primary) {
         stage = primary;
@@ -139,7 +146,7 @@ public final class App extends Application {
         // Ignore a repeated show for the same screen that is already entered or already on its way in.
         if (s == current && (s == entered || s == pending)) return;
         current = s;
-        // Short fade-out of the old screen to black, swap, then fade-in of the new one (~0.4s total).
+        // Short fade-out of the old screen, swap, then a style-matched fade-in of the new one.
         if (veil == null) {
             transitionSeq++;
             pending = null;
@@ -147,6 +154,7 @@ public final class App extends Application {
             swapIn(s);
             return;
         }
+        final int kind = transitionFor(entered, s);
         if (stage != null && entered != null) App.sfx("page");
         if (veilAnim != null) veilAnim.stop();
         final int seq = ++transitionSeq;
@@ -157,31 +165,82 @@ public final class App extends Application {
                 new KeyFrame(Duration.millis(150), e -> {
                     if (seq != transitionSeq || pending != s) return;
                     pending = null;
-                    swapIn(s, seq);
+                    swapIn(s, seq, kind);
                 }));
         veilAnim = t;
         t.play();
     }
 
-    /** Puts the screen in the view behind the black veil, then lets the veil fade away. */
-    private static void swapIn(Screen s) {
-        swapIn(s, transitionSeq);
+    /** Chooses a short, consistent outer-screen transition from the old screen to the new one. */
+    private static int transitionFor(Screen from, Screen to) {
+        if (to instanceof CaseScreen) return T_ZOOM;
+        if (to instanceof AchievementDashboardScreen) return T_SLIDE_RIGHT;
+        if (from instanceof AchievementDashboardScreen && to instanceof OfficeScreen) return T_SLIDE_LEFT;
+        if (from instanceof CaseScreen && to instanceof OfficeScreen) return T_ZOOM;
+        if (from instanceof NameScreen && to instanceof OfficeScreen) return T_DOC_OPEN;
+        if (to instanceof OfficeScreen && !(from instanceof GameScreen) && !(from instanceof EndingScreen)) return T_FADE;
+        return T_FADE;
     }
 
-    private static void swapIn(Screen s, int seq) {
+    /** Puts the screen in the view behind the black veil, then lets the veil fade away. */
+    private static void swapIn(Screen s) {
+        swapIn(s, transitionSeq, T_FADE);
+    }
+
+    private static void swapIn(Screen s, int seq, int kind) {
         if (entered != null) entered.leave();
         entered = s;
         view.getChildren().setAll(s);
-        // No scale/fade entrance: the box must appear at its full size immediately.
+        // Reset transforms so every screen starts from its real geometry.
         s.setOpacity(1);
         s.setScaleX(1);
         s.setScaleY(1);
+        s.setTranslateX(0);
+        s.setTranslateY(0);
         if (veil == null) return;
         if (veilAnim != null) veilAnim.stop();
-        veil.setMouseTransparent(true);
-        Timeline in = new Timeline(new KeyFrame(Duration.millis(240),
-                new KeyValue(veil.opacityProperty(), 0, Interpolator.EASE_OUT)));
-        in.setOnFinished(e -> { if (veilAnim == in) veilAnim = null; });
+        veil.setMouseTransparent(false);            // keep input locked until the transition finishes
+
+        double inMs = 260;
+        Timeline in;
+        if (kind == T_ZOOM) {
+            s.setScaleX(0.972);
+            s.setScaleY(0.972);
+            in = new Timeline(
+                    new KeyFrame(Duration.millis(300),
+                            new KeyValue(s.scaleXProperty(), 1, Interpolator.EASE_OUT),
+                            new KeyValue(s.scaleYProperty(), 1, Interpolator.EASE_OUT)),
+                    new KeyFrame(Duration.millis(260),
+                            new KeyValue(veil.opacityProperty(), 0, Interpolator.EASE_OUT)));
+        } else if (kind == T_SLIDE_RIGHT || kind == T_SLIDE_LEFT) {
+            double dx = kind == T_SLIDE_RIGHT ? 38 : -38;
+            s.setTranslateX(dx);
+            s.setOpacity(0.78);
+            in = new Timeline(
+                    new KeyFrame(Duration.millis(310),
+                            new KeyValue(s.translateXProperty(), 0, Interpolator.EASE_OUT),
+                            new KeyValue(s.opacityProperty(), 1, Interpolator.EASE_OUT)),
+                    new KeyFrame(Duration.millis(230),
+                            new KeyValue(veil.opacityProperty(), 0, Interpolator.EASE_OUT)));
+        } else if (kind == T_DOC_OPEN) {
+            s.setScaleX(0.992);
+            s.setScaleY(0.955);
+            s.setTranslateY(12);
+            in = new Timeline(
+                    new KeyFrame(Duration.millis(320),
+                            new KeyValue(s.scaleXProperty(), 1, Interpolator.EASE_OUT),
+                            new KeyValue(s.scaleYProperty(), 1, Interpolator.EASE_OUT),
+                            new KeyValue(s.translateYProperty(), 0, Interpolator.EASE_OUT)),
+                    new KeyFrame(Duration.millis(250),
+                            new KeyValue(veil.opacityProperty(), 0, Interpolator.EASE_OUT)));
+        } else {
+            in = new Timeline(new KeyFrame(Duration.millis(240),
+                    new KeyValue(veil.opacityProperty(), 0, Interpolator.EASE_OUT)));
+        }
+        in.setOnFinished(e -> {
+            if (seq == transitionSeq) veil.setMouseTransparent(true);
+            if (veilAnim == in) veilAnim = null;
+        });
         veilAnim = in;
         in.play();
     }

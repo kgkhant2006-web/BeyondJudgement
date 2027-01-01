@@ -47,8 +47,7 @@ public final class SettingsPanel {
         x.setLayoutY(14);
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
         Motion.tactile(x);
-        x.setOnMouseEntered(e -> Motion.scaleTo(x, 1.14, 120));
-        x.setOnMouseExited(e -> Motion.scaleTo(x, 1.0, 180));
+        Motion.interactive(x, 1.12, 0.92, 120, 180);
         HBox tabs = new HBox(24);
         tabs.setLayoutX(44);
         tabs.setLayoutY(100);

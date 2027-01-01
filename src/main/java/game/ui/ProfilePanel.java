@@ -77,9 +77,13 @@ public final class ProfilePanel {
     private Animation progressAnim;
     private Circle rankGlow;
     private Pane cropOverlay;
+    private Pane rankUpOverlay;
+    private Timeline rankUpTimeline;
     private boolean committed;
     private boolean closed;
     private Rank currentRank = Rank.ROOKIE;
+    /** Last rank the player has seen in their personnel file (in-memory only, not saved). */
+    private static Rank lastSeenRank;
 
     public ProfilePanel(Runnable onClose, Runnable onChanged) {
         this.onClose = onClose;
@@ -141,6 +145,11 @@ public final class ProfilePanel {
         Motion.stopAll(anims);
         anims.clear();
         progressAnim = null;
+        rankUpTimeline = null;
+        if (rankUpOverlay != null) {
+            root.getChildren().remove(rankUpOverlay);
+            rankUpOverlay = null;
+        }
         if (committed) return;
         for (String v : pendingCustom) PlayerAvatar.deleteCustom(v);
         pendingCustom.clear();
@@ -187,6 +196,8 @@ public final class ProfilePanel {
         x.setOnAction(e -> { App.sfx("click"); onClose.run(); });
         Motion.tactile(x);
         Motion.tactile(done);
+        Motion.interactive(done, 1.035, 0.97, 120, 170);
+        Motion.interactive(x, 1.08, 0.94, 120, 170);
 
         Pane sheet = new Pane();
         sheet.setId("profile-sheet");
@@ -241,6 +252,7 @@ public final class ProfilePanel {
             t.setOnMouseClicked(e -> { App.sfx("click"); selectAvatar(PlayerAvatar.DEFAULTS[idx][0]); });
             t.setOnMouseEntered(e -> Motion.glide(t, 0, -2, 120));
             t.setOnMouseExited(e -> Motion.glide(t, 0, 0, 170));
+            Motion.interactive(t, 1.045, 0.97, 120, 170);
             thumbs[i] = t;
             sheet.getChildren().add(t);
         }
@@ -275,6 +287,7 @@ public final class ProfilePanel {
         });
         uploadSlot.setOnMouseEntered(e -> Motion.glide(uploadSlot, 0, -2, 120));
         uploadSlot.setOnMouseExited(e -> Motion.glide(uploadSlot, 0, 0, 170));
+        Motion.interactive(uploadSlot, 1.045, 0.97, 120, 170);
         sheet.getChildren().add(uploadSlot);
 
         Button upload = Fx.compactButton("UPLOAD PHOTO", 14, this::uploadImage);
@@ -282,12 +295,14 @@ public final class ProfilePanel {
         upload.setLayoutX(40); upload.setLayoutY(362);
         upload.setPrefSize(160, 40);
         Motion.tactile(upload);
+        Motion.interactive(upload, 1.03, 0.97, 120, 170);
 
         Button follow = Fx.compactButton("RANK PORTRAIT", 14, () -> selectAvatar(""));
         follow.setId("profile-rank-portrait");
         follow.setLayoutX(212); follow.setLayoutY(362);
         follow.setPrefSize(178, 40);
         Motion.tactile(follow);
+        Motion.interactive(follow, 1.03, 0.97, 120, 170);
         Tooltip.install(follow, new Tooltip("Follow your current rank portrait"));
 
         avatarStatus.setId("profile-avatar-status");
@@ -343,6 +358,7 @@ public final class ProfilePanel {
         saveNameBtn.setLayoutX(810); saveNameBtn.setLayoutY(62);
         saveNameBtn.setPrefSize(146, 46);
         Motion.tactile(saveNameBtn);
+        Motion.interactive(saveNameBtn, 1.03, 0.97, 120, 170);
 
         nameStatus.setId("profile-name-status");
         nameStatus.setFont(Fx.ui(FontWeight.BOLD, 13));
@@ -374,6 +390,25 @@ public final class ProfilePanel {
             Motion.scaleTo(emblem, 1.0, 190);
             emblem.setEffect(null);
         });
+
+        // Dark metallic badge plate: brushed gunmetal with a muted brass bevel, so the rank emblem
+        // sits like a real desk badge rather than floating on the paper.
+        Pane badgePlate = new Pane();
+        badgePlate.setLayoutX(884);
+        badgePlate.setLayoutY(154);
+        badgePlate.setPrefSize(86, 86);
+        badgePlate.setMinSize(86, 86);
+        badgePlate.setMaxSize(86, 86);
+        badgePlate.setMouseTransparent(true);
+        badgePlate.setStyle("-fx-background-color: linear-gradient(to bottom, #3a322a, #1a1511 55%, #0c0906); " +
+                "-fx-border-color: #d8b869 #5c4524 #3a2a16 #8a6a2f; -fx-border-width: 2; " +
+                "-fx-background-radius: 43; -fx-border-radius: 43; " +
+                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.62), 10, 0.25, 2, 4);");
+        Circle plateInner = new Circle(43, 43, 33);
+        plateInner.setFill(null);
+        plateInner.setStroke(Color.rgb(232, 207, 138, 0.26));
+        plateInner.setStrokeWidth(1);
+        badgePlate.getChildren().add(plateInner);
 
         // Soft golden halo behind the emblem, flashed once when the rank record finishes loading.
         Circle rankGlow = new Circle(898 + 29, 168 + 29, 42);
@@ -416,7 +451,7 @@ public final class ProfilePanel {
 
         sheet.getChildren().addAll(inner1, inner2, frame, upload, follow, avatarStatus,
                 nameTag, nameCount, nameField, saveNameBtn, nameStatus, rule,
-                levelTag, levelLabel, rankGlow, emblem, rankName, track, progressFill, progressText, nextRankText);
+                levelTag, levelLabel, badgePlate, rankGlow, emblem, rankName, track, progressFill, progressText, nextRankText);
         root.getChildren().addAll(title, done, x, sheet);
         updateNameCount();
         track(Motion.enterPanel(sheet, 16, 0.985, 320, 20));
@@ -494,6 +529,168 @@ public final class ProfilePanel {
         }
         track(Motion.pulse(levelLabel, 1.05, 360));
         refreshAvatarUi();
+
+        // Cinematic promotion beat: only when this profile already showed a lower rank before.
+        Rank seenBefore = lastSeenRank;
+        lastSeenRank = r;
+        if (!closed && seenBefore != null && r.ordinal() > seenBefore.ordinal()) {
+            playRankUp(seenBefore, r);
+        }
+    }
+
+    /** Cinematic rank-up: darken the file, reveal the new badge in gold light, then the new rank title. */
+    private void playRankUp(Rank from, Rank to) {
+        removeRankUpOverlay();
+        Pane overlay = new Pane();
+        overlay.setPrefSize(PANEL_W, PANEL_H);
+        overlay.setMinSize(PANEL_W, PANEL_H);
+        overlay.setMaxSize(PANEL_W, PANEL_H);
+        overlay.setMouseTransparent(true);
+        overlay.setOpacity(0);
+
+        Rectangle dim = new Rectangle(PANEL_W, PANEL_H, Color.rgb(6, 4, 2, 0.90));
+        dim.setArcWidth(20);
+        dim.setArcHeight(20);
+
+        double cx = PANEL_W / 2.0, badgeCy = 228;
+        Circle halo = new Circle(cx, badgeCy, 170);
+        halo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.rgb(255, 232, 164, 0.72)),
+                new Stop(0.42, Color.rgb(232, 196, 110, 0.28)),
+                new Stop(1, Color.rgb(201, 162, 74, 0))));
+        halo.setOpacity(0);
+
+        Pane badgeWrap = new Pane();
+        ImageView badge = new ImageView();
+        if (Fx.exists(to.iconAsset)) badge.setImage(Fx.img(to.iconAsset));
+        badge.setFitWidth(154);
+        badge.setFitHeight(154);
+        badge.setPreserveRatio(true);
+        badge.setSmooth(true);
+        badge.setLayoutX(cx - 77);
+        badge.setLayoutY(badgeCy - 77);
+        badgeWrap.getChildren().add(badge);
+        badgeWrap.setOpacity(0);
+
+        Label kicker = new Label("RANK PROMOTION");
+        kicker.setFont(Fx.ui(FontWeight.BOLD, 14));
+        kicker.setTextFill(ArchiveTheme.BRASS_LIGHT);
+        kicker.setPrefWidth(PANEL_W);
+        kicker.setAlignment(Pos.CENTER);
+        kicker.setLayoutY(338);
+
+        Label title = new Label(to.displayName);
+        title.setFont(Fx.ui(FontWeight.BOLD, 44));
+        title.setTextFill(ArchiveTheme.PAPER_LIGHT);
+        title.setPrefWidth(PANEL_W);
+        title.setAlignment(Pos.CENTER);
+        title.setLayoutY(358);
+        title.setEffect(new DropShadow(14, Color.rgb(232, 196, 110, 0.45)));
+
+        Label message = new Label("Promoted from " + from.displayName + " to " + to.displayName + ".");
+        message.setFont(Fx.ui(FontWeight.BOLD, 19));
+        message.setTextFill(Color.web("#d8c89a"));
+        message.setPrefWidth(PANEL_W);
+        message.setAlignment(Pos.CENTER);
+        message.setLayoutY(420);
+
+        Label note = new Label(to.description);
+        note.setFont(Fx.ui(15));
+        note.setTextFill(Color.web("#a89a76"));
+        note.setWrapText(true);
+        note.setPrefWidth(700);
+        note.setAlignment(Pos.CENTER);
+        note.setLayoutX((PANEL_W - 700) / 2.0);
+        note.setLayoutY(454);
+        note.setStyle("-fx-text-alignment: center;");
+
+        Rectangle rule = new Rectangle(cx - 150, 410, 300, 2);
+        rule.setFill(new LinearGradient(0, 0, 1, 0, true, CycleMethod.NO_CYCLE,
+                new Stop(0, Color.rgb(201, 162, 74, 0)),
+                new Stop(0.5, ArchiveTheme.BRASS),
+                new Stop(1, Color.rgb(201, 162, 74, 0))));
+
+        overlay.getChildren().addAll(dim, halo, badgeWrap, kicker, title, rule, message, note);
+        root.getChildren().add(overlay);
+        rankUpOverlay = overlay;
+
+        for (Label l : new Label[]{kicker, title, message, note}) {
+            l.setOpacity(0);
+            l.setTranslateY(10);
+        }
+        badgeWrap.setScaleX(0.72);
+        badgeWrap.setScaleY(0.72);
+        halo.setScaleX(0.7);
+        halo.setScaleY(0.7);
+
+        Timeline t = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(overlay.opacityProperty(), 0),
+                        new KeyValue(badgeWrap.opacityProperty(), 0),
+                        new KeyValue(badgeWrap.scaleXProperty(), 0.72),
+                        new KeyValue(badgeWrap.scaleYProperty(), 0.72),
+                        new KeyValue(halo.opacityProperty(), 0),
+                        new KeyValue(halo.scaleXProperty(), 0.70),
+                        new KeyValue(halo.scaleYProperty(), 0.70),
+                        new KeyValue(kicker.opacityProperty(), 0),
+                        new KeyValue(kicker.translateYProperty(), 10),
+                        new KeyValue(title.opacityProperty(), 0),
+                        new KeyValue(title.translateYProperty(), 10),
+                        new KeyValue(rule.opacityProperty(), 0),
+                        new KeyValue(message.opacityProperty(), 0),
+                        new KeyValue(message.translateYProperty(), 10),
+                        new KeyValue(note.opacityProperty(), 0),
+                        new KeyValue(note.translateYProperty(), 10)),
+                new KeyFrame(Duration.millis(240),
+                        new KeyValue(overlay.opacityProperty(), 1, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(480),
+                        new KeyValue(badgeWrap.opacityProperty(), 1, Interpolator.EASE_OUT),
+                        new KeyValue(badgeWrap.scaleXProperty(), 1.04, Interpolator.EASE_OUT),
+                        new KeyValue(badgeWrap.scaleYProperty(), 1.04, Interpolator.EASE_OUT),
+                        new KeyValue(halo.opacityProperty(), 0.95, Interpolator.EASE_OUT),
+                        new KeyValue(halo.scaleXProperty(), 1.06, Interpolator.EASE_OUT),
+                        new KeyValue(halo.scaleYProperty(), 1.06, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(640),
+                        new KeyValue(badgeWrap.scaleXProperty(), 1.0, Interpolator.EASE_BOTH),
+                        new KeyValue(badgeWrap.scaleYProperty(), 1.0, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(800),
+                        new KeyValue(kicker.opacityProperty(), 1, Interpolator.EASE_OUT),
+                        new KeyValue(kicker.translateYProperty(), 0, Interpolator.EASE_OUT),
+                        new KeyValue(title.opacityProperty(), 1, Interpolator.EASE_OUT),
+                        new KeyValue(title.translateYProperty(), 0, Interpolator.EASE_OUT),
+                        new KeyValue(rule.opacityProperty(), 1, Interpolator.EASE_OUT),
+                        new KeyValue(halo.opacityProperty(), 0.68, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(1120),
+                        new KeyValue(message.opacityProperty(), 1, Interpolator.EASE_OUT),
+                        new KeyValue(message.translateYProperty(), 0, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(1400),
+                        new KeyValue(note.opacityProperty(), 1, Interpolator.EASE_OUT),
+                        new KeyValue(note.translateYProperty(), 0, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(480), e -> App.sfx("ding")),
+                new KeyFrame(Duration.millis(2900),
+                        new KeyValue(overlay.opacityProperty(), 1)),
+                new KeyFrame(Duration.millis(3360),
+                        new KeyValue(overlay.opacityProperty(), 0, Interpolator.EASE_IN)));
+        t.setOnFinished(e -> {
+            root.getChildren().remove(overlay);
+            if (rankUpOverlay == overlay) rankUpOverlay = null;
+            if (rankUpTimeline == t) rankUpTimeline = null;
+        });
+        rankUpTimeline = t;
+        anims.add(t);
+        t.play();
+    }
+
+    private void removeRankUpOverlay() {
+        if (rankUpTimeline != null) {
+            rankUpTimeline.stop();
+            anims.remove(rankUpTimeline);
+            rankUpTimeline = null;
+        }
+        if (rankUpOverlay != null) {
+            root.getChildren().remove(rankUpOverlay);
+            rankUpOverlay = null;
+        }
     }
 
     private void showLoadError() {

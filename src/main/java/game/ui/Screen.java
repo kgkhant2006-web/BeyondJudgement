@@ -50,14 +50,19 @@ public abstract class Screen extends Pane {
 
         modalEsc = closeOnEsc;
         modalClosed = onClosed;
-        StackPane host = new StackPane(content);
+        StackPane host = new StackPane();
+        // A subtle grain + vignette backdrop keeps modals feeling like part of the dark outer shell.
+        FilmGrain grain = FilmGrain.screen(App.W, App.H, 0.5);
+        grain.start();
+        host.getChildren().addAll(grain, content);
         host.setPrefSize(App.W, App.H);
         host.setMinSize(App.W, App.H);
         host.setMaxSize(App.W, App.H);
-        host.setStyle("-fx-background-color: rgba(0,0,0,0.72);");
+        host.setStyle("-fx-background-color: radial-gradient(center 50% 50%, radius 78%, rgba(0,0,0,0.56), rgba(0,0,0,0.86));");
         host.setOnMouseClicked(e -> e.consume());
         host.setOnMousePressed(e -> e.consume());
         host.setOpacity(0);
+        host.getProperties().put("modalGrain", grain);
         getChildren().add(host);
         modalHost = host;
 
@@ -83,6 +88,7 @@ public abstract class Screen extends Pane {
         // Clear lookup ids immediately so tests and UI code see the panel as gone the moment it closes,
         // while the visual layer briefly fades/shrinks away.
         clearIds(host);
+        stopGrain(host);
         host.setMouseTransparent(true);
         discardOutgoingModal();
         outgoingModal = host;
@@ -108,6 +114,7 @@ public abstract class Screen extends Pane {
     private void discardModalImmediate() {
         if (modalOpenAnim != null) { modalOpenAnim.stop(); modalOpenAnim = null; }
         if (modalHost != null) {
+            stopGrain(modalHost);
             getChildren().remove(modalHost);
             modalHost = null;
         }
@@ -118,9 +125,16 @@ public abstract class Screen extends Pane {
     private void discardOutgoingModal() {
         if (outgoingAnim != null) { outgoingAnim.stop(); outgoingAnim = null; }
         if (outgoingModal != null) {
+            stopGrain(outgoingModal);
             getChildren().remove(outgoingModal);
             outgoingModal = null;
         }
+    }
+
+    private static void stopGrain(StackPane host) {
+        if (host == null) return;
+        Object g = host.getProperties().get("modalGrain");
+        if (g instanceof FilmGrain grain) grain.stop();
     }
 
     private static void clearIds(Node node) {

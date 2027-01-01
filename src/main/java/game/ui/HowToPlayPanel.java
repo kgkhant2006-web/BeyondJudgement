@@ -59,6 +59,8 @@ public final class HowToPlayPanel {
         go.setLayoutX(1000 - 36 - 180);
         go.setLayoutY(498);
         go.setOnAction(e -> { App.sfx("click"); onDone.run(); });
+        Motion.tactile(go);
+        Motion.interactive(go, 1.03, 0.97, 120, 170);
 
         box.getChildren().addAll(title, row, keys, go);
         return box;

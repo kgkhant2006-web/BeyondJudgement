@@ -64,6 +64,7 @@ public final class OfficeScreen extends Screen {
     private Rank currentRank = Rank.ROOKIE;
     private ProfilePanel profilePanel;
     private AmbientDust dust;
+    private FilmGrain grain;
     private MenuParallax parallax;
     private MenuLens lens;
 
@@ -83,7 +84,22 @@ public final class OfficeScreen extends Screen {
         boardLayer.getChildren().add(layerImage(boardArt));
         // Raised props: coffee mug, note, photos, key, pen, wax seal and stamps.
         Pane propsLayer = backgroundLayer();
-        propsLayer.getChildren().add(layerImage(propsArt));
+        ImageView propsView = layerImage(propsArt);
+        propsLayer.getChildren().add(propsView);
+        // A barely-there sway on the loose desk props, as if a draught passed the lamp.
+        Timeline propSway = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(propsView.translateXProperty(), 0, Interpolator.EASE_BOTH),
+                        new KeyValue(propsView.translateYProperty(), 0, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(5200),
+                        new KeyValue(propsView.translateXProperty(), 2.6, Interpolator.EASE_BOTH),
+                        new KeyValue(propsView.translateYProperty(), -1.4, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(10400),
+                        new KeyValue(propsView.translateXProperty(), -1.8, Interpolator.EASE_BOTH),
+                        new KeyValue(propsView.translateYProperty(), 1.1, Interpolator.EASE_BOTH)));
+        propSway.setCycleCount(Animation.INDEFINITE);
+        propSway.play();
+        anims.add(propSway);
         // warm lamp glow layered over the lamp head: one quiet, slow breath
         Circle lampHalo = new Circle(LAMP_X, LAMP_Y, 250);
         lampHalo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
@@ -110,9 +126,22 @@ public final class OfficeScreen extends Screen {
                 new KeyFrame(Duration.millis(2150),
                         new KeyValue(lampHalo.opacityProperty(), 0.70, Interpolator.EASE_BOTH),
                         new KeyValue(lampCore.opacityProperty(), 0.73, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.millis(4000),
+                new KeyFrame(Duration.millis(3980),
                         new KeyValue(lampHalo.opacityProperty(), 0.86, Interpolator.EASE_BOTH),
                         new KeyValue(lampCore.opacityProperty(), 0.88, Interpolator.EASE_BOTH)),
+                // Rare, brief low-intensity dip, like a tired bulb catching itself.
+                new KeyFrame(Duration.millis(4028),
+                        new KeyValue(lampHalo.opacityProperty(), 0.57, Interpolator.LINEAR),
+                        new KeyValue(lampCore.opacityProperty(), 0.60, Interpolator.LINEAR)),
+                new KeyFrame(Duration.millis(4068),
+                        new KeyValue(lampHalo.opacityProperty(), 0.82, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.84, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(4105),
+                        new KeyValue(lampHalo.opacityProperty(), 0.66, Interpolator.LINEAR),
+                        new KeyValue(lampCore.opacityProperty(), 0.69, Interpolator.LINEAR)),
+                new KeyFrame(Duration.millis(4180),
+                        new KeyValue(lampHalo.opacityProperty(), 0.82, Interpolator.EASE_BOTH),
+                        new KeyValue(lampCore.opacityProperty(), 0.84, Interpolator.EASE_BOTH)),
                 new KeyFrame(Duration.millis(5800),
                         new KeyValue(lampHalo.opacityProperty(), 0.72, Interpolator.EASE_BOTH),
                         new KeyValue(lampCore.opacityProperty(), 0.75, Interpolator.EASE_BOTH)));
@@ -169,6 +198,8 @@ public final class OfficeScreen extends Screen {
         bottomShade.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
                 new Stop(0, Color.rgb(6, 3, 2, 0)), new Stop(1, Color.rgb(6, 3, 2, 0.70))));
         bottomShade.setMouseTransparent(true);
+        grain = FilmGrain.screen(App.W, App.H, 0.42);
+        grain.start();
 
         // ---------- title block (bureau archive lettering: brass kicker, ivory serif, burgundy ink)
         Label kicker = ArchiveTheme.type("A  DETECTIVE  MYSTERY", 12, ArchiveTheme.BRASS, true);
@@ -222,10 +253,10 @@ public final class OfficeScreen extends Screen {
             b.setMinHeight(46);
             b.setMaxHeight(46);
             b.setMaxWidth(334);
-            b.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> animateShiftX(b, 5, 1.015, 150));
+            b.addEventHandler(MouseEvent.MOUSE_ENTERED, e -> animateShiftX(b, 6, 1.032, 150));
             b.addEventHandler(MouseEvent.MOUSE_EXITED, e -> animateShiftX(b, 0, 1.0, 210));
-            b.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> animateShiftX(b, 2, 0.988, 70));
-            b.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> animateShiftX(b, 5, 1.015, 130));
+            b.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> animateShiftX(b, 2, 0.972, 70));
+            b.addEventHandler(MouseEvent.MOUSE_RELEASED, e -> animateShiftX(b, 6, 1.032, 130));
             menu.getChildren().add(b);
         }
         menu.setLayoutX(72);
@@ -376,7 +407,7 @@ public final class OfficeScreen extends Screen {
         if (haloBreath != null) anims.add(haloBreath);
 
         getChildren().addAll(deskLayer, boardLayer, propsLayer, fgLayer, lens, dust,
-                vignette, leftShade, topShade, bottomShade,
+                vignette, leftShade, topShade, bottomShade, grain,
                 head, menu, credits, idCard, helpHalo, help);
 
         // Smooth per-layer camera: nearest layers travel further than far ones, and the
@@ -552,6 +583,7 @@ public final class OfficeScreen extends Screen {
         for (Animation a : hoverAnims) if (a != null) a.stop();
         hoverAnims.clear();
         if (dust != null) dust.stop();
+        if (grain != null) grain.stop();
         if (parallax != null) parallax.stop();
     }
 }
