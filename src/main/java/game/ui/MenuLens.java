@@ -1,5 +1,6 @@
 package game.ui;
 
+import javafx.geometry.Bounds;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -16,8 +17,6 @@ import javafx.scene.paint.Stop;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.transform.Rotate;
 import javafx.scene.transform.Scale;
 
 /**
@@ -38,8 +37,15 @@ final class MenuLens extends Pane {
     private static final double FOLLOW_RESPONSE = 8.5; // 1/s easing while following the pointer
     private static final double REST_RESPONSE = 4.2;   // 1/s easing back to the resting spot
     private static final double SNAP_IDLE_INTERVAL = 1.0 / 18.0; // seconds between snapshots when still
+    private static final double HANDLE_FOLLOW_RESPONSE = 14.0; // 1/s handle turn toward movement trail
+    private static final double HANDLE_RETURN_RESPONSE = 8.0;  // 1/s handle settles back to lower-right
+    private static final double POINTER_ACTIVE_SECONDS = 0.18; // keep trailing direction briefly after a move
+    private static final double EDGE_MARGIN = 4.0;
 
     private final Node world;
+    private final LensHandle handle = new LensHandle(R);
+    /** Unrotated local extents of the whole handle (incl. shadow + strokes) used for edge steering. */
+    private final Bounds handleLocal = handle.getBoundsInLocal();
     private final WritableImage snapshot = new WritableImage((int) (2 * R), (int) (2 * R));
     private final ImageView snapView = new ImageView(snapshot);
     private final SnapshotParameters snapParams = new SnapshotParameters();
@@ -49,6 +55,13 @@ final class MenuLens extends Pane {
     private final LensInspection inspection = new LensInspection();
 
     private double curX = REST_X, curY = REST_Y, targX = REST_X, targY = REST_Y;
+    private double pointerX = REST_X, pointerY = REST_Y;
+    private double lastPointerX = REST_X, lastPointerY = REST_Y;
+    private boolean hasLastPointer = true;
+    private double handleDirX, handleDirY;
+    private boolean hasHandleDir;
+    private double handleAngle = LensHandle.DEFAULT_ANGLE;
+    private double pointerMoveAge = POINTER_ACTIVE_SECONDS + 1.0;
     private boolean following;
     private boolean active = true;
     private boolean blocked;
@@ -129,6 +142,8 @@ final class MenuLens extends Pane {
         // ---- delicate brass rim with engraved tick marks and tiny rivets
         Group rig = new Group();
         rig.setMouseTransparent(true);
+        // The long vintage handle sits under the rim edge so it reads as one connected instrument.
+        rig.getChildren().add(handle);
 
         Circle rim = new Circle(0, 0, R);
         rim.setFill(null);
@@ -177,27 +192,6 @@ final class MenuLens extends Pane {
             rivet.setMouseTransparent(true);
             rig.getChildren().add(rivet);
         }
-        // compact brass focus knob at the lower-right of the rim (instrument, not a long handle)
-        Group knob = new Group();
-        knob.setRotate(52);
-        Rectangle collar = new Rectangle(R - 1.5, -5.6, 12.5, 11.2);
-        collar.setArcWidth(6);
-        collar.setArcHeight(6);
-        collar.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.web("#f0d99f")),
-                new Stop(0.45, Color.web("#b38545")),
-                new Stop(1, Color.web("#5a3a16"))));
-        collar.setStroke(Color.rgb(16, 10, 5, 0.9));
-        collar.setStrokeWidth(1.0);
-        Line knurl = new Line(R + 4.2, -4.2, R + 4.2, 4.2);
-        knurl.setStroke(Color.rgb(30, 18, 8, 0.55));
-        knurl.setStrokeWidth(0.9);
-        collar.setMouseTransparent(true);
-        knurl.setMouseTransparent(true);
-        knob.getChildren().addAll(collar, knurl);
-        knob.setMouseTransparent(true);
-        rig.getChildren().add(knob);
-
         lensGroup.getChildren().addAll(shadow, glassGroup, rig);
         lensGroup.setLayoutX(curX);
         lensGroup.setLayoutY(curY);
@@ -216,14 +210,34 @@ final class MenuLens extends Pane {
     /** Ease the glass toward the pointer position, given normalized scene coordinates in [-1, 1]. */
     void aimAt(double nx, double ny) {
         following = true;
-        double pad = R + 4;
-        targX = clamp((nx + 1.0) * 0.5 * App.W, pad, App.W - pad);
-        targY = clamp((ny + 1.0) * 0.5 * App.H, pad, App.H - pad);
+        pointerX = (nx + 1.0) * 0.5 * App.W;
+        pointerY = (ny + 1.0) * 0.5 * App.H;
+        // On the first event after a rest (e.g. the pointer re-entering the window) only record the
+        // new position; a jump from the old resting spot must not swing the handle around.
+        if (hasLastPointer) {
+            double dx = pointerX - lastPointerX;
+            double dy = pointerY - lastPointerY;
+            double len = Math.hypot(dx, dy);
+            if (len > 0.35) {
+                // The handle trails opposite to the cursor's travel direction (like a carried
+                // magnifier), then eases back to its lower-right rest angle once the pointer settles.
+                handleDirX = dx / len;
+                handleDirY = dy / len;
+                hasHandleDir = true;
+                pointerMoveAge = 0;
+            }
+        }
+        hasLastPointer = true;
+        lastPointerX = pointerX;
+        lastPointerY = pointerY;
+        updateTargetFromPointer();
     }
 
     /** Drift back to the resting spot on the desk (pointer left, modal panel open). */
     void rest() {
         following = false;
+        pointerMoveAge = POINTER_ACTIVE_SECONDS + 1.0;
+        hasLastPointer = false;
         targX = REST_X;
         targY = REST_Y;
     }
@@ -260,6 +274,14 @@ final class MenuLens extends Pane {
 
     double focusX() { return curX; }
     double focusY() { return curY; }
+    double handleAngle() { return handleAngle; }
+    double handleAngleDegrees() { return handle.angleDegrees(); }
+
+    /** Current on-screen bounds of the handle (used by checks to verify it stays visible). */
+    Bounds handleSceneBounds() {
+        if (handle.getScene() == null) return null;
+        return handle.localToScene(handle.getBoundsInLocal());
+    }
 
     private void followImmediate() {
         // keep the current position; just make sure the group is visible right away
@@ -283,16 +305,140 @@ final class MenuLens extends Pane {
         }
         lensGroup.setOpacity(visibility);
 
+        if (following) updateTargetFromPointer();
         double k = 1.0 - Math.exp(-dt * (following ? FOLLOW_RESPONSE : REST_RESPONSE));
         curX += (targX - curX) * k;
         curY += (targY - curY) * k;
         if (Math.abs(targX - curX) < 0.05) curX = targX;
         if (Math.abs(targY - curY) < 0.05) curY = targY;
+        // The rim itself eases all the way across the screen; the handle angle below is steered
+        // within the feasible arc so the complete instrument can never leave the screen.
+        curX = clampFocusX(curX);
+        curY = clampFocusY(curY);
+        updateHandleAngle(dt);
         render();
 
         boolean live = active && !blocked;
         inspection.update(dt, curX, curY, ZOOM, R, live);
         if (live) updateSnapshot(dt);
+    }
+
+    private void updateHandleAngle(double dt) {
+        pointerMoveAge += dt;
+        boolean moving = hasHandleDir && pointerMoveAge < POINTER_ACTIVE_SECONDS;
+        double desired = moving ? Math.atan2(-handleDirY, -handleDirX) : LensHandle.DEFAULT_ANGLE;
+        double response = moving ? HANDLE_FOLLOW_RESPONSE : HANDLE_RETURN_RESPONSE;
+
+        // If lens motion pushed the handle past an edge, project it back onto the feasible arc.
+        double current = constrainHandleAngle(handleAngle, curX, curY);
+        double goal = constrainHandleAngle(desired, curX, curY);
+        double k = 1.0 - Math.exp(-dt * response);
+
+        double shortDelta = wrapAngle(goal - current);
+        double step = shortDelta;
+        if (!arcFits(current, shortDelta, curX, curY)) {
+            // The direct sweep would drag the handle tip off-screen, so rotate the other way
+            // around the lens (where the handle stays inside the screen the whole way).
+            double longDelta = shortDelta > 0 ? shortDelta - 2 * Math.PI : shortDelta + 2 * Math.PI;
+            if (arcFits(current, longDelta, curX, curY)) step = longDelta;
+        }
+        current += step * k;
+        if (Math.abs(step) < 0.01) current = goal;
+        handleAngle = wrapAngle(current);
+        handle.setAngle(handleAngle);
+    }
+
+    private static double wrapAngle(double a) {
+        return Math.atan2(Math.sin(a), Math.cos(a));
+    }
+
+    /** True when every sampled angle along current -> current + delta keeps the handle on-screen. */
+    private boolean arcFits(double start, double delta, double cx, double cy) {
+        if (Math.abs(delta) < 1e-6) return true;
+        int steps = 24;
+        for (int i = 1; i <= steps; i++) {
+            double a = start + delta * (i / (double) steps);
+            if (!handleFits(a, cx, cy)) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Exact on-screen test for the whole rotated handle (ferrule, grip, pommel and its small
+     * shadow, including stroke widths) when the lens is centred at {@code (cx, cy)}.
+     */
+    private boolean handleFits(double angle, double cx, double cy) {
+        double c = Math.cos(angle), s = Math.sin(angle);
+        double x0 = handleLocal.getMinX(), x1 = handleLocal.getMaxX();
+        double y0 = handleLocal.getMinY(), y1 = handleLocal.getMaxY();
+        double minDX = Double.POSITIVE_INFINITY, maxDX = Double.NEGATIVE_INFINITY;
+        double minDY = Double.POSITIVE_INFINITY, maxDY = Double.NEGATIVE_INFINITY;
+        for (double x : new double[]{x0, x1}) {
+            for (double y : new double[]{y0, y1}) {
+                double dx = x * c - y * s;
+                double dy = x * s + y * c;
+                minDX = Math.min(minDX, dx); maxDX = Math.max(maxDX, dx);
+                minDY = Math.min(minDY, dy); maxDY = Math.max(maxDY, dy);
+            }
+        }
+        return cx + minDX >= EDGE_MARGIN - 1e-6 && cx + maxDX <= App.W - EDGE_MARGIN + 1e-6
+                && cy + minDY >= EDGE_MARGIN - 1e-6 && cy + maxDY <= App.H - EDGE_MARGIN + 1e-6;
+    }
+
+    private void updateTargetFromPointer() {
+        targX = clampFocusX(pointerX);
+        targY = clampFocusY(pointerY);
+    }
+
+    private double clampFocusX(double x) {
+        return clamp(x, R + 4.0, App.W - R - 4.0);
+    }
+
+    private double clampFocusY(double y) {
+        return clamp(y, R + 4.0, App.H - R - 4.0);
+    }
+
+    /**
+     * Returns the feasible angle closest to {@code desired} that keeps the complete handle inside
+     * the screen for a lens centred at {@code (cx, cy)}. Feasible angles form an arc; when the
+     * desired angle is blocked by a screen edge we project onto that arc's nearest boundary.
+     */
+    private double constrainHandleAngle(double desired, double cx, double cy) {
+        desired = wrapAngle(desired);
+        if (handleFits(desired, cx, cy)) return desired;
+        double[] samples = {1.0, 0.25};
+        double best = Double.NaN, bestDist = Double.POSITIVE_INFINITY;
+        for (double res : samples) {
+            int n = (int) Math.round(360.0 / res);
+            for (int i = 0; i < n; i++) {
+                double a = Math.toRadians(i * res - 180.0);
+                if (handleFits(a, cx, cy)) {
+                    double d = angularDistance(a, desired);
+                    if (d < bestDist) { bestDist = d; best = a; }
+                }
+            }
+            if (!Double.isNaN(best)) break;
+        }
+        if (Double.isNaN(best)) return wrapAngle(LensHandle.DEFAULT_ANGLE);
+        // Refine the nearest boundary to sub-degree precision with a short bisection.
+        double step = Math.toRadians(1.0);
+        for (double dir : new double[]{-1, 1}) {
+            double probe = best + dir * step;
+            if (handleFits(probe, cx, cy)) continue;
+            double lo = best, hi = probe;
+            for (int it = 0; it < 12; it++) {
+                double mid = (lo + hi) * 0.5;
+                if (handleFits(mid, cx, cy)) lo = mid; else hi = mid;
+            }
+            double d = angularDistance(lo, desired);
+            if (d < bestDist) { bestDist = d; best = lo; }
+        }
+        return wrapAngle(best);
+    }
+
+    private static double angularDistance(double a, double b) {
+        double d = a - b;
+        return Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
     }
 
     private void render() {
@@ -329,6 +475,8 @@ final class MenuLens extends Pane {
         visibility = 0;
         lensGroup.setVisible(false);
         lensGroup.setOpacity(0);
+        handleAngle = LensHandle.DEFAULT_ANGLE;
+        handle.setAngle(handleAngle);
         inspection.reset();
         hasSnapshot = false;
         snapView.setImage(null);
