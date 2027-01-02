@@ -76,7 +76,8 @@ public final class AchievementDashboardScreen extends Screen {
     private final Pane board = new Pane();
     /** Short entrance / shine animations on the current tab (stopped when the tab changes). */
     private final List<Animation> boardAnims = new ArrayList<>();
-    private AmbientDust dust;
+    private ParticleSystem dust;
+    private ParticleSystem badgeFx;
     private FilmGrain grain;
     private final Label profileName = pixel("Detective", 18, INK, true);
     private final Label profileRank = pixel("ROOKIE", 12, STAMP, true);
@@ -99,10 +100,13 @@ public final class AchievementDashboardScreen extends Screen {
         setId("achievement-dashboard");
         setStyle("-fx-background-color: #07080d;");
         buildBackdrop();
-        dust = new AmbientDust(App.W, App.H, 22, Color.rgb(225, 190, 120));
-        dust.setOpacity(0.34);
+        dust = new ParticleSystem(App.W, App.H, 0xAC41EL);
+        dust.addDust(16, 0, 0, App.W, App.H, 0.75);
+        dust.setOpacity(0.38);
         dust.start();
         getChildren().add(dust);
+        // One-shot amber bursts on unlocked badge medallions (pooled, only shown on the badges tab).
+        badgeFx = new ParticleSystem(CONTENT_W, CONTENT_H, 0xBADC0DEL);
         buildHeader();
         buildTabs();
         buildDesk();
@@ -388,6 +392,7 @@ public final class AchievementDashboardScreen extends Screen {
     }
 
     private void showLoading() {
+        stopBoardAnims();
         board.getChildren().clear();
         Label l = pixel("READING CAREER RECORD...", 16, IVORY_DIM, true);
         l.setLayoutX(40);
@@ -396,6 +401,7 @@ public final class AchievementDashboardScreen extends Screen {
     }
 
     private void showLoadError() {
+        stopBoardAnims();
         board.getChildren().clear();
         Label l = pixel("The career record could not be read right now. Your progress is safe in the save file.", 16, IVORY_DIM, false);
         l.setLayoutX(40);
@@ -1140,6 +1146,19 @@ public final class AchievementDashboardScreen extends Screen {
             board.getChildren().add(card);
             cards.add(card);
         }
+        // Amber motes only for unlocked records, as a gentle one-shot sparkle over the medallion.
+        badgeFx.clearOneShots();
+        if (badgeFx.getParent() == null) board.getChildren().add(badgeFx);
+        for (int i = 0; i < list.size(); i++) {
+            CareerSnapshot.AchievementState st = list.get(i);
+            if (!st.unlocked) continue;
+            int col = i % 4, row = i / 4;
+            double cx = x0 + col * (cardW + gapX) + 48;
+            double cy = y0 + row * (cardH + gapY) + 48;
+            int count = st.achievement.rare ? 9 : 5;
+            badgeFx.scheduleBurst(cx, cy, count, 40 + i * 55 + 430, 20);
+        }
+        badgeFx.start();
         for (Timeline t : Motion.staggerIn(cards, 0, 16, 300, 55, 30)) playBoard(t);
     }
 
@@ -1368,6 +1387,10 @@ public final class AchievementDashboardScreen extends Screen {
     private void stopBoardAnims() {
         for (Animation a : boardAnims) if (a != null) a.stop();
         boardAnims.clear();
+        if (badgeFx != null) {
+            badgeFx.stop();
+            badgeFx.clearOneShots();
+        }
     }
 
     private void playBoard(Animation a) {

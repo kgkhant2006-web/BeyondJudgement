@@ -53,7 +53,7 @@ public final class NameScreen extends Screen {
     private final Runnable done;
     private final boolean existingProfile;
     private final List<Animation> anims = new ArrayList<>();
-    private AmbientDust dust;
+    private ParticleSystem dust;
     private FilmGrain grain;
     private Pane cropOverlay;
 
@@ -249,7 +249,8 @@ public final class NameScreen extends Screen {
         card.getChildren().addAll(frame1, frame2, formTag, topRule, title, intro,
                 portraitTag, frame, pick, avatarStatus, divider,
                 nameTag, field, count, error, warning, ageConfirm, ageError, start);
-        dust = new AmbientDust(App.W, App.H, 26, Color.rgb(232, 198, 132));
+        dust = new ParticleSystem(App.W, App.H, 0x11A3EL);
+        dust.addDust(18, 0, 0, App.W, App.H, 0.78);
         dust.setOpacity(0.32);
         dust.start();
         grain = FilmGrain.screen(App.W, App.H, 0.36);

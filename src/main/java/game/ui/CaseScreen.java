@@ -56,7 +56,7 @@ public final class CaseScreen extends Screen {
     private final Map<String, SaveStore.Progress> progressByCase = new HashMap<>();
     private Set<String> solved = new HashSet<>();
     private Map<String, CaseEndingRecord> endings = new HashMap<>();
-    private final AmbientDust dust;
+    private final ParticleSystem dust;
     private FilmGrain grain;
     private final List<Animation> anims = new ArrayList<>();
     private final List<Animation> detailAnims = new ArrayList<>();
@@ -88,8 +88,9 @@ public final class CaseScreen extends Screen {
         office.setLayoutY(48);
         Motion.tactile(office);
         Motion.interactive(office, 1.03, 0.97, 120, 170);
-        dust = new AmbientDust(App.W, App.H, 30, Color.rgb(255, 210, 150));
-        dust.setOpacity(0.65);
+        dust = new ParticleSystem(App.W, App.H, 0xCA5E5L);
+        dust.addDust(16, 0, 0, App.W, App.H, 0.62);
+        dust.setOpacity(0.62);
         dust.start();
         Rectangle vignette = OuterAtmosphere.vignette();
         grain = FilmGrain.screen(App.W, App.H, 0.42);

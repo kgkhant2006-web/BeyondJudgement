@@ -39,7 +39,7 @@ public final class IntroScreen extends Screen {
     private final Runnable next;
     private Timeline timeline;
     private MediaPlayer player;
-    private AmbientDust dust;
+    private ParticleSystem dust;
     private boolean finished;
     /** case1_intro (IntroScreen.CASE video) can only be skipped via the Skip button. */
     private boolean requireSkipButton;
@@ -103,7 +103,8 @@ public final class IntroScreen extends Screen {
 
     private void buildAnimation(String[] text) {
         // warm dust drifting up through the title card
-        dust = new AmbientDust(App.W, App.H, 34, Color.rgb(214, 176, 110));
+        dust = new ParticleSystem(App.W, App.H, 0x1470L);
+        dust.addDust(22, 0, 0, App.W, App.H, 0.90);
         dust.setOpacity(0.55);
         dust.start();
         getChildren().add(dust);

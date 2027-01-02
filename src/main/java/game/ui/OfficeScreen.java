@@ -63,7 +63,10 @@ public final class OfficeScreen extends Screen {
     private final ImageView idEmblem = new ImageView();
     private Rank currentRank = Rank.ROOKIE;
     private ProfilePanel profilePanel;
-    private AmbientDust dust;
+    private ParticleSystem dust;
+    private LampAnimation lamp;
+    private RainWindow window;
+    private RavenAnimation raven;
     private FilmGrain grain;
     private MenuParallax parallax;
     private MenuLens lens;
@@ -100,71 +103,19 @@ public final class OfficeScreen extends Screen {
         propSway.setCycleCount(Animation.INDEFINITE);
         propSway.play();
         anims.add(propSway);
-        // warm lamp glow layered over the lamp head: one quiet, slow breath
-        Circle lampHalo = new Circle(LAMP_X, LAMP_Y, 250);
-        lampHalo.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.rgb(255, 216, 150, 0.22)),
-                new Stop(0.42, Color.rgb(255, 190, 108, 0.09)),
-                new Stop(1, Color.rgb(255, 168, 76, 0))));
-        lampHalo.setOpacity(0.72);
-        lampHalo.setMouseTransparent(true);
-        Circle lampCore = new Circle(LAMP_X, LAMP_Y + 6, 98);
-        lampCore.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
-                new Stop(0, Color.rgb(255, 238, 194, 0.26)),
-                new Stop(0.5, Color.rgb(255, 198, 112, 0.09)),
-                new Stop(1, Color.rgb(255, 170, 80, 0))));
-        lampCore.setOpacity(0.75);
-        lampCore.setMouseTransparent(true);
-        boardLayer.getChildren().addAll(lampHalo, lampCore);
-        Timeline lampFlicker = new Timeline(
-                new KeyFrame(Duration.ZERO,
-                        new KeyValue(lampHalo.opacityProperty(), 0.62, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.64, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.millis(1700),
-                        new KeyValue(lampHalo.opacityProperty(), 0.82, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.86, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.millis(2150),
-                        new KeyValue(lampHalo.opacityProperty(), 0.70, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.73, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.millis(3980),
-                        new KeyValue(lampHalo.opacityProperty(), 0.86, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.88, Interpolator.EASE_BOTH)),
-                // Rare, brief low-intensity dip, like a tired bulb catching itself.
-                new KeyFrame(Duration.millis(4028),
-                        new KeyValue(lampHalo.opacityProperty(), 0.57, Interpolator.LINEAR),
-                        new KeyValue(lampCore.opacityProperty(), 0.60, Interpolator.LINEAR)),
-                new KeyFrame(Duration.millis(4068),
-                        new KeyValue(lampHalo.opacityProperty(), 0.82, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.84, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.millis(4105),
-                        new KeyValue(lampHalo.opacityProperty(), 0.66, Interpolator.LINEAR),
-                        new KeyValue(lampCore.opacityProperty(), 0.69, Interpolator.LINEAR)),
-                new KeyFrame(Duration.millis(4180),
-                        new KeyValue(lampHalo.opacityProperty(), 0.82, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.84, Interpolator.EASE_BOTH)),
-                new KeyFrame(Duration.millis(5800),
-                        new KeyValue(lampHalo.opacityProperty(), 0.72, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.opacityProperty(), 0.75, Interpolator.EASE_BOTH)));
-        lampFlicker.setAutoReverse(true);
-        lampFlicker.setCycleCount(Animation.INDEFINITE);
-        lampFlicker.play();
-        anims.add(lampFlicker);
-        // A very slow drift of the warm lamp pool so the desk light feels alive.
-        Timeline lampDrift = new Timeline(
-                new KeyFrame(Duration.ZERO,
-                        new KeyValue(lampHalo.translateXProperty(), 0),
-                        new KeyValue(lampHalo.translateYProperty(), 0),
-                        new KeyValue(lampCore.translateXProperty(), 0),
-                        new KeyValue(lampCore.translateYProperty(), 0)),
-                new KeyFrame(Duration.millis(5400),
-                        new KeyValue(lampHalo.translateXProperty(), 13, Interpolator.EASE_BOTH),
-                        new KeyValue(lampHalo.translateYProperty(), -5, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.translateXProperty(), 8, Interpolator.EASE_BOTH),
-                        new KeyValue(lampCore.translateYProperty(), -3, Interpolator.EASE_BOTH)));
-        lampDrift.setAutoReverse(true);
-        lampDrift.setCycleCount(Animation.INDEFINITE);
-        lampDrift.play();
-        anims.add(lampDrift);
+        // Room ambience layer: hanging lamp, rainy night window and the perched raven.
+        Pane roomFxLayer = backgroundLayer();
+        lamp = new LampAnimation(MenuParallax.LW, MenuParallax.LH, LAMP_X, LAMP_TOP, LAMP_SCALE);
+        lamp.start();
+        window = new RainWindow(WINDOW_W, WINDOW_H);
+        window.setLayoutX(WINDOW_X);
+        window.setLayoutY(WINDOW_Y);
+        window.start();
+        raven = new RavenAnimation();
+        raven.setLayoutX(WINDOW_CENTER_X - 120);
+        raven.setLayoutY(SILL_Y - 170);
+        raven.start();
+        roomFxLayer.getChildren().addAll(lamp, window, raven);
 
         // Near foreground: out-of-focus case folders crowding the lower corners.
         Pane fgLayer = backgroundLayer();
@@ -176,8 +127,13 @@ public final class OfficeScreen extends Screen {
                 new Image[]{deskArt, boardArt, propsArt});
 
         // ---------- fixed cinematic atmosphere over the moving layers
-        dust = new AmbientDust(App.W, App.H, 40, Color.rgb(255, 205, 135));
-        dust.setOpacity(0.74);
+        double bulbScreenX = lamp.bulbX() - MenuParallax.OX;
+        double bulbScreenY = lamp.bulbY() - MenuParallax.OY;
+        dust = new ParticleSystem(App.W, App.H, 0x0FF1CEL);
+        dust.addDust(18, 0, 0, App.W, App.H, 0.82);
+        dust.addLampGlows(10, bulbScreenX, bulbScreenY, 215, 140, 0.85);
+        dust.addSparks(1, bulbScreenX, bulbScreenY + 18, 46, 30);
+        dust.setOpacity(0.86);
         dust.start();
 
         Rectangle vignette = new Rectangle(App.W, App.H);
@@ -406,7 +362,7 @@ public final class OfficeScreen extends Screen {
         Timeline haloBreath = Motion.breatheOpacity(helpHalo, 0.45, 0.78, 2600, 0);
         if (haloBreath != null) anims.add(haloBreath);
 
-        getChildren().addAll(deskLayer, boardLayer, propsLayer, fgLayer, lens, dust,
+        getChildren().addAll(deskLayer, boardLayer, roomFxLayer, propsLayer, fgLayer, lens, dust,
                 vignette, leftShade, topShade, bottomShade, grain,
                 head, menu, credits, idCard, helpHalo, help);
 
@@ -415,6 +371,7 @@ public final class OfficeScreen extends Screen {
         parallax = new MenuParallax(this);
         parallax.add(deskLayer, 6, 3);
         parallax.add(boardLayer, 10, 6);
+        parallax.add(roomFxLayer, 11, 7);
         parallax.add(propsLayer, 16, 9);
         parallax.add(fgLayer, 32, 17);
         parallax.attachLens(lens);
@@ -453,7 +410,13 @@ public final class OfficeScreen extends Screen {
 
     /** Lamp bulb centre in the 1440x810 layered backdrop, measured from the board artwork. */
     private static final double LAMP_X = MenuParallax.LW * 852.0 / 1344.0;
-    private static final double LAMP_Y = MenuParallax.LH * 96.0 / 756.0;
+    /** Layer-space placement of the extracted hanging lamp, rainy window and raven perch. */
+    private static final double LAMP_TOP = -65;
+    private static final double LAMP_SCALE = 1.25;
+    private static final double WINDOW_W = 142, WINDOW_H = 166;
+    private static final double WINDOW_X = 1200, WINDOW_Y = 131;     // rest position on screen: 1120, 86
+    private static final double WINDOW_CENTER_X = WINDOW_X + WINDOW_W / 2.0;
+    private static final double SILL_Y = WINDOW_Y + WINDOW_H - 5;
 
     /**
      * The board artwork is an opaque wall scene; feather it to the cork-board and hanging-lamp area
@@ -473,9 +436,19 @@ public final class OfficeScreen extends Screen {
                 double xx = x / sx;
                 double a = Math.max(boxMask(xx, yy, 502, 166, 1248, 638, 30),
                         ellipseMask(xx, yy, 850, 96, 84, 66, 34));
-                if (a >= 0.999) continue;
+                // Paint out the old painted lamp's bright underside; the animated hanging lamp now
+                // sits there, and any uncovered rim blends into the dark wall instead of peeking out.
+                double oldLamp = ellipseMask(xx, yy, 853.5, 112, 78, 23, 10);
+                if (a >= 0.999 && oldLamp <= 0.0001) continue;
                 int idx = y * w + x;
                 int argb = pixels[idx];
+                if (oldLamp > 0.0001) {
+                    int r = (argb >> 16) & 255, g = (argb >> 8) & 255, b = argb & 255;
+                    r = (int) Math.round(r + (22 - r) * oldLamp);
+                    g = (int) Math.round(g + (20 - g) * oldLamp);
+                    b = (int) Math.round(b + (16 - b) * oldLamp);
+                    argb = (argb & 0xFF000000) | (r << 16) | (g << 8) | b;
+                }
                 int alpha = (int) Math.round((argb >>> 24) * a);
                 pixels[idx] = (argb & 0x00FFFFFF) | (alpha << 24);
             }
@@ -582,6 +555,9 @@ public final class OfficeScreen extends Screen {
         anims.clear();
         for (Animation a : hoverAnims) if (a != null) a.stop();
         hoverAnims.clear();
+        if (lamp != null) lamp.stop();
+        if (window != null) window.stop();
+        if (raven != null) raven.stop();
         if (dust != null) dust.stop();
         if (grain != null) grain.stop();
         if (parallax != null) parallax.stop();

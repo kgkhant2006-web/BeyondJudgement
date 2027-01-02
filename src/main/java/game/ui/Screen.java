@@ -51,10 +51,14 @@ public abstract class Screen extends Pane {
         modalEsc = closeOnEsc;
         modalClosed = onClosed;
         StackPane host = new StackPane();
-        // A subtle grain + vignette backdrop keeps modals feeling like part of the dark outer shell.
+        // A subtle grain + dust + vignette backdrop keeps modals feeling like part of the dark outer shell.
         FilmGrain grain = FilmGrain.screen(App.W, App.H, 0.5);
         grain.start();
-        host.getChildren().addAll(grain, content);
+        ParticleSystem modalDust = new ParticleSystem(App.W, App.H, 0x30DA1L);
+        modalDust.addDust(10, 0, 0, App.W, App.H, 0.75);
+        modalDust.setOpacity(0.42);
+        modalDust.start();
+        host.getChildren().addAll(grain, modalDust, content);
         host.setPrefSize(App.W, App.H);
         host.setMinSize(App.W, App.H);
         host.setMaxSize(App.W, App.H);
@@ -63,6 +67,7 @@ public abstract class Screen extends Pane {
         host.setOnMousePressed(e -> e.consume());
         host.setOpacity(0);
         host.getProperties().put("modalGrain", grain);
+        host.getProperties().put("modalDust", modalDust);
         getChildren().add(host);
         modalHost = host;
 
@@ -88,7 +93,7 @@ public abstract class Screen extends Pane {
         // Clear lookup ids immediately so tests and UI code see the panel as gone the moment it closes,
         // while the visual layer briefly fades/shrinks away.
         clearIds(host);
-        stopGrain(host);
+        stopModalFx(host);
         host.setMouseTransparent(true);
         discardOutgoingModal();
         outgoingModal = host;
@@ -114,7 +119,7 @@ public abstract class Screen extends Pane {
     private void discardModalImmediate() {
         if (modalOpenAnim != null) { modalOpenAnim.stop(); modalOpenAnim = null; }
         if (modalHost != null) {
-            stopGrain(modalHost);
+            stopModalFx(modalHost);
             getChildren().remove(modalHost);
             modalHost = null;
         }
@@ -122,19 +127,27 @@ public abstract class Screen extends Pane {
         modalClosed = null;
     }
 
+    /** Stops backdrop grain/dust and drops any modal hosts when this screen is permanently left. */
+    void cleanupModals() {
+        discardModalImmediate();
+        discardOutgoingModal();
+    }
+
     private void discardOutgoingModal() {
         if (outgoingAnim != null) { outgoingAnim.stop(); outgoingAnim = null; }
         if (outgoingModal != null) {
-            stopGrain(outgoingModal);
+            stopModalFx(outgoingModal);
             getChildren().remove(outgoingModal);
             outgoingModal = null;
         }
     }
 
-    private static void stopGrain(StackPane host) {
+    private static void stopModalFx(StackPane host) {
         if (host == null) return;
         Object g = host.getProperties().get("modalGrain");
         if (g instanceof FilmGrain grain) grain.stop();
+        Object d = host.getProperties().get("modalDust");
+        if (d instanceof ParticleSystem dust) dust.stop();
     }
 
     private static void clearIds(Node node) {

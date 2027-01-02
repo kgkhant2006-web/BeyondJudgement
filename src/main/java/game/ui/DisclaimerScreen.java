@@ -1,13 +1,10 @@
 package game.ui;
 
-import javafx.animation.AnimationTimer;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.geometry.Pos;
-import javafx.scene.shape.Circle;
 import javafx.util.Duration;
-import java.util.Random;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
@@ -49,32 +46,11 @@ public final class DisclaimerScreen extends Screen {
         box.setAlignment(Pos.CENTER);
         box.setPrefSize(App.W, App.H);
         // drifting dust, like the intro
-        Random rnd = new Random(11);
-        Circle[] specks = new Circle[40];
-        double[] speed = new double[specks.length];
-        for (int i = 0; i < specks.length; i++) {
-            Circle c = new Circle(1 + rnd.nextDouble() * 2.2, Color.rgb(200, 190, 170, 0.05 + rnd.nextDouble() * 0.16));
-            c.setLayoutX(rnd.nextDouble() * App.W);
-            c.setLayoutY(rnd.nextDouble() * App.H);
-            c.setMouseTransparent(true);
-            speed[i] = 4 + rnd.nextDouble() * 14;
-            specks[i] = c;
-            getChildren().add(c);
-        }
-        dust = new AnimationTimer() {
-            private long last;
-            @Override public void handle(long now) {
-                if (last == 0) { last = now; return; }
-                double dt = (now - last) / 1e9;
-                last = now;
-                for (int i = 0; i < specks.length; i++) {
-                    double y = specks[i].getLayoutY() - speed[i] * dt;
-                    if (y < -5) { y = App.H + 5; specks[i].setLayoutX(rnd.nextDouble() * App.W); }
-                    specks[i].setLayoutY(y);
-                }
-            }
-        };
+        dust = new ParticleSystem(App.W, App.H, 0xD15C1L);
+        dust.addDust(18, 0, 0, App.W, App.H, 0.85);
+        dust.setOpacity(0.48);
         dust.start();
+        getChildren().add(dust);
         getChildren().add(OuterAtmosphere.vignette());
         getChildren().add(box);
         grain = FilmGrain.screen(App.W, App.H, 0.34);
@@ -97,7 +73,7 @@ public final class DisclaimerScreen extends Screen {
         timeline.play();
     }
 
-    private AnimationTimer dust;
+    private ParticleSystem dust;
     private FilmGrain grain;
     private Timeline timeline;
 

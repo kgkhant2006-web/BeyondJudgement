@@ -188,7 +188,10 @@ public final class App extends Application {
     }
 
     private static void swapIn(Screen s, int seq, int kind) {
-        if (entered != null) entered.leave();
+        if (entered != null) {
+            entered.leave();
+            entered.cleanupModals();
+        }
         entered = s;
         view.getChildren().setAll(s);
         // Reset transforms so every screen starts from its real geometry.
@@ -367,6 +370,7 @@ public final class App extends Application {
         // Give the current screen a chance to flush progress (GameScreen.leave() saves immediately).
         if (entered != null) {
             try { entered.leave(); } catch (RuntimeException e) { System.err.println("[App] leave failed: " + e.getMessage()); }
+            try { entered.cleanupModals(); } catch (RuntimeException ignored) { }
         }
         AUDIO.shutdown();
         BG.shutdown();

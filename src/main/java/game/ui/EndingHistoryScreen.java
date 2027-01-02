@@ -30,6 +30,7 @@ public final class EndingHistoryScreen extends Screen {
     private static final Color RED = Color.web("#d05a52");
 
     private final VBox entries = new VBox(14);
+    private ParticleSystem dust;
     private FilmGrain grain;
 
     public EndingHistoryScreen() {
@@ -65,9 +66,13 @@ public final class EndingHistoryScreen extends Screen {
         page.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         page.setFocusTraversable(false);
         page.setStyle("-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;");
+        dust = new ParticleSystem(App.W, App.H, 0xE4D17L);
+        dust.addDust(15, 0, 0, App.W, App.H, 0.70);
+        dust.setOpacity(0.42);
+        dust.start();
         grain = FilmGrain.screen(App.W, App.H, 0.38);
         grain.start();
-        getChildren().addAll(bg, shade, OuterAtmosphere.vignette(), title, hint, back, page, grain);
+        getChildren().addAll(bg, shade, OuterAtmosphere.vignette(), title, hint, back, page, dust, grain);
 
         final int pid = Session.pid;
         App.BG.execute(() -> {
@@ -105,6 +110,7 @@ public final class EndingHistoryScreen extends Screen {
     }
 
     @Override public void leave() {
+        if (dust != null) dust.stop();
         if (grain != null) grain.stop();
     }
 
