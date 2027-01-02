@@ -60,7 +60,9 @@ final class MenuParallax {
             @Override public void handle(long now) {
                 double dt = lastNanos == 0 ? 0.016 : Math.min(0.05, (now - lastNanos) / 1e9);
                 lastNanos = now;
-                if (screen.hasModal()) {
+                boolean modal = screen.hasModal();
+                if (lens != null) lens.setBlocked(modal);
+                if (modal) {
                     targetX = 0; targetY = 0;
                     if (lens != null) lens.rest();
                 }

@@ -10,7 +10,10 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
+import javafx.geometry.BoundingBox;
+import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
+import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -66,10 +69,12 @@ public final class OfficeScreen extends Screen {
     private ParticleSystem dust;
     private LampAnimation lamp;
     private RainWindow window;
-    private RavenAnimation raven;
+    private RavenController raven;
+    private DetectiveTag tag;
     private FilmGrain grain;
     private MenuParallax parallax;
     private MenuLens lens;
+    private Button lensToggle;
 
     public OfficeScreen() {
         App.AUDIO.playMusic("menu_theme");   // looping main-menu theme
@@ -103,28 +108,72 @@ public final class OfficeScreen extends Screen {
         propSway.setCycleCount(Animation.INDEFINITE);
         propSway.play();
         anims.add(propSway);
-        // Room ambience layer: hanging lamp, rainy night window and the perched raven.
+        // Room ambience layer: hanging lamp, rainy night window, the perched raven and its
+        // hanging detective tag. The layer itself only picks on its children so the clickable
+        // tag works while every decorative child stays mouse-transparent.
         Pane roomFxLayer = backgroundLayer();
+        roomFxLayer.setMouseTransparent(false);
+        roomFxLayer.setPickOnBounds(false);
         lamp = new LampAnimation(MenuParallax.LW, MenuParallax.LH, LAMP_X, LAMP_TOP, LAMP_SCALE);
         lamp.start();
         window = new RainWindow(WINDOW_W, WINDOW_H);
         window.setLayoutX(WINDOW_X);
         window.setLayoutY(WINDOW_Y);
         window.start();
-        raven = new RavenAnimation();
-        raven.setLayoutX(WINDOW_CENTER_X - 120);
-        raven.setLayoutY(SILL_Y - 170);
+        tag = new DetectiveTag(this::openProfile);
+        tag.setLayoutX(TAG_ANCHOR_X - DetectiveTag.W / 2.0);
+        tag.setLayoutY(TAG_ANCHOR_Y);
+        tag.start();
+        raven = new RavenController();
+        raven.setLayoutX(WINDOW_CENTER_X - RavenController.ANCHOR_X * RavenController.SCALE);
+        raven.setLayoutY(SILL_TOP_Y - RavenController.FEET_Y * RavenController.SCALE);
+        raven.setOnTakeoff(() -> {
+            lamp.kick(0.35);
+            if (tag != null) tag.kick(0.5);
+        });
+        raven.setOnLanding(() -> {
+            lamp.kick(1.0);
+            if (tag != null) tag.kick(1.0);
+        });
+        raven.setOnFeathers((sx, sy, count) -> emitFeathers(sx, sy, count));
         raven.start();
         roomFxLayer.getChildren().addAll(lamp, window, raven);
+
+        // The hanging tag sits on its own clickable layer in front of the desk props so no
+        // painted prop can cover the card, while keeping the same parallax depth as the window.
+        Pane tagLayer = backgroundLayer();
+        tagLayer.setMouseTransparent(false);
+        tagLayer.setPickOnBounds(false);
+        tagLayer.getChildren().add(tag);
 
         // Near foreground: out-of-focus case folders crowding the lower corners.
         Pane fgLayer = backgroundLayer();
         fgLayer.getChildren().add(layerImage("img/menu/desk_near.png"));
 
-        // Detective's magnifying glass: glides after the cursor and magnifies the desk under its lens.
-        lens = new MenuLens(
-                new Pane[]{deskLayer, boardLayer, propsLayer},
-                new Image[]{deskArt, boardArt, propsArt});
+        // All layered artwork lives in one world container so the lens can take a truthful,
+        // magnified snapshot of the actual animated content underneath the glass.
+        Pane world = new Pane();
+        world.setPrefSize(App.W, App.H);
+        world.setMinSize(App.W, App.H);
+        world.setMaxSize(App.W, App.H);
+        world.setPickOnBounds(false);
+        world.setMouseTransparent(false);
+        world.getChildren().addAll(deskLayer, boardLayer, roomFxLayer, propsLayer, tagLayer, fgLayer);
+
+        // Full-screen toggleable detective magnifying lens: glides after the cursor and shows a
+        // real 2x magnified view of the scene beneath, plus optical inspection overlays.
+        lens = new MenuLens(world);
+        lens.addSpot(new InspectSpot(InspectSpot.Kind.RAVEN,
+                () -> sceneBoundsToLocal(raven.bodySceneBounds()),
+                () -> scenePointToLocal(raven.eyeScenePosition())));
+        lens.addSpot(new InspectSpot(InspectSpot.Kind.LAMP,
+                () -> sceneBoundsToLocal(localToSceneBounds(lamp,
+                        new BoundingBox(lamp.bulbX() - 80, lamp.bulbY() - 78, 160, 140)))));
+        lens.addSpot(new InspectSpot(InspectSpot.Kind.TAG,
+                () -> sceneBoundsToLocal(localToSceneBounds(tag, tag.inspectBoundsLocal()))));
+        lens.addSpot(new InspectSpot(InspectSpot.Kind.WINDOW,
+                () -> sceneBoundsToLocal(localToSceneBounds(window,
+                        new BoundingBox(-12, -12, WINDOW_W + 24, WINDOW_H + 24)))));
 
         // ---------- fixed cinematic atmosphere over the moving layers
         double bulbScreenX = lamp.bulbX() - MenuParallax.OX;
@@ -251,16 +300,7 @@ public final class OfficeScreen extends Screen {
         });
         idCard.setOnMousePressed(e -> animateTilt(idCard, 0.99, 0.4, 80));
         idCard.setOnMouseReleased(e -> animateTilt(idCard, 1.03, 0.0, 130));
-        idCard.setOnMouseClicked(e -> {
-            App.sfx("click");
-            ProfilePanel panel = new ProfilePanel(this::closeModal, this::refreshIdentity);
-            profilePanel = panel;
-            showModal(panel.view(), true, () -> {
-                panel.closed();
-                profilePanel = null;
-                refreshIdentity();
-            });
-        });
+        idCard.setOnMouseClicked(e -> openProfile());
         Timeline idIn = Motion.slideFadeIn(idCard, 16, 0, 360, 150);
         if (idIn != null) anims.add(idIn);
 
@@ -347,6 +387,24 @@ public final class OfficeScreen extends Screen {
         help.setOnMousePressed(e -> animateTilt(help, 1.02, 3.0, 70));
         help.setOnMouseReleased(e -> animateTilt(help, 1.10, 10.0, 130));
 
+        // ---------- magnifying lens toggle (button + L key)
+        lensToggle = Fx.button("LENS", this::toggleLens);
+        lensToggle.setId("office-lens-toggle");
+        lensToggle.getStyleClass().add("office-lens-toggle");
+        lensToggle.setTooltip(new javafx.scene.control.Tooltip("Magnifying lens (L)"));
+        lensToggle.setPrefSize(78, 46);
+        lensToggle.setMinSize(78, 46);
+        lensToggle.setMaxSize(78, 46);
+        lensToggle.setLayoutX(App.W - 34 - 46 - 12 - 78);
+        lensToggle.setLayoutY(App.H - 34 - 46);
+        lensToggle.setOnMouseEntered(e -> animateTilt(lensToggle, 1.05, 0.0, 170));
+        lensToggle.setOnMouseExited(e -> animateTilt(lensToggle, 1.0, 0.0, 230));
+        lensToggle.setOnMousePressed(e -> animateTilt(lensToggle, 0.97, 0.0, 70));
+        lensToggle.setOnMouseReleased(e -> animateTilt(lensToggle, 1.05, 0.0, 130));
+        syncLensToggle();
+        Timeline lensIn = Motion.slideFadeIn(lensToggle, 0, 12, 320, 380);
+        if (lensIn != null) anims.add(lensIn);
+
         Timeline kickerIn = Motion.slideFadeIn(kicker, -10, 0, 280, 40);
         Timeline titleIn = Motion.popIn(title, 520, 0.965, 100);
         Timeline subIn = Motion.slideFadeIn(sub, -8, 0, 320, 280);
@@ -362,9 +420,9 @@ public final class OfficeScreen extends Screen {
         Timeline haloBreath = Motion.breatheOpacity(helpHalo, 0.45, 0.78, 2600, 0);
         if (haloBreath != null) anims.add(haloBreath);
 
-        getChildren().addAll(deskLayer, boardLayer, roomFxLayer, propsLayer, fgLayer, lens, dust,
+        getChildren().addAll(world, lens, dust,
                 vignette, leftShade, topShade, bottomShade, grain,
-                head, menu, credits, idCard, helpHalo, help);
+                head, menu, credits, idCard, helpHalo, lensToggle, help);
 
         // Smooth per-layer camera: nearest layers travel further than far ones, and the
         // magnifying glass rides the same eased pointer state.
@@ -373,6 +431,7 @@ public final class OfficeScreen extends Screen {
         parallax.add(boardLayer, 10, 6);
         parallax.add(roomFxLayer, 11, 7);
         parallax.add(propsLayer, 16, 9);
+        parallax.add(tagLayer, 11, 7);
         parallax.add(fgLayer, 32, 17);
         parallax.attachLens(lens);
         parallax.start();
@@ -416,7 +475,11 @@ public final class OfficeScreen extends Screen {
     private static final double WINDOW_W = 142, WINDOW_H = 166;
     private static final double WINDOW_X = 1200, WINDOW_Y = 131;     // rest position on screen: 1120, 86
     private static final double WINDOW_CENTER_X = WINDOW_X + WINDOW_W / 2.0;
-    private static final double SILL_Y = WINDOW_Y + WINDOW_H - 5;
+    /** Layer-space top edge of the wooden sill (RainWindow draws it from local y = h - 1). */
+    private static final double SILL_TOP_Y = WINDOW_Y + WINDOW_H - 1;
+    /** Layer-space attachment point of the hanging detective tag on the window's lower-left frame. */
+    private static final double TAG_ANCHOR_X = WINDOW_X + 6;
+    private static final double TAG_ANCHOR_Y = SILL_TOP_Y + 4;
 
     /**
      * The board artwork is an opaque wall scene; feather it to the cork-board and hanging-lamp area
@@ -479,13 +542,72 @@ public final class OfficeScreen extends Screen {
         return c * c * (3.0 - 2.0 * c);
     }
 
-    /** Re-reads the ID slip from the current session (after the profile card changed name or avatar). */
+    /** Opens the existing profile card modal (shared by the ID slip and the hanging tag). */
+    private void openProfile() {
+        App.sfx("click");
+        ProfilePanel panel = new ProfilePanel(this::closeModal, this::refreshIdentity);
+        profilePanel = panel;
+        showModal(panel.view(), true, () -> {
+            panel.closed();
+            profilePanel = null;
+            refreshIdentity();
+        });
+    }
+
+    private void toggleLens() {
+        if (lens == null) return;
+        lens.toggle();
+        syncLensToggle();
+    }
+
+    /** Reflects the lens on/off state on the toggle button. */
+    private void syncLensToggle() {
+        if (lensToggle == null || lens == null) return;
+        boolean on = lens.isActive();
+        lensToggle.pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("off"), !on);
+        lensToggle.setText(on ? "LENS" : "LENS OFF");
+        lensToggle.setOpacity(on ? 1.0 : 0.72);
+    }
+
+    /** Re-reads the ID slip and the hanging tag from the current session (after profile changes). */
     private void refreshIdentity() {
         refreshIdentity(currentRank, Session.name);
     }
 
     private void refreshIdentity(Rank rank, String name) {
         applyIdentity(idName, idRank, idAvatar, idEmblem, rank, name);
+        if (tag != null) {
+            Rank r = rank == null ? Rank.ROOKIE : rank;
+            tag.setIdentity(r, name, PlayerAvatar.resolve(Session.avatar, r));
+        }
+    }
+
+    /** Converts a scene-space bounds (from a nested animated node) to OfficeScreen-local coordinates. */
+    private Bounds sceneBoundsToLocal(Bounds b) {
+        if (b == null || getScene() == null) return null;
+        Point2D a = sceneToLocal(b.getMinX(), b.getMinY());
+        Point2D c = sceneToLocal(b.getMaxX(), b.getMaxY());
+        if (a == null || c == null) return null;
+        return new BoundingBox(a.getX(), a.getY(), c.getX() - a.getX(), c.getY() - a.getY());
+    }
+
+    private Point2D scenePointToLocal(Point2D p) {
+        if (p == null || getScene() == null) return null;
+        return sceneToLocal(p.getX(), p.getY());
+    }
+
+    /** Converts bounds local to a node into the OfficeScreen's coordinate space. */
+    private Bounds localToSceneBounds(Node node, Bounds local) {
+        if (node == null || local == null || node.getScene() == null || getScene() == null) return null;
+        Bounds scene = node.localToScene(local);
+        return sceneBoundsToLocal(scene);
+    }
+
+    /** Spawns a few tiny feather particles from a raven feather-shake (scene coordinates). */
+    private void emitFeathers(double sceneX, double sceneY, int count) {
+        if (dust == null) return;
+        Point2D p = sceneToLocal(sceneX, sceneY);
+        if (p != null) dust.spawnFeathers(p.getX(), p.getY(), count);
     }
 
     /** Menu row hover: slide right a touch and lift slightly, eased, then glide back on exit. */
@@ -547,6 +669,11 @@ public final class OfficeScreen extends Screen {
             e.consume();
             return;
         }
+        if (e.getCode() == KeyCode.L && !hasModal() && e.getEventType() == KeyEvent.KEY_PRESSED) {
+            toggleLens();
+            e.consume();
+            return;
+        }
         super.key(e);
     }
 
@@ -557,9 +684,12 @@ public final class OfficeScreen extends Screen {
         hoverAnims.clear();
         if (lamp != null) lamp.stop();
         if (window != null) window.stop();
+        if (tag != null) tag.stop();
         if (raven != null) raven.stop();
+        if (lens != null) lens.stop();
         if (dust != null) dust.stop();
         if (grain != null) grain.stop();
         if (parallax != null) parallax.stop();
+        super.cleanupModals();
     }
 }

@@ -26,9 +26,12 @@ final class ParticleSystem extends Pane {
     private static final Image[] DUST_IMAGES = load("dust_tiny", "dust_soft", "dust_warm");
     private static final Image[] GLOW_IMAGES = load("amber_small", "amber_orb", "amber_big", "amber_halo");
     private static final Image[] SPARK_IMAGES = load("spark_cross", "spark_star");
+    private static final Image[] FEATHER_IMAGES = loadFrom("assets/ambient/raven/",
+            "feather_00", "feather_01", "feather_02", "feather_03", "feather_04",
+            "feather_05", "feather_06", "feather_07", "feather_08");
     private static final double NO_SPAWN = Double.POSITIVE_INFINITY;
 
-    private enum Role { DUST, GLOW, SPARK, BURST }
+    private enum Role { DUST, GLOW, SPARK, BURST, FEATHER }
 
     private static final class Slot {
         final ImageView view;
@@ -88,9 +91,13 @@ final class ParticleSystem extends Pane {
     }
 
     private static Image[] load(String... names) {
+        return loadFrom(DIR, names);
+    }
+
+    private static Image[] loadFrom(String dir, String... names) {
         List<Image> out = new ArrayList<>();
         for (String n : names) {
-            Image img = Fx.img(DIR + n + ".png");
+            Image img = Fx.img(dir + n + ".png");
             if (img != null) out.add(img);
         }
         return out.toArray(new Image[0]);
@@ -177,6 +184,47 @@ final class ParticleSystem extends Pane {
         }
     }
 
+    /**
+     * A handful of tiny loose feathers drifting down from a raven feather-shake at (cx, cy).
+     * Slots are pooled per role and reused on later shakes, so repeated shakes never grow the scene.
+     */
+    void spawnFeathers(double cx, double cy, int count) {
+        if (FEATHER_IMAGES.length == 0) return;
+        for (int i = 0; i < count; i++) {
+            Slot s = findFreeFeatherSlot();
+            if (s == null) s = addSlot(Role.FEATHER, FEATHER_IMAGES);
+            s.loop = false;
+            s.zx = cx; s.zy = cy; s.zw = 1; s.zh = 1;
+            s.scaleMin = 0.15; s.scaleMax = 0.26; // tiny loose feathers (source sprites are ~40-80 px)
+            s.age = 0;
+            s.life = 2.4 + rnd.nextDouble() * 2.2;
+            s.x = cx + (rnd.nextDouble() * 2 - 1) * 16;
+            s.y = cy + (rnd.nextDouble() * 2 - 1) * 16;
+            s.vx = (rnd.nextDouble() * 2 - 1) * 26 + 7;
+            s.vy = 8 + rnd.nextDouble() * 22;
+            s.alpha = 0.58 + rnd.nextDouble() * 0.28;
+            s.swayPhase = rnd.nextDouble() * Math.PI * 2;
+            s.swayAmp = 6 + rnd.nextDouble() * 10;
+            s.swayFreq = 1.1 + rnd.nextDouble() * 1.4;
+            s.fadeIn = 0.18;
+            s.fadeOut = 1.2;
+            s.rot = rnd.nextDouble() * 360 - 180;
+            s.rotSpeed = (rnd.nextDouble() * 2 - 1) * 55;
+            s.nextAt = NO_SPAWN;
+            dress(s);
+            s.active = true;
+            s.view.setVisible(true);
+            updateView(s);
+        }
+    }
+
+    private Slot findFreeFeatherSlot() {
+        for (Slot s : slots) {
+            if (s.role == Role.FEATHER && !s.active && s.nextAt == NO_SPAWN) return s;
+        }
+        return null;
+    }
+
     private Slot addSlot(Role role, Image[] images) {
         ImageView view = new ImageView();
         view.setMouseTransparent(true);
@@ -243,6 +291,7 @@ final class ParticleSystem extends Pane {
                 }
                 continue;
             }
+            if (s.role == Role.FEATHER) s.vy += 16 * dt; // feathers slowly accelerate downward
             s.x += (s.vx + Math.sin(time * s.swayFreq + s.swayPhase) * s.swayAmp) * dt;
             s.y += s.vy * dt;
             s.rot += s.rotSpeed * dt;

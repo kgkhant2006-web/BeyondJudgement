@@ -7,6 +7,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.RotateTransition;
 import javafx.animation.Timeline;
+import javafx.scene.Group;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
@@ -34,6 +35,11 @@ final class LampAnimation extends Pane {
 
     private final List<Animation> animations = new ArrayList<>();
     private final double bulbX, bulbY;
+    private Pane pivot;
+    private Group light;
+    private RotateTransition swing;
+    private Timeline kickSwing;
+    private Timeline kickLight;
     private boolean running;
 
     /**
@@ -87,7 +93,7 @@ final class LampAnimation extends Pane {
         lamp.setMouseTransparent(true);
         // A zero-size pivot at the ceiling mount: JavaFX rotates the pivot around its own centre
         // (the mount point), so the chain stays put while the shade sways gently below.
-        Pane pivot = new Pane();
+        pivot = new Pane();
         pivot.setPrefSize(0, 0);
         pivot.setMinSize(0, 0);
         pivot.setMaxSize(0, 0);
@@ -99,10 +105,14 @@ final class LampAnimation extends Pane {
         lamp.setLayoutY(0);
         pivot.getChildren().add(lamp);
 
-        getChildren().addAll(shadow, halo, core, bulbSpark, pivot);
+        // All light shapes live in one group so a landing can briefly dim the warm light
+        // without fighting the looping flicker timeline on the individual shapes.
+        light = new Group(halo, core, bulbSpark);
+        light.setMouseTransparent(true);
+        getChildren().addAll(shadow, light, pivot);
 
         // Gentle swing around the ceiling mount pivot.
-        RotateTransition swing = new RotateTransition(Duration.millis(SWING_MS), pivot);
+        swing = new RotateTransition(Duration.millis(SWING_MS), pivot);
         swing.setFromAngle(-2.2);
         swing.setToAngle(2.2);
         swing.setAutoReverse(true);
@@ -194,6 +204,57 @@ final class LampAnimation extends Pane {
 
     void stop() {
         running = false;
+        if (kickSwing != null) kickSwing.stop();
+        if (kickLight != null) kickLight.stop();
+        kickSwing = kickLight = null;
         for (Animation a : animations) a.stop();
+        if (pivot != null) pivot.setRotate(0);
+        if (light != null) light.setOpacity(1);
     }
+
+    /**
+     * Gentle reaction to the raven taking off or landing: a short damped sway that settles back
+     * into the slow idle swing, plus a brief, subtle dip in the warm lamp light.
+     *
+     * @param strength 0..1.5 (takeoff ~0.35, landing ~1.0)
+     */
+    void kick(double strength) {
+        if (!running || pivot == null || light == null) return;
+        double s = Math.max(0.15, Math.min(1.5, strength));
+        swing.stop();
+        if (kickSwing != null) kickSwing.stop();
+        double base = pivot.getRotate();
+        Timeline sway = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(pivot.rotateProperty(), base, Interpolator.LINEAR)),
+                new KeyFrame(Duration.millis(150), new KeyValue(pivot.rotateProperty(), base + 4.6 * s, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(430), new KeyValue(pivot.rotateProperty(), base - 2.9 * s, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(740), new KeyValue(pivot.rotateProperty(), base + 1.7 * s, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(1050), new KeyValue(pivot.rotateProperty(), base - 0.8 * s, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(1350), new KeyValue(pivot.rotateProperty(), base + 0.25 * s, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(1650), new KeyValue(pivot.rotateProperty(), -2.2, Interpolator.EASE_BOTH)));
+        kickSwing = sway;
+        sway.setOnFinished(e -> {
+            if (kickSwing == sway) kickSwing = null;
+            if (running) swing.playFromStart();
+        });
+        sway.play();
+
+        if (kickLight != null) kickLight.stop();
+        double cur = light.getOpacity();
+        Timeline dim = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(light.opacityProperty(), cur, Interpolator.LINEAR)),
+                new KeyFrame(Duration.millis(110), new KeyValue(light.opacityProperty(), 0.72, Interpolator.EASE_OUT)),
+                new KeyFrame(Duration.millis(230), new KeyValue(light.opacityProperty(), 0.94, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(360), new KeyValue(light.opacityProperty(), 0.80, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(540), new KeyValue(light.opacityProperty(), 0.96, Interpolator.EASE_BOTH)),
+                new KeyFrame(Duration.millis(900), new KeyValue(light.opacityProperty(), 1.0, Interpolator.EASE_BOTH)));
+        kickLight = dim;
+        dim.play();
+    }
+
+    /** Current pivot angle in degrees (used by checks). */
+    double angle() { return pivot == null ? 0 : pivot.getRotate(); }
+
+    /** Current light-group opacity (1 = normal, lower during a landing fluctuation). */
+    double lightLevel() { return light == null ? 1 : light.getOpacity(); }
 }

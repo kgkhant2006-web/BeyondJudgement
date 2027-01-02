@@ -131,6 +131,30 @@
     -fx-border-color: #e8cf8a;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.62), 12, 0.2, 2, 3);
 }
+.office-lens-toggle {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-background-color: rgba(30, 19, 11, 0.90);
+    -fx-text-fill: #f1e8cc;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.2;
+    -fx-border-color: rgba(201, 162, 74, 0.86);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 10, 0.2, 2, 3);
+}
+.office-lens-toggle:hover {
+    -fx-background-color: rgba(58, 34, 20, 0.96);
+    -fx-text-fill: #fff6d8;
+    -fx-border-color: #e8cf8a;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.62), 12, 0.2, 2, 3);
+}
+.office-lens-toggle:off {
+    -fx-background-color: rgba(14, 9, 7, 0.72);
+    -fx-text-fill: #b8a98b;
+    -fx-border-color: rgba(140, 116, 76, 0.55);
+}
 
 /* ---- Case-closed dossier final words (EndingScreen) ---- */
 .paper-scroll, .paper-scroll .viewport { -fx-background-color: transparent; }
